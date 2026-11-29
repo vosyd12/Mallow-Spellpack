@@ -1,3 +1,4 @@
+// 한 플레이어의 현재 성장·자원·전투 수치를 보관한다.
 public struct PlayerState
 {
     public string Name;

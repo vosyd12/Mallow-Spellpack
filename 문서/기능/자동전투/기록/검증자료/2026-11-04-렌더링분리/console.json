@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 1 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"transform.localScale assign attempt for 'Robe' is not valid. Input localScale is { NaN, NaN, 1.000000 }.\",\"file\":\"Assets/Scripts/Prototype/PlayerAgent.cs\",\"line\":120,\"stackTrace\":null}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 1 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "transform.localScale assign attempt for 'Robe' is not valid. Input localScale is { NaN, NaN, 1.000000 }.",
+          "file": "Assets/Scripts/Prototype/PlayerAgent.cs",
+          "line": 120,
+          "stackTrace": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}

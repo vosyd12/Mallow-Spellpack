@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 범위 내 일반 적을 밀어내고 넉백이 적용됐을 때 돌풍 효과를 표시한다.
 public class WindPulseSkill : SkillBehaviour
 {
     private const float EffectPrefabRadius = 2f;

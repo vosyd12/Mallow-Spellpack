@@ -1,0 +1,22 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+world.StopAllCoroutines();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("ClearElementalEffects",flags).Invoke(world,null);
+var saved=world.Skills.Capture(MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+foreach(var skill in saved.Skills) if((int)skill.Id<5) skill.Rank=1;
+world.Skills.Restore(saved,MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+typeof(MallowSpellpack.MallowPrototype).GetField("nextWind",flags).SetValue(world,0f);
+bool wind=world.CastWindWall();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("FireSkillArea",flags).Invoke(world,new object[]{new UnityEngine.Vector2(0,1.6f)});
+bool lightning=world.CastChainLightning();
+bool earth=world.CastEarthquake();
+var bolt=world.FireBolt(UnityEngine.Vector2.right,MallowSpellpack.Element.Water,1,1,5,1,5);
+if(bolt!=null)bolt.transform.position=new UnityEngine.Vector3(-2,-2,0);
+int petId=0;
+foreach(var item in world.Inventory.Items)if(item.Definition.Kind==MallowSpellpack.EquipmentKind.Pet){petId=item.Id;break;}
+bool pet=petId!=0 && world.PlaceEquipment(petId,0,0);
+var companion=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PetCompanion>();
+if(companion!=null)companion.transform.position=new UnityEngine.Vector3(0,-2.3f,0);
+var boss=(MallowSpellpack.SlimeEnemy)typeof(MallowSpellpack.MallowPrototype).GetMethod("CreatePooledEnemy",flags).Invoke(world,new object[]{new UnityEngine.Vector2(-2.5f,2.5f),MallowSpellpack.Element.Neutral,true,"slime"});
+boss.Speed=0;boss.ContactDamage=0;
+return new {wind=wind,lightning=lightning,earth=earth,bolt=bolt!=null,petPlaced=pet,petVisible=companion!=null,boss=boss.IsBoss,time=UnityEngine.Time.time};

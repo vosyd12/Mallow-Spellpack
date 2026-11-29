@@ -1,0 +1,9 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var body=(UnityEngine.SpriteRenderer)typeof(MallowSpellpack.SlimeEnemy).GetField("body",flags).GetValue(world.Enemies[0]);
+foreach(var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(sprite.name=="WallFlame") sprite.sharedMaterial=body.sharedMaterial;
+foreach(var mat in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Material>())
+    if(mat.name=="ValidationFlameMaterial") UnityEngine.Object.Destroy(mat);
+UnityEngine.Time.timeScale=1;
+return new {sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,saveOverride=UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory",""),timeScale=UnityEngine.Time.timeScale};

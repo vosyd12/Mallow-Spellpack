@@ -1,0 +1,22 @@
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var holder = UnityEngine.GameObject.Find("ValidationSpriteReference").GetComponent<UnityEngine.SpriteRenderer>();
+var tight = ((UnityEngine.SpriteRenderer)typeof(MallowSpellpack.SlimeEnemy).GetField("body",flags).GetValue(world.Enemies[0])).sprite;
+var result = new {tightVertexCount=tight.vertices.Length,quadVertexCount=holder.sprite.vertices.Length};
+foreach(var enemy in world.Enemies) {
+    var body = (UnityEngine.SpriteRenderer)typeof(MallowSpellpack.SlimeEnemy).GetField("body",flags).GetValue(enemy);
+    body.sprite = holder.sprite;
+    enemy.Speed = 1.1f;
+}
+UnityEngine.Object.Destroy(tight);
+UnityEngine.Object.Destroy(holder.gameObject);
+world.StopAllCoroutines();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("ClearElementalEffects",flags).Invoke(world,null);
+typeof(MallowSpellpack.MallowPrototype).GetField("nextWind",flags).SetValue(world,0f);
+bool cast = world.CastWindWall();
+UnityEngine.Time.timeScale = 1;
+double until = UnityEditor.EditorApplication.timeSinceStartup + .9;
+UnityEditor.EditorApplication.CallbackFunction freeze = null;
+freeze = () => { if(UnityEditor.EditorApplication.timeSinceStartup >= until) {UnityEngine.Time.timeScale=0;UnityEditor.EditorApplication.update-=freeze;} };
+UnityEditor.EditorApplication.update += freeze;
+return new {cast=cast,comparison=result,time=UnityEngine.Time.time};

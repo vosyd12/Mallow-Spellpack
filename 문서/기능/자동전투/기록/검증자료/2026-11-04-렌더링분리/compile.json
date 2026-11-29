@@ -1,0 +1,14 @@
+[
+  {
+    "Assembly": "Assembly-CSharp",
+    "ExitCode": 0,
+    "Errors": 0,
+    "Warnings": 0
+  },
+  {
+    "Assembly": "Assembly-CSharp-Editor",
+    "ExitCode": 0,
+    "Errors": 0,
+    "Warnings": 10
+  }
+]

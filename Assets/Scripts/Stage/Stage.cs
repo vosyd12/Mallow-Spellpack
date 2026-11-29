@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+// 일반 전투, 카드 선택, 보스전과 스테이지 재시작의 진행 순서를 관리한다.
 public class Stage : MonoBehaviour
 {
     [SerializeField]
@@ -42,6 +43,28 @@ public class Stage : MonoBehaviour
 
     [SerializeField]
     private float _bossFightDuration = 15f;
+
+    [SerializeField]
+    private RunResultPanel _runResultPanel;
+
+    [Header("정산 배점")]
+    [SerializeField, Min(0)] 
+    private int _smallSlimePoints;
+    [SerializeField, Min(0)] 
+    private int _mediumSlimePoints;
+    [SerializeField, Min(0)] 
+    private int _largeSlimePoints;
+    [SerializeField, Min(0)] 
+    private int _bossPoints;
+    [SerializeField, Min(0)] 
+    private int _stageClearPoints;
+
+    private int _smallKills;
+    private int _mediumKills;
+    private int _largeKills;
+    private int _bossKills;
+    private int _clearedStages;
+    private bool _isRunEnding;
 
     private float _bossFightEndsAt = -1f;
 
@@ -114,6 +137,7 @@ public class Stage : MonoBehaviour
 
         _activeBoss = boss;
         _isBossIntroPlaying = true;
+        // 보스가 활성 상태인 동안 체력 변경을 기존 게이지에 반영한다.
         boss.HealthChanged += RefreshStageInfo;
         RefreshStageInfo();
 
@@ -235,14 +259,43 @@ public class Stage : MonoBehaviour
 
     public void GameOver()
     {
-        if(_player == null ||
-            !_player.IsDead)
+        // LateUpdate에서 반복 호출되므로 사망 정산은 한 번만 시작한다.
+        if (_isRunEnding || _isRestarting || _player == null || !_player.IsDead)
         {
             return;
         }
 
-        BeginStageRestart();
+        _isRunEnding = true;
+        ResetBossPresentation();
+        ClearBullets();
+        StartCoroutine(ShowRunResult());
     }
+
+    private IEnumerator ShowRunResult()
+    {
+        var small = (Count: _smallKills, Score: _smallKills * _smallSlimePoints);
+        var medium = (Count: _mediumKills, Score: _mediumKills * _mediumSlimePoints);
+        var large = (Count: _largeKills, Score: _largeKills * _largeSlimePoints);
+        var boss = (Count: _bossKills, Score: _bossKills * _bossPoints);
+        var stages = (Count: _clearedStages, Score: _clearedStages * _stageClearPoints);
+
+        int totalScore = small.Score + medium.Score + large.Score
+            + boss.Score + stages.Score;
+
+        // 100점당 1포인트를 지급하며 최소 지급량은 1이다.
+        int earnedPoints = Mathf.Max(1, totalScore / 100);
+        PermanentUpgradePoints.Add(earnedPoints);
+
+        if (_screenTransition != null)
+        {
+            yield return _screenTransition.Cover();
+        }
+
+        _runResultPanel.Show(
+            _stageNumber, small, medium, large, boss, stages,
+            totalScore, earnedPoints);
+    }
+
 
     private void BeginStageRestart()
     {
@@ -279,11 +332,13 @@ public class Stage : MonoBehaviour
 
     public void CompleteStage()
     {
+        _clearedStages++;
         _killsForBoss = Mathf.Min(_killsForBoss + 1, _stageMaxKill);
 
         EnterStage(_stageNumber + 1);
     }
 
+    // 화면을 가린 뒤 전투 상태를 초기화하고 화면을 복구한다.
     private IEnumerator RestartRoutine()
     {
         yield return _screenTransition.Cover();
@@ -379,5 +434,30 @@ public class Stage : MonoBehaviour
     {
         _bossFightEndsAt = -1f;
         _stageInfo?.HideBossPresentation();
+    }
+
+    public void RegisterEnemyKill(EnemySize size, bool isBoss)
+    {
+        // 보스는 크기와 관계없이 보스 항목에 한 번만 집계한다.
+        if (isBoss)
+        {
+            _bossKills++;
+            return;
+        }
+
+        switch (size)
+        {
+            case EnemySize.Small:
+                _smallKills++;
+                break;
+            case EnemySize.Medium:
+                _mediumKills++;
+                break;
+            case EnemySize.Large:
+                _largeKills++;
+                break;
+        }
+
+        BossGauge();
     }
 }

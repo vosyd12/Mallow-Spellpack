@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// 장판의 수명과 피해 주기를 관리하고 같은 피해 시점에 적마다 한 번만 적중시킨다.
 public class FireArea : MonoBehaviour
 {
     [SerializeField]

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+// 적의 체력과 생존 상태를 관리하고 처치 시 성장 보상과 스테이지 진행을 반영한다.
 public class Enemy : MonoBehaviour
 {
     [SerializeField] 
@@ -134,6 +135,7 @@ public class Enemy : MonoBehaviour
 
         _healthBar.SetHealth(_enemy.HP, _maxHP);
         _hitReaction.Play();
+        // 외부 HUD가 방금 적용된 체력을 조회할 수 있도록 알린다.
         HealthChanged?.Invoke();
 
         if (_enemy.HP > 0)
@@ -165,10 +167,11 @@ public class Enemy : MonoBehaviour
         _rd.simulated = false;
 
         _healthBar.Hide();
-        _stage?.BossGauge();
+        // 적의 크기와 보스 여부를 정산 집계에 전달한다.
+        _stage?.RegisterEnemyKill(_enemy.Size, _enemy.IsBoss);
 
         // 사망 연출을 처리하는 컴포넌트가 없으면 바로 제거
-        if(Died == null)
+        if (Died == null)
         {
             Destroy(gameObject);
             return;

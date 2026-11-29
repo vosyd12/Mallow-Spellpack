@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 거리와 피해량이 유효하면 현재 공격 대상의 위치에 화염 장판을 생성한다.
 public class FireAreaSkill : SkillBehaviour
 {
     [SerializeField]

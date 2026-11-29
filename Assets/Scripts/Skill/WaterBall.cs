@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 가까운 적이 사정거리 안에 들어오면 지정된 발사 위치에서 워터볼을 생성한다.
 public class WaterBall : SkillBehaviour
 {
     [SerializeField]

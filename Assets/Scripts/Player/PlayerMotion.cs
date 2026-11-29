@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 플레이어의 이동·피격·사망 신호를 Animator 상태로 바꾸고 공격 클립 이벤트를 전달한다.
 public class PlayerMotion : MonoBehaviour
 {
     private enum MotionState

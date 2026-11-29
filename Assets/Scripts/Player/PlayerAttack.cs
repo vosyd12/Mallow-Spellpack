@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+// 공격 대상을 고정하고 모션의 발사 신호에 맞춰 기본 공격 투사체를 생성한다.
 public class PlayerAttack : MonoBehaviour
 { 
     [SerializeField] private Bullet _bulletPrefab;

@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 [RequireComponent(typeof(Enemy), typeof(Rigidbody2D))]
+// 슬라임의 도약·착지·공격 타이밍을 물리 이동과 Animator 상태에 맞춘다.
 public class SlimeMotion : MonoBehaviour
 {
     // Attack 클립의 이륙·첫 착지 키 시간과 함께 유지한다.
@@ -192,6 +193,7 @@ public class SlimeMotion : MonoBehaviour
         }
 
         // 도약 이동과 넉백을 합쳐 물리 프레임당 한 번 이동한다.
+        // 현재 물리 프레임의 최종 이동은 도약과 넉백을 합쳐 적용한다.
         MoveWithKnockback(movement);
         _stateTime += Time.fixedDeltaTime;
 

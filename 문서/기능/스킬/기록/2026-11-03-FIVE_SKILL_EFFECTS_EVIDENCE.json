@@ -1,0 +1,149 @@
+{
+    "Date":  "2026-11-03",
+    "Scope":  "Five base skills, simple effects, five slots and AUTO, save payload 3",
+    "RuntimeCompilation":  "Passed, Roslyn with installed Unity reference assemblies",
+    "EditorCompilation":  "Passed",
+    "RuntimeSourceCount":  20,
+    "EditorSourceCount":  3,
+    "CompilationWarnings":  10,
+    "WarningCode":  "CS0618 in PrototypeChecks FindObjectsByType",
+    "SaveRegressionChecksDefined":  28,
+    "SaveRegressionChecksExecuted":  0,
+    "PlayExecuted":  false,
+    "UIFrameCaptured":  false,
+    "DeviceTestsExecuted":  false,
+    "PerformanceMeasured":  false,
+    "UserFinalApproval":  false,
+    "DataContentVersion":  "2026-11-03.1",
+    "DataSkillCount":  5,
+    "SourceHashMatches":  true,
+    "JsonExampleMatchesWithin":  1E-06,
+    "ExistingMetaScenePrefabAndSettingsPreserved":  true,
+    "SavePayloadVersion":  3,
+    "LegacyPayloadVersions":  [
+                                  1,
+                                  2
+                              ],
+    "NumericDefaults":  "Agent-selected adjustable prototype values; no user-final balance approval",
+    "Files":  [
+                  {
+                      "Path":  "Assets/Scripts/Prototype/CharacterState.cs",
+                      "SHA256":  "a924466d2949e4ae0542e251fe3da470fd968d4e7b83a7f94673e7f0ab41e688"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/CombatRules.cs",
+                      "SHA256":  "e9613c69294cf8b356730ebd23615779203ce41b36470d18b98ce80b1c8d8a36"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/GameData.cs",
+                      "SHA256":  "6d044c94e5978dc56e799c975b7b950681e739fb332deba18d9530d134f0626d"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/GameDataCatalog.cs",
+                      "SHA256":  "1200e1886a8522ee20bb8539a3a4cb045f858c376bc8739d80ca8d7c42ef6f43"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/GameDataDtos.cs",
+                      "SHA256":  "79c469eac782b522ea28668767b000db23eac7e96fe213fc3b1784fb678c5a4e"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/InventoryDragItem.cs",
+                      "SHA256":  "4e5fd25605ea1e68759e7082543c00e00b97aa9d9784fbf47c6ccd8085718d18"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/LevelUpHud.cs",
+                      "SHA256":  "ddfba71a1f0c04f9769cb51dbe544adec881a1743b1da65c5a127adccd6e1661"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/MallowPrototype.cs",
+                      "SHA256":  "cd9e02814814baf844b12bf09327ca4e10a85093c7d56fabb1fee04de5430045"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+                      "SHA256":  "f1ffec4d74b03b4a85512326c029e9f6fa65b85980d992c1e496daa9c6f5bd68"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PermanentProgression.cs",
+                      "SHA256":  "edbcc0e8f4012b00654d0467306a65f0e8ce8b6747a1b6cb16f39c21837e5b01"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PlayerAgent.cs",
+                      "SHA256":  "ab304f701c639bb71f9d220b057fcdb50e322a1fdd19335c8117dbb8d5e48b44"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PlayerSaveStore.cs",
+                      "SHA256":  "6c7fdc6bd33427f7ca208289ac9b4b7a845d7aff8daefb637dc8b4759582bb31"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeHud.cs",
+                      "SHA256":  "f40b4da3070afdfe37e3707ed350bf33923c27f31f0d88b145a669061f186037"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeIcons.cs",
+                      "SHA256":  "c329d3a2be86289185cec0b28237f4ccedbb55243cf3ad95ed172c7c6aee4d38"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeUi.cs",
+                      "SHA256":  "15dfde67943e19028e7ce8a7bd010c3a274380f26356e6a3466c9fd393fcda36"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeVisuals.cs",
+                      "SHA256":  "a3e5b30ff27560b82098374b7a0d59c12ca7c78e4ff2e69dec30243978e5e554"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/SkillProgression.cs",
+                      "SHA256":  "3cb2576b738eaf17ef511538b8b9145f9bc0a562930027ec26a009e50c9b3ca3"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/SlimeEnemy.cs",
+                      "SHA256":  "ce2ff3a65233ee44d989c055244e0dcc5fd3d24b9fc34a808c453b3a2a0e6589"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/SpellBolt.cs",
+                      "SHA256":  "feed28adc7234ac87d09e2ef6b6dbbc98db76dc1a332d6acfc2880243ff59b42"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/StageRules.cs",
+                      "SHA256":  "c3c48621f8e34394de5e345f96ea00ad039ab7510af390aadbbac5568438e781"
+                  },
+                  {
+                      "Path":  "Assets/Editor/GameDataImporter.cs",
+                      "SHA256":  "3706439fb61742d57ce04f212945322f542352564a292b39305ad8ee1186e1d9"
+                  },
+                  {
+                      "Path":  "Assets/Editor/PrototypeChecks.cs",
+                      "SHA256":  "a13a8e575e5c0834d04d8dfd16e3e3a53bc2db019f6585fdd08158e6df976c8d"
+                  },
+                  {
+                      "Path":  "Assets/Editor/SaveRestoreChecks.cs",
+                      "SHA256":  "6beb7231644513ba37cda394c2d9c4a2ca64dd40b0c91a93026811f2963b0eb4"
+                  },
+                  {
+                      "Path":  "GameData/GameData.xlsx",
+                      "SHA256":  "a5c1db6230108b3038fae85d42e6ccfdc4205495efc82207103016f298412d8a"
+                  },
+                  {
+                      "Path":  "GameData/GameData.json",
+                      "SHA256":  "9d256e90ac512b1ed4c23f9ae974883f7d106b1b5ab384d6361dba33eaf406ea"
+                  },
+                  {
+                      "Path":  "GameData/source.json",
+                      "SHA256":  "ffb742aafdb9121800b0566ae5893cf5e6a72fd4467e7fc49be53c93970f86fa"
+                  },
+                  {
+                      "Path":  "Assets/Resources/GameData/Tables.json",
+                      "SHA256":  "a8dccd4d1655e943423528d240d50c0746282dbabb0098c1a283106351ac6364"
+                  },
+                  {
+                      "Path":  "Assets/Resources/GameData/GameDataCatalog.asset",
+                      "SHA256":  "dfbe8ce65e956a9a1d81eb2e3702b0d0e52777663849f9b8e4b892a34cde55a3"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs.meta",
+                      "SHA256":  "e2b1e8f937c04f4181ea65d9e9492a5dbc7f3f4abe8d0fe602af55f6dcd40051"
+                  }
+              ],
+    "DocumentationFilesChecked":  20,
+    "LocalLinksChecked":  451,
+    "DocumentationLinkErrors":  0
+}

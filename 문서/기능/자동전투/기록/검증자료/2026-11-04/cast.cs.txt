@@ -1,0 +1,8 @@
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+bool cast = world.CastWindWall();
+UnityEngine.Time.timeScale = 1;
+double until = UnityEditor.EditorApplication.timeSinceStartup + .55;
+UnityEditor.EditorApplication.CallbackFunction freeze = null;
+freeze = () => { if(UnityEditor.EditorApplication.timeSinceStartup >= until) {UnityEngine.Time.timeScale = 0; UnityEditor.EditorApplication.update -= freeze;} };
+UnityEditor.EditorApplication.update += freeze;
+return new {cast=cast,rank=world.Skills.Rank(MallowSpellpack.SkillId.WindWall),started=UnityEngine.Time.time};

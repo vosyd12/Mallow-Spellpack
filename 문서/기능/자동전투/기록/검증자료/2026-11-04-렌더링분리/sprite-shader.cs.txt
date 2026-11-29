@@ -1,0 +1,14 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var original=(UnityEngine.Material)typeof(MallowSpellpack.PrototypeVisuals).GetField("material",flags).GetValue(world.Visuals);
+foreach(var line in UnityEngine.Object.FindObjectsByType<UnityEngine.LineRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(line.sharedMaterial.name=="DiagnosticLineMaterial") line.sharedMaterial=original;
+foreach(var material in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Material>())
+    if(material.name=="DiagnosticLineMaterial") UnityEngine.Object.Destroy(material);
+var replacement=new UnityEngine.Material(original);
+replacement.name="DiagnosticSpriteShader";
+replacement.shader=UnityEngine.Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+int count=0;
+foreach(var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(sprite.sharedMaterial==original){sprite.sharedMaterial=replacement;count++;}
+return new {changedSprites=count,shader=replacement.shader.name,time=UnityEngine.Time.time};

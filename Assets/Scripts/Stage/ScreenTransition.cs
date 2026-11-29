@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
+// 암전·복구 애니메이션을 실행하고 종료 이벤트 또는 상태로 완료를 확인한다.
 public class ScreenTransition : MonoBehaviour
 {
     // 위에서 아래로 검은 영역 확장
@@ -10,6 +12,11 @@ public class ScreenTransition : MonoBehaviour
     // 전체가 검은 화면
     private static readonly int RevealState =
         Animator.StringToHash("Base Layer.Reveal");
+
+    private static readonly int RevealUpState =
+        Animator.StringToHash("Base Layer.RevealUp");
+
+    private const string TitleSceneName = "TitleScene";
 
     [SerializeField]
     private Animator _animator;
@@ -21,6 +28,8 @@ public class ScreenTransition : MonoBehaviour
 
 
     private bool _isFinished;
+
+    private bool _isReturningToTitle;
 
     public IEnumerator Cover()
     {
@@ -83,5 +92,38 @@ public class ScreenTransition : MonoBehaviour
     public void FinishTransition()
     {
         _isFinished = true;
+    }
+
+    public void ReturnToTitle(GameObject resultPanel)
+    {
+        if (_isReturningToTitle || resultPanel == null)
+        {
+            return;
+        }
+
+        if (!Application.CanStreamedLevelBeLoaded(TitleSceneName))
+        {
+            Debug.LogError("빌드 씬 목록에서 TitleScene을 확인해주세요.", this);
+            return;
+        }
+
+        // 연속 터치로 타이틀 로드가 중복되지 않게 한다.
+        _isReturningToTitle = true;
+        StartCoroutine(ReturnToTitleRoutine(resultPanel));
+    }
+
+    private IEnumerator ReturnToTitleRoutine(GameObject resultPanel)
+    {
+        // 검은 화면을 유지한 채 팝업을 닫고 씬을 교체한다.
+        DontDestroyOnLoad(gameObject);
+        resultPanel.SetActive(false);
+
+        yield return SceneManager.LoadSceneAsync(
+            TitleSceneName, LoadSceneMode.Single);
+
+        yield return PlayTransition(RevealUpState);
+
+        // 타이틀 위에 남아 있는 전환 화면과 입력 차단을 정리한다.
+        Destroy(gameObject);
     }
 }

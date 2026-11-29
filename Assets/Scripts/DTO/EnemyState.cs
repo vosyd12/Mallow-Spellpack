@@ -1,5 +1,6 @@
 // Inspector에서 구조체 내부 값을 지정하기 위한 설정값
 [System.Serializable]
+// 적 프리팹의 초기 설정과 전투 중 바뀌는 수치를 담는다.
 public struct EnemyState
 {
     public int HP;

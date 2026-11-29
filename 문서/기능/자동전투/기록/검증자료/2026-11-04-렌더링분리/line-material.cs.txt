@@ -1,0 +1,8 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var original=(UnityEngine.Material)typeof(MallowSpellpack.PrototypeVisuals).GetField("material",flags).GetValue(world.Visuals);
+var material=new UnityEngine.Material(original);material.name="DiagnosticLineMaterial";
+int count=0;
+foreach(var line in UnityEngine.Object.FindObjectsByType<UnityEngine.LineRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(line.sharedMaterial==original){line.sharedMaterial=material;count++;}
+return new {changedLines=count,shader=material.shader.name,time=UnityEngine.Time.time};

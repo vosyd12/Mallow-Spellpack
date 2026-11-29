@@ -1,0 +1,198 @@
+{
+  "RecordedAt": "2026-11-03T04:55:38.449Z",
+  "ContentVersion": "2026-11-03.2",
+  "SaveSchemaVersion": 4,
+  "Scope": "합체 2종·레벨업 카드·동적 슬롯·독립 골드/투사체 투자·영문 LEVEL UP·문서 최신화. C-031은 후보이며 저장 시점 변경/성능 측정은 미실행.",
+  "StaticCompilation": {
+    "RuntimeSources": 21,
+    "EditorSources": 3,
+    "RuntimeErrors": 0,
+    "EditorErrors": 0,
+    "ExistingEditorWarnings": 10,
+    "WarningCode": "CS0618",
+    "Method": "Unity 참조 DLL + .NET Roslyn csc; Temp/FusionWork/Runtime.rsp, Editor.rsp"
+  },
+  "Data": {
+    "Skills": 7,
+    "SourceSha256": "0381e36408c54de9b75c788bcd0c67e160dfd5c89fac04521cb356779b0d691e",
+    "GeneratedSourceHashMatches": true,
+    "ExampleSkillsMatch": true
+  },
+  "Preservation": {
+    "ExistingMetaCompared": 24,
+    "ExistingMetaChanged": 0,
+    "ProtectedPackageSettingsPrefabCompared": 31,
+    "ProtectedChanged": 0,
+    "ProtectedBaseline": "Temp/SkillExpansion/Before.json (앞선 5종 작업 시작 시점)"
+  },
+  "Regression": {
+    "Defined": 35,
+    "Executed": 0,
+    "Names": [
+      "current-normal-growth-and-equipment",
+      "legacy-empty-selection-migration",
+      "reconnect-clears-inflated-skill-cooldowns",
+      "current-active-selection",
+      "version-two-active-selection",
+      "legacy-active-selection",
+      "redistribution-investment-preserved",
+      "capture-time-bounded-at-long-session",
+      "legacy-small-time-rounding",
+      "reject-active-with-empty-selection",
+      "reject-inactive-with-real-cards",
+      "reject-partial-legacy-selection",
+      "reject-invalid-card-id",
+      "reject-excessive-selection-time",
+      "reject-unknown-schema",
+      "both-invalid-preserve-and-block-writes",
+      "backup-recovery-does-not-back-up-invalid-primary",
+      "missing-primary-valid-backup",
+      "existing-profile-requires-validated-load",
+      "locked-primary-keeps-backup-write-protected",
+      "hash-mismatch-is-rejected",
+      "archive-only-is-not-a-new-profile",
+      "new-profile-can-save",
+      "legacy-migrates-to-current-on-save",
+      "invalid-load-does-not-partially-commit-world",
+      "legacy-three-skills-expand-without-granting-new-skills",
+      "new-skills-and-automatic-settings-roundtrip",
+      "current-missing-new-skill-is-rejected",
+      "version-three-five-skills-migrate",
+      "fusion-card-replaces-two-slots-without-refund-or-transfer",
+      "electric-projectile-upgrade-is-independent-and-bounded",
+      "fusion-choice-requires-both-material-ranks",
+      "current-fusion-choice-flags-required",
+      "current-duplicate-slot-rejected",
+      "fusion-investment-and-auto-roundtrip"
+    ]
+  },
+  "Execution": {
+    "Play": false,
+    "UiCapture": false,
+    "Device": false,
+    "Performance": false,
+    "UserFinalApproval": false
+  },
+  "Files": [
+    {
+      "Path": "Assets/Scripts/Prototype/CharacterState.cs",
+      "Sha256": "a924466d2949e4ae0542e251fe3da470fd968d4e7b83a7f94673e7f0ab41e688"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "e9613c69294cf8b356730ebd23615779203ce41b36470d18b98ce80b1c8d8a36"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "2a094928347f8caead25ef327ebb1b36a65d971880f54725778329095f2678f2"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataCatalog.cs",
+      "Sha256": "1200e1886a8522ee20bb8539a3a4cb045f858c376bc8739d80ca8d7c42ef6f43"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "e4baae2169ee64a050ecc3412f2868494816e7371a4e45a1366d069424d26bb1"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryDragItem.cs",
+      "Sha256": "4e5fd25605ea1e68759e7082543c00e00b97aa9d9784fbf47c6ccd8085718d18"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "Sha256": "125a749eb884304f5a43f67fda3a9002c40e5bdd34dfa3b8c2a218052190cdf2"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "3c16962b27cf9c691b83bbc288b4db4daa0911ba15a0cfbd2b4492b772bdd07b"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "Sha256": "adf7b100f3b017b3e264e85ce65974127bc4d3d070428a46b0953975cfefc7d2"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "0f3e5f3570ab69b707dfa7e750a1af5fb676ce3e0cf9f769ee764ccedd95469a"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs",
+      "Sha256": "edbcc0e8f4012b00654d0467306a65f0e8ce8b6747a1b6cb16f39c21837e5b01"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "ab304f701c639bb71f9d220b057fcdb50e322a1fdd19335c8117dbb8d5e48b44"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerSaveStore.cs",
+      "Sha256": "6c7fdc6bd33427f7ca208289ac9b4b7a845d7aff8daefb637dc8b4759582bb31"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "257e291629d6340a84bac29d1b3164d1c5b51c11b0705f8c3269e346e4d3cdd3"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeIcons.cs",
+      "Sha256": "c329d3a2be86289185cec0b28237f4ccedbb55243cf3ad95ed172c7c6aee4d38"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "Sha256": "15dfde67943e19028e7ce8a7bd010c3a274380f26356e6a3466c9fd393fcda36"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeVisuals.cs",
+      "Sha256": "a3e5b30ff27560b82098374b7a0d59c12ca7c78e4ff2e69dec30243978e5e554"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "Sha256": "6de8602580be8c116e58d826c31e2e433828014c6a3e3658ff7165e8fc12c254"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "ce2ff3a65233ee44d989c055244e0dcc5fd3d24b9fc34a808c453b3a2a0e6589"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "c72c888f651b890763eb902e7e9d312b2218585735ecd336ec30a19305ac4c37"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/StageRules.cs",
+      "Sha256": "c3c48621f8e34394de5e345f96ea00ad039ab7510af390aadbbac5568438e781"
+    },
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "Sha256": "3706439fb61742d57ce04f212945322f542352564a292b39305ad8ee1186e1d9"
+    },
+    {
+      "Path": "Assets/Editor/PrototypeChecks.cs",
+      "Sha256": "a13a8e575e5c0834d04d8dfd16e3e3a53bc2db019f6585fdd08158e6df976c8d"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "Sha256": "7d792e923d5160bc21ff1955b5a6cba4095ffe248ac5a48bc072904235670fad"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs.meta",
+      "Sha256": "108dd874cbae48c30f6a9c5a45f34e1c4fec9075eadc16a24c3b912a614f050d"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "0381e36408c54de9b75c788bcd0c67e160dfd5c89fac04521cb356779b0d691e"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "d6ff293aabb3a6310a2c1bbac9eba5f2ada8d3c356540bbc4cf2d5fb3ffda8d4"
+    },
+    {
+      "Path": "GameData/source.json",
+      "Sha256": "ffb742aafdb9121800b0566ae5893cf5e6a72fd4467e7fc49be53c93970f86fa"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "01a6d6b776ba23531ee30c9f2a3a97f9be1d95767f496a0e28397e5dce9c537c"
+    },
+    {
+      "Path": "Assets/Resources/GameData/GameDataCatalog.asset",
+      "Sha256": "dfbe8ce65e956a9a1d81eb2e3702b0d0e52777663849f9b8e4b892a34cde55a3"
+    }
+  ]
+}

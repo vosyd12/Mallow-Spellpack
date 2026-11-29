@@ -1,0 +1,62 @@
+{
+  "Date": "2026-11-03",
+  "BaseCommit": "82490893676dd6356451cb7dcb306238f23c16c3",
+  "IncludesUncommittedChanges": true,
+  "BeforeSourceSha256": {
+    "Assets/Scripts/Prototype/InventorySynergyGraphic.cs": "9cba1e43731bb7b16c8e03b9463221fcdc22a7eea9d0493f538bc22093c94159",
+    "Assets/Scripts/Prototype/PrototypeHud.cs": "e41590835e382e88c293c39c7094a455b842c9cc8fd63149484cc9aef3003b40"
+  },
+  "AfterSourceSha256": {
+    "Assets/Scripts/Prototype/PrototypeHud.cs": "a7ec4322908bdfa938c24d6ab73d845b088783e4c50cd84e3f95f7493e45e672",
+    "Assets/Scripts/Prototype/InventorySynergyGraphic.cs": "1b3777da302af075daec959fc658f69124a62de170549b3d0e4ec083c89dfac7"
+  },
+  "UnityVersion": "6000.5.10f1",
+  "ExecutionMode": "Separate Editor batchmode/nographics project; production factory via reflection. No main-project Play or user save access.",
+  "FocusedNativeResult": {
+    "FactoryCycles": 20,
+    "RequiredComponentAdded": true,
+    "LastVertexCount": 64,
+    "Errors": []
+  },
+  "StaticCompilation": [
+    {
+      "Assembly": "Assembly-CSharp",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 0
+    },
+    {
+      "Assembly": "Assembly-CSharp-Editor",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 10
+    }
+  ],
+  "VerificationSourceSha256": "eaab621c5d510f763a9fb0efd61c997e8e137c78809d2cadea595e768b87db5a",
+  "RawArtifacts": "Library/CanvasRendererFix-20261103 (ignored; Unity.log/runtime-result.json/isolated project)",
+  "InitialSetupCorrections": [
+    "GetMesh API call in helper only",
+    "Copied existing UnityEditor.UI dependencies into isolated project; no package installation"
+  ],
+  "NotTested": [
+    "Actual game backpack open/close",
+    "GameView layout/input",
+    "pet/feeding/item effects",
+    "40 model/save regression checks",
+    "mobile device",
+    "performance"
+  ],
+  "McpUsed": false,
+  "NotionUpdated": false,
+  "ObservedGeneratedNormalization": {
+    "Files": {
+      "Assets/Resources/GameData/Tables.json": "7445be5051c09c6813f7dda9ac2d07ac1c1b0b5550687e1d56683715572ead05",
+      "Assets/Resources/GameData/GameDataCatalog.asset": "2a078916781136f5bae3cedd89e354f3632fbc510c81d3bbb706af3308ca4240"
+    },
+    "SourceHashMatches": true,
+    "KnownSourceValuesMatchFloat32": true,
+    "AddedDefaultFieldsVerified": true,
+    "CatalogIdsAndGuidsVerified": true,
+    "OriginalInputAndOtherManifestFilesUnchanged": true
+  }
+}

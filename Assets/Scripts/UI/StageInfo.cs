@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// 스테이지 번호, 보스 게이지, 보스 등장과 남은 시간을 표시한다.
 public class StageInfo : MonoBehaviour
 {
     [SerializeField]

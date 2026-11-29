@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 카메라의 원래 깊이를 유지하면서 플레이어의 평면 위치를 따라간다.
 public class PlayerCameraFollow : MonoBehaviour
 {
     [SerializeField]

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// 플레이어의 이동 입력, 생존, 성장, 피해 판정과 보호막 상태를 관리한다.
 public class Player : MonoBehaviour
 {
     private const float ShieldExpireEffectDuration = 0.33f;
@@ -166,6 +167,7 @@ public class Player : MonoBehaviour
             return;
         }
 
+        // 탐색 주기 사이에는 기존 대상을 유지한다.
         _target = _enemySpawner.FindNearestEnemy(_rd.position);
         _targetSearchTimer = 0.2f;
     }
@@ -204,6 +206,7 @@ public class Player : MonoBehaviour
         return cost > 0 && _statUpgradeIncrease > 0 && _player.Gold >= cost;
     }
 
+    // 강화 조건을 다시 검사한 뒤 능력치와 골드를 한 호출에서 갱신한다.
     public bool TryUpgradeStat(PlayerStat stat)
     {
         if (!CanUpgradeStat(stat))

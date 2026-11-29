@@ -1,0 +1,32 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"actorShader\":\"Universal Render Pipeline/2D/Sprite-Unlit-Default\",\"skillShader\":\"Universal Render Pipeline/2D/Sprite-Unlit-Default\",\"lineShader\":\"MallowSpellpack/Effects/SkillLine\",\"distinct\":true,\"actorCount\":82,\"skillSpriteCount\":48,\"lineCount\":12,\"lineShaderErrors\":false,\"sceneDirty\":false,\"time\":0.8002249},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "actorShader": "Universal Render Pipeline/2D/Sprite-Unlit-Default",
+          "skillShader": "Universal Render Pipeline/2D/Sprite-Unlit-Default",
+          "lineShader": "MallowSpellpack/Effects/SkillLine",
+          "distinct": true,
+          "actorCount": 82,
+          "skillSpriteCount": 48,
+          "lineCount": 12,
+          "lineShaderErrors": false,
+          "sceneDirty": false,
+          "time": 0.8002249
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

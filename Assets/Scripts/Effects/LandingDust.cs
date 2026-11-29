@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 [RequireComponent(typeof(ParticleSystem))]
+// 착지 세기와 범위에 맞춰 파티클을 재생하고 종료 시 풀에 돌려준다.
 public class LandingDust : MonoBehaviour
 {
     [SerializeField, Min(0.01f)]

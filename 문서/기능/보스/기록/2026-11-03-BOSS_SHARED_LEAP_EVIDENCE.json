@@ -1,0 +1,147 @@
+{
+  "RecordedAt": "2026-11-03T05:45:25.229Z",
+  "Scope": "보스 공통 도약/착지 공격·기존 접촉 중복 제거·장벽 띠 판정 확인. 장벽/수치 원본은 미변경.",
+  "StaticCompilation": {
+    "RuntimeSources": 22,
+    "EditorSources": 3,
+    "Errors": 0,
+    "ExistingWarnings": 10,
+    "Warning": "CS0618"
+  },
+  "Protected": {
+    "Compared": 90,
+    "Changed": 0,
+    "DataUnchanged": true,
+    "PlayerSaveSchema": 4
+  },
+  "Execution": {
+    "Play": false,
+    "Regression": false,
+    "SaveDefinitions": 35,
+    "Ui": false,
+    "Device": false,
+    "Performance": false,
+    "UserFinalApproval": false,
+    "Notion": false,
+    "Mcp": false
+  },
+  "ChangedExistingFiles": [
+    "Assets/Editor/PrototypeChecks.cs",
+    "Assets/Scripts/Prototype/MallowPrototype.cs",
+    "Assets/Scripts/Prototype/MallowPrototype.Enemies.cs",
+    "Assets/Scripts/Prototype/SlimeEnemy.cs",
+    "문서/기능/보스/ARCHITECTURE.md",
+    "문서/기능/보스/README.md",
+    "문서/기능/보스/VALIDATION.md",
+    "문서/기능/스킬/README.md",
+    "문서/기능/자동전투/README.md",
+    "문서/기능/자동전투/VALIDATION.md",
+    "문서/기록/MILESTONE_VALIDATION.md",
+    "README.md",
+    "GAME_DESIGN.md",
+    "MILESTONES.md",
+    "CHANGELOG.md"
+  ],
+  "Files": [
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "Sha256": "6b2d9da6db5eb742c5d1aa5058e21811e4bad2f9a727cbaf919925db1081a8bb"
+    },
+    {
+      "Path": "Assets/Editor/PrototypeChecks.cs",
+      "Sha256": "a0cd347d3e7754ef6e7c8c71c186b2c122b07d2ed8bdd253f77c73ebb6f18a9e"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "Sha256": "7d792e923d5160bc21ff1955b5a6cba4095ffe248ac5a48bc072904235670fad"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CharacterState.cs",
+      "Sha256": "a924466d2949e4ae0542e251fe3da470fd968d4e7b83a7f94673e7f0ab41e688"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "e9613c69294cf8b356730ebd23615779203ce41b36470d18b98ce80b1c8d8a36"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "4b8a9de61ebe3fb338dc96ef6d5c41a3104995fceb122d3695f10d76c8e650fd"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataCatalog.cs",
+      "Sha256": "1200e1886a8522ee20bb8539a3a4cb045f858c376bc8739d80ca8d7c42ef6f43"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "35313ed5345ff29cb92e8cf09b9080ffd519fc71b6466570a346fd406434110c"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryDragItem.cs",
+      "Sha256": "4e5fd25605ea1e68759e7082543c00e00b97aa9d9784fbf47c6ccd8085718d18"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "Sha256": "125a749eb884304f5a43f67fda3a9002c40e5bdd34dfa3b8c2a218052190cdf2"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "2a88638137591f21b69117ad0d1309c34fead2f26dd22e0e7dd1c634ccb8c73a"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "Sha256": "53925624e0329300f0430a04e664c79c97f268ebdfcd9d6ec24550fada8ae6bf"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.Enemies.cs",
+      "Sha256": "c007c1dcf93189ea432ffcb9c2e6e54db7f26e10292439ed69c0d409eae168e4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "0f3e5f3570ab69b707dfa7e750a1af5fb676ce3e0cf9f769ee764ccedd95469a"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs",
+      "Sha256": "edbcc0e8f4012b00654d0467306a65f0e8ce8b6747a1b6cb16f39c21837e5b01"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "ab304f701c639bb71f9d220b057fcdb50e322a1fdd19335c8117dbb8d5e48b44"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerSaveStore.cs",
+      "Sha256": "6c7fdc6bd33427f7ca208289ac9b4b7a845d7aff8daefb637dc8b4759582bb31"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "257e291629d6340a84bac29d1b3164d1c5b51c11b0705f8c3269e346e4d3cdd3"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeIcons.cs",
+      "Sha256": "c329d3a2be86289185cec0b28237f4ccedbb55243cf3ad95ed172c7c6aee4d38"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "Sha256": "15dfde67943e19028e7ce8a7bd010c3a274380f26356e6a3466c9fd393fcda36"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeVisuals.cs",
+      "Sha256": "a3e5b30ff27560b82098374b7a0d59c12ca7c78e4ff2e69dec30243978e5e554"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "Sha256": "6de8602580be8c116e58d826c31e2e433828014c6a3e3658ff7165e8fc12c254"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "546fcbe200764b6d352f304faa7ffbea004e27cbdf1d9b71e5f0834082aad860"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "1954d964ead06b6649e22c49dafe701e52793c4f46144ebcd1e25d96349dd044"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/StageRules.cs",
+      "Sha256": "4198d619ff4564b550af8ef61119a623637f0ed361fd0425a61904336c19066a"
+    }
+  ]
+}

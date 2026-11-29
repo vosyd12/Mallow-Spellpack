@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 이동 거리를 누적해 일정한 간격으로 무속성 흔적을 남긴다.
 public class PureTrailSkill : SkillBehaviour
 {
     [SerializeField] private PureTrailMark _markPrefab;

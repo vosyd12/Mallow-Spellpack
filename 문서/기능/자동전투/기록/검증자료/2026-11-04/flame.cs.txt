@@ -1,0 +1,30 @@
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+world.StopAllCoroutines();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("ClearElementalEffects",flags).Invoke(world,null);
+foreach(var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(sprite.name == "Impact") UnityEngine.Object.Destroy(sprite.gameObject);
+var saved = world.Skills.Capture(MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+foreach(var skill in saved.Skills) {
+    if(skill.Id==MallowSpellpack.SkillId.WindWall || skill.Id==MallowSpellpack.SkillId.FireArea) skill.Rank=5;
+    if(skill.Id==MallowSpellpack.SkillId.FlameWall) skill.Rank=1;
+}
+saved.Slots = new MallowSpellpack.SkillId[]{MallowSpellpack.SkillId.WaterBolt,MallowSpellpack.SkillId.FlameWall,MallowSpellpack.SkillId.Earthquake,MallowSpellpack.SkillId.None,MallowSpellpack.SkillId.ChainLightning};
+world.Skills.Restore(saved,MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+int index=0;
+foreach(var enemy in world.Enemies) {
+    float angle=index*UnityEngine.Mathf.PI*2/8;
+    float radius=index<8 ? 1.6f : 3;
+    enemy.transform.position=new UnityEngine.Vector3(UnityEngine.Mathf.Cos(angle)*radius,UnityEngine.Mathf.Sin(angle)*radius,0);
+    enemy.Speed=0;
+    typeof(MallowSpellpack.SlimeEnemy).GetField("<ActionState>k__BackingField",flags).SetValue(enemy,MallowSpellpack.EnemyActionState.Pursuit);
+    typeof(MallowSpellpack.SlimeEnemy).GetField("stateClock",flags).SetValue(enemy,0f);
+    index++;
+}
+bool cast=world.CastFlameWall();
+UnityEngine.Time.timeScale=1;
+double until=UnityEditor.EditorApplication.timeSinceStartup+.15;
+UnityEditor.EditorApplication.CallbackFunction freeze=null;
+freeze=()=>{if(UnityEditor.EditorApplication.timeSinceStartup>=until){UnityEngine.Time.timeScale=0;UnityEditor.EditorApplication.update-=freeze;}};
+UnityEditor.EditorApplication.update+=freeze;
+return new {cast=cast,time=UnityEngine.Time.time};

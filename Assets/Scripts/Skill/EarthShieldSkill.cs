@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 스킬 레벨로 보호막 지속 시간을 계산하고 플레이어에게 부여를 요청한다.
 public class EarthShieldSkill : SkillBehaviour
 {
     [SerializeField, Min(0.1f)]

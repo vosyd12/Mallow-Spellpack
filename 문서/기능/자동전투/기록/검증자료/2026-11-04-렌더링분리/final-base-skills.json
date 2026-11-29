@@ -1,0 +1,30 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"wind\":true,\"lightning\":true,\"earth\":true,\"bolt\":true,\"petPlaced\":true,\"petVisible\":false,\"boss\":true,\"time\":0.0},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "wind": true,
+          "lightning": true,
+          "earth": true,
+          "bolt": true,
+          "petPlaced": true,
+          "petVisible": false,
+          "boss": true,
+          "time": 0.0
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "Date": "2026-11-04",
+  "StaticCompilation": {
+    "Errors": 0,
+    "ExistingWarnings": 10
+  },
+  "ActiveSourceHashVerified": true,
+  "Play": false,
+  "MCP": false,
+  "SaveSchema": 9,
+  "ContentVersion": "2026-11-04.3",
+  "Files": [
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs",
+      "Sha256": "d7d169f04f73250c4fe60afa25e73f754b807a5bee38b7590f8847300ca2b8c0"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeElasticVisual.cs",
+      "Sha256": "aa2748559c7a64f1dbf6f4c89dd161220f0ba3ac317479a34ac3b4fb1db034df"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "ed180042e8b807e3dede0bb5ccecb1e8d6acba21c6a3ea0dd9381e1ca6033c1d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "Sha256": "d275a7bec2ecc7d13a2c468b8cf1393dc04f640737fe556fa54f49f782c3aa8f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "Sha256": "0f899125e8da13763126c13ab5d7a42bd5b7a0e109d3aaa0e9c0af4f7de854f4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "4e5a9b1c49188bcebde09deadeb1014171e2fa74370d3016f3d61815f0a5ab66"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "4437082b4cc7ec4545ec87caa6107b6be957809d06dfcc33a6b17d109ceacf20"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "07dfaad6c5f4ba75ee1c8d8407e05884c3d7498432723399a99a8a9e747ebf1d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "dbfe4fdc0136a11011bf4c9820c35468eedd9bdae4e85eec226dd1f0e3944ed7"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "bbb5a5bfa72d18e34055a8d741f5ba515ba063d2df99a6c4df475fc2e643987d"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "6750ef5e57f7b68881532b317bcbf6ab205b6cea72e7d748755e68e394c1e5e9"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "84a916b31b39b641001b939f4ff262a335a8a9e8a787a990242ea6f284fc2002"
+    }
+  ]
+}

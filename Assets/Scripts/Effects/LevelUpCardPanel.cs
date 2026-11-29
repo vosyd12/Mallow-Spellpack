@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// 레벨업 카드를 표시하고 등장·선택·확정 연출 동안 전투 시간을 관리한다.
 public class LevelUpCardPanel : MonoBehaviour
 {
     private enum PanelState
@@ -155,6 +156,7 @@ public class LevelUpCardPanel : MonoBehaviour
                 (_cardChoices[randomIndex], _cardChoices[i]);
         }
 
+        // 실제 표시할 장수만 남겨 클릭 인덱스가 카드 목록과 일치하게 한다.
         _cardChoices.RemoveRange(count, _cardChoices.Count - count);
 
         for (int i = 0; i < _cardButtons.Length; i++)

@@ -1,0 +1,33 @@
+{
+  "Date": "2026-11-04",
+  "SkillRows": 7,
+  "RequiredColumns": 20,
+  "AllRequiredCellsPresent": true,
+  "ExistingJsonValuesPreserved": true,
+  "OtherSheetsUnchanged": true,
+  "ActiveSourceHashVerified": true,
+  "EditorReimportVerified": false,
+  "MCP": false,
+  "Files": [
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "e3d20dbce2ca531b0485feee9c8c93c5dc06ede86fb72672401983648683ef31"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "7c390a8098867920851567621cfb4613e045b37edc6207640de45b81b4679ee8"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "f5bcddf0689c073812a47614965e3f95458c30643045dd0379d37158aee9edc7"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "4e5a9b1c49188bcebde09deadeb1014171e2fa74370d3016f3d61815f0a5ab66"
+    },
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "Sha256": "6b82779f669a55facb099d2d5fbedcc17ffe4d07e40aa4f6498635ce48f09799"
+    }
+  ]
+}

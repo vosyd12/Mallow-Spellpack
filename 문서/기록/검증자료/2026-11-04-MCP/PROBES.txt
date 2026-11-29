@@ -1,0 +1,215 @@
+Runtime observation probes only. No project source edits. Test state used isolated Library save directory.
+
+--- setup ---
+var old = UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory", "");
+UnityEditor.SessionState.SetString("Mallow.SaveChecks.Directory", System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Library", "McpObservation-20261104-8099"));
+return new { previousSaveOverride = old, playing = UnityEditor.EditorApplication.isPlaying, sceneDirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty };
+
+
+--- baseline ---
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/baseline.png");
+return new { playing = UnityEditor.EditorApplication.isPlaying, time = UnityEngine.Time.time, stage = world.Stage, phase = world.Phase.ToString(), paused = world.CombatPaused, menus = world.InventoryOpen, pets = world.Inventory.PlacedPetCount, saveOverride = UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory", ""), root = world.transform.name };
+
+
+--- boss-tests ---
+UnityEngine.Time.timeScale = 0;
+var w = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var h = w.GetComponent<MallowSpellpack.PrototypeHud>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var t = w.GetType();
+t.GetMethod("ClearBattlefield", flags).Invoke(w, null);
+t.GetProperty("Phase").SetValue(w, MallowSpellpack.BattlePhase.Farming, null);
+h.ToggleInventory();
+var menu = (UnityEngine.GameObject)h.GetType().GetField("activeMenu", flags).GetValue(h);
+var camPos = w.BattleCamera.transform.position;
+var camSize = w.BattleCamera.orthographicSize;
+var transition = t.GetNestedType("Transition", System.Reflection.BindingFlags.NonPublic);
+t.GetMethod("RequestTransition", flags).Invoke(w, new object[] {System.Enum.Parse(transition, "BossIntro")});
+t.GetMethod("ApplyPendingTransition", flags).Invoke(w, null);
+var bossResult = new { menuOpen = w.InventoryOpen, sameMenu = menu == (UnityEngine.GameObject)h.GetType().GetField("activeMenu", flags).GetValue(h), phase = w.Phase.ToString(), boss = w.Boss != null, cameraUnchanged = w.BattleCamera.transform.position == camPos && w.BattleCamera.orthographicSize == camSize, combatPaused = w.CombatPaused };
+int stage = w.Stage;
+w.Player.GetType().GetField("hurtTimer", flags).SetValue(w.Player, 0f);
+w.Player.ReceiveDamage(int.MaxValue, w);
+t.GetMethod("ApplyPendingTransition", flags).Invoke(w, null);
+var deathResult = new { menuOpen = w.InventoryOpen, sameMenu = menu == (UnityEngine.GameObject)h.GetType().GetField("activeMenu", flags).GetValue(h), stagePreserved = w.Stage == stage, phase = w.Phase.ToString(), health = w.Player.Health };
+t.GetMethod("RequestTransition", flags).Invoke(w, new object[] {System.Enum.Parse(transition, "NextStage")});
+t.GetMethod("ApplyPendingTransition", flags).Invoke(w, null);
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/build-menu.png");
+return new { boss = bossResult, death = deathResult, nextStage = new {menuOpen = w.InventoryOpen, stage = w.Stage}, timeScale = UnityEngine.Time.timeScale };
+
+
+--- pet-tests ---
+var w = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+w.Inventory.Expand(6, 6);
+w.Permanent.TryBuy(MallowSpellpack.UpgradeStat.Affection, int.MaxValue, out _);
+w.Player.Recalculate(w.Inventory);
+var pets = new System.Collections.Generic.List<MallowSpellpack.EquipmentItem>();
+foreach (var item in w.Inventory.Items) { if(item.Definition.Kind == MallowSpellpack.EquipmentKind.Pet) pets.Add(item); }
+int p1 = pets[0].Id;
+int p2 = w.Inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find("slime")));
+int p3 = w.Inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find("slime")));
+bool a = w.PlaceEquipment(p1,0,0), b = w.PlaceEquipment(p2,2,0), rejected = !w.PlaceEquipment(p3,4,0);
+w.GetType().GetMethod("TickPet", flags).Invoke(w, new object[] {.01f});
+var found = UnityEngine.Object.FindObjectsByType<MallowSpellpack.PetCompanion>(UnityEngine.FindObjectsSortMode.None);
+int count = found.Length;
+int food = w.Inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find("pet_food")));
+bool fed = w.FeedPet(food,p2);
+int one = w.Inventory.Find(p1).PetAttackBonus, two = w.Inventory.Find(p2).PetAttackBonus;
+bool move = w.PlaceEquipment(p1,0,2);
+bool remove = w.RemoveEquipment(p2);
+w.GetType().GetMethod("TickPet", flags).Invoke(w, new object[] {.01f});
+return new {firstPlaced=a,secondPlaced=b,capacity=w.Inventory.PetCapacity,thirdRejected=rejected,activeCompanionsAfterTwo=count,feedSucceeded=fed,firstFoodBonus=one,secondFoodBonus=two,movedAtLimit=move,removed=remove,activeAfterRemoval=UnityEngine.Object.FindObjectsByType<MallowSpellpack.PetCompanion>(UnityEngine.FindObjectsSortMode.None).Length,p1=p1,p2=p2,p3=p3};
+
+
+--- size-tests ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var h=w.GetComponent<MallowSpellpack.PrototypeHud>();
+h.CloseInventory();
+var original=w.FireBolt(UnityEngine.Vector2.up,MallowSpellpack.Element.Water,1,0,11,w.SkillSize(MallowSpellpack.SkillId.WaterBolt));
+
+var initial=original.transform.lossyScale;
+float r1=(float)original.GetType().GetField("hitRadius",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(original);
+original.Despawn();
+int applied=0;
+for(int i=0;i<20;i++){int cost; if(w.Skills.Enhance(MallowSpellpack.SkillId.WaterBolt,true,int.MaxValue,out cost))applied++;}
+var large=w.FireBolt(UnityEngine.Vector2.up,MallowSpellpack.Element.Water,1,0,11,w.SkillSize(MallowSpellpack.SkillId.WaterBolt));
+var largeScale=large.transform.lossyScale;
+float r2=(float)large.GetType().GetField("hitRadius",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(large);
+bool reused=object.ReferenceEquals(large,original);
+large.transform.position=new UnityEngine.Vector3(2,0,0);
+var small=w.FireBolt(UnityEngine.Vector2.up,MallowSpellpack.Element.Water,1,0,11,1);
+small.transform.position=new UnityEngine.Vector3(-2,0,0);
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/size-comparison.png");
+return new {enhancements=applied,multiplier=w.SkillSize(MallowSpellpack.SkillId.WaterBolt),samePooledObject=reused,initialScale=initial.ToString(),largeScale=largeScale.ToString(),initialRadius=r1,largeRadius=r2,largeVisibleDiameter=large.transform.Find("Glow").lossyScale.x,smallVisibleDiameter=small.transform.Find("Glow").lossyScale.x};
+
+
+--- size-reset ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var bullets=UnityEngine.Object.FindObjectsByType<MallowSpellpack.SpellBolt>(UnityEngine.FindObjectsSortMode.None);
+foreach(var b in bullets)b.Despawn();
+var basic=w.FireBolt(UnityEngine.Vector2.up,MallowSpellpack.Element.Neutral,.65f,0,9,1);
+return new {basicScale=basic.transform.lossyScale.ToString(),basicVisibleDiameter=basic.transform.Find("Glow").lossyScale.x,hitRadius=basic.GetType().GetField("hitRadius",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(basic)};
+
+
+--- slime-compare ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+w.GetType().GetMethod("ClearBattlefield",flags).Invoke(w,null);
+var samples=new System.Collections.Generic.List<object>();
+for(int i=0;i<3;i++){
+ var enemy=w.SpawnEnemy(new UnityEngine.Vector2(-2+i*2,0),MallowSpellpack.Element.Water,"slime");
+ float height,squash;
+ if(i==0){height=0;squash=0;}else MallowSpellpack.SlimeMotion.SampleAttack(MallowSpellpack.EnemyActionState.Windup,1,.85f,out height,out squash);
+ enemy.GetType().GetField("flash",flags).SetValue(enemy,i==2?.1f:0f);
+ enemy.GetType().GetMethod("Draw",flags).Invoke(enemy,new object[]{height,squash});
+ var visual=enemy.transform.Find("HoppingVisual");
+ samples.Add(new {index=i,phase=i==0?"rest":i==1?"windup":"windup+hit",scale=visual.localScale.ToString(),bodyScale=visual.Find("Slime").lossyScale.ToString(),rotation=enemy.transform.eulerAngles.ToString(),facingField=enemy.GetType().GetField("hopDirection",flags).GetValue(enemy).ToString()});
+}
+w.BattleCamera.transform.position=new UnityEngine.Vector3(0,0,-10);
+w.BattleCamera.orthographicSize=5;
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/slime-compare.png");
+return samples;
+
+
+--- rejection-ui ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var h=w.GetComponent<MallowSpellpack.PrototypeHud>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+w.PlaceEquipment(6,2,0);
+h.ToggleInventory();
+h.GetType().GetMethod("Refresh",flags).Invoke(h,null);
+var motions=(System.Collections.Generic.Dictionary<int,MallowSpellpack.InventoryItemMotion>)h.GetType().GetField("itemMotions",flags).GetValue(h);
+var cells=(System.Collections.Generic.Dictionary<UnityEngine.Vector2Int,UnityEngine.UI.Image>)h.GetType().GetField("cells",flags).GetValue(h);
+var source=motions[7].GetComponent<UnityEngine.RectTransform>();
+var pos=UnityEngine.RectTransformUtility.WorldToScreenPoint(null,cells[new UnityEngine.Vector2Int(4,0)].transform.position);
+var data=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+data.position=pos;
+h.BeginItemDrag(7,false,source,data);
+return new {dragStarted=h.GetType().GetField("dragging",flags).GetValue(h),screenX=pos.x,screenY=pos.y,sourceName=source.name,capacity=w.Inventory.PetCapacity,count=w.Inventory.PlacedPetCount};
+
+
+--- drag-boss-and-reject ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var h=w.GetComponent<MallowSpellpack.PrototypeHud>();
+var f=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var tr=w.GetType().GetNestedType("Transition",System.Reflection.BindingFlags.NonPublic);
+w.GetType().GetMethod("RequestTransition",f).Invoke(w,new object[]{System.Enum.Parse(tr,"BossIntro")});
+w.GetType().GetMethod("ApplyPendingTransition",f).Invoke(w,null);
+bool dragKept=(bool)h.GetType().GetField("dragging",f).GetValue(h);
+var cells=(System.Collections.Generic.Dictionary<UnityEngine.Vector2Int,UnityEngine.UI.Image>)h.GetType().GetField("cells",f).GetValue(h);
+var data=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+data.position=UnityEngine.RectTransformUtility.WorldToScreenPoint(null,cells[new UnityEngine.Vector2Int(4,0)].transform.position);
+h.EndItemDrag(data);
+var motions=(System.Collections.Generic.Dictionary<int,MallowSpellpack.InventoryItemMotion>)h.GetType().GetField("itemMotions",f).GetValue(h);
+var motion=motions[7];
+motion.GetType().GetMethod("Update",f).Invoke(motion,null);
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/rejected-pet.png");
+return new {dragPreservedAcrossBoss=dragKept,menu=w.InventoryOpen,phase=w.Phase.ToString(),placedRejectedPet=w.Inventory.IsPlaced(7),placedCount=w.Inventory.PlacedPetCount,rejectRemaining=(float)motion.GetType().GetField("rejectedUntil",f).GetValue(motion)-UnityEngine.Time.unscaledTime,angle=motion.transform.localEulerAngles.z};
+
+
+--- live-start ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var f=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+w.GetType().GetMethod("ClearBattlefield",f).Invoke(w,null);
+w.GetType().GetProperty("Phase").SetValue(w,MallowSpellpack.BattlePhase.Farming,null);
+w.EnemyHealth=10000;
+w.Player.MoveSpeed=0;
+w.Player.GetType().GetField("hurtTimer",f).SetValue(w.Player,30f);
+w.GetType().GetField("spawnTimer",f).SetValue(w,999f);
+w.SpawnEnemy((UnityEngine.Vector2)w.Player.transform.position+UnityEngine.Vector2.right,MallowSpellpack.Element.Water,"slime");
+w.BattleCamera.orthographicSize=10;
+w.BattleCamera.transform.position=new UnityEngine.Vector3(0,0,-10);
+UnityEngine.Time.timeScale=1;
+return new {menu=w.InventoryOpen,time=UnityEngine.Time.time,pets=w.Inventory.PlacedPetCount,enemy=w.Enemies[0].Health};
+
+
+--- live-sample ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var f=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var pets=UnityEngine.Object.FindObjectsByType<MallowSpellpack.PetCompanion>(UnityEngine.FindObjectsSortMode.None);
+var data=new System.Collections.Generic.List<object>();
+foreach(var p in pets)data.Add(new {item=p.GetType().GetField("itemId",f).GetValue(p),state=p.GetType().GetField("state",f).GetValue(p).ToString(),position=p.transform.position.ToString(),food=w.Inventory.Find((int)p.GetType().GetField("itemId",f).GetValue(p)).PetAttackBonus});
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/live-pets.png");
+return new {time=UnityEngine.Time.time,menu=w.InventoryOpen,paused=w.CombatPaused,enemyHealth=w.Enemies[0].Health,pets=data};
+
+
+--- pet-hit-observation ---
+UnityEngine.Time.timeScale=0;
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var f=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var list=new System.Collections.Generic.List<object>();
+foreach(var pet in UnityEngine.Object.FindObjectsByType<MallowSpellpack.PetCompanion>(UnityEngine.FindObjectsSortMode.None)){
+ pet.transform.position=w.Enemies[0].transform.position;
+ pet.ResetAttack();
+ pet.transform.position=w.Enemies[0].transform.position;
+ int before=w.Enemies[0].Health;
+ pet.Tick(1.4f);
+ list.Add(new {id=pet.GetType().GetField("itemId",f).GetValue(pet),damage=before-w.Enemies[0].Health,state=pet.GetType().GetField("state",f).GetValue(pet).ToString()});
+}
+w.GetComponent<MallowSpellpack.PrototypeHud>().CloseInventory();
+UnityEngine.ScreenCapture.CaptureScreenshot("Temp/McpVerification/pets-overlap.png");
+return list;
+
+
+--- save-before-reload ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+UnityEngine.Time.timeScale=1;
+w.GetType().GetMethod("SaveProgress",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(w,null);
+return new {stage=w.Stage,pets=w.Inventory.PlacedPetCount,capacity=w.Inventory.PetCapacity,food=w.Inventory.Find(6).PetAttackBonus,timeScale=UnityEngine.Time.timeScale};
+
+
+--- reloaded ---
+var w=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var list=new System.Collections.Generic.List<object>();
+foreach(var pet in UnityEngine.Object.FindObjectsByType<MallowSpellpack.PetCompanion>(UnityEngine.FindObjectsSortMode.None))list.Add(new {name=pet.name,active=pet.gameObject.activeInHierarchy});
+return new {stage=w.Stage,pets=w.Inventory.PlacedPetCount,capacity=w.Inventory.PetCapacity,food=w.Inventory.Find(6).PetAttackBonus,companions=list,waterSize=w.SkillSize(MallowSpellpack.SkillId.WaterBolt),saved=UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory","")};
+
+
+--- cleanup ---
+UnityEngine.Time.timeScale=1;
+UnityEditor.SessionState.EraseString("Mallow.SaveChecks.Directory");
+return new {playing=UnityEditor.EditorApplication.isPlaying,sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,overridePath=UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory",""),timeScale=UnityEngine.Time.timeScale};
+
+

@@ -1,0 +1,874 @@
+{
+  "date": "2026-11-05",
+  "endpoint": "http://127.0.0.1:8099/mcp",
+  "status": "not_reproduced_no_product_code_changed",
+  "sources": [
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "sha256": "80330b0093297fa7f1e457c251490b8ed7205d3b54e89ea32bf2fd4d8e511180"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "sha256": "7db7a91198d575c92037178547fc7617a326c3e23c01ca5754a87aca6c1fbf3c"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "sha256": "e978769a66bc0efcaa3c8b8c5c501d20a2e613699be5b2fc524bd74f889e8aed"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "sha256": "1d1d483a73ac310b6464a9c928db3942a443174c07aafa2434e2a6bfd39eb27f"
+    }
+  ],
+  "responses": {
+    "reset-initial.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843159647,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"paused\":false,\"gold\":0,\"skills\":{\"Level\":1,\"RequiredExperience\":70,\"SkillChoices\":0,\"SpentGold\":0,\"Choosing\":false,\"Redistributing\":false,\"RedistributionRemaining\":0,\"Skills\":[{\"Id\":0,\"Rank\":1,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":1,\"Rank\":1,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":2,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":3,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":4,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":5,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":6,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false}],\"Slots\":[0,1,2,3,4],\"Selection\":null},\"hud\":true},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "paused": false,
+              "gold": 0,
+              "skills": {
+                "Level": 1,
+                "RequiredExperience": 70,
+                "SkillChoices": 0,
+                "SpentGold": 0,
+                "Choosing": false,
+                "Redistributing": false,
+                "RedistributionRemaining": 0,
+                "Skills": [
+                  {
+                    "Id": 0,
+                    "Rank": 1,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 1,
+                    "Rank": 1,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 2,
+                    "Rank": 0,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 3,
+                    "Rank": 0,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 4,
+                    "Rank": 0,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 5,
+                    "Rank": 0,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  },
+                  {
+                    "Id": 6,
+                    "Rank": 0,
+                    "DamageLevel": 0,
+                    "SizeLevel": 0,
+                    "ProjectileLevel": 0,
+                    "SpeedLevel": 0,
+                    "Excluded": false
+                  }
+                ],
+                "Slots": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "Selection": null
+              },
+              "hud": true
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "reset-basic-result.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843178294,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":[{\"stage\":\"MAX\",\"damage\":10,\"size\":10,\"powerEnabled\":false,\"sizeEnabled\":false,\"gold\":97800,\"spent\":2200},{\"stage\":\"RESET\",\"damage\":0,\"size\":0,\"powerEnabled\":true,\"sizeEnabled\":true,\"gold\":100000,\"spent\":0,\"paused\":false,\"active\":true},{\"stage\":\"REBUY\",\"damage\":1,\"size\":1,\"powerEnabled\":true,\"sizeEnabled\":true,\"gold\":99960,\"spent\":40}],\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": [
+              {
+                "stage": "MAX",
+                "damage": 10,
+                "size": 10,
+                "powerEnabled": false,
+                "sizeEnabled": false,
+                "gold": 97800,
+                "spent": 2200
+              },
+              {
+                "stage": "RESET",
+                "damage": 0,
+                "size": 0,
+                "powerEnabled": true,
+                "sizeEnabled": true,
+                "gold": 100000,
+                "spent": 0,
+                "paused": false,
+                "active": true
+              },
+              {
+                "stage": "REBUY",
+                "damage": 1,
+                "size": 1,
+                "powerEnabled": true,
+                "sizeEnabled": true,
+                "gold": 99960,
+                "spent": 40
+              }
+            ],
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "reset-matrix-result.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843236647,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":[{\"scenario\":0,\"max\":[{\"name\":\"SkillUpgrade_0/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_0/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_1/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_1/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_2/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_2/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_3/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_3/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_4/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_4/Size\",\"enabled\":false}],\"reset\":[{\"name\":\"SkillUpgrade_0/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_0/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_1/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_1/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_2/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_2/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_3/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_3/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_4/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_4/Size\",\"enabled\":true,\"active\":true}],\"refund\":11000,\"goldBefore\":89000,\"goldAfterReset\":100000,\"resetState\":{\"Level\":1,\"RequiredExperience\":70,\"SkillChoices\":0,\"SpentGold\":0,\"Choosing\":false,\"Redistributing\":false,\"RedistributionRemaining\":0,\"Skills\":[{\"Id\":0,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":1,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":2,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":3,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":4,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":5,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":6,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false}],\"Slots\":[0,1,2,3,4],\"Selection\":null},\"rebought\":{\"Level\":1,\"RequiredExperience\":70,\"SkillChoices\":0,\"SpentGold\":200,\"Choosing\":false,\"Redistributing\":false,\"RedistributionRemaining\":0,\"Skills\":[{\"Id\":0,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":1,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":2,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":3,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":4,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":5,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":6,\"Rank\":0,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false}],\"Slots\":[0,1,2,3,4],\"Selection\":null}},{\"scenario\":1,\"max\":[{\"name\":\"SkillUpgrade_2/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_2/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_5/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_5/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_6/Damage\",\"enabled\":false},{\"name\":\"SkillUpgrade_6/Size\",\"enabled\":false},{\"name\":\"SkillUpgrade_6/ProjectileCount\",\"enabled\":false},{\"name\":\"SkillUpgrade_6/ProjectileSpeed\",\"enabled\":false}],\"reset\":[{\"name\":\"SkillUpgrade_2/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_2/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_5/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_5/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_6/Damage\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_6/Size\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_6/ProjectileCount\",\"enabled\":true,\"active\":true},{\"name\":\"SkillUpgrade_6/ProjectileSpeed\",\"enabled\":true,\"active\":true}],\"refund\":7500,\"goldBefore\":92500,\"goldAfterReset\":100000,\"resetState\":{\"Level\":1,\"RequiredExperience\":70,\"SkillChoices\":0,\"SpentGold\":0,\"Choosing\":false,\"Redistributing\":false,\"RedistributionRemaining\":0,\"Skills\":[{\"Id\":0,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":1,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":2,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":3,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":4,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":5,\"Rank\":1,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":6,\"Rank\":1,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false}],\"Slots\":[5,6,2,-1,-1],\"Selection\":null},\"rebought\":{\"Level\":1,\"RequiredExperience\":70,\"SkillChoices\":0,\"SpentGold\":200,\"Choosing\":false,\"Redistributing\":false,\"RedistributionRemaining\":0,\"Skills\":[{\"Id\":0,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":1,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":2,\"Rank\":5,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":3,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":4,\"Rank\":5,\"DamageLevel\":0,\"SizeLevel\":0,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":5,\"Rank\":1,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":0,\"SpeedLevel\":0,\"Excluded\":false},{\"Id\":6,\"Rank\":1,\"DamageLevel\":1,\"SizeLevel\":1,\"ProjectileLevel\":1,\"SpeedLevel\":1,\"Excluded\":false}],\"Slots\":[5,6,2,-1,-1],\"Selection\":null}}],\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": [
+              {
+                "scenario": 0,
+                "max": [
+                  {
+                    "name": "SkillUpgrade_0/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_0/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_1/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_1/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_3/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_3/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_4/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_4/Size",
+                    "enabled": false
+                  }
+                ],
+                "reset": [
+                  {
+                    "name": "SkillUpgrade_0/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_0/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_1/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_1/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_3/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_3/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_4/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_4/Size",
+                    "enabled": true,
+                    "active": true
+                  }
+                ],
+                "refund": 11000,
+                "goldBefore": 89000,
+                "goldAfterReset": 100000,
+                "resetState": {
+                  "Level": 1,
+                  "RequiredExperience": 70,
+                  "SkillChoices": 0,
+                  "SpentGold": 0,
+                  "Choosing": false,
+                  "Redistributing": false,
+                  "RedistributionRemaining": 0,
+                  "Skills": [
+                    {
+                      "Id": 0,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 1,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 2,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 3,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 4,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 5,
+                      "Rank": 0,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 6,
+                      "Rank": 0,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    }
+                  ],
+                  "Slots": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "Selection": null
+                },
+                "rebought": {
+                  "Level": 1,
+                  "RequiredExperience": 70,
+                  "SkillChoices": 0,
+                  "SpentGold": 200,
+                  "Choosing": false,
+                  "Redistributing": false,
+                  "RedistributionRemaining": 0,
+                  "Skills": [
+                    {
+                      "Id": 0,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 1,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 2,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 3,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 4,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 5,
+                      "Rank": 0,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 6,
+                      "Rank": 0,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    }
+                  ],
+                  "Slots": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "Selection": null
+                }
+              },
+              {
+                "scenario": 1,
+                "max": [
+                  {
+                    "name": "SkillUpgrade_2/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_5/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_5/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_6/Damage",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_6/Size",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_6/ProjectileCount",
+                    "enabled": false
+                  },
+                  {
+                    "name": "SkillUpgrade_6/ProjectileSpeed",
+                    "enabled": false
+                  }
+                ],
+                "reset": [
+                  {
+                    "name": "SkillUpgrade_2/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_2/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_5/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_5/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_6/Damage",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_6/Size",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_6/ProjectileCount",
+                    "enabled": true,
+                    "active": true
+                  },
+                  {
+                    "name": "SkillUpgrade_6/ProjectileSpeed",
+                    "enabled": true,
+                    "active": true
+                  }
+                ],
+                "refund": 7500,
+                "goldBefore": 92500,
+                "goldAfterReset": 100000,
+                "resetState": {
+                  "Level": 1,
+                  "RequiredExperience": 70,
+                  "SkillChoices": 0,
+                  "SpentGold": 0,
+                  "Choosing": false,
+                  "Redistributing": false,
+                  "RedistributionRemaining": 0,
+                  "Skills": [
+                    {
+                      "Id": 0,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 1,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 2,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 3,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 4,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 5,
+                      "Rank": 1,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 6,
+                      "Rank": 1,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    }
+                  ],
+                  "Slots": [
+                    5,
+                    6,
+                    2,
+                    -1,
+                    -1
+                  ],
+                  "Selection": null
+                },
+                "rebought": {
+                  "Level": 1,
+                  "RequiredExperience": 70,
+                  "SkillChoices": 0,
+                  "SpentGold": 200,
+                  "Choosing": false,
+                  "Redistributing": false,
+                  "RedistributionRemaining": 0,
+                  "Skills": [
+                    {
+                      "Id": 0,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 1,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 2,
+                      "Rank": 5,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 3,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 4,
+                      "Rank": 5,
+                      "DamageLevel": 0,
+                      "SizeLevel": 0,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 5,
+                      "Rank": 1,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 0,
+                      "SpeedLevel": 0,
+                      "Excluded": false
+                    },
+                    {
+                      "Id": 6,
+                      "Rank": 1,
+                      "DamageLevel": 1,
+                      "SizeLevel": 1,
+                      "ProjectileLevel": 1,
+                      "SpeedLevel": 1,
+                      "Excluded": false
+                    }
+                  ],
+                  "Slots": [
+                    5,
+                    6,
+                    2,
+                    -1,
+                    -1
+                  ],
+                  "Selection": null
+                }
+              }
+            ],
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "reset-conditions.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843238556,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":[{\"id\":0,\"rank\":5,\"active\":false,\"consumed\":true,\"damage\":0,\"cost\":20,\"gold\":99800,\"paused\":false,\"powerEnabled\":false,\"sizeEnabled\":false},{\"id\":1,\"rank\":5,\"active\":false,\"consumed\":true,\"damage\":0,\"cost\":20,\"gold\":99800,\"paused\":false,\"powerEnabled\":false,\"sizeEnabled\":false},{\"id\":2,\"rank\":5,\"active\":true,\"consumed\":false,\"damage\":1,\"cost\":40,\"gold\":99800,\"paused\":false,\"powerEnabled\":true,\"sizeEnabled\":true},{\"id\":3,\"rank\":5,\"active\":false,\"consumed\":true,\"damage\":0,\"cost\":20,\"gold\":99800,\"paused\":false,\"powerEnabled\":false,\"sizeEnabled\":false},{\"id\":4,\"rank\":5,\"active\":false,\"consumed\":true,\"damage\":0,\"cost\":20,\"gold\":99800,\"paused\":false,\"powerEnabled\":false,\"sizeEnabled\":false},{\"id\":5,\"rank\":1,\"active\":true,\"consumed\":false,\"damage\":1,\"cost\":40,\"gold\":99800,\"paused\":false,\"powerEnabled\":true,\"sizeEnabled\":true},{\"id\":6,\"rank\":1,\"active\":true,\"consumed\":false,\"damage\":1,\"cost\":40,\"gold\":99800,\"paused\":false,\"powerEnabled\":true,\"sizeEnabled\":true}],\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": [
+              {
+                "id": 0,
+                "rank": 5,
+                "active": false,
+                "consumed": true,
+                "damage": 0,
+                "cost": 20,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": false,
+                "sizeEnabled": false
+              },
+              {
+                "id": 1,
+                "rank": 5,
+                "active": false,
+                "consumed": true,
+                "damage": 0,
+                "cost": 20,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": false,
+                "sizeEnabled": false
+              },
+              {
+                "id": 2,
+                "rank": 5,
+                "active": true,
+                "consumed": false,
+                "damage": 1,
+                "cost": 40,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": true,
+                "sizeEnabled": true
+              },
+              {
+                "id": 3,
+                "rank": 5,
+                "active": false,
+                "consumed": true,
+                "damage": 0,
+                "cost": 20,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": false,
+                "sizeEnabled": false
+              },
+              {
+                "id": 4,
+                "rank": 5,
+                "active": false,
+                "consumed": true,
+                "damage": 0,
+                "cost": 20,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": false,
+                "sizeEnabled": false
+              },
+              {
+                "id": 5,
+                "rank": 1,
+                "active": true,
+                "consumed": false,
+                "damage": 1,
+                "cost": 40,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": true,
+                "sizeEnabled": true
+              },
+              {
+                "id": 6,
+                "rank": 1,
+                "active": true,
+                "consumed": false,
+                "damage": 1,
+                "cost": 40,
+                "gold": 99800,
+                "paused": false,
+                "powerEnabled": true,
+                "sizeEnabled": true
+              }
+            ],
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "reset-console.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843240239,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Retrieved 0 log entries.\",\"data\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Retrieved 0 log entries.",
+          "data": []
+        },
+        "isError": false
+      }
+    },
+    "reset-restore-result.json": {
+      "jsonrpc": "2.0",
+      "id": 1793843257590,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"directory\":\"\",\"timeScale\":1.0,\"background\":false,\"dirty\":false},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "playing": false,
+              "directory": "",
+              "timeScale": 1,
+              "background": false,
+              "dirty": false
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    }
+  },
+  "probes": {
+    "reset-setup.cs.txt": "var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();\nUnityEditor.SessionState.SetString(\"Mallow.ResetCheck.PreviousDirectory\", UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\", \"\"));\nUnityEditor.SessionState.SetBool(\"Mallow.ResetCheck.Background\", UnityEngine.Application.runInBackground);\nUnityEditor.SessionState.SetString(\"Mallow.SaveChecks.Directory\", System.IO.Path.GetFullPath(\"Library/SkillResetChecks-20261105\"));\nreturn new { playing=UnityEditor.EditorApplication.isPlaying, dirty=scene.isDirty, directory=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\", \"\") };\n",
+    "reset-flow.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\ntypeof(MallowSpellpack.MallowPrototype).GetProperty(\"Gold\").SetValue(world,100000,null);\nvar power=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"powerButtons\",flags).GetValue(hud);\nvar size=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"sizeButtons\",flags).GetValue(hud);\nvar refresh=typeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags);\nhud.OpenSkills();\nvar samples=new System.Collections.Generic.List<object>();\nfor(int i=0;i<10;i++){ power[0].onClick.Invoke();size[0].onClick.Invoke(); refresh.Invoke(hud,null); }\nsamples.Add(new {stage=\"MAX\",damage=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,false),size=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,true),powerEnabled=power[0].interactable,sizeEnabled=size[0].interactable,gold=world.Gold,spent=world.Skills.SpentEnhancementGold});\nhud.OpenReset();\nvar confirm=(UnityEngine.UI.Button)typeof(MallowSpellpack.PrototypeHud).GetField(\"resetConfirm\",flags).GetValue(hud);\nconfirm.onClick.Invoke();\nsamples.Add(new {stage=\"RESET\",damage=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,false),size=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,true),powerEnabled=power[0].interactable,sizeEnabled=size[0].interactable,gold=world.Gold,spent=world.Skills.SpentEnhancementGold,paused=world.CombatPaused,active=world.Skills.IsActive(MallowSpellpack.SkillId.WaterBolt)});\npower[0].onClick.Invoke();size[0].onClick.Invoke();refresh.Invoke(hud,null);\nsamples.Add(new {stage=\"REBUY\",damage=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,false),size=world.Skills.Enhancement(MallowSpellpack.SkillId.WaterBolt,true),powerEnabled=power[0].interactable,sizeEnabled=size[0].interactable,gold=world.Gold,spent=world.Skills.SpentEnhancementGold});\nreturn samples;\n",
+    "reset-matrix.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar power=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"powerButtons\",flags).GetValue(hud);\nvar size=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"sizeButtons\",flags).GetValue(hud);\nvar refresh=typeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags);\nvar samples=new System.Collections.Generic.List<object>();\nfor(int scenario=0;scenario<2;scenario++){\n var saved=world.Skills.Capture(world.LevelBalance,UnityEngine.Time.unscaledTime);\n saved.SpentGold=0;\n foreach(var state in saved.Skills){state.Rank=(int)state.Id<5?5:(scenario==1?1:0);state.DamageLevel=state.SizeLevel=state.ProjectileLevel=state.SpeedLevel=0;}\n saved.Slots=scenario==0?new[]{MallowSpellpack.SkillId.WaterBolt,MallowSpellpack.SkillId.FireArea,MallowSpellpack.SkillId.Earthquake,MallowSpellpack.SkillId.WindWall,MallowSpellpack.SkillId.ChainLightning}:new[]{MallowSpellpack.SkillId.FlameWall,MallowSpellpack.SkillId.ElectricOrb,MallowSpellpack.SkillId.Earthquake,MallowSpellpack.SkillId.None,MallowSpellpack.SkillId.None};\n world.Skills.Restore(saved,world.LevelBalance,UnityEngine.Time.unscaledTime);\n typeof(MallowSpellpack.MallowPrototype).GetProperty(\"Gold\").SetValue(world,100000,null);\n hud.OpenSkills();\n var buttons=new System.Collections.Generic.List<UnityEngine.UI.Button>();\n for(int i=0;i<7;i++)if(world.Skills.IsActive((MallowSpellpack.SkillId)i)){buttons.Add(power[i]);buttons.Add(size[i]);}\n if(scenario==1){buttons.Add((UnityEngine.UI.Button)typeof(MallowSpellpack.PrototypeHud).GetField(\"projectileUpgradeButton\",flags).GetValue(hud));buttons.Add((UnityEngine.UI.Button)typeof(MallowSpellpack.PrototypeHud).GetField(\"speedUpgradeButton\",flags).GetValue(hud));}\n foreach(var button in buttons)for(int n=0;n<11;n++){refresh.Invoke(hud,null);if(button.IsInteractable())button.onClick.Invoke();}\n refresh.Invoke(hud,null);\n var max=new System.Collections.Generic.List<object>();foreach(var button in buttons)max.Add(new{name=button.transform.parent.name+\"/\"+button.name,enabled=button.IsInteractable()});\n long refund=world.Skills.SpentEnhancementGold; int beforeGold=world.Gold;\n hud.OpenReset();((UnityEngine.UI.Button)typeof(MallowSpellpack.PrototypeHud).GetField(\"resetConfirm\",flags).GetValue(hud)).onClick.Invoke();\n var after=new System.Collections.Generic.List<object>();foreach(var button in buttons)after.Add(new{name=button.transform.parent.name+\"/\"+button.name,enabled=button.IsInteractable(),active=button.gameObject.activeInHierarchy});\n int resetGold=world.Gold;\n var zero=world.Skills.Capture(world.LevelBalance,UnityEngine.Time.unscaledTime);\n foreach(var button in buttons)if(button.IsInteractable())button.onClick.Invoke();refresh.Invoke(hud,null);\n samples.Add(new{scenario=scenario,max=max,reset=after,refund=refund,goldBefore=beforeGold,goldAfterReset=resetGold,resetState=zero,rebought=world.Skills.Capture(world.LevelBalance,UnityEngine.Time.unscaledTime)});\n}\nreturn samples;\n",
+    "reset-inspect.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar power=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"powerButtons\",flags).GetValue(hud);\nvar size=(UnityEngine.UI.Button[])typeof(MallowSpellpack.PrototypeHud).GetField(\"sizeButtons\",flags).GetValue(hud);\nvar rows=new System.Collections.Generic.List<object>();\nfor(int i=0;i<7;i++){var id=(MallowSpellpack.SkillId)i;rows.Add(new{id=id,rank=world.Skills.Rank(id),active=world.Skills.IsActive(id),consumed=world.Skills.IsConsumed(id),damage=world.Skills.Enhancement(id,false),cost=world.Skills.EnhancementCost(id,false),gold=world.Gold,paused=world.CombatPaused,powerEnabled=power[i].IsInteractable(),sizeEnabled=size[i].IsInteractable()});}\nreturn rows;\n",
+    "reset-cleanup.cs.txt": "UnityEngine.Time.timeScale=1;\nUnityEngine.Application.runInBackground=UnityEditor.SessionState.GetBool(\"Mallow.ResetCheck.Background\",false);\nUnityEditor.EditorApplication.isPlaying=false;\nreturn new {stopRequested=true};\n",
+    "reset-restore.cs.txt": "UnityEditor.SessionState.SetString(\"Mallow.SaveChecks.Directory\",UnityEditor.SessionState.GetString(\"Mallow.ResetCheck.PreviousDirectory\",\"\"));\nreturn new {playing=UnityEditor.EditorApplication.isPlaying,directory=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\"),timeScale=UnityEngine.Time.timeScale,background=UnityEngine.Application.runInBackground,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty};\n"
+  }
+}

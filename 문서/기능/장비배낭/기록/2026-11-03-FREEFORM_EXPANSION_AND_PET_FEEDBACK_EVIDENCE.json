@@ -1,0 +1,163 @@
+{
+  "Date": "2026-11-03",
+  "BaseCommit": "82490893676dd6356451cb7dcb306238f23c16c3",
+  "State": "Uncommitted changes on top of existing uncommitted item/synergy work; no commit or push.",
+  "SourceFiles": [
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackCellReveal.cs",
+      "BeforeSha256": null,
+      "AfterSha256": "b68040818fa780895402aaa92a4b225bfc07028d5fef383f0dd9e66bcd086541"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackShape.cs",
+      "BeforeSha256": null,
+      "AfterSha256": "71e43218bd1ccb73babf18ce612da885f6625ca84ad62e42a62994d4ba67f155"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "BeforeSha256": "931487f43a537311d556b9643d94c13db04e7fac159a5d2bf61defca2a76017a",
+      "AfterSha256": "d00e5fe6beb68f52d65c3b25bb11d19596cf1b4f48fd49add68b3e1604049625"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "BeforeSha256": "4233796ef9cb81f4f3830a39f8df259a14e2649e11c63c7b658605d0109455aa",
+      "AfterSha256": "c5bd7800ddf5a2aac4e141936db5e9c75ae0a96f33d25e86eb7473769bc9be43"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryItemMotion.cs",
+      "BeforeSha256": null,
+      "AfterSha256": "56ed400ea0b3adb3a01397ca288cd38aeffa093994d5a4039e913f872e9aa7f5"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergy.cs",
+      "BeforeSha256": "79d2e1f4dde6e23064d5181e2bab55718b6c73e7a58e0087469f971b0f881441",
+      "AfterSha256": "eb20f2ca49cb9cc0f8bad85999d0d2fbaaf572c85ec508c086aef178dc0166df"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs",
+      "BeforeSha256": "1b3777da302af075daec959fc658f69124a62de170549b3d0e4ec083c89dfac7",
+      "AfterSha256": "66f2204658316fcab2004d0c9fc3c75a7b54f8d3a47f95ac8788a539a33deb64"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "BeforeSha256": "0bb32502aea36d63f5449fead991fb085dd25a942b2586b7202a3334463dfe7f",
+      "AfterSha256": "98aea5e2753280d14a218f401b32c50b4e9747f749f013fc15255d8b98544615"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "BeforeSha256": null,
+      "AfterSha256": "aa5cfcd1d3ef8299f6656721fab477fe63cafbda72e57ff8767ae694322dd017"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "BeforeSha256": "a7ec4322908bdfa938c24d6ab73d845b088783e4c50cd84e3f95f7493e45e672",
+      "AfterSha256": "94890b4046dc64d7431ce96eb61bd8b043d1bb5789d83c100231dad9c60baab3"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "BeforeSha256": "546fcbe200764b6d352f304faa7ffbea004e27cbdf1d9b71e5f0834082aad860",
+      "AfterSha256": "6391c2de9040b9172b82d39911f8ab53645f13e9c84a2356366de12e53ee18fc"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs",
+      "BeforeSha256": null,
+      "AfterSha256": "de3c7e321808d11d27ee990de425cd7f9656c7460552b287b4889f158c433a07"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "BeforeSha256": "fa3d339bcd0085b3b67b09daf9c8bcef4523ff77e7888415ec34bf13cb2416bc",
+      "AfterSha256": "c88eaed9cd7b5a1b37d08dd5ae4533bb760906dd7ac64745afc5578f9999ab53"
+    }
+  ],
+  "NewScriptMetadata": [
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackShape.cs.meta",
+      "Sha256": "4bd53b92f48dc4a84b70020f5bf3816025198562b6efde4dc1a79ca06ad557d7",
+      "Guid": "a5b5439deda44513b07eb03e10109dce"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackCellReveal.cs.meta",
+      "Sha256": "78dd43a514a7a37aa86663e92c568534eb414519139848e6d048728de3b80954",
+      "Guid": "babfdcfe9cdc49a5b0788fbbaab177e8"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryItemMotion.cs.meta",
+      "Sha256": "ae1d407c6002931b83d55fe4e7b5269ddeedab9d0d6238780779c8e9f6d8cd9c",
+      "Guid": "49c92239c64e45208c1b3950caacd2e8"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs.meta",
+      "Sha256": "a0212c58a2e9ccf1949542fc4243cc2df06e73fc92fa5bfb212afcd74e9e8d02",
+      "Guid": "f136e3acad784c16b9be6c4ba34c120f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs.meta",
+      "Sha256": "8eaac0d9f17810a74bc20971861a5a84422fdd130e445a7a1314f6d055699952",
+      "Guid": "ba5acf6153194e74b3d24423dced6de9"
+    }
+  ],
+  "StaticCompilation": {
+    "Method": "Unity 6000.5.10f1 Roslyn compiler with existing Bee references; no Play/test execution.",
+    "Assemblies": [
+      {
+        "Assembly": "Assembly-CSharp",
+        "ExitCode": 0,
+        "Errors": 0,
+        "Warnings": 0
+      },
+      {
+        "Assembly": "Assembly-CSharp-Editor",
+        "ExitCode": 0,
+        "Errors": 0,
+        "Warnings": 10
+      }
+    ],
+    "Logs": [
+      {
+        "LocalPath": "Library/BackpackShape-20261103/Assembly-CSharp.log",
+        "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "LocalPath": "Library/BackpackShape-20261103/Assembly-CSharp-Editor.log",
+        "Sha256": "335ea6fc69bf4107f458363f185b42225a3a782282a65b8ba63c273ba04c22bf"
+      }
+    ],
+    "RuntimeSourceCount": 29,
+    "EditorSourceCount": 3
+  },
+  "StaticReview": [
+    "Boss registration/phase and pending-transition guard before expansion reward; next-stage snapshot includes credits.",
+    "Every equipment cell must be unlocked; sparse coordinates are shared by drop/preview/overlay.",
+    "Legacy payloads 1-5 restore rectangles without retroactive credits; v5 pet growth is retained.",
+    "Current shape validates initial cells, unique coordinates, bounds, connectedness and total credit budget.",
+    "Food requests toggle only eligible placed pets and stop on drag cancellation/end.",
+    "Pet landing checks Alive/SpawnId/distance and cancels at battle transitions.",
+    "Both boss HP bars use HealthRatio and center alignment; farming progress keeps left alignment.",
+    "CanvasRenderer dependency and non-blocking synergy overlay retained."
+  ],
+  "SaveRegressionDefinitions": 45,
+  "RegressionExecuted": false,
+  "PlayOrGameViewExecuted": false,
+  "McpUsed": false,
+  "DeviceOrPerformanceMeasured": false,
+  "UserAccepted": false,
+  "Whitespace": {
+    "GitDiffCheckExitCode": 0,
+    "Output": "",
+    "SourceTrailingWhitespace": []
+  },
+  "DocumentationLinks": {
+    "ExitCode": 0,
+    "Result": {
+      "documents": 82,
+      "links": 961,
+      "broken": []
+    }
+  },
+  "Limits": [
+    "No new runtime/visual/model regression result; prior CanvasRenderer test is historical.",
+    "No performance improvement claim; current UI, pet combat, repeated rewards and save/reconnect require execution checks.",
+    "Save payload 6 is not readable by older game executables; no retroactive boss credits for legacy saves.",
+    "No changes to spreadsheet/JSON item definitions or lifecycle/offline policy by this task."
+  ]
+}

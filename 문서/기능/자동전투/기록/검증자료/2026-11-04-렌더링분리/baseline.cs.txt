@@ -1,0 +1,5 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+bool wind=world.CastWindWall();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("FireSkillArea",flags).Invoke(world,new object[]{new UnityEngine.Vector2(0,1.6f)});
+return new {wind=wind,time=UnityEngine.Time.time,scale=UnityEngine.Time.timeScale,fire=UnityEngine.GameObject.Find("FireAreaFlames")!=null,spriteShader=UnityEngine.Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default")!=null,sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty};

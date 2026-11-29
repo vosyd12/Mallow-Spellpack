@@ -1,3 +1,4 @@
+// 보스 스프라이트의 피격색과 왕관 마스크 안의 반짝임을 한 패스에서 합성한다.
 Shader "Mallow/Characters/StageBossCrown"
 {
     Properties

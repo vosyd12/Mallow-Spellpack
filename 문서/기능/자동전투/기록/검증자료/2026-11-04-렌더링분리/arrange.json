@@ -1,0 +1,70 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"rank\":1,\"enemies\":[{\"spawn\":9,\"pos\":\"(1.60, 0.00)\"},{\"spawn\":10,\"pos\":\"(1.13, 1.13)\"},{\"spawn\":11,\"pos\":\"(0.00, 1.60)\"},{\"spawn\":12,\"pos\":\"(-1.13, 1.13)\"},{\"spawn\":13,\"pos\":\"(-1.60, 0.00)\"},{\"spawn\":14,\"pos\":\"(-1.13, -1.13)\"},{\"spawn\":15,\"pos\":\"(0.00, -1.60)\"},{\"spawn\":16,\"pos\":\"(1.13, -1.13)\"},{\"spawn\":17,\"pos\":\"(3.00, 0.00)\"},{\"spawn\":18,\"pos\":\"(2.12, 2.12)\"}],\"camera\":\"(0.00, 0.00, -10.00)\",\"cameraRotation\":\"(0.00, 0.00, 0.00)\",\"focused\":true,\"timeScale\":0.0,\"paused\":false},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "rank": 1,
+          "enemies": [
+            {
+              "spawn": 9,
+              "pos": "(1.60, 0.00)"
+            },
+            {
+              "spawn": 10,
+              "pos": "(1.13, 1.13)"
+            },
+            {
+              "spawn": 11,
+              "pos": "(0.00, 1.60)"
+            },
+            {
+              "spawn": 12,
+              "pos": "(-1.13, 1.13)"
+            },
+            {
+              "spawn": 13,
+              "pos": "(-1.60, 0.00)"
+            },
+            {
+              "spawn": 14,
+              "pos": "(-1.13, -1.13)"
+            },
+            {
+              "spawn": 15,
+              "pos": "(0.00, -1.60)"
+            },
+            {
+              "spawn": 16,
+              "pos": "(1.13, -1.13)"
+            },
+            {
+              "spawn": 17,
+              "pos": "(3.00, 0.00)"
+            },
+            {
+              "spawn": 18,
+              "pos": "(2.12, 2.12)"
+            }
+          ],
+          "camera": "(0.00, 0.00, -10.00)",
+          "cameraRotation": "(0.00, 0.00, 0.00)",
+          "focused": true,
+          "timeScale": 0.0,
+          "paused": false
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

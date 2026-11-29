@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"sceneDirty\":false,\"saveOverride\":\"Library\\\\RenderingIsolation-20261104\\\\CleanSave\"},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "sceneDirty": false,
+          "saveOverride": "Library\\RenderingIsolation-20261104\\CleanSave"
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

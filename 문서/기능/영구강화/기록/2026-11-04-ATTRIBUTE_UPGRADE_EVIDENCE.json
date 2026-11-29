@@ -1,0 +1,727 @@
+{
+  "Date": "2026-11-04",
+  "Baseline": "Local workspace without .git; hashes identify current source. Previous hashes from documentation pre-work snapshot.",
+  "DataSchema": 3,
+  "ContentVersion": "2026-11-04.1",
+  "SaveSchema": 7,
+  "StaticCompilation": {
+    "Command": "dotnet build Temp/AttributeUpgrade/Assembly-CSharp-Editor.csproj --no-restore -v:q -p:UseSharedCompilation=false",
+    "Errors": 0,
+    "ExistingWarnings": 10,
+    "IncludesNewSources": true
+  },
+  "StaticData": {
+    "SourceHashVerified": true,
+    "JsonMirrorMatches": true,
+    "UpgradeRows": 8,
+    "CandidateRows": 4,
+    "OtherWorkbookSheetsPreserved": true
+  },
+  "Execution": {
+    "Play": false,
+    "Regression": false,
+    "Device": false,
+    "Performance": false,
+    "UserFinalApproval": false
+  },
+  "ChangedFiles": [
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "Sha256": "d8087d1485f434694cec4d6cecaac32d0357259e7cd5d1b4d1c5ea6ba66cd226"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "Sha256": "7b9ccc027fe8fa0d86ee85e97d7202e9774f8ae8b600da91310fbd8b766a2088"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "4986b1cf51ae39c2076f6ff69eed8e3abb383edf5afadc5148264e258d01fd69"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/AttributeStats.cs",
+      "Sha256": "6a136dda2088602e2fe54894065f724c9c7da6be02fa94e56473b182e543a73f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/AttributeStats.cs.meta",
+      "Sha256": "2fdd2cd03a450ccf8f63ae19269769ff1160b595bf2b79e7804ad3086063e942"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CharacterState.cs",
+      "Sha256": "ea90b23c44124dad33678f49b3a26f81f62e217fa5266249fd414a9ef1c1dc22"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "f28dc58d2afcf1af588a5be6da4a2ef19ca8cd68a4f97ed4b4de4c884fa7a479"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "cb3e4be9f99176e717d988c7adf34cf219e84c1dae922148da5298ba9c53b5b0"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "7bebd54c084bdaa36c4c8e9e1f339e3d3abd8de4d6fcabc02cdaa9e602ea81ca"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "2bf25727cf00fbaec2f2b7ea7546542e474e33aedcbd2e3873124443ff818efb"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "Sha256": "d4b2c67fd5b4e51276fc24c2e683b5e97b998a9c38a74353e8d30f363ed7b7f4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "b00e45a7a7852d9c3d9ec571e927c4f48d80e9597c598fdb56a82649df49ec70"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs",
+      "Sha256": "d1b892b362f508d6ab813ed623a1879dd5f359b809e2fea02cb8423db81b82e8"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "Sha256": "d5c63db37b1bd63cf4ce8d87e00f0dcca1845726db729970368f5cf2bf832037"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "19a9aaf5d5be6a718f075da6699591d2bffa4ba07b56cc883c91e36ee09f40b3"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "7fac6267851a35ec04a0b9e84eb0cf36f7f7de94c100f4c518e62f3bd5e6429e"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "26802f7c8c98305e269b0e1c4fb512b5a2243caa51eba8d892f9c05f0c47659f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "0a87e0b8ee79f8bfeb930a8eaaee223c348affe577531548dd2c17b12309d293"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "b52c068140d25dedefe4418436f67fc24fc24a484741436de082c128adf4bb40"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "bf92566fad570d17cd5f47374307fd757ac68aa204b6aec9b73f28b32df837dc"
+    },
+    {
+      "Path": "GameData/README.md",
+      "Sha256": "ddc9a0a9a7b6c74e40d4c0ed5a2d094d035208d2a733946b66df3607e019dd31"
+    }
+  ],
+  "Files": [
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "Sha256": "d8087d1485f434694cec4d6cecaac32d0357259e7cd5d1b4d1c5ea6ba66cd226"
+    },
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs.meta",
+      "Sha256": "1e644e3fd4b1b3fe6458aab009d2f5f426adf0fe521215d9350d9a39c2168358"
+    },
+    {
+      "Path": "Assets/Editor/PrototypeChecks.cs",
+      "Sha256": "a0cd347d3e7754ef6e7c8c71c186b2c122b07d2ed8bdd253f77c73ebb6f18a9e"
+    },
+    {
+      "Path": "Assets/Editor/PrototypeChecks.cs.meta",
+      "Sha256": "f0c68b6930993944127eb990a48440b0e7a6257c23992395d368b498faf4409d"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "Sha256": "7b9ccc027fe8fa0d86ee85e97d7202e9774f8ae8b600da91310fbd8b766a2088"
+    },
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs.meta",
+      "Sha256": "bd02fd1ba843057b1125d44b91094f6ff2654c74a1e97fbca50ec990308f6be4"
+    },
+    {
+      "Path": "Assets/Editor.meta",
+      "Sha256": "3fdbdee52c11124c82c5945b254a0f7a92027bc3627fef021255435467243810"
+    },
+    {
+      "Path": "Assets/Prefabs/Bullet.prefab",
+      "Sha256": "52809c33549f45e341a33d899bc9d0fad4ad20ea2df6c1f686d44bbde428deb0"
+    },
+    {
+      "Path": "Assets/Prefabs/Bullet.prefab.meta",
+      "Sha256": "d3538af4fd78f76d90923fa37e251cd64612a2952d2e62eb2e9950b75de63266"
+    },
+    {
+      "Path": "Assets/Prefabs.meta",
+      "Sha256": "9cf567ddf8328d0df57aecb6e853e4575f7094b1f6105b78ef044505049c9273"
+    },
+    {
+      "Path": "Assets/Resources/GameData/GameDataCatalog.asset",
+      "Sha256": "21850b17922177b604d3733d941c13e46fc3ccddf8a635ac3447e3746e15f866"
+    },
+    {
+      "Path": "Assets/Resources/GameData/GameDataCatalog.asset.meta",
+      "Sha256": "86e0ce797cfa308afde43f44cc747bad2e42f5b608e89ef6bde1294d56cfc4da"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "4986b1cf51ae39c2076f6ff69eed8e3abb383edf5afadc5148264e258d01fd69"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json.meta",
+      "Sha256": "00a20cf69d567d74ad11dac4636275897ec2556b2df17b05aabcd4ec7462a47b"
+    },
+    {
+      "Path": "Assets/Resources/GameData.meta",
+      "Sha256": "45acd707922d0769361f645dc3288eddfeed9087c28b369725e12b2fcbb4f0c9"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/bag.png",
+      "Sha256": "adcb97841e411238863a7076fb7075efed47cc32e060d292d706aeb9a5c9c149"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/bag.png.meta",
+      "Sha256": "67a8a97bfefeef93664d8a79251760a7dafd037e9c41cd0b9651dfaf7788f526"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/catalyst.png",
+      "Sha256": "708b3db7de60cd03693e5630bf6ca7254c9045d90b1fad599e604c9c5efda91f"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/catalyst.png.meta",
+      "Sha256": "014b74d971f03e008f8b3583b568aebd5db4927965c3c5b21f8711f7e56f4bb8"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/fire.png",
+      "Sha256": "086e3eea99ec9e71165bfb98507cb1f040f34d83f118eaaa9f88cb253120f451"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/fire.png.meta",
+      "Sha256": "5aca1bed8fb07b788b3326e58199d9b57f6d6881559eeb953ca514990aac24d2"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/guard_charm.png",
+      "Sha256": "bb77ada84e8b69f3663dd11aacdf8c0a9c38e46fd07734dbdc6ac15d657bf068"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/guard_charm.png.meta",
+      "Sha256": "b76e55ea8e3e40e4fcb6b7f64169e5e6524cb5c3dfc6c0baa0b35517b0f8acbb"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/pet_food.png",
+      "Sha256": "2d4b89ee2daa0afc639349b588dca46d3a5a3e6444133523b96a04f1149b962e"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/pet_food.png.meta",
+      "Sha256": "0112088ffa9eaa7ab35499eaaff2a7c9bba21068b62f9ad79f7ddf31bc49305f"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/shoes.png",
+      "Sha256": "effe8d7df604239050903640f39c3ebfc2fd728aff2444abd568d5a32167abeb"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/shoes.png.meta",
+      "Sha256": "61644dc2bef16e4d0fd8626a9b09483e81bc2c676f23e5efccfa26c987f068ff"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime.png",
+      "Sha256": "afe3c5cf8f3e51601123d81291a1359ef200057176fd56607af7ea9b189755a9"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime.png.meta",
+      "Sha256": "60260e87b8619d92b0f3e9b907667ae7fe927a5f2b800b81845e9d94200cbd09"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_open_mouth.png",
+      "Sha256": "23d992a43c7e2489ca4084eedb218218407a5137fa208a92b7df954015ac1c0c"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_open_mouth.png.meta",
+      "Sha256": "feb41405e6184354017dfa227b8f325c7fa5682caed4543321716cdf65b35f83"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_waiting.png",
+      "Sha256": "5877c199be92af53dbccfa15ab50ea04c9987d79f086793c2cb8f897b71d3d4c"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_waiting.png.meta",
+      "Sha256": "0bc53686fa40185ac38c73f5190ea3a92e2a3c3e33d403ab4d1c7a2a9fe265e9"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/staff.png",
+      "Sha256": "6c0f9473aa6b093f4b0b4e3f6d765a088f0ad50d27647b1781b8f1246f39ade9"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/staff.png.meta",
+      "Sha256": "256e3e6a893e9fb25703f08f6b6545d7860e37c7a045052228ce62fd3c2ea6da"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/water.png",
+      "Sha256": "6368f0a48dff981be9d4460b24bd9b0ec67d61aa2cbbcdcd1ba612801cb905bd"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/water.png.meta",
+      "Sha256": "0254d738b512a4c64252a91118d2bf22fa7968188c75d8a638135eec0a127dd3"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems.meta",
+      "Sha256": "b009219f526e4a498c3844a2fd0cbcd20cfb8f2f29b0028903514a76bda805a0"
+    },
+    {
+      "Path": "Assets/Resources.meta",
+      "Sha256": "8fdb25d4eb689abdbc90a08a5556ec2b6e5a9a37fddb0c8b3353dc93cb8fe316"
+    },
+    {
+      "Path": "Assets/Scenes/SampleScene.unity",
+      "Sha256": "e3f7ccbd8959655def02b7b2bedd94694846bf56c168d8ca3dbc07adead9dd62"
+    },
+    {
+      "Path": "Assets/Scenes/SampleScene.unity.meta",
+      "Sha256": "204f446bc13539151c15af875550a7fa6f791662e967572a1b4b06fd0005dad1"
+    },
+    {
+      "Path": "Assets/Scenes.meta",
+      "Sha256": "a80a7b316e7d7ce80c8a01ecb374702a04e91228a0729629c894c70250baea5d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/AttributeStats.cs",
+      "Sha256": "6a136dda2088602e2fe54894065f724c9c7da6be02fa94e56473b182e543a73f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/AttributeStats.cs.meta",
+      "Sha256": "2fdd2cd03a450ccf8f63ae19269769ff1160b595bf2b79e7804ad3086063e942"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackCellReveal.cs",
+      "Sha256": "a727c91adf577db8d37ce740a4c4811c0e3b5e5b7b8f8c88b4d72ebeac98e9be"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackCellReveal.cs.meta",
+      "Sha256": "fb4ca7d22b51b398e8c78bfb9a974594807b38a156be2440119e17083940a4a4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackShape.cs",
+      "Sha256": "71e43218bd1ccb73babf18ce612da885f6625ca84ad62e42a62994d4ba67f155"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackShape.cs.meta",
+      "Sha256": "e9fde5916459a5402b251ca8ba69c7d3dbe9ebca810695997c46e5b699321072"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CharacterState.cs",
+      "Sha256": "ea90b23c44124dad33678f49b3a26f81f62e217fa5266249fd414a9ef1c1dc22"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CharacterState.cs.meta",
+      "Sha256": "df70a4d600cb2d09a50c69555fd6fdc2a5765ed749662691c13319dc165d708d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "f28dc58d2afcf1af588a5be6da4a2ef19ca8cd68a4f97ed4b4de4c884fa7a479"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs.meta",
+      "Sha256": "813f1276333fe0c99d4c4803a5f407efb7fbe13f4130239363cd2242e22b1a73"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "cb3e4be9f99176e717d988c7adf34cf219e84c1dae922148da5298ba9c53b5b0"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs.meta",
+      "Sha256": "4bc89245c0ab2036acb0d029e61f951edd528ddfb5652c890a8173a82a7e15fe"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataCatalog.cs",
+      "Sha256": "1200e1886a8522ee20bb8539a3a4cb045f858c376bc8739d80ca8d7c42ef6f43"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataCatalog.cs.meta",
+      "Sha256": "1c16ff67561fe08b9bcf92de82fe42638bcbe19ad3fd03594804bb83c0204d9f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "7bebd54c084bdaa36c4c8e9e1f339e3d3abd8de4d6fcabc02cdaa9e602ea81ca"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs.meta",
+      "Sha256": "8c25af754026ba54c431f9e9a9ed7c79a029983f6b8a62ee9968ff95541b526b"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryDragItem.cs",
+      "Sha256": "4e5fd25605ea1e68759e7082543c00e00b97aa9d9784fbf47c6ccd8085718d18"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryDragItem.cs.meta",
+      "Sha256": "2e279fc02722b174072e1ae50aa8ed468b5cdac13dd9a71550d7412c102c0a4f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryItemMotion.cs",
+      "Sha256": "775c5430efd22efad632e6a5bb30d7850c9e0e943361a8695dae58c4e9138ac4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryItemMotion.cs.meta",
+      "Sha256": "a3357fda5b8a76e516ea3bf340e152826fb8f77343a4521025ab7d358919e21d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergy.cs",
+      "Sha256": "eb20f2ca49cb9cc0f8bad85999d0d2fbaaf572c85ec508c086aef178dc0166df"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergy.cs.meta",
+      "Sha256": "afcb27340921238917047da448f786933d14e901f081311c105b35da76869802"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs",
+      "Sha256": "66f2204658316fcab2004d0c9fc3c75a7b54f8d3a47f95ac8788a539a33deb64"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs.meta",
+      "Sha256": "d58c524f76fea4befbdefd6427b67860540216be1c667568cdd1bc99f24bb690"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "Sha256": "44c7f6c4558adfbb962042e51fbcea3b3eaa405033448e1c32449ca6b4ad6797"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs.meta",
+      "Sha256": "4ed1ed66fbedca65f7f06c611734a8c45db4bbc2f4ef87fc8bc8a69929be2e56"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "2bf25727cf00fbaec2f2b7ea7546542e474e33aedcbd2e3873124443ff818efb"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs.meta",
+      "Sha256": "fc58abae5be9ead893a83110d8b030e58234cd36b44e75fa22cdc7c767fe41b1"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "Sha256": "d4b2c67fd5b4e51276fc24c2e683b5e97b998a9c38a74353e8d30f363ed7b7f4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs.meta",
+      "Sha256": "e2b1e8f937c04f4181ea65d9e9492a5dbc7f3f4abe8d0fe602af55f6dcd40051"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.Enemies.cs",
+      "Sha256": "c007c1dcf93189ea432ffcb9c2e6e54db7f26e10292439ed69c0d409eae168e4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.Enemies.cs.meta",
+      "Sha256": "8284b762cd4e0f44942198cbd7cce73463618d49dd2013ea28d1d8a3cd3b5715"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "b00e45a7a7852d9c3d9ec571e927c4f48d80e9597c598fdb56a82649df49ec70"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs.meta",
+      "Sha256": "108dd874cbae48c30f6a9c5a45f34e1c4fec9075eadc16a24c3b912a614f050d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs",
+      "Sha256": "d1b892b362f508d6ab813ed623a1879dd5f359b809e2fea02cb8423db81b82e8"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs.meta",
+      "Sha256": "65c41e8ba7a5cee281d29e0a0534bdf9043297927f85cd8daf26cfee93305419"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "Sha256": "d5c63db37b1bd63cf4ce8d87e00f0dcca1845726db729970368f5cf2bf832037"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs.meta",
+      "Sha256": "77e372308494267ec76761c9515960cc067df7ef991d999656d932c0b60505eb"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "19a9aaf5d5be6a718f075da6699591d2bffa4ba07b56cc883c91e36ee09f40b3"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs.meta",
+      "Sha256": "2e642900a58c2f941f0fe7e350a07833f19579560d1c48c25a71bae9e3573e56"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerSaveStore.cs",
+      "Sha256": "6c7fdc6bd33427f7ca208289ac9b4b7a845d7aff8daefb637dc8b4759582bb31"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerSaveStore.cs.meta",
+      "Sha256": "c947a46ac1ff6fcc76e7ca2e3d0c0ccdd540d1aa4a1210a3f22ae42af94f6748"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "7fac6267851a35ec04a0b9e84eb0cf36f7f7de94c100f4c518e62f3bd5e6429e"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs.meta",
+      "Sha256": "781a91c82010441f570a9d150b9646f99bd13795412431abda295f7df8354393"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeIcons.cs",
+      "Sha256": "c329d3a2be86289185cec0b28237f4ccedbb55243cf3ad95ed172c7c6aee4d38"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeIcons.cs.meta",
+      "Sha256": "45e9e7bd8d9eca9adf5a4f5879df718ad2a94fddb3d1d9b4069f589e2991f315"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "Sha256": "1d1d483a73ac310b6464a9c928db3942a443174c07aafa2434e2a6bfd39eb27f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeUi.cs.meta",
+      "Sha256": "35b836be481cdfe95024accefa109d0d9cc6a20734af83fcab49206772114dc6"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeVisuals.cs",
+      "Sha256": "a3e5b30ff27560b82098374b7a0d59c12ca7c78e4ff2e69dec30243978e5e554"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeVisuals.cs.meta",
+      "Sha256": "bec17821fd05b7f6d53e25d7bb9539ebf5be892195e3aa30c848000c9879d190"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "Sha256": "6de8602580be8c116e58d826c31e2e433828014c6a3e3658ff7165e8fc12c254"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs.meta",
+      "Sha256": "edc6a42e50ce798c088793240dd94ba34ee2e4109c216c9ae11faf79d49fa063"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "26802f7c8c98305e269b0e1c4fb512b5a2243caa51eba8d892f9c05f0c47659f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs.meta",
+      "Sha256": "17c9a83ed4b8097e0e09873b52ee0d6115ae0b4a42034ae1eedce88a4b07c385"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs",
+      "Sha256": "de3c7e321808d11d27ee990de425cd7f9656c7460552b287b4889f158c433a07"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs.meta",
+      "Sha256": "aa5cb87c5e07535dc66e7f934196130e75c5c15e3e27bf345349f1e03060d422"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "0a87e0b8ee79f8bfeb930a8eaaee223c348affe577531548dd2c17b12309d293"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs.meta",
+      "Sha256": "96db487331f459f7d54ae2d465cb58467f9c9d440db5f6afaf269ff07c4bcb45"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/StageRules.cs",
+      "Sha256": "4198d619ff4564b550af8ef61119a623637f0ed361fd0425a61904336c19066a"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/StageRules.cs.meta",
+      "Sha256": "fe600b35197a94420da2faffecf4e799b96536c5427f0cf52ec256a7d3f467e9"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype.meta",
+      "Sha256": "42602adc145dd414dc3e80c44f35fe5a90ec9aafb2b0e50c44413d1ed5506d02"
+    },
+    {
+      "Path": "Assets/Scripts.meta",
+      "Sha256": "f063f1a0f0a791d1ad1ac486cf2bea2a2d36da221fe35c3068cfc49d971a028c"
+    },
+    {
+      "Path": "Assets/Settings/DefaultVolumeProfile.asset",
+      "Sha256": "cb88ac788e6f2ac42dda3d6bc1593cefaba460e96aeae1b1c8fa7bef3e90e1e7"
+    },
+    {
+      "Path": "Assets/Settings/DefaultVolumeProfile.asset.meta",
+      "Sha256": "037700fc76ee8e15bf57a6608bf0229b50b9ba78a1095a943fe0add01a6bf5c5"
+    },
+    {
+      "Path": "Assets/Settings/InputSystem_Actions.inputactions",
+      "Sha256": "1c6cbb519d65ecfe19a29231735b7f54741a20ac1a8ad4f46a18e1bfb28a3c39"
+    },
+    {
+      "Path": "Assets/Settings/InputSystem_Actions.inputactions.meta",
+      "Sha256": "e2df3de96691137dc24b37bd9009e7be17040f3e5cd6d5401b2cd9d8ae2c9c1d"
+    },
+    {
+      "Path": "Assets/Settings/Lit2DSceneTemplate.scenetemplate",
+      "Sha256": "ca928761bf976c878d54df524a3742c5f1bca53a013b4061abd2c752c8a212aa"
+    },
+    {
+      "Path": "Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta",
+      "Sha256": "d4cc0f73332c3228945aa64f9c5019f1c1950d77703728c5e9674a0367c5e4d1"
+    },
+    {
+      "Path": "Assets/Settings/Renderer2D.asset",
+      "Sha256": "900455794d0d788504847c3aa54e03a0374fd3635afa295ed05c2f646f974705"
+    },
+    {
+      "Path": "Assets/Settings/Renderer2D.asset.meta",
+      "Sha256": "9689252004910cfad653e8a8d09b8c96befb560e1fb583033630db0f5bb76420"
+    },
+    {
+      "Path": "Assets/Settings/Scenes/URP2DSceneTemplate.unity",
+      "Sha256": "f6fb3e91aaa90417e2920b7f903066833b3b9aea72ddcb5e46b91afa729c2e90"
+    },
+    {
+      "Path": "Assets/Settings/Scenes/URP2DSceneTemplate.unity.meta",
+      "Sha256": "e7391ff924b7defdf30e0b0b235f8113618481c93f567e0c699c8895a9534579"
+    },
+    {
+      "Path": "Assets/Settings/Scenes.meta",
+      "Sha256": "705b24f629af6836450c9fd2085f781fe11d8633bcaa0c7b3197058b93a766e5"
+    },
+    {
+      "Path": "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+      "Sha256": "475beaac99fe90e363e8fc9de80f8259985805820795343273e8321d1ff57cb6"
+    },
+    {
+      "Path": "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset.meta",
+      "Sha256": "746a38b93f8f49b644ff6893456cf24db401e5c342aaae3864e91560d37c5422"
+    },
+    {
+      "Path": "Assets/Settings/UniversalRP.asset",
+      "Sha256": "d617d04cee2a11732b596d4ed4c5076499d5c0cbdedf8eb53b120bbeca9fa352"
+    },
+    {
+      "Path": "Assets/Settings/UniversalRP.asset.meta",
+      "Sha256": "8b7653265c1a9a054461264fc7b03bdbafc030149949fce5bf9e85924fb565a5"
+    },
+    {
+      "Path": "Assets/Settings.meta",
+      "Sha256": "0b5ba35daae66cbfcfa17bf61091aeab7f3bed07681f8db7bed3fb72d178c2d4"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "b52c068140d25dedefe4418436f67fc24fc24a484741436de082c128adf4bb40"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "bf92566fad570d17cd5f47374307fd757ac68aa204b6aec9b73f28b32df837dc"
+    },
+    {
+      "Path": "GameData/README.md",
+      "Sha256": "ddc9a0a9a7b6c74e40d4c0ed5a2d094d035208d2a733946b66df3607e019dd31"
+    },
+    {
+      "Path": "GameData/source.json",
+      "Sha256": "ffb742aafdb9121800b0566ae5893cf5e6a72fd4467e7fc49be53c93970f86fa"
+    },
+    {
+      "Path": "Packages/manifest.json",
+      "Sha256": "5083e047408b4454b44704923e65b3769a5c76023910bd5dd72ff2bf5c1920d5"
+    },
+    {
+      "Path": "Packages/packages-lock.json",
+      "Sha256": "2ebec325562b440fab327909f3f0638c6546fd0ddd506c7f5f0b4163680fe169"
+    },
+    {
+      "Path": "ProjectSettings/AudioManager.asset",
+      "Sha256": "aeedeb3243f07b61dbbe854aa08b5ef6f0b5274dd9852ad9f6129dde3e105a31"
+    },
+    {
+      "Path": "ProjectSettings/ClusterInputManager.asset",
+      "Sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+    },
+    {
+      "Path": "ProjectSettings/DynamicsManager.asset",
+      "Sha256": "b7c9a9dc08b98990109d4346f68745e15e238de400f96c583e53e1c83c743a78"
+    },
+    {
+      "Path": "ProjectSettings/EditorBuildSettings.asset",
+      "Sha256": "a9ac9ddca68a9caa6dfa08c1d24144cc2362bba452a7747cca45727b659cb142"
+    },
+    {
+      "Path": "ProjectSettings/EditorSettings.asset",
+      "Sha256": "7a4375021262d850bc7dbc2ce33aa6741f1b7287fd31e42cc34c129e4e7420b0"
+    },
+    {
+      "Path": "ProjectSettings/GraphicsSettings.asset",
+      "Sha256": "633877667963839cb174fcf4022a0c12675e785532b98861c0545c4725152f85"
+    },
+    {
+      "Path": "ProjectSettings/InputManager.asset",
+      "Sha256": "7a1bb836a1008d26d0860d143e9d9df7ca41731d30a72901b518063819c62df2"
+    },
+    {
+      "Path": "ProjectSettings/MemorySettings.asset",
+      "Sha256": "1e8379a461b10ae09f3f696911088c16875d63e87ed5f2d95df9e1892703f9fd"
+    },
+    {
+      "Path": "ProjectSettings/MultiplayerManager.asset",
+      "Sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+    },
+    {
+      "Path": "ProjectSettings/NavMeshAreas.asset",
+      "Sha256": "80106cfa7e6181a1928b142c075f3e510d527441e3d79bc83590e4ac91e7cd66"
+    },
+    {
+      "Path": "ProjectSettings/NetworkManager.asset",
+      "Sha256": "46395def99a6b5ae38ebb19b3e18f75215a9d4172c219361521a5a51e051f386"
+    },
+    {
+      "Path": "ProjectSettings/PackageManagerSettings.asset",
+      "Sha256": "b8e259a60832b646384484377fd70f82e4e7cc80c8d3db0b0b67c1d716683860"
+    },
+    {
+      "Path": "ProjectSettings/Physics2DSettings.asset",
+      "Sha256": "50e61d70bc38c632cb0e6efe364a9c5bcfd9a8dbcf4e7b5ecfb06a2030c4518f"
+    },
+    {
+      "Path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "Sha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e"
+    },
+    {
+      "Path": "ProjectSettings/PresetManager.asset",
+      "Sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+    },
+    {
+      "Path": "ProjectSettings/ProjectAuditorSettings.asset",
+      "Sha256": "dbf44dc7e72b2fd3110f8834c18fe632a203c898d7303601b2201b67b7d18dc9"
+    },
+    {
+      "Path": "ProjectSettings/ProjectSettings.asset",
+      "Sha256": "bdef525db1725a9d94321ffee9bb1662655ebd289f34873c9ad76b4622aa37f0"
+    },
+    {
+      "Path": "ProjectSettings/ProjectVersion.txt",
+      "Sha256": "68312bd68c3d81c0dabeaa9905955fd523a6a184f4e6ae180377a1cdb8b2fd42"
+    },
+    {
+      "Path": "ProjectSettings/QualitySettings.asset",
+      "Sha256": "e7dc185b977703ec43789f2e73cf2f44f31a73bb42bd594f69d5a799d65b2883"
+    },
+    {
+      "Path": "ProjectSettings/ShaderGraphSettings.asset",
+      "Sha256": "5c432c9c73fdf73fee91c8823ea02ab98e3b7a8edf341b5ae6901d699cce52a7"
+    },
+    {
+      "Path": "ProjectSettings/TagManager.asset",
+      "Sha256": "8e18b1c820e9c09e16bbd1f1b7842e9fb3b0158a0921b0964e0b8fa12c6e2c01"
+    },
+    {
+      "Path": "ProjectSettings/TimeManager.asset",
+      "Sha256": "1a83e54adbbda7c9f4851103a0c6ab7f6448a3343d4ea5b7620452fa08416ecd"
+    },
+    {
+      "Path": "ProjectSettings/UnityConnectSettings.asset",
+      "Sha256": "b7dd1e8290598f5ce86919ba1c98b42b766c8c42191a30fa2c4d12195c4ecd00"
+    },
+    {
+      "Path": "ProjectSettings/URPProjectSettings.asset",
+      "Sha256": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218"
+    },
+    {
+      "Path": "ProjectSettings/VersionControlSettings.asset",
+      "Sha256": "e8884dacdc17ebf61eff77d6aa150fb644f4d7132682dfedd1a84f56b21f3dec"
+    },
+    {
+      "Path": "ProjectSettings/VFXManager.asset",
+      "Sha256": "f066c6483919961332415ee64204f74fe52f38c02e82892eb02b7a5b2e381f0e"
+    },
+    {
+      "Path": "ProjectSettings/XRSettings.asset",
+      "Sha256": "edd2beb4a2e388312b4b7da241aa51070434005d82c59363f1237dd2e567585f"
+    }
+  ]
+}

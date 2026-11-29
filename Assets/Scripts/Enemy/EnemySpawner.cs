@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
 
+// 스테이지의 적 생성 가능 상태를 확인하고, 생성한 적과 대상 조회를 관리한다.
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] 
@@ -249,6 +250,7 @@ public class EnemySpawner : MonoBehaviour
             return false;
         }
 
+        // 보스 생성 위치가 유효하다고 확인한 후에 기존 적을 제거한다.
         ClearEnemies();
 
         boss = Instantiate(_bossPrefab, spawnPosition, Quaternion.identity, _enemyParent);

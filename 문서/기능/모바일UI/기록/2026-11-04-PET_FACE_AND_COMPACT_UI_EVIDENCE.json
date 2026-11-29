@@ -1,0 +1,237 @@
+{
+  "Date": "2026-11-04",
+  "BaseCommit": "82490893676dd6356451cb7dcb306238f23c16c3",
+  "State": "Uncommitted UI-only changes on top of existing feature work; prior changes retained.",
+  "Files": [
+    {
+      "Path": "Assets/Editor/GameDataImporter.cs",
+      "BeforeSha256": "6b2d9da6db5eb742c5d1aa5058e21811e4bad2f9a727cbaf919925db1081a8bb",
+      "AfterSha256": "1a8cc7a24eaa65eb4bd30c4de4d1a925ee1b48fd256da836876b0952ba822f2f"
+    },
+    {
+      "Path": "Assets/Resources/GameData/GameDataCatalog.asset",
+      "BeforeSha256": "2a078916781136f5bae3cedd89e354f3632fbc510c81d3bbb706af3308ca4240",
+      "AfterSha256": "19a95497ef32828b91ee88de906077ded1b8e00c78b6112dca465c400ab3de9c"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_open_mouth.png",
+      "BeforeSha256": null,
+      "AfterSha256": "23d992a43c7e2489ca4084eedb218218407a5137fa208a92b7df954015ac1c0c"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_open_mouth.png.meta",
+      "BeforeSha256": null,
+      "AfterSha256": "feb41405e6184354017dfa227b8f325c7fa5682caed4543321716cdf65b35f83"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_waiting.png",
+      "BeforeSha256": null,
+      "AfterSha256": "5877c199be92af53dbccfa15ab50ea04c9987d79f086793c2cb8f897b71d3d4c"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/slime_waiting.png.meta",
+      "BeforeSha256": null,
+      "AfterSha256": "0bc53686fa40185ac38c73f5190ea3a92e2a3c3e33d403ab4d1c7a2a9fe265e9"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/BackpackCellReveal.cs",
+      "BeforeSha256": "b68040818fa780895402aaa92a4b225bfc07028d5fef383f0dd9e66bcd086541",
+      "AfterSha256": "a727c91adf577db8d37ce740a4c4811c0e3b5e5b7b8f8c88b4d72ebeac98e9be"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventoryItemMotion.cs",
+      "BeforeSha256": "56ed400ea0b3adb3a01397ca288cd38aeffa093994d5a4039e913f872e9aa7f5",
+      "AfterSha256": "775c5430efd22efad632e6a5bb30d7850c9e0e943361a8695dae58c4e9138ac4"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "BeforeSha256": "125a749eb884304f5a43f67fda3a9002c40e5bdd34dfa3b8c2a218052190cdf2",
+      "AfterSha256": "44c7f6c4558adfbb962042e51fbcea3b3eaa405033448e1c32449ca6b4ad6797"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "BeforeSha256": "94890b4046dc64d7431ce96eb61bd8b043d1bb5789d83c100231dad9c60baab3",
+      "AfterSha256": "0e03ab18d720e70bfd34936bfa68a135c764002dce1a900e07107ed247d5af99"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "BeforeSha256": "a11d07d17127b0d16457ea99185fe19ca28549961d6df1f4e4c1cd9f43bd6c6a",
+      "AfterSha256": "cd3cf5b8ecca0f767cf7bfa1bfb65c4a9579a9fb1171b0383d67833544cc286b"
+    },
+    {
+      "Path": "CHANGELOG.md",
+      "BeforeSha256": "ebc290993881c1328f2812ef2e85677ed7b3ab9637463ffd6f71ff923ce32d8e",
+      "AfterSha256": "56490705f893ef2f262d3a5675697aceb4e25d445737606b87d15c7642277954"
+    },
+    {
+      "Path": "GAME_DESIGN.md",
+      "BeforeSha256": "d83063c9ef496f00b0ba86815ffb2d45a66f506bad39f7825ca2d252d18042e4",
+      "AfterSha256": "5b1f90074692cf075006e99987b82cc8d9c667d64e6ba9418cf654dd3e922de1"
+    },
+    {
+      "Path": "MILESTONES.md",
+      "BeforeSha256": "e41a307e99f9431319dfc76e88974e7a2f33b6a2e7daec970c332234e35f4bdd",
+      "AfterSha256": "1a18f8325c434637bc1dcd9a6196dd9ddbf0e65e2a345e6dba5806b434e65f2c"
+    },
+    {
+      "Path": "README.md",
+      "BeforeSha256": "448fa68496949f82e8ef80bc308aa53f87794f06bfff7f3d486a39b244051126",
+      "AfterSha256": "36f11cbe1bbdfca11d06dcc62323ba3b8bcc463ccfd71ee1d08bcf67a2c95b36"
+    },
+    {
+      "Path": "문서/README.md",
+      "BeforeSha256": "07a4cbbf957e69367ff2e3fcaf2dc0cbe2bbd5433132b7bac8ca45b5fb35f370",
+      "AfterSha256": "4e04507fbfb50ee663662af5ad22a572f893512aaf45a77ba318610c2801b979"
+    },
+    {
+      "Path": "문서/공통/데이터관리/README.md",
+      "BeforeSha256": "a3ccb26bdc01f872c4d2ca7fbe59989d826137dd09dd995154fd8f20310f794d",
+      "AfterSha256": "6ed1545a72bf94c13e2df522bf529888c7e689439eeb186a0dc01b7a5baa9752"
+    },
+    {
+      "Path": "문서/기능/모바일UI/README.md",
+      "BeforeSha256": "a38d92a781108c04afd766c4c6cbae5a35e80740ffc795bdd7d7ca60ebd6a314",
+      "AfterSha256": "a8b18dd5a0dad10d71c62b3186d689414769c1e49217a85ebc5e9d88bd46e6fb"
+    },
+    {
+      "Path": "문서/기능/모바일UI/VALIDATION.md",
+      "BeforeSha256": null,
+      "AfterSha256": "99a494161f7f6488403825ce5795163e2b835c178d4556c58bbe86ae70136333"
+    },
+    {
+      "Path": "문서/기능/모바일UI/기록/2026-11-04-PET_FACE_AND_COMPACT_UI.md",
+      "BeforeSha256": null,
+      "AfterSha256": "83318d6b9b385aac9b08792edf89663478446b5753a86036622b5585c6771e42"
+    },
+    {
+      "Path": "문서/기능/장비배낭/ARCHITECTURE.md",
+      "BeforeSha256": "4cccd6b81d817269fd7d4bc54f0ee463d9ef7ffde2df33582fcc823852184409",
+      "AfterSha256": "009bfba9de97ce7f1322dbc8da0653e5eb525baa4d7c4422adcb96b79e967f02"
+    },
+    {
+      "Path": "문서/기능/장비배낭/README.md",
+      "BeforeSha256": "e6f0f027e2ae0643e756c1cefcc8cace6be73b1aff11de4830026d083df31ebb",
+      "AfterSha256": "7f3742966fd40df11d62ec6a48172c5d0926b8b395438fad7fa944bfcebf294c"
+    },
+    {
+      "Path": "문서/기능/장비배낭/VALIDATION.md",
+      "BeforeSha256": "77fc801816795aaba00806ba0b3dfadf7f91987bbd2b4b83acda2b6608d87bc8",
+      "AfterSha256": "a44c48fddc14f5c0f2844a2347da12691f1a870535da04bc64d9366117752810"
+    },
+    {
+      "Path": "문서/기능/장비배낭/도구/GENERATE_ICONS.mjs",
+      "BeforeSha256": "b2eff59ecc89e5aebf8ef54dfaf7d7c380eea8eea8792895c3b6fe4c13327ec0",
+      "AfterSha256": "345dfe045b9b5f260eec1086dbf3efd944f24c23f052fa6026d84f426e61ab58"
+    },
+    {
+      "Path": "문서/기록/MILESTONE_VALIDATION.md",
+      "BeforeSha256": "421d9c42dc5d70e139e8c18d7073d1fe99e8379b340adf4aad81114efb68774c",
+      "AfterSha256": "a2eb0c7794caec54e009afea0d25a52000d5487e104631782894a61805e726fa"
+    },
+    {
+      "Path": "문서/작업규칙/UI_RULES.md",
+      "BeforeSha256": "a88d33c9ec7e60d37cab72d3b85c4480b5497bb4ae6879936de4f1d1e93ffe23",
+      "AfterSha256": "62a3f825cefe89a1314319b79e155806584cd74ac258cc5773f378c485345894"
+    }
+  ],
+  "PetFaceAssets": [
+    {
+      "Id": "slime_waiting",
+      "Width": 64,
+      "Height": 64,
+      "ColorType": "RGBA8",
+      "Guid": "44f4bd798832489e82f6df0de38fb15a",
+      "CatalogBound": true,
+      "Sha256": "5877c199be92af53dbccfa15ab50ea04c9987d79f086793c2cb8f897b71d3d4c"
+    },
+    {
+      "Id": "slime_open_mouth",
+      "Width": 64,
+      "Height": 64,
+      "ColorType": "RGBA8",
+      "Guid": "8fe1d0fa749e42c2b3f7785966128ce9",
+      "CatalogBound": true,
+      "Sha256": "23d992a43c7e2489ca4084eedb218218407a5137fa208a92b7df954015ac1c0c"
+    }
+  ],
+  "Preserved": {
+    "ExistingIconAndMetadataFiles": 18,
+    "OriginalInputFiles": [
+      "GameData/GameData.json",
+      "GameData/source.json",
+      "GameData/GameData.xlsx",
+      "GameData/README.md"
+    ],
+    "SaveDtoSha256": "c5bd7800ddf5a2aac4e141936db5e9c75ae0a96f33d25e86eb7473769bc9be43",
+    "BalanceAndSaveSchemaUnchanged": true
+  },
+  "StaticCompilation": {
+    "Method": "Unity 6000.5.10f1 Roslyn/Bee references; no Editor or game execution",
+    "Assemblies": [
+      {
+        "Assembly": "Assembly-CSharp",
+        "ExitCode": 0,
+        "Errors": 0,
+        "Warnings": 0
+      },
+      {
+        "Assembly": "Assembly-CSharp-Editor",
+        "ExitCode": 0,
+        "Errors": 0,
+        "Warnings": 10
+      }
+    ],
+    "Logs": [
+      {
+        "LocalPath": "Library/UiCompact-20261104/Assembly-CSharp.log",
+        "Sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "LocalPath": "Library/UiCompact-20261104/Assembly-CSharp-Editor.log",
+        "Sha256": "335ea6fc69bf4107f458363f185b42225a3a782282a65b8ba63c273ba04c22bf"
+      }
+    ]
+  },
+  "StaticReview": [
+    "Pet face sprite bindings traced through generator -> Texture metadata -> catalog/importer -> PrototypeIcons -> InventoryItemMotion.",
+    "Resting/food request/cancel/OnDisable restores one face sprite; no additional mouth objects remain.",
+    "Level label uses explicit two lines, 52x52 area, measured fit on canvas-scale changes, rounded-font fallback list.",
+    "Six-item storage uses shared OwnedPerPage for page count, page clamp, row indices and draw-to-last-page flow; storage drop bounds preserved.",
+    "Compact popup coordinates reviewed for content boundaries, row gaps and footer separation; electric-orb row retains extra height.",
+    "Expansion and reveal use transparent-center independent frame images with raycasts disabled; filled Outline remains only on opaque buttons.",
+    "No balance, reward, combat, save DTO/schema, package or project-setting change."
+  ],
+  "McpConnectedThisTask": false,
+  "PlayOrGameViewExecutedThisTask": false,
+  "RuntimeRegressionExecuted": false,
+  "DeviceOrPerformanceMeasured": false,
+  "UserAccepted": false,
+  "PriorObservation": {
+    "Date": "2026-11-03",
+    "GameViewPixels": [
+      757,
+      869
+    ],
+    "Meaning": "Prior MCP observation before this fix. Existing screenshots only; not a post-fix result.",
+    "SavedUnder": "문서/기능/모바일UI/이미지/2026-11-03-*_BEFORE.png"
+  },
+  "Whitespace": {
+    "GitDiffCheckExitCode": 0,
+    "Output": "",
+    "TrailingWhitespace": []
+  },
+  "DocumentationLinks": {
+    "ExitCode": 0,
+    "Result": {
+      "documents": 84,
+      "links": 979,
+      "broken": []
+    }
+  },
+  "Limits": [
+    "No post-fix visual/touch/gameplay result; user owns runtime verification.",
+    "Rounded system font is not bundled; fallbacks may differ visually.",
+    "No performance/FPS improvement measured.",
+    "Previous test results are historical and are not promoted to current pass status."
+  ]
+}

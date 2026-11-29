@@ -1,0 +1,17 @@
+{
+  "Date": "2026-11-04",
+  "StaticCompileErrors": 0,
+  "ExistingWarnings": 10,
+  "Play": false,
+  "MCP": false,
+  "Files": [
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "6950c399cd93be584aeec5135fdccc6fc66befabc8e9f0906c26fcb6573c840d"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.Enemies.cs",
+      "Sha256": "f79269db5d0adf526fbf8bc2be8a4cd64c09f1c835d542c53f93a871cba9d020"
+    }
+  ]
+}

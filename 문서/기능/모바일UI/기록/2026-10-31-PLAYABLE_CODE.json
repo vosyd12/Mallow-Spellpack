@@ -1,0 +1,111 @@
+{
+    "Date":  "2026-10-31",
+    "BaseCommit":  "c473c7453f667cdafa293b15e63dda2d47210808",
+    "State":  "uncommitted",
+    "Files":  [
+                  {
+                      "Path":  "Assets/Scripts/Prototype/CombatRules.cs",
+                      "Sha256":  "E10B5B8991744C38874F16AFED4F4601DC4F5B5C3DCF802AD5E00D5A576D6944"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/MallowPrototype.cs",
+                      "Sha256":  "881CE59EEBF192A9ACD0964D5FDD89B5155CFD3F528CEDCE8E95F858C21AF7C1"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeHud.cs",
+                      "Sha256":  "7DCC35612C2CCD942118A644FD89495048F3F550F1E772886BE778C2D4F23A08"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeUi.cs",
+                      "Sha256":  "142027804E20EC7C1AFF83150854EBCBE9E9A9F92332A8353CE25D1F7800C440"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/LevelUpHud.cs",
+                      "Sha256":  "7EB419B6EC68247DE393E061DE8A6CAE4983C90643136571A74A31E4D36CF060"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/SkillProgression.cs",
+                      "Sha256":  "6EB3A286BF6DF01640EB3F2FB5EC2E022785DED05D0A80137471DF8996E0738D"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/SpellBolt.cs",
+                      "Sha256":  "C0E955E4A63E34D7865DD2AFE48BCB9D93F6BBD53E9921822B713016144BACCD"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeIcons.cs",
+                      "Sha256":  "88EFD9DB545CA8766A49D9235BEC3D01398B680333DC6E7F5559923CBC679021"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/PrototypeIcons.cs.meta",
+                      "Sha256":  "45E9E7BD8D9ECA9ADF5A4F5879DF718AD2A94FDDB3D1D9B4069F589E2991F315"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/InventoryDragItem.cs",
+                      "Sha256":  "B53D610CB38382A6FF8E28368A6BA4DE80CE612ED4BDF07787DB743D4DB1E07A"
+                  },
+                  {
+                      "Path":  "Assets/Scripts/Prototype/InventoryDragItem.cs.meta",
+                      "Sha256":  "2E279FC02722B174072E1AE50AA8ED468B5CDAC13DD9A71550D7412C102C0A4F"
+                  },
+                  {
+                      "Path":  "문서/기능/장비배낭/도구/GENERATE_ICONS.mjs",
+                      "Sha256":  "5D22C75C4474CB605937A6F34E2F76920AB00B12CF9F2888CBB458471DDB90B7"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/bag.png",
+                      "Sha256":  "ADCB97841E411238863A7076FB7075EFED47CC32E060D292D706AEB9A5C9C149"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/bag.png.meta",
+                      "Sha256":  "67A8A97BFEFEEF93664D8A79251760A7DAFD037E9C41CD0B9651DFAF7788F526"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/fire.png",
+                      "Sha256":  "086E3EEA99EC9E71165BFB98507CB1F040F34D83F118EAAA9F88CB253120F451"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/fire.png.meta",
+                      "Sha256":  "5ACA1BED8FB07B788B3326E58199D9B57F6D6881559EEB953CA514990AAC24D2"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/shoes.png",
+                      "Sha256":  "EFFE8D7DF604239050903640F39C3EBFC2FD728AFF2444ABD568D5A32167ABEB"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/shoes.png.meta",
+                      "Sha256":  "61644DC2BEF16E4D0FD8626A9B09483E81BC2C676F23E5EFCCFA26C987F068FF"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/slime.png",
+                      "Sha256":  "AFE3C5CF8F3E51601123D81291A1359EF200057176FD56607AF7EA9B189755A9"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/slime.png.meta",
+                      "Sha256":  "60260E87B8619D92B0F3E9B907667AE7FE927A5F2B800B81845E9D94200CBD09"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/staff.png",
+                      "Sha256":  "6C0F9473AA6B093F4B0B4E3F6D765A088F0AD50D27647B1781B8F1246F39ADE9"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/staff.png.meta",
+                      "Sha256":  "256E3E6A893E9FB25703F08F6B6545D7860E37C7A045052228CE62FD3C2EA6DA"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/water.png",
+                      "Sha256":  "6368F0A48DFF981BE9D4460B24BD9B0EC67D61AA2CBBCDCD1BA612801CB905BD"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems/water.png.meta",
+                      "Sha256":  "0254D738B512A4C64252A91118D2BF22FA7968188C75D8A638135EEC0A127DD3"
+                  },
+                  {
+                      "Path":  "Assets/Resources.meta",
+                      "Sha256":  "8FDB25D4EB689ABDBC90A08A5556EC2B6E5A9A37FDDB0C8B3353DC93CB8FE316"
+                  },
+                  {
+                      "Path":  "Assets/Resources/PrototypeItems.meta",
+                      "Sha256":  "B009219F526E4A498C3844A2FD0CBCD20CFB8F2F29B0028903514A76BDA805A0"
+                  }
+              ]
+}

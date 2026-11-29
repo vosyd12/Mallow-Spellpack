@@ -1,0 +1,18 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+world.StopAllCoroutines();
+typeof(MallowSpellpack.MallowPrototype).GetMethod("ClearElementalEffects",flags).Invoke(world,null);
+var wave=UnityEngine.GameObject.Find("EarthWave");if(wave!=null)UnityEngine.Object.Destroy(wave);
+var saved=world.Skills.Capture(MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+foreach(var skill in saved.Skills) {
+    if(skill.Id==MallowSpellpack.SkillId.WaterBolt || skill.Id==MallowSpellpack.SkillId.FireArea || skill.Id==MallowSpellpack.SkillId.WindWall || skill.Id==MallowSpellpack.SkillId.ChainLightning) skill.Rank=5;
+    if(skill.Id==MallowSpellpack.SkillId.FlameWall || skill.Id==MallowSpellpack.SkillId.ElectricOrb)skill.Rank=1;
+}
+saved.Slots=new MallowSpellpack.SkillId[]{MallowSpellpack.SkillId.ElectricOrb,MallowSpellpack.SkillId.FlameWall,MallowSpellpack.SkillId.Earthquake,MallowSpellpack.SkillId.None,MallowSpellpack.SkillId.None};
+world.Skills.Restore(saved,MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+typeof(MallowSpellpack.MallowPrototype).GetField("nextFlame",flags).SetValue(world,0f);
+typeof(MallowSpellpack.MallowPrototype).GetField("nextElectric",flags).SetValue(world,0f);
+bool flame=world.CastFlameWall();
+bool electric=(bool)typeof(MallowSpellpack.MallowPrototype).GetMethod("FireElectricOrb",flags).Invoke(world,new object[]{new UnityEngine.Vector2(2,0)});
+var companion=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PetCompanion>();
+return new {flame=flame,electric=electric,petVisible=companion!=null,petPosition=companion!=null?companion.transform.position.ToString():"none",time=UnityEngine.Time.time};

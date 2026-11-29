@@ -1,0 +1,39 @@
+{
+  "Date": "2026-11-04",
+  "Endpoint": "http://127.0.0.1:8080/mcp",
+  "InitializeHttpStatus": 404,
+  "RetryHttpStatus": 404,
+  "SessionEstablished": false,
+  "RuntimeVerification": false,
+  "CodeModified": false,
+  "Files": [
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeMotion.cs",
+      "Sha256": "de3c7e321808d11d27ee990de425cd7f9656c7460552b287b4889f158c433a07"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SlimeEnemy.cs",
+      "Sha256": "26802f7c8c98305e269b0e1c4fb512b5a2243caa51eba8d892f9c05f0c47659f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "Sha256": "a2335d6bba16feb7f11dc15b38c4859da65162783147e4df7e2a2a03c8218f49"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "b47069246ee5643d5fccd9b4a43530839f776e5975a0ec18d077d1eb36389e32"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeVisuals.cs",
+      "Sha256": "a3e5b30ff27560b82098374b7a0d59c12ca7c78e4ff2e69dec30243978e5e554"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "f88be1ed679bb1b1ecec8d16f1f59a76ff54b64718c7d6a89959899b310e83f7"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "d077ed35edcdffc225d2e167b29ebb40d0965f96cfe8aaaac03c3ad33160f5db"
+    }
+  ]
+}

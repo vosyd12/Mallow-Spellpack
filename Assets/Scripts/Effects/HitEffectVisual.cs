@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [ExecuteAlways]
+// Animator가 설정한 피격 강도와 영역을 스프라이트 셰이더에 전달한다.
 public class HitEffectVisual : MonoBehaviour
 {
     private static readonly int HitColorId =

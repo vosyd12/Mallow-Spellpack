@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// 현재 체력을 표시하고 피해 직전의 잔상이 천천히 줄어들도록 갱신한다.
 public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Image _fill;       // 실질적인 바 게이지

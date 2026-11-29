@@ -3,6 +3,7 @@ using UnityEngine;
 
 
 [Serializable]
+// 카드 표시 정보와 레벨에 따른 스킬 피해·강화 규칙을 담는다.
 public class SkillData
 {
     public enum SkillShape

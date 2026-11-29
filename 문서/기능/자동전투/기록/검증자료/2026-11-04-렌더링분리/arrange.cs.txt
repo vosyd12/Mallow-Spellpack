@@ -1,0 +1,28 @@
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+UnityEngine.Time.timeScale = 0;
+world.Player.transform.position = UnityEngine.Vector3.zero;
+world.Player.MoveSpeed = 0;
+typeof(MallowSpellpack.PlayerAgent).GetField("attackTimer",flags).SetValue(world.Player,10000f);
+typeof(MallowSpellpack.PlayerAgent).GetField("hurtTimer",flags).SetValue(world.Player,0f);
+world.SpawnInterval = 100000;
+world.EnemyLimit = 10;
+world.StopAllCoroutines();
+foreach(var enemy in world.Enemies) if(enemy != null) enemy.gameObject.SetActive(false);
+typeof(MallowSpellpack.MallowPrototype).GetMethod("ReleaseInactiveEnemies",flags).Invoke(world,null);
+var saved = world.Skills.Capture(MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+foreach(var skill in saved.Skills) if(skill.Id == MallowSpellpack.SkillId.WindWall) skill.Rank = 1;
+world.Skills.Restore(saved,MallowSpellpack.GameData.Current.LevelUp,UnityEngine.Time.time);
+var samples = new System.Collections.Generic.List<object>();
+for(int i=0;i<10;i++) {
+    float angle = i * UnityEngine.Mathf.PI * 2 / 8;
+    float radius = i < 8 ? 1.6f : 3;
+    var point = new UnityEngine.Vector2(UnityEngine.Mathf.Cos(angle)*radius,UnityEngine.Mathf.Sin(angle)*radius);
+    var enemy = world.SpawnEnemy(point,i%2==0 ? MallowSpellpack.Element.Fire : MallowSpellpack.Element.Wind,"slime");
+    enemy.Speed = 0; enemy.ContactDamage = 0;
+    typeof(MallowSpellpack.SlimeEnemy).GetField("<Health>k__BackingField",flags).SetValue(enemy,100000);
+    typeof(MallowSpellpack.SlimeEnemy).GetField("<MaxHealth>k__BackingField",flags).SetValue(enemy,100000);
+    typeof(MallowSpellpack.SlimeEnemy).GetMethod("Draw",flags).Invoke(enemy,new object[]{0f,0f});
+    samples.Add(new {spawn=enemy.SpawnId,pos=point.ToString()});
+}
+return new {rank=world.Skills.Rank(MallowSpellpack.SkillId.WindWall),enemies=samples,camera=world.BattleCamera.transform.position.ToString(),cameraRotation=world.BattleCamera.transform.eulerAngles.ToString(),focused=UnityEngine.Application.isFocused,timeScale=UnityEngine.Time.timeScale,paused=world.CombatPaused};

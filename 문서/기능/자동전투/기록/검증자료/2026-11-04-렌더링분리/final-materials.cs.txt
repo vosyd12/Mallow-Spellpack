@@ -1,0 +1,12 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var actor=(UnityEngine.Material)typeof(MallowSpellpack.PrototypeVisuals).GetField("actorMaterial",flags).GetValue(world.Visuals);
+var sprites=(UnityEngine.Material)typeof(MallowSpellpack.PrototypeVisuals).GetField("skillSpriteMaterial",flags).GetValue(world.Visuals);
+var lines=(UnityEngine.Material)typeof(MallowSpellpack.PrototypeVisuals).GetField("skillLineMaterial",flags).GetValue(world.Visuals);
+int actorCount=0,spriteCount=0,lineCount=0;
+foreach(var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None)) {
+    if(sprite.sharedMaterial==actor)actorCount++;
+    if(sprite.sharedMaterial==sprites)spriteCount++;
+}
+foreach(var line in UnityEngine.Object.FindObjectsByType<UnityEngine.LineRenderer>(UnityEngine.FindObjectsSortMode.None)) if(line.sharedMaterial==lines)lineCount++;
+return new {actorShader=actor.shader.name,skillShader=sprites.shader.name,lineShader=lines.shader.name,distinct=actor!=sprites && actor!=lines && sprites!=lines,actorCount=actorCount,skillSpriteCount=spriteCount,lineCount=lineCount,lineShaderErrors=UnityEditor.ShaderUtil.ShaderHasError(lines.shader),sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,time=UnityEngine.Time.time};

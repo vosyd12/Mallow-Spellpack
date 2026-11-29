@@ -1,0 +1,175 @@
+{
+  "Date": "2026-11-03",
+  "BaseCommit": "82490893676dd6356451cb7dcb306238f23c16c3",
+  "IncludesUncommittedChanges": true,
+  "ChangedCode": [
+    "Assets/Editor/SaveRestoreChecks.cs",
+    "Assets/Scripts/Prototype/CombatRules.cs",
+    "Assets/Scripts/Prototype/GameData.cs",
+    "Assets/Scripts/Prototype/GameDataDtos.cs",
+    "Assets/Scripts/Prototype/MallowPrototype.cs",
+    "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+    "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+    "Assets/Scripts/Prototype/PlayerAgent.cs",
+    "Assets/Scripts/Prototype/PrototypeHud.cs",
+    "Assets/Scripts/Prototype/SpellBolt.cs"
+  ],
+  "Files": [
+    {
+      "Path": "Assets/Editor/SaveRestoreChecks.cs",
+      "Sha256": "fa3d339bcd0085b3b67b09daf9c8bcef4523ff77e7888415ec34bf13cb2416bc"
+    },
+    {
+      "Path": "Assets/Resources/GameData/GameDataCatalog.asset",
+      "Sha256": "6fa566496d77cbef507b7eb7e0a79d12c135d72661ef884e5925c2d210d3828c"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "b422fd28995685e0728ab4605d9bebb57c547af64d77404a5e52842521533a21"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/catalyst.png",
+      "Sha256": "708b3db7de60cd03693e5630bf6ca7254c9045d90b1fad599e604c9c5efda91f"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/catalyst.png.meta",
+      "Sha256": "014b74d971f03e008f8b3583b568aebd5db4927965c3c5b21f8711f7e56f4bb8"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/guard_charm.png",
+      "Sha256": "bb77ada84e8b69f3663dd11aacdf8c0a9c38e46fd07734dbdc6ac15d657bf068"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/guard_charm.png.meta",
+      "Sha256": "b76e55ea8e3e40e4fcb6b7f64169e5e6524cb5c3dfc6c0baa0b35517b0f8acbb"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/pet_food.png",
+      "Sha256": "2d4b89ee2daa0afc639349b588dca46d3a5a3e6444133523b96a04f1149b962e"
+    },
+    {
+      "Path": "Assets/Resources/PrototypeItems/pet_food.png.meta",
+      "Sha256": "0112088ffa9eaa7ab35499eaaff2a7c9bba21068b62f9ad79f7ddf31bc49305f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "931487f43a537311d556b9643d94c13db04e7fac159a5d2bf61defca2a76017a"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "d53c1ffad894115dc850eee04cbca2a1d9ee571e9931af2035294a9f4b179de2"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "4233796ef9cb81f4f3830a39f8df259a14e2649e11c63c7b658605d0109455aa"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergy.cs",
+      "Sha256": "79d2e1f4dde6e23064d5181e2bab55718b6c73e7a58e0087469f971b0f881441"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergy.cs.meta",
+      "Sha256": "829c0483f05fd792d9d63850605cd4810c29e7cddb08c3c064fd1924efd1ffa6"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs",
+      "Sha256": "9cba1e43731bb7b16c8e03b9463221fcdc22a7eea9d0493f538bc22093c94159"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs.meta",
+      "Sha256": "08ae304ea46e7935a0e14ed36c4e80f69f9f9eb6643936c47a46a1feb88844df"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "Sha256": "b7ed65a03512d43e5fd9460e37fe68e11a74f299dc03b0e6a6e2c47624ad6942"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "Sha256": "de96049b7d6c69f88cba9f214c7bf6b45043c4959537b59a8d95b2868937c2d9"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "0bb32502aea36d63f5449fead991fb085dd25a942b2586b7202a3334463dfe7f"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "334a0e26966840fdcf3f4469e41ac8f883579cbbf8bcc7f208b54e2d83c6dc77"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "e41590835e382e88c293c39c7094a455b842c9cc8fd63149484cc9aef3003b40"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SpellBolt.cs",
+      "Sha256": "9bf0c2980dc8331de26b4d68f254db3752069aa3fdd7dbefa402c71e68780d12"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "d8939412929e62a2f6a5978eefd84df6a1e9f2e3ae2adaaea54ac827f241e51c"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "25cc31f877b507012cc3cd12e069f4f6adf95a8e826fe5e59a4c73da8d6af901"
+    },
+    {
+      "Path": "GameData/source.json",
+      "Sha256": "ffb742aafdb9121800b0566ae5893cf5e6a72fd4467e7fc49be53c93970f86fa"
+    },
+    {
+      "Path": "문서/기능/장비배낭/도구/GENERATE_ICONS.mjs",
+      "Sha256": "b2eff59ecc89e5aebf8ef54dfaf7d7c380eea8eea8792895c3b6fe4c13327ec0"
+    }
+  ],
+  "BeforeChangedSourceSha256": {
+    "Assets/Editor/SaveRestoreChecks.cs": "7d792e923d5160bc21ff1955b5a6cba4095ffe248ac5a48bc072904235670fad",
+    "Assets/Scripts/Prototype/CombatRules.cs": "90f35da2062b966ab63ffc455dba4ccc739d293f91743b8558c29da25d1b2f5e",
+    "Assets/Scripts/Prototype/GameData.cs": "4b8a9de61ebe3fb338dc96ef6d5c41a3104995fceb122d3695f10d76c8e650fd",
+    "Assets/Scripts/Prototype/GameDataDtos.cs": "35313ed5345ff29cb92e8cf09b9080ffd519fc71b6466570a346fd406434110c",
+    "Assets/Scripts/Prototype/MallowPrototype.cs": "2a88638137591f21b69117ad0d1309c34fead2f26dd22e0e7dd1c634ccb8c73a",
+    "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs": "53925624e0329300f0430a04e664c79c97f268ebdfcd9d6ec24550fada8ae6bf",
+    "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs": "0fbb5f7afcb8b2cdacc401297aafafdf8f9dfce7d2861c6d0a4d41434c70eaff",
+    "Assets/Scripts/Prototype/PlayerAgent.cs": "94c4cc475d039162d91aa06691e838f9bc38528d747ccebd37bb976d91ea495b",
+    "Assets/Scripts/Prototype/PrototypeHud.cs": "0acc25375d4c1d40649110ede3eefe39e2ffc48c247ee8a2ef229f8b17fc3f39",
+    "Assets/Scripts/Prototype/SpellBolt.cs": "1954d964ead06b6649e22c49dafe701e52793c4f46144ebcd1e25d96349dd044"
+  },
+  "StaticCompilation": [
+    {
+      "Assembly": "Assembly-CSharp",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 0
+    },
+    {
+      "Assembly": "Assembly-CSharp-Editor",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 10
+    }
+  ],
+  "DefinedRegressionChecks": 40,
+  "RegressionExecuted": false,
+  "PlayExecuted": false,
+  "McpUsed": false,
+  "NotionUpdated": false,
+  "DataChecks": {
+    "EquipmentCount": 8,
+    "SourceHash": "25cc31f877b507012cc3cd12e069f4f6adf95a8e826fe5e59a4c73da8d6af901",
+    "OriginalFiveEquipmentCellsPreserved": true,
+    "OtherSheetsPreserved": true,
+    "ChangedSettings": "ContentVersion only",
+    "ArtifactToolAvailable": false,
+    "Fallback": "Targeted OpenXML ZIP edit; other parts byte-preserved. openpyxl rejected pre-existing numeric cells containing enum text. Pillow range preview, not Excel native render.",
+    "SettingsValueCellStylePreserved": true
+  },
+  "ExistingMetaFilesUnchanged": true,
+  "OtherGameDataFieldsUnchanged": true,
+  "UserSaveTouched": false,
+  "NotMeasured": [
+    "GameView layout",
+    "touch interaction",
+    "FPS",
+    "GC",
+    "pet failure reproduction"
+  ],
+  "LocalArtifacts": "Library/InventorySynergy-20261103 (ignored; static compilation, input backup and data previews only)"
+}

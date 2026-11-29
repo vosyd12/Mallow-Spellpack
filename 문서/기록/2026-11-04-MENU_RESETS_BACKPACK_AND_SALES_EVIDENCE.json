@@ -1,0 +1,64 @@
+{
+  "Date": "2026-11-04",
+  "SaveSchema": 10,
+  "ContentVersion": "2026-11-04.4",
+  "StaticCompilation": {
+    "Errors": 0,
+    "ExistingWarnings": 10
+  },
+  "Play": false,
+  "MCP": false,
+  "EquipmentRows": 8,
+  "EquipmentDtoColumnsVerified": true,
+  "OtherWorkbookSheetsPreserved": true,
+  "Files": [
+    {
+      "Path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "Sha256": "5f61fbb8765367478e3092a34c88aec630285111b53e8d0d50c9461aeb29a8e7"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PermanentProgression.cs",
+      "Sha256": "2ff8ce6444d693ffb61416feb2abcd836df13965815809589c70d28b11822fd1"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/SkillProgression.cs",
+      "Sha256": "7db7a91198d575c92037178547fc7617a326c3e23c01ca5754a87aca6c1fbf3c"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "Sha256": "2f2b2cec68f76a7c7eaf5996172e01c0e267699839235c331071bb4ba9d2de55"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "Sha256": "69dbc264d251177874169e2cee9d1e15780a3bdf72156c8abb00fcb3aa129bc7"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "Sha256": "2f54a5bd424ded664721e50488418e63eaddd46169288105550775f0a40f0673"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "Sha256": "9d4fc3ba4e2923e7fa4c7023a7e9ed036d5f704a952a3bf2c43c7b49cc43cfa9"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "Sha256": "8d4e9fd804824d155a9b64be5d503675be294986b287993f4675345cf2e7b202"
+    },
+    {
+      "Path": "Assets/Scripts/Prototype/GameData.cs",
+      "Sha256": "30e319c49a5cd84cd4dc61eeaa1cc2c720f5181a83de152266163b0926a02de9"
+    },
+    {
+      "Path": "GameData/GameData.xlsx",
+      "Sha256": "19d3008c0df2fd628c6d0f33f075e6ef42aab44688cb657033a2eab5caac02af"
+    },
+    {
+      "Path": "GameData/GameData.json",
+      "Sha256": "b5c16326e5d295aa202d24c0da90204aa3e4bdf3704e57418ab8630d1da2aa13"
+    },
+    {
+      "Path": "Assets/Resources/GameData/Tables.json",
+      "Sha256": "e3b3f58fcb98b3aae32ebfd8dd7d99b85ca3e3ad2e2500a73e721d13cc4af7ec"
+    }
+  ]
+}

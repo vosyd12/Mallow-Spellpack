@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+// 스테이지에 들어갈 때 지정된 후보 지점에 장식 프리팹을 다시 배치한다.
 public class StageScenery : MonoBehaviour
 {
     [Serializable]

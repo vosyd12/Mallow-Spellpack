@@ -1,0 +1,2103 @@
+{
+  "Date": "2026-11-01T14:09:40.938136+09:00",
+  "Scope": "Focused Editor investigation; implementation unchanged; no improvement measured",
+  "SourceFingerprintReference": "2026-11-01-ATTACK_PERFORMANCE_EVIDENCE.json",
+  "All91FilesMatchReferencedFingerprint": true,
+  "Drift": [],
+  "Start": {
+    "focused": true,
+    "window": "UnityEditor.GameView",
+    "time": 0.0,
+    "firstFreshFrame": 12995,
+    "background": false,
+    "target": -1
+  },
+  "End": {
+    "time": 114.904877,
+    "focusSamples": 528,
+    "appUnfocused": 0,
+    "gameUnfocused": 0,
+    "background": false,
+    "target": -1
+  },
+  "CaptureFocus": {
+    "uncapped-1.json": {
+      "first": 21717,
+      "last": 23716,
+      "focusSamples": 138,
+      "appUnfocused": 0,
+      "gameUnfocused": 0,
+      "time": 36.13596
+    },
+    "uncapped-2.json": {
+      "first": 23487,
+      "last": 25486,
+      "focusSamples": 162,
+      "appUnfocused": 0,
+      "gameUnfocused": 0,
+      "time": 42.91312
+    },
+    "uncapped-3.json": {
+      "first": 25187,
+      "last": 27186,
+      "focusSamples": 185,
+      "appUnfocused": 0,
+      "gameUnfocused": 0,
+      "time": 49.3409233
+    },
+    "automatic.json": {
+      "first": 34216,
+      "last": 36215,
+      "focusSamples": 434,
+      "appUnfocused": 0,
+      "gameUnfocused": 0,
+      "time": 114.904877
+    }
+  },
+  "ExcludedMcpExecutionFrames": [
+    23718,
+    25488
+  ],
+  "ExclusionReason": "One-second UnitySynchronizationContext.ExecuteTasks samples occurred during MCP execute_code compilation/execution; excluded from game frame statistics.",
+  "MergedUncapped": {
+    "Frames": 5468,
+    "FrameMs": {
+      "count": 5468,
+      "median": 1.5706,
+      "p95": 3.1445,
+      "p99": 48.5185,
+      "max": 71.7402
+    },
+    "FramesOver12_5Ms": 214,
+    "MarkerMs": {
+      "MallowPrototype.Update": {
+        "count": 5468,
+        "median": 0.04179999977350235,
+        "p95": 0.08470000326633453,
+        "p99": 0.16099999845027924,
+        "max": 8.66510009765625
+      },
+      "PrototypeHud.Update": {
+        "count": 5468,
+        "median": 0.01809999905526638,
+        "p95": 0.02669999934732914,
+        "p99": 0.08009999990463257,
+        "max": 0.20960000157356262
+      },
+      "SpellBolt.Update": {
+        "count": 313,
+        "median": 0.00699999975040555,
+        "p95": 0.09759999811649323,
+        "p99": 0.13109999895095825,
+        "max": 0.16949999332427979
+      },
+      "GC.Collect": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "WaitForGPU": {
+        "count": 712,
+        "median": 1.1679499745368958,
+        "p95": 47.3036994934082,
+        "p99": 61.23929977416992,
+        "max": 63.78049850463867
+      }
+    },
+    "SavePathFrames": [
+      {
+        "frame": 21738,
+        "ms": 57.7804,
+        "startMs": 1366001325.7487,
+        "thread": "Main Thread",
+        "allocation": 25245,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 57.780399322509766,
+            "children": 1004
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 56.121700286865234,
+            "children": 626
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 56.121700286865234,
+            "children": 625
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 47.30870056152344,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 47.306400299072266,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 47.30590057373047,
+            "children": 0
+          },
+          {
+            "index": 224,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 8.62399959564209,
+            "children": 220
+          },
+          {
+            "index": 225,
+            "name": "BehaviourUpdate",
+            "ms": 8.623800277709961,
+            "children": 219
+          },
+          {
+            "index": 227,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 8.58080005645752,
+            "children": 182
+          },
+          {
+            "index": 278,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::CardStateDto..ctor() [Invoke]",
+            "ms": 0.0005999999702908099,
+            "children": 0
+          },
+          {
+            "index": 410,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.02329999953508377,
+            "children": 32
+          },
+          {
+            "index": 443,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.004999999888241291,
+            "children": 1
+          },
+          {
+            "index": 628,
+            "name": "EditorLoop",
+            "ms": 0.6789000034332275,
+            "children": 0
+          },
+          {
+            "index": 629,
+            "name": "PlayerLoop",
+            "ms": 0.4544999897480011,
+            "children": 207
+          },
+          {
+            "index": 630,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.4544999897480011,
+            "children": 206
+          },
+          {
+            "index": 640,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.42980000376701355,
+            "children": 183
+          },
+          {
+            "index": 641,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4187000095844269,
+            "children": 182
+          },
+          {
+            "index": 644,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.4000000059604645,
+            "children": 168
+          },
+          {
+            "index": 651,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.28600001335144043,
+            "children": 119
+          },
+          {
+            "index": 655,
+            "name": "CullScriptable",
+            "ms": 0.11760000139474869,
+            "children": 66
+          },
+          {
+            "index": 837,
+            "name": "EditorLoop",
+            "ms": 0.10050000250339508,
+            "children": 0
+          },
+          {
+            "index": 841,
+            "name": "EditorLoop",
+            "ms": 0.17960000038146973,
+            "children": 0
+          },
+          {
+            "index": 852,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.15150000154972076,
+            "children": 152
+          },
+          {
+            "index": 968,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.1306000053882599,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 22989,
+        "ms": 71.7402,
+        "startMs": 1366006328.8172998,
+        "thread": "Main Thread",
+        "allocation": 26461,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 71.74019622802734,
+            "children": 1285
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 69.84329223632812,
+            "children": 890
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 69.84329223632812,
+            "children": 889
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 60.91279983520508,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 60.90999984741211,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 60.909400939941406,
+            "children": 0
+          },
+          {
+            "index": 274,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 8.706999778747559,
+            "children": 434
+          },
+          {
+            "index": 275,
+            "name": "BehaviourUpdate",
+            "ms": 8.706700325012207,
+            "children": 433
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 8.66510009765625,
+            "children": 396
+          },
+          {
+            "index": 328,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::CardStateDto..ctor() [Invoke]",
+            "ms": 0.0008999999845400453,
+            "children": 0
+          },
+          {
+            "index": 487,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::SlimeEnemy..ctor() [Invoke]",
+            "ms": 0.00139999995008111,
+            "children": 0
+          },
+          {
+            "index": 674,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.021199999377131462,
+            "children": 32
+          },
+          {
+            "index": 707,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.005100000184029341,
+            "children": 1
+          },
+          {
+            "index": 892,
+            "name": "EditorLoop",
+            "ms": 0.7056000232696533,
+            "children": 0
+          },
+          {
+            "index": 893,
+            "name": "PlayerLoop",
+            "ms": 0.5066999793052673,
+            "children": 224
+          },
+          {
+            "index": 894,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.506600022315979,
+            "children": 223
+          },
+          {
+            "index": 904,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.4544999897480011,
+            "children": 197
+          },
+          {
+            "index": 905,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4429999887943268,
+            "children": 196
+          },
+          {
+            "index": 908,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.4226999878883362,
+            "children": 182
+          },
+          {
+            "index": 915,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.30059999227523804,
+            "children": 130
+          },
+          {
+            "index": 919,
+            "name": "CullScriptable",
+            "ms": 0.11940000206232071,
+            "children": 77
+          },
+          {
+            "index": 1046,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.08489999920129776,
+            "children": 43
+          },
+          {
+            "index": 1118,
+            "name": "EditorLoop",
+            "ms": 0.10520000010728836,
+            "children": 0
+          },
+          {
+            "index": 1121,
+            "name": "EditorLoop",
+            "ms": 0.08240000158548355,
+            "children": 0
+          },
+          {
+            "index": 1122,
+            "name": "EditorLoop",
+            "ms": 0.28369998931884766,
+            "children": 0
+          },
+          {
+            "index": 1133,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.1729000061750412,
+            "children": 152
+          },
+          {
+            "index": 1249,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.14949999749660492,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 24607,
+        "ms": 10.6602,
+        "startMs": 1366016460.4847,
+        "thread": "Main Thread",
+        "allocation": 25251,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 10.660200119018555,
+            "children": 875
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 8.867199897766113,
+            "children": 499
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 8.86709976196289,
+            "children": 498
+          },
+          {
+            "index": 97,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 8.677499771118164,
+            "children": 220
+          },
+          {
+            "index": 98,
+            "name": "BehaviourUpdate",
+            "ms": 8.677200317382812,
+            "children": 219
+          },
+          {
+            "index": 100,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 8.633199691772461,
+            "children": 182
+          },
+          {
+            "index": 151,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::CardStateDto..ctor() [Invoke]",
+            "ms": 0.0010000000474974513,
+            "children": 0
+          },
+          {
+            "index": 283,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.024000000208616257,
+            "children": 32
+          },
+          {
+            "index": 316,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.0052999998442828655,
+            "children": 1
+          },
+          {
+            "index": 501,
+            "name": "EditorLoop",
+            "ms": 0.6733999848365784,
+            "children": 0
+          },
+          {
+            "index": 502,
+            "name": "PlayerLoop",
+            "ms": 0.5249000191688538,
+            "children": 205
+          },
+          {
+            "index": 503,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.5248000025749207,
+            "children": 204
+          },
+          {
+            "index": 513,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.42730000615119934,
+            "children": 180
+          },
+          {
+            "index": 514,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4156000018119812,
+            "children": 179
+          },
+          {
+            "index": 517,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.3960999846458435,
+            "children": 165
+          },
+          {
+            "index": 524,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.27790001034736633,
+            "children": 113
+          },
+          {
+            "index": 528,
+            "name": "CullScriptable",
+            "ms": 0.11060000211000443,
+            "children": 60
+          },
+          {
+            "index": 638,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.08290000259876251,
+            "children": 43
+          },
+          {
+            "index": 708,
+            "name": "EditorLoop",
+            "ms": 0.1331000030040741,
+            "children": 0
+          },
+          {
+            "index": 711,
+            "name": "EditorLoop",
+            "ms": 0.0917000025510788,
+            "children": 0
+          },
+          {
+            "index": 712,
+            "name": "EditorLoop",
+            "ms": 0.17730000615119934,
+            "children": 0
+          },
+          {
+            "index": 723,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.14880000054836273,
+            "children": 152
+          },
+          {
+            "index": 839,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.1324000060558319,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 26951,
+        "ms": 55.6595,
+        "startMs": 1366026444.5142,
+        "thread": "Main Thread",
+        "allocation": 25251,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 55.65950012207031,
+            "children": 1051
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 53.91350173950195,
+            "children": 676
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 53.91339874267578,
+            "children": 675
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 45.21139907836914,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 45.20880126953125,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 45.20819854736328,
+            "children": 0
+          },
+          {
+            "index": 274,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 8.467399597167969,
+            "children": 220
+          },
+          {
+            "index": 275,
+            "name": "BehaviourUpdate",
+            "ms": 8.46720027923584,
+            "children": 219
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 8.419099807739258,
+            "children": 182
+          },
+          {
+            "index": 328,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::CardStateDto..ctor() [Invoke]",
+            "ms": 0.0008999999845400453,
+            "children": 0
+          },
+          {
+            "index": 460,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.021700000390410423,
+            "children": 32
+          },
+          {
+            "index": 493,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.004999999888241291,
+            "children": 1
+          },
+          {
+            "index": 678,
+            "name": "EditorLoop",
+            "ms": 0.6395000219345093,
+            "children": 0
+          },
+          {
+            "index": 679,
+            "name": "PlayerLoop",
+            "ms": 0.5575000047683716,
+            "children": 204
+          },
+          {
+            "index": 680,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.5572999715805054,
+            "children": 203
+          },
+          {
+            "index": 690,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.4664999842643738,
+            "children": 180
+          },
+          {
+            "index": 691,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4560000002384186,
+            "children": 179
+          },
+          {
+            "index": 694,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.4345000088214874,
+            "children": 165
+          },
+          {
+            "index": 701,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.3012999892234802,
+            "children": 113
+          },
+          {
+            "index": 705,
+            "name": "CullScriptable",
+            "ms": 0.1354999989271164,
+            "children": 60
+          },
+          {
+            "index": 815,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.09160000085830688,
+            "children": 43
+          },
+          {
+            "index": 884,
+            "name": "EditorLoop",
+            "ms": 0.10809999704360962,
+            "children": 0
+          },
+          {
+            "index": 888,
+            "name": "EditorLoop",
+            "ms": 0.195700004696846,
+            "children": 0
+          },
+          {
+            "index": 899,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.15070000290870667,
+            "children": 152
+          },
+          {
+            "index": 1015,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.13130000233650208,
+            "children": 36
+          }
+        ]
+      }
+    ],
+    "WorstFrames": [
+      {
+        "frame": 22989,
+        "ms": 71.7402,
+        "startMs": 1366006328.8172998,
+        "thread": "Main Thread",
+        "allocation": 26461,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 71.74019622802734,
+            "children": 1285
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 69.84329223632812,
+            "children": 890
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 69.84329223632812,
+            "children": 889
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 60.91279983520508,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 60.90999984741211,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 60.909400939941406,
+            "children": 0
+          },
+          {
+            "index": 274,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 8.706999778747559,
+            "children": 434
+          },
+          {
+            "index": 275,
+            "name": "BehaviourUpdate",
+            "ms": 8.706700325012207,
+            "children": 433
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 8.66510009765625,
+            "children": 396
+          },
+          {
+            "index": 328,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::CardStateDto..ctor() [Invoke]",
+            "ms": 0.0008999999845400453,
+            "children": 0
+          },
+          {
+            "index": 487,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::SlimeEnemy..ctor() [Invoke]",
+            "ms": 0.00139999995008111,
+            "children": 0
+          },
+          {
+            "index": 674,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.021199999377131462,
+            "children": 32
+          },
+          {
+            "index": 707,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.005100000184029341,
+            "children": 1
+          },
+          {
+            "index": 892,
+            "name": "EditorLoop",
+            "ms": 0.7056000232696533,
+            "children": 0
+          },
+          {
+            "index": 893,
+            "name": "PlayerLoop",
+            "ms": 0.5066999793052673,
+            "children": 224
+          },
+          {
+            "index": 894,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.506600022315979,
+            "children": 223
+          },
+          {
+            "index": 904,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.4544999897480011,
+            "children": 197
+          },
+          {
+            "index": 905,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4429999887943268,
+            "children": 196
+          },
+          {
+            "index": 908,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.4226999878883362,
+            "children": 182
+          },
+          {
+            "index": 915,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.30059999227523804,
+            "children": 130
+          },
+          {
+            "index": 919,
+            "name": "CullScriptable",
+            "ms": 0.11940000206232071,
+            "children": 77
+          },
+          {
+            "index": 1046,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.08489999920129776,
+            "children": 43
+          },
+          {
+            "index": 1118,
+            "name": "EditorLoop",
+            "ms": 0.10520000010728836,
+            "children": 0
+          },
+          {
+            "index": 1121,
+            "name": "EditorLoop",
+            "ms": 0.08240000158548355,
+            "children": 0
+          },
+          {
+            "index": 1122,
+            "name": "EditorLoop",
+            "ms": 0.28369998931884766,
+            "children": 0
+          },
+          {
+            "index": 1133,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.1729000061750412,
+            "children": 152
+          },
+          {
+            "index": 1249,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.14949999749660492,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 23006,
+        "ms": 65.8341,
+        "startMs": 1366006512.0205998,
+        "thread": "Main Thread",
+        "allocation": 1552,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 65.83409881591797,
+            "children": 968
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 64.08489990234375,
+            "children": 587
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 64.08489990234375,
+            "children": 586
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 63.5177001953125,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 63.514801025390625,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 63.514198303222656,
+            "children": 0
+          },
+          {
+            "index": 324,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 0.2223999947309494,
+            "children": 71
+          },
+          {
+            "index": 325,
+            "name": "BehaviourUpdate",
+            "ms": 0.22210000455379486,
+            "children": 70
+          },
+          {
+            "index": 327,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 0.1445000022649765,
+            "children": 32
+          },
+          {
+            "index": 357,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.00139999995008111,
+            "children": 0
+          },
+          {
+            "index": 358,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 0.0005000000237487257,
+            "children": 0
+          },
+          {
+            "index": 360,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.05169999971985817,
+            "children": 33
+          },
+          {
+            "index": 394,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.004799999762326479,
+            "children": 1
+          },
+          {
+            "index": 482,
+            "name": "PostLateUpdate.PlayerUpdateCanvases",
+            "ms": 0.1168999969959259,
+            "children": 30
+          },
+          {
+            "index": 485,
+            "name": "UIEvents.WillRenderCanvases",
+            "ms": 0.11320000141859055,
+            "children": 27
+          },
+          {
+            "index": 486,
+            "name": "UGUI.Rendering.UpdateBatches",
+            "ms": 0.11309999972581863,
+            "children": 26
+          },
+          {
+            "index": 488,
+            "name": "UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke]",
+            "ms": 0.09059999883174896,
+            "children": 10
+          },
+          {
+            "index": 493,
+            "name": "Render",
+            "ms": 0.0877000018954277,
+            "children": 5
+          },
+          {
+            "index": 495,
+            "name": "CanvasUpdate.PreRender",
+            "ms": 0.08559999614953995,
+            "children": 2
+          },
+          {
+            "index": 589,
+            "name": "EditorLoop",
+            "ms": 0.8102999925613403,
+            "children": 0
+          },
+          {
+            "index": 590,
+            "name": "PlayerLoop",
+            "ms": 0.4397999942302704,
+            "children": 210
+          },
+          {
+            "index": 591,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.43959999084472656,
+            "children": 209
+          },
+          {
+            "index": 601,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.40380001068115234,
+            "children": 186
+          },
+          {
+            "index": 602,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.39399999380111694,
+            "children": 185
+          },
+          {
+            "index": 605,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.3734000027179718,
+            "children": 171
+          },
+          {
+            "index": 612,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.26420000195503235,
+            "children": 120
+          },
+          {
+            "index": 616,
+            "name": "CullScriptable",
+            "ms": 0.1088000014424324,
+            "children": 67
+          },
+          {
+            "index": 801,
+            "name": "EditorLoop",
+            "ms": 0.09589999914169312,
+            "children": 0
+          },
+          {
+            "index": 805,
+            "name": "EditorLoop",
+            "ms": 0.18410000205039978,
+            "children": 0
+          },
+          {
+            "index": 816,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.13670000433921814,
+            "children": 152
+          },
+          {
+            "index": 932,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.12070000171661377,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 22772,
+        "ms": 65.7442,
+        "startMs": 1366005543.4480999,
+        "thread": "Main Thread",
+        "allocation": 1328,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 65.74420166015625,
+            "children": 888
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 64.03730010986328,
+            "children": 494
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 64.03720092773438,
+            "children": 493
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 63.78340148925781,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 63.78110122680664,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 63.78049850463867,
+            "children": 0
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 0.031099999323487282,
+            "children": 0
+          },
+          {
+            "index": 278,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.01860000006854534,
+            "children": 32
+          },
+          {
+            "index": 311,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.003700000001117587,
+            "children": 1
+          },
+          {
+            "index": 496,
+            "name": "EditorLoop",
+            "ms": 0.734499990940094,
+            "children": 0
+          },
+          {
+            "index": 497,
+            "name": "PlayerLoop",
+            "ms": 0.48649999499320984,
+            "children": 223
+          },
+          {
+            "index": 498,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.4864000082015991,
+            "children": 222
+          },
+          {
+            "index": 508,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.4131999909877777,
+            "children": 196
+          },
+          {
+            "index": 509,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.40389999747276306,
+            "children": 195
+          },
+          {
+            "index": 512,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.387800008058548,
+            "children": 181
+          },
+          {
+            "index": 519,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.2784000039100647,
+            "children": 129
+          },
+          {
+            "index": 523,
+            "name": "CullScriptable",
+            "ms": 0.10509999841451645,
+            "children": 76
+          },
+          {
+            "index": 606,
+            "name": "Inl_RecordRenderGraph",
+            "ms": 0.08370000123977661,
+            "children": 3
+          },
+          {
+            "index": 608,
+            "name": "Inl_On Record Render Graph",
+            "ms": 0.08169999718666077,
+            "children": 1
+          },
+          {
+            "index": 649,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.0803999975323677,
+            "children": 43
+          },
+          {
+            "index": 721,
+            "name": "EditorLoop",
+            "ms": 0.0877000018954277,
+            "children": 0
+          },
+          {
+            "index": 725,
+            "name": "EditorLoop",
+            "ms": 0.20329999923706055,
+            "children": 0
+          },
+          {
+            "index": 736,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.11330000311136246,
+            "children": 152
+          },
+          {
+            "index": 852,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.09719999879598618,
+            "children": 36
+          }
+        ]
+      }
+    ]
+  },
+  "AutomaticSkills": {
+    "Frames": 2000,
+    "FrameMs": {
+      "count": 2000,
+      "median": 1.4741,
+      "p95": 1.942,
+      "p99": 5.2464,
+      "max": 64.6464
+    },
+    "FramesOver12_5Ms": 20,
+    "MarkerMs": {
+      "MallowPrototype.Update": {
+        "count": 2000,
+        "median": 0.018300000578165054,
+        "p95": 0.02759999968111515,
+        "p99": 0.0885000005364418,
+        "max": 0.45329999923706055
+      },
+      "PrototypeHud.Update": {
+        "count": 2000,
+        "median": 0.020899999886751175,
+        "p95": 0.03739999979734421,
+        "p99": 0.08910000324249268,
+        "max": 0.21199999749660492
+      },
+      "SpellBolt.Update": {
+        "count": 1923,
+        "median": 0.00279999990016222,
+        "p95": 0.00419999985024333,
+        "p99": 0.006200000178068876,
+        "max": 0.1784999966621399
+      },
+      "GC.Collect": {
+        "count": 0,
+        "median": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "WaitForGPU": {
+        "count": 63,
+        "median": 1.1505999565124512,
+        "p95": 46.689998626708984,
+        "p99": 47.1171989440918,
+        "max": 61.685699462890625
+      }
+    },
+    "SavePathFrames": [],
+    "WorstFrames": [
+      {
+        "frame": 36204,
+        "ms": 64.6464,
+        "startMs": 1366095677.8388,
+        "thread": "Main Thread",
+        "allocation": 1474,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 64.64640045166016,
+            "children": 899
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 62.41510009765625,
+            "children": 517
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 62.415000915527344,
+            "children": 516
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 61.692901611328125,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 61.68659973144531,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 61.685699462890625,
+            "children": 0
+          },
+          {
+            "index": 274,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 0.1842000037431717,
+            "children": 44
+          },
+          {
+            "index": 275,
+            "name": "BehaviourUpdate",
+            "ms": 0.18379999697208405,
+            "children": 43
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 0.05460000038146973,
+            "children": 0
+          },
+          {
+            "index": 278,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.06390000134706497,
+            "children": 36
+          },
+          {
+            "index": 315,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.008100000210106373,
+            "children": 1
+          },
+          {
+            "index": 317,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::SpellBolt.Update() [Invoke]",
+            "ms": 0.0058999997563660145,
+            "children": 1
+          },
+          {
+            "index": 321,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.0020000000949949026,
+            "children": 0
+          },
+          {
+            "index": 322,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 0.0005999999702908099,
+            "children": 0
+          },
+          {
+            "index": 323,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.0005999999702908099,
+            "children": 0
+          },
+          {
+            "index": 324,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 0.0,
+            "children": 0
+          },
+          {
+            "index": 325,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.00039999998989515007,
+            "children": 0
+          },
+          {
+            "index": 326,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 9.999999747378752e-05,
+            "children": 0
+          },
+          {
+            "index": 327,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.00039999998989515007,
+            "children": 0
+          },
+          {
+            "index": 328,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 9.999999747378752e-05,
+            "children": 0
+          },
+          {
+            "index": 413,
+            "name": "PostLateUpdate.PlayerUpdateCanvases",
+            "ms": 0.10819999873638153,
+            "children": 29
+          },
+          {
+            "index": 416,
+            "name": "UIEvents.WillRenderCanvases",
+            "ms": 0.10539999604225159,
+            "children": 26
+          },
+          {
+            "index": 417,
+            "name": "UGUI.Rendering.UpdateBatches",
+            "ms": 0.10509999841451645,
+            "children": 25
+          },
+          {
+            "index": 519,
+            "name": "EditorLoop",
+            "ms": 0.9624999761581421,
+            "children": 0
+          },
+          {
+            "index": 520,
+            "name": "PlayerLoop",
+            "ms": 0.6728000044822693,
+            "children": 211
+          },
+          {
+            "index": 521,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.6725000143051147,
+            "children": 210
+          },
+          {
+            "index": 531,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.6194000244140625,
+            "children": 182
+          },
+          {
+            "index": 532,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.5972999930381775,
+            "children": 181
+          },
+          {
+            "index": 535,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.5680000185966492,
+            "children": 167
+          },
+          {
+            "index": 542,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.4034999907016754,
+            "children": 115
+          },
+          {
+            "index": 546,
+            "name": "CullScriptable",
+            "ms": 0.17020000517368317,
+            "children": 62
+          },
+          {
+            "index": 587,
+            "name": "CullResults.CreateSharedRendererScene",
+            "ms": 0.09679999947547913,
+            "children": 20
+          },
+          {
+            "index": 592,
+            "name": "EndRenderQueueExtraction",
+            "ms": 0.08720000088214874,
+            "children": 14
+          },
+          {
+            "index": 595,
+            "name": "WaitForJobGroupID",
+            "ms": 0.08470000326633453,
+            "children": 9
+          },
+          {
+            "index": 598,
+            "name": "EngineJob",
+            "ms": 0.08100000023841858,
+            "children": 2
+          },
+          {
+            "index": 599,
+            "name": "ExecuteRenderQueueJob",
+            "ms": 0.08089999854564667,
+            "children": 1
+          },
+          {
+            "index": 658,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.10769999772310257,
+            "children": 43
+          },
+          {
+            "index": 663,
+            "name": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.09309999644756317,
+            "children": 37
+          },
+          {
+            "index": 666,
+            "name": "ExecuteRenderGraph",
+            "ms": 0.0843999981880188,
+            "children": 34
+          },
+          {
+            "index": 732,
+            "name": "EditorLoop",
+            "ms": 0.10859999805688858,
+            "children": 0
+          },
+          {
+            "index": 736,
+            "name": "EditorLoop",
+            "ms": 0.1843000054359436,
+            "children": 0
+          },
+          {
+            "index": 747,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.24249999225139618,
+            "children": 152
+          },
+          {
+            "index": 863,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.21729999780654907,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 36213,
+        "ms": 49.9548,
+        "startMs": 1366095895.2819998,
+        "thread": "Main Thread",
+        "allocation": 1474,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 49.95479965209961,
+            "children": 890
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 47.47779846191406,
+            "children": 517
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 47.47760009765625,
+            "children": 516
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 46.64540100097656,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 46.63959884643555,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 46.63859939575195,
+            "children": 0
+          },
+          {
+            "index": 280,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 0.21789999306201935,
+            "children": 44
+          },
+          {
+            "index": 281,
+            "name": "BehaviourUpdate",
+            "ms": 0.2175000011920929,
+            "children": 43
+          },
+          {
+            "index": 283,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 0.05209999904036522,
+            "children": 0
+          },
+          {
+            "index": 284,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.061500001698732376,
+            "children": 36
+          },
+          {
+            "index": 321,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.008299999870359898,
+            "children": 1
+          },
+          {
+            "index": 323,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::SpellBolt.Update() [Invoke]",
+            "ms": 0.006200000178068876,
+            "children": 1
+          },
+          {
+            "index": 327,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: MoveNext] [Invoke]",
+            "ms": 0.00139999995008111,
+            "children": 0
+          },
+          {
+            "index": 328,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Fade() [Coroutine: System.Collections.IEnumerator.get_Current] [Invoke]",
+            "ms": 0.0005999999702908099,
+            "children": 0
+          },
+          {
+            "index": 413,
+            "name": "PostLateUpdate.PlayerUpdateCanvases",
+            "ms": 0.11959999799728394,
+            "children": 29
+          },
+          {
+            "index": 416,
+            "name": "UIEvents.WillRenderCanvases",
+            "ms": 0.11490000039339066,
+            "children": 26
+          },
+          {
+            "index": 417,
+            "name": "UGUI.Rendering.UpdateBatches",
+            "ms": 0.11460000276565552,
+            "children": 25
+          },
+          {
+            "index": 419,
+            "name": "UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke]",
+            "ms": 0.08779999613761902,
+            "children": 10
+          },
+          {
+            "index": 424,
+            "name": "Render",
+            "ms": 0.08269999921321869,
+            "children": 5
+          },
+          {
+            "index": 519,
+            "name": "EditorLoop",
+            "ms": 0.9764999747276306,
+            "children": 0
+          },
+          {
+            "index": 520,
+            "name": "PlayerLoop",
+            "ms": 0.7002000212669373,
+            "children": 202
+          },
+          {
+            "index": 521,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.7001000046730042,
+            "children": 201
+          },
+          {
+            "index": 531,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.6467999815940857,
+            "children": 178
+          },
+          {
+            "index": 532,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.6248000264167786,
+            "children": 177
+          },
+          {
+            "index": 535,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.5932999849319458,
+            "children": 163
+          },
+          {
+            "index": 542,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.4174000024795532,
+            "children": 111
+          },
+          {
+            "index": 546,
+            "name": "CullScriptable",
+            "ms": 0.1784999966621399,
+            "children": 58
+          },
+          {
+            "index": 583,
+            "name": "CullResults.CreateSharedRendererScene",
+            "ms": 0.1031000018119812,
+            "children": 20
+          },
+          {
+            "index": 588,
+            "name": "EndRenderQueueExtraction",
+            "ms": 0.0925000011920929,
+            "children": 14
+          },
+          {
+            "index": 591,
+            "name": "WaitForJobGroupID",
+            "ms": 0.0892999991774559,
+            "children": 9
+          },
+          {
+            "index": 594,
+            "name": "EngineJob",
+            "ms": 0.08500000089406967,
+            "children": 2
+          },
+          {
+            "index": 595,
+            "name": "ExecuteRenderQueueJob",
+            "ms": 0.08470000326633453,
+            "children": 1
+          },
+          {
+            "index": 596,
+            "name": "SpriteRenderer.PrepareNode",
+            "ms": 0.08370000123977661,
+            "children": 0
+          },
+          {
+            "index": 654,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.1096000000834465,
+            "children": 43
+          },
+          {
+            "index": 659,
+            "name": "UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.09489999711513519,
+            "children": 37
+          },
+          {
+            "index": 662,
+            "name": "ExecuteRenderGraph",
+            "ms": 0.08540000021457672,
+            "children": 34
+          },
+          {
+            "index": 723,
+            "name": "EditorLoop",
+            "ms": 0.12710000574588776,
+            "children": 0
+          },
+          {
+            "index": 726,
+            "name": "EditorLoop",
+            "ms": 0.08129999786615372,
+            "children": 0
+          },
+          {
+            "index": 727,
+            "name": "EditorLoop",
+            "ms": 0.33980000019073486,
+            "children": 0
+          },
+          {
+            "index": 738,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.20960000157356262,
+            "children": 152
+          },
+          {
+            "index": 854,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.1868000030517578,
+            "children": 36
+          }
+        ]
+      },
+      {
+        "frame": 34576,
+        "ms": 49.6777,
+        "startMs": 1366092609.7561,
+        "thread": "Main Thread",
+        "allocation": 1474,
+        "samples": [
+          {
+            "index": 0,
+            "name": "Main Thread",
+            "ms": 49.67770004272461,
+            "children": 877
+          },
+          {
+            "index": 1,
+            "name": "PlayerLoop",
+            "ms": 47.58729934692383,
+            "children": 509
+          },
+          {
+            "index": 2,
+            "name": "UpdateScene",
+            "ms": 47.587100982666016,
+            "children": 508
+          },
+          {
+            "index": 9,
+            "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+            "ms": 47.121299743652344,
+            "children": 4
+          },
+          {
+            "index": 11,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation",
+            "ms": 47.117801666259766,
+            "children": 1
+          },
+          {
+            "index": 12,
+            "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+            "ms": 47.1171989440918,
+            "children": 0
+          },
+          {
+            "index": 274,
+            "name": "Update.ScriptRunBehaviourUpdate",
+            "ms": 0.11829999834299088,
+            "children": 44
+          },
+          {
+            "index": 275,
+            "name": "BehaviourUpdate",
+            "ms": 0.11749999970197678,
+            "children": 43
+          },
+          {
+            "index": 277,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::MallowPrototype.Update() [Invoke]",
+            "ms": 0.03519999980926514,
+            "children": 0
+          },
+          {
+            "index": 278,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::PrototypeHud.Update() [Invoke]",
+            "ms": 0.044199999421834946,
+            "children": 36
+          },
+          {
+            "index": 315,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::LevelUpHud.Update() [Invoke]",
+            "ms": 0.005499999970197678,
+            "children": 1
+          },
+          {
+            "index": 317,
+            "name": "Assembly-CSharp.dll!MallowSpellpack::SpellBolt.Update() [Invoke]",
+            "ms": 0.004399999976158142,
+            "children": 1
+          },
+          {
+            "index": 405,
+            "name": "PostLateUpdate.PlayerUpdateCanvases",
+            "ms": 0.08749999850988388,
+            "children": 29
+          },
+          {
+            "index": 408,
+            "name": "UIEvents.WillRenderCanvases",
+            "ms": 0.08489999920129776,
+            "children": 26
+          },
+          {
+            "index": 409,
+            "name": "UGUI.Rendering.UpdateBatches",
+            "ms": 0.08470000326633453,
+            "children": 25
+          },
+          {
+            "index": 511,
+            "name": "EditorLoop",
+            "ms": 0.9239000082015991,
+            "children": 0
+          },
+          {
+            "index": 512,
+            "name": "PlayerLoop",
+            "ms": 0.5171999931335449,
+            "children": 197
+          },
+          {
+            "index": 513,
+            "name": "RenderPlayModeViewCameras",
+            "ms": 0.5169000029563904,
+            "children": 196
+          },
+          {
+            "index": 523,
+            "name": "UnityEngine.CoreModule.dll!UnityEngine.Rendering::RenderPipelineManager.DoRenderLoop_Internal() [Invoke]",
+            "ms": 0.4848000109195709,
+            "children": 173
+          },
+          {
+            "index": 524,
+            "name": "Inl_UniversalRenderTotal",
+            "ms": 0.4693000018596649,
+            "children": 172
+          },
+          {
+            "index": 527,
+            "name": "Inl_RenderCameraStack",
+            "ms": 0.44620001316070557,
+            "children": 158
+          },
+          {
+            "index": 534,
+            "name": "Inl_UniversalRenderPipeline.RenderSingleCameraInternal: Main Camera",
+            "ms": 0.3165000081062317,
+            "children": 108
+          },
+          {
+            "index": 538,
+            "name": "CullScriptable",
+            "ms": 0.12349999696016312,
+            "children": 55
+          },
+          {
+            "index": 643,
+            "name": "Inl_ScriptableRenderContext.Submit",
+            "ms": 0.0860000029206276,
+            "children": 41
+          },
+          {
+            "index": 710,
+            "name": "EditorLoop",
+            "ms": 0.10379999876022339,
+            "children": 0
+          },
+          {
+            "index": 713,
+            "name": "EditorLoop",
+            "ms": 0.10989999771118164,
+            "children": 0
+          },
+          {
+            "index": 714,
+            "name": "EditorLoop",
+            "ms": 0.22550000250339508,
+            "children": 0
+          },
+          {
+            "index": 725,
+            "name": "Profiler.FlushCounters",
+            "ms": 0.1746000051498413,
+            "children": 152
+          },
+          {
+            "index": 841,
+            "name": "Profiler.FlushMemoryCounters",
+            "ms": 0.15610000491142273,
+            "children": 36
+          }
+        ]
+      }
+    ]
+  },
+  "RenderThreadsAtFrame36204": [
+    {
+      "name": "Main Thread",
+      "index": 0,
+      "gpuMs": 0.0,
+      "samples": [
+        {
+          "name": "Main Thread",
+          "ms": 64.64640045166016,
+          "index": 0,
+          "children": 899
+        },
+        {
+          "name": "PlayerLoop",
+          "ms": 62.41510009765625,
+          "index": 1,
+          "children": 517
+        },
+        {
+          "name": "UpdateScene",
+          "ms": 62.415000915527344,
+          "index": 2,
+          "children": 516
+        },
+        {
+          "name": "TimeUpdate.WaitForLastPresentationAndUpdateTime",
+          "ms": 61.692901611328125,
+          "index": 9,
+          "children": 4
+        },
+        {
+          "name": "GfxDeviceD3D12.WaitForLastPresentation",
+          "ms": 61.68659973144531,
+          "index": 11,
+          "children": 1
+        },
+        {
+          "name": "GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU",
+          "ms": 61.685699462890625,
+          "index": 12,
+          "children": 0
+        }
+      ]
+    },
+    {
+      "name": "Render Thread",
+      "index": 1,
+      "gpuMs": 0.0,
+      "samples": [
+        {
+          "name": null,
+          "ms": 65.04889678955078,
+          "index": 0,
+          "children": 169
+        },
+        {
+          "name": "Gfx.WaitForGfxCommandsFromMainThread",
+          "ms": 61.71780014038086,
+          "index": 4,
+          "children": 1
+        },
+        {
+          "name": "Semaphore.WaitForSignal",
+          "ms": 61.71730041503906,
+          "index": 5,
+          "children": 0
+        },
+        {
+          "name": "RenderLoop",
+          "ms": 1.0953999757766724,
+          "index": 20,
+          "children": 22
+        },
+        {
+          "name": "RenderLoop",
+          "ms": 1.1520999670028687,
+          "index": 45,
+          "children": 124
+        }
+      ]
+    }
+  ],
+  "OriginalSavesRestoredByteForByte": true,
+  "LocalArtifacts": "Temp/FocusedAttackPerformance-20261101 (ignored by Git)"
+}

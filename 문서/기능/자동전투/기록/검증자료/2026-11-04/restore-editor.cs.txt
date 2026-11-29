@@ -1,0 +1,4 @@
+UnityEditor.SessionState.EraseString("Mallow.SaveChecks.Directory");
+UnityEngine.Time.timeScale=1;
+UnityEngine.Application.runInBackground=false;
+return new {playing=UnityEditor.EditorApplication.isPlaying,sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,saveOverride=UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory",""),timeScale=UnityEngine.Time.timeScale,background=UnityEngine.Application.runInBackground};

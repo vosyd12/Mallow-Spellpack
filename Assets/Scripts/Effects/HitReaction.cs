@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 피격 효과 전용 Animator의 재생과 복구 시점을 관리한다.
 public class HitReaction : MonoBehaviour
 {
     private static readonly int IdleState =

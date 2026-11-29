@@ -1,3 +1,4 @@
+// 착지 효과의 색상과 투명도를 파티클 렌더링에 적용한다.
 Shader "Mallow/Effects/ElementLanding"
 {
     Properties

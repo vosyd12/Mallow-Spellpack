@@ -1,0 +1,10 @@
+var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var body=(UnityEngine.SpriteRenderer)typeof(MallowSpellpack.SlimeEnemy).GetField("body",flags).GetValue(world.Enemies[0]);
+var flames=new System.Collections.Generic.List<UnityEngine.SpriteRenderer>();
+foreach(var sprite in UnityEngine.Object.FindObjectsByType<UnityEngine.SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(sprite.name=="WallFlame") flames.Add(sprite);
+bool same=flames.Count>0 && flames[0].sharedMaterial==body.sharedMaterial;
+string textureSizes=body.sprite.texture.width+"x"+body.sprite.texture.height+" / "+flames[0].sprite.texture.width+"x"+flames[0].sprite.texture.height;
+foreach(var flame in flames) flame.enabled=false;
+return new {flames=flames.Count,sameMaterial=same,textureSizes=textureSizes,bodyVertices=body.sprite.vertices.Length,bodyScale=body.transform.localScale.ToString(),time=UnityEngine.Time.time};

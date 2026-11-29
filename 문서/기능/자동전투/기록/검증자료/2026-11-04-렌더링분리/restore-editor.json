@@ -1,0 +1,28 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"sceneDirty\":false,\"saveOverride\":\"\",\"timeScale\":1.0,\"background\":false,\"runtimeMaterialsRemaining\":0},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "playing": false,
+          "sceneDirty": false,
+          "saveOverride": "",
+          "timeScale": 1.0,
+          "background": false,
+          "runtimeMaterialsRemaining": 0
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

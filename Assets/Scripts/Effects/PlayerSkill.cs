@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Player))]
+// 등록된 스킬의 자동 시전을 검사하고 카드 획득·강화와 슬롯 순서를 관리한다.
 public class PlayerSkill : MonoBehaviour
 {
     private const float AutoCastCheckInterval = 0.1f;

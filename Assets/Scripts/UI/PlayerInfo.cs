@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // UI 표시용 PlayerInfo
+// 플레이어 레벨과 다음 레벨까지의 경험치를 HUD에 표시한다.
 public class PlayerInfo : MonoBehaviour
 {
     [SerializeField]

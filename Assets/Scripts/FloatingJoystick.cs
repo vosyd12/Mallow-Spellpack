@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.OnScreen;
 
+// 터치 시작 위치에 조이스틱을 표시하고 드래그를 가상 게임패드 입력으로 변환한다.
 public class FloatingJoystick : OnScreenControl,
     IPointerDownHandler,    // 누른 위치에 조이스틱을 표시
     IDragHandler,           // 드래그 방향과 거리를 이동 입력으로 보낸다.

@@ -1,0 +1,27 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"flame\":true,\"electric\":true,\"petVisible\":true,\"petPosition\":\"(-0.80, -0.70, 0.00)\",\"time\":0.0},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "flame": true,
+          "electric": true,
+          "petVisible": true,
+          "petPosition": "(-0.80, -0.70, 0.00)",
+          "time": 0.0
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,8 @@
+var world = UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var result = new System.Collections.Generic.List<object>();
+foreach(var enemy in world.Enemies) {
+    var body = (UnityEngine.SpriteRenderer)typeof(MallowSpellpack.SlimeEnemy).GetField("body",flags).GetValue(enemy);
+    result.Add(new {spawn=enemy.SpawnId,state=enemy.ActionState.ToString(),hits=enemy.HitCount,health=enemy.Health,position=enemy.transform.position.ToString(),scale=body.transform.localScale.ToString(),rotation=body.transform.rotation.eulerAngles.ToString(),vertices=body.sprite.vertices.Length,triangleCount=body.sprite.triangles.Length/3});
+}
+return new {time=UnityEngine.Time.time,scale=UnityEngine.Time.timeScale,windRemaining=world.WindRemaining,windObject=UnityEngine.GameObject.Find("WindWall")!=null,enemies=result};

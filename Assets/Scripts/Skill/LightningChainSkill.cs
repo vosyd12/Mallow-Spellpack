@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// 번개가 이어질 대상을 선택해 피해를 적용하고 연결 순서대로 효과를 재생한다.
 public class LightningChainSkill : SkillBehaviour
 {
     private const float ChainEffectInterval = 0.055f;
@@ -58,6 +59,7 @@ public class LightningChainSkill : SkillBehaviour
         Vector2 origin = player.transform.position;
         float range = _castRange;
         bool playEffects = _arcPrefab != null || _impactPrefab != null;
+        // 이미 적중한 대상의 위치를 효과 재생에 사용할 좌표로 보관한다.
         List<(Vector2 From, Vector2 To)> effectLinks = null;
 
         for (int i = 0; i < _maxTargets; i++)

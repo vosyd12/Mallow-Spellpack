@@ -1,0 +1,4 @@
+int count=0;
+foreach(var line in UnityEngine.Object.FindObjectsByType<UnityEngine.LineRenderer>(UnityEngine.FindObjectsSortMode.None))
+    if(line.sharedMaterial.name=="DiagnosticLineMaterial"){line.sharedMaterial.mainTexture=UnityEngine.Texture2D.whiteTexture;count++;}
+return new {changedLines=count,time=UnityEngine.Time.time};

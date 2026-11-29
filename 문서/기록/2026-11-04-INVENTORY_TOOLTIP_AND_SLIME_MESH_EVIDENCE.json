@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-04T22:30:26.158977+09:00",
+  "baseCommit": "f3af5691f8eb77d420ebe5d4bf25257e0477c0e4",
+  "workingTreeChanges": "Uncommitted implementation; see source hashes.",
+  "sources": {
+    "Assets/Scripts/Prototype/InventoryDragItem.cs": "d1c18e51abe16be0b71f5d72bd1da7375f4305e99800fd027a90b160d8374917",
+    "Assets/Scripts/Prototype/PrototypeHud.cs": "8e71daf27ead73ad6092a447068aa89617c1e6fdceab3285335eb2154fbfc6a0",
+    "Assets/Scripts/Prototype/PrototypeHud.ItemTooltip.cs": "abf7da216a61e5d59e5681e5d704d9c3c5f8895ed15aa0fb136f638a15421afd",
+    "Assets/Scripts/Prototype/PrototypeHud.ItemTooltip.cs.meta": "3e615e0b9be6ad5aae8e6989f0b2cedd19a3d0d90af3f56c2e4c2bca94e1915b",
+    "Assets/Scripts/Prototype/PrototypeVisuals.cs": "7dabb123432d9bfc49261a86b87784d113ed14dae92aa632f3aaa0470b47b212",
+    "Assets/Scripts/Prototype/SlimeElasticVisual.cs": "43ad21f46d9093b3d3f5832e21d221624ca56af8111600381716e7c3e0bfedf1",
+    "Assets/Scripts/Prototype/SlimeMotion.cs": "3c6246d2b80bef5323be2fbc29ea45a810a2a72d4f326ca4606a50b3864d840e",
+    "Assets/Scripts/Prototype/InventorySynergy.cs": "d7d6eab3b89f7027b90750f26edc078c0d964be414d1d0820c9aa2a28087c063",
+    "Assets/Scripts/Prototype/PetCompanion.cs": "08a24d1d751c71adb3d08c8b4ef44bd7466163147cfab93c8fd3a295cc4a2207"
+  },
+  "compilation": [
+    {
+      "Assembly": "Assembly-CSharp",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 0
+    },
+    {
+      "Assembly": "Assembly-CSharp-Editor",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 10
+    }
+  ],
+  "runtimeExecution": false,
+  "mcpUsed": false,
+  "performanceMeasured": false,
+  "scope": [
+    "Inventory tooltip input/presentation",
+    "FullRect shared circle sprite generation"
+  ],
+  "notEstablished": [
+    "Screenshot build version",
+    "Confirmed cause or runtime resolution of wedge silhouette"
+  ]
+}

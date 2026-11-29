@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 시전 시 지정된 적을 추적하고, 그 적과 접촉했을 때 피해를 한 번 적용한다.
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private float _speed = 8f;

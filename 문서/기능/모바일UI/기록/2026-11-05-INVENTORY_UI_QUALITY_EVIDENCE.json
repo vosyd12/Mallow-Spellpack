@@ -1,0 +1,2543 @@
+{
+  "date": "2026-11-05",
+  "project": "Mallow-Spellpack-main",
+  "unity": "6000.5.10f1 WindowsEditor",
+  "endpoint": "http://127.0.0.1:8099/mcp",
+  "scope": "UI and visual verification only; no balance or save schema change",
+  "sourceHashes": [
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "sha256": "27a0af4521cf1fe0fe44b43eb6f0f5d017837c38455011d06e58c0215ad59f7c"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeUi.cs",
+      "sha256": "e8e3d57950f3f5e41cea29b06e8cff7ed4f03b7900ffbe9eadf6cd57f54e2005"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeIcons.cs",
+      "sha256": "0e236ccf209932f63556f946f4919d78f03f448be0dc14e93415313fc3d35ee7"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventoryItemMotion.cs",
+      "sha256": "f7168a058500c6728f9625452f6d1adc140c72de75654d57e6e9607623116eed"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeHud.ItemTooltip.cs",
+      "sha256": "a57b1ba782c254ddec37e340e1288b10701563d11e9ef493537b9076e75f8968"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/LevelUpHud.cs",
+      "sha256": "7684156851c3accd1f2183a3cee27067836a4f1f87011f106b24c94f2997b354"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "sha256": "2b9e55ba057c1228e8dafe806d93ef9ff8348454f35d55364e3dd759a712019a"
+    }
+  ],
+  "responses": {
+    "ui-editor-initial": {
+      "jsonrpc": "2.0",
+      "id": 1793846682057,
+      "result": {
+        "contents": [
+          {
+            "uri": "mcpforunity://editor/state",
+            "mimeType": "text/plain",
+            "text": "{\"success\":true,\"message\":\"Retrieved editor state.\",\"error\":null,\"data\":{\"schema_version\":\"unity-mcp/editor_state@2\",\"observed_at_unix_ms\":1793846682161,\"sequence\":14,\"unity\":{\"instance_id\":\"Mallow-Spellpack-main@5b91548014da5d98\",\"unity_version\":\"6000.5.10f1\",\"project_id\":null,\"platform\":\"WindowsEditor\",\"is_batch_mode\":false},\"editor\":{\"is_focused\":false,\"play_mode\":{\"is_playing\":false,\"is_paused\":false,\"is_changing\":false},\"active_scene\":{\"path\":\"Assets/Scenes/SampleScene.unity\",\"guid\":\"8c9cfa26abfee488c85f1582747f6a02\",\"name\":\"SampleScene\"}},\"activity\":{\"phase\":\"idle\",\"since_unix_ms\":1793846668334,\"reasons\":[\"tick\"]},\"compilation\":{\"is_compiling\":false,\"is_domain_reload_pending\":false,\"last_compile_started_unix_ms\":1793846556500,\"last_compile_finished_unix_ms\":1793846558265,\"last_domain_reload_before_unix_ms\":null,\"last_domain_reload_after_unix_ms\":1793846563217},\"assets\":{\"is_updating\":false,\"external_changes_dirty\":true,\"external_changes_last_seen_unix_ms\":1793846682268,\"external_changes_dirty_since_unix_ms\":1793846682268,\"external_changes_last_cleared_unix_ms\":null,\"refresh\":{\"is_refresh_in_progress\":false,\"last_refresh_requested_unix_ms\":null,\"last_refresh_finished_unix_ms\":null}},\"tests\":{\"is_running\":false,\"mode\":null,\"current_job_id\":null,\"started_unix_ms\":null,\"started_by\":\"unknown\",\"last_run\":null},\"transport\":{\"unity_bridge_connected\":null,\"last_message_unix_ms\":null},\"settings\":{\"batch_execute_max_commands\":25},\"advice\":{\"ready_for_tools\":true,\"blocking_reasons\":[],\"recommended_retry_after_ms\":0,\"recommended_next_action\":\"none\"},\"staleness\":{\"age_ms\":125,\"is_stale\":false}},\"hint\":null}"
+          }
+        ]
+      }
+    },
+    "ui-project-info": {
+      "jsonrpc": "2.0",
+      "id": 1793846682346,
+      "result": {
+        "contents": [
+          {
+            "uri": "mcpforunity://project/info",
+            "mimeType": "text/plain",
+            "text": "{\"success\":true,\"message\":\"Retrieved project info.\",\"error\":null,\"data\":{\"projectRoot\":\".\",\"projectName\":\"Mallow-Spellpack-main\",\"unityVersion\":\"6000.5.10f1\",\"platform\":\"StandaloneWindows64\",\"assetsPath\":\"Assets\"},\"hint\":null}"
+          }
+        ]
+      }
+    },
+    "ui-setup-result": {
+      "jsonrpc": "2.0",
+      "id": 1793846718734,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"dirty\":false,\"sizeIndex\":0,\"size\":\"(x:0.00, y:24.00, width:751.00, height:850.00)\",\"directory\":\"Library\\\\UiQualityChecks-20261105-0245\"},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "dirty": false,
+              "sizeIndex": 0,
+              "size": "(x:0.00, y:24.00, width:751.00, height:850.00)",
+              "directory": "Library\\UiQualityChecks-20261105-0245"
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-before-observations": {
+      "jsonrpc": "2.0",
+      "id": 1793846804918,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960,\"observations\":[{\"name\":\"Label\",\"text\":\"배낭\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(64.00, 22.00)\",\"preferred\":28.0},{\"name\":\"Label\",\"text\":\"스킬 강화\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(64.00, 22.00)\",\"preferred\":61.0},{\"name\":\"Label\",\"text\":\"캐릭터\\n강화\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(48.00, 58.00)\",\"preferred\":42.0},{\"name\":\"Label\",\"text\":\"<b>물방울</b>\\nLv.1 [1]\\n사용 가능\\n방향 조준\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 82.00)\",\"preferred\":61.0},{\"name\":\"Label\",\"text\":\"AUTO 꺼짐\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 42.00)\",\"preferred\":70.0},{\"name\":\"Label\",\"text\":\"<b>불꽃 장판</b>\\nLv.1 [2]\\n사용 가능\\n지역 지정\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 82.00)\",\"preferred\":61.0},{\"name\":\"Label\",\"text\":\"AUTO 꺼짐\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 42.00)\",\"preferred\":70.0},{\"name\":\"Label\",\"text\":\"<b>땅울림</b>\\n카드로 획득\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 82.00)\",\"preferred\":75.0},{\"name\":\"Label\",\"text\":\"AUTO 꺼짐\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 42.00)\",\"preferred\":70.0},{\"name\":\"Label\",\"text\":\"<b>바람 벽</b>\\n카드로 획득\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 82.00)\",\"preferred\":75.0},{\"name\":\"Label\",\"text\":\"AUTO 꺼짐\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 42.00)\",\"preferred\":70.0},{\"name\":\"Label\",\"text\":\"<b>연쇄 번개</b>\\n카드로 획득\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 82.00)\",\"preferred\":75.0},{\"name\":\"Label\",\"text\":\"AUTO 꺼짐\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(76.00, 42.00)\",\"preferred\":70.0},{\"name\":\"Label\",\"text\":\"×\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":22,\"size\":\"(48.00, 42.00)\",\"preferred\":15.0},{\"name\":\"InventoryStats\",\"text\":\"사용 0 / 81\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":16,\"size\":\"(468.00, 40.00)\",\"preferred\":83.0},{\"name\":\"Label\",\"text\":\"↩\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(32.00, 42.00)\",\"preferred\":9.0},{\"name\":\"Label\",\"text\":\"×\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(32.00, 42.00)\",\"preferred\":13.0},{\"name\":\"Label\",\"text\":\"판매\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(196.00, 42.00)\",\"preferred\":36.0},{\"name\":\"Label\",\"text\":\"이전\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(56.00, 42.00)\",\"preferred\":36.0},{\"name\":\"Label\",\"text\":\"다음\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(56.00, 42.00)\",\"preferred\":36.0},{\"name\":\"DrawWallet\",\"text\":\"G 100,000   ✦ 0\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":16,\"size\":\"(216.00, 36.00)\",\"preferred\":124.0},{\"name\":\"Label\",\"text\":\"장비 뽑기 · 30골드\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":18,\"size\":\"(200.00, 42.00)\",\"preferred\":150.0},{\"name\":\"Name\",\"text\":\"<b>번개속성석</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":70.0},{\"name\":\"Name\",\"text\":\"<b>고블린 펫</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":61.0},{\"name\":\"Name\",\"text\":\"<b>마법 문양</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":61.0},{\"name\":\"Name\",\"text\":\"<b>예리한 렌즈</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":75.0},{\"name\":\"Name\",\"text\":\"<b>파괴의 보석</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":75.0},{\"name\":\"Name\",\"text\":\"<b>지속의 모래시계</b>\",\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\",\"font\":\"Malgun Gothic\",\"fontSize\":14,\"size\":\"(160.00, 44.00)\",\"preferred\":103.0}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960,
+              "observations": [
+                {
+                  "name": "Label",
+                  "text": "배낭",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(64.00, 22.00)",
+                  "preferred": 28
+                },
+                {
+                  "name": "Label",
+                  "text": "스킬 강화",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(64.00, 22.00)",
+                  "preferred": 61
+                },
+                {
+                  "name": "Label",
+                  "text": "캐릭터\n강화",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(48.00, 58.00)",
+                  "preferred": 42
+                },
+                {
+                  "name": "Label",
+                  "text": "<b>물방울</b>\nLv.1 [1]\n사용 가능\n방향 조준",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 82.00)",
+                  "preferred": 61
+                },
+                {
+                  "name": "Label",
+                  "text": "AUTO 꺼짐",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 42.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Label",
+                  "text": "<b>불꽃 장판</b>\nLv.1 [2]\n사용 가능\n지역 지정",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 82.00)",
+                  "preferred": 61
+                },
+                {
+                  "name": "Label",
+                  "text": "AUTO 꺼짐",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 42.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Label",
+                  "text": "<b>땅울림</b>\n카드로 획득",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 82.00)",
+                  "preferred": 75
+                },
+                {
+                  "name": "Label",
+                  "text": "AUTO 꺼짐",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 42.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Label",
+                  "text": "<b>바람 벽</b>\n카드로 획득",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 82.00)",
+                  "preferred": 75
+                },
+                {
+                  "name": "Label",
+                  "text": "AUTO 꺼짐",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 42.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Label",
+                  "text": "<b>연쇄 번개</b>\n카드로 획득",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 82.00)",
+                  "preferred": 75
+                },
+                {
+                  "name": "Label",
+                  "text": "AUTO 꺼짐",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(76.00, 42.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Label",
+                  "text": "×",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 22,
+                  "size": "(48.00, 42.00)",
+                  "preferred": 15
+                },
+                {
+                  "name": "InventoryStats",
+                  "text": "사용 0 / 81",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 16,
+                  "size": "(468.00, 40.00)",
+                  "preferred": 83
+                },
+                {
+                  "name": "Label",
+                  "text": "↩",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(32.00, 42.00)",
+                  "preferred": 9
+                },
+                {
+                  "name": "Label",
+                  "text": "×",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(32.00, 42.00)",
+                  "preferred": 13
+                },
+                {
+                  "name": "Label",
+                  "text": "판매",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(196.00, 42.00)",
+                  "preferred": 36
+                },
+                {
+                  "name": "Label",
+                  "text": "이전",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(56.00, 42.00)",
+                  "preferred": 36
+                },
+                {
+                  "name": "Label",
+                  "text": "다음",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(56.00, 42.00)",
+                  "preferred": 36
+                },
+                {
+                  "name": "DrawWallet",
+                  "text": "G 100,000   ✦ 0",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 16,
+                  "size": "(216.00, 36.00)",
+                  "preferred": 124
+                },
+                {
+                  "name": "Label",
+                  "text": "장비 뽑기 · 30골드",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 18,
+                  "size": "(200.00, 42.00)",
+                  "preferred": 150
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>번개속성석</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 70
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>고블린 펫</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 61
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>마법 문양</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 61
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>예리한 렌즈</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 75
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>파괴의 보석</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 75
+                },
+                {
+                  "name": "Name",
+                  "text": "<b>지속의 모래시계</b>",
+                  "color": "RGBA(0.080, 0.160, 0.250, 1.000)",
+                  "font": "Malgun Gothic",
+                  "fontSize": 14,
+                  "size": "(160.00, 44.00)",
+                  "preferred": 103
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-tooltip-before": {
+      "jsonrpc": "2.0",
+      "id": 1793846879742,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"tooltipSize\":\"(300.00, 115.00)\",\"position\":\"(-108.00, -120.50)\",\"iconOutline\":true},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "tooltipSize": "(300.00, 115.00)",
+              "position": "(-108.00, -120.50)",
+              "iconOutline": true
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-before-selection": {
+      "jsonrpc": "2.0",
+      "id": 1793847004516,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"selected\":16},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "selected": 16
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-selected-check-diagnostic": {
+      "jsonrpc": "2.0",
+      "id": 1793847191642,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":[{\"parent\":\"Owned_13\",\"active\":false,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"},{\"parent\":\"Owned_14\",\"active\":false,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"},{\"parent\":\"Owned_15\",\"active\":false,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"},{\"parent\":\"Owned_16\",\"active\":true,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"},{\"parent\":\"Owned_17\",\"active\":false,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"},{\"parent\":\"Owned_18\",\"active\":false,\"text\":\"✓\",\"width\":16.0,\"preferred\":18.0,\"font\":\"Malgun Gothic\",\"hasGlyph\":true,\"color\":\"RGBA(0.080, 0.160, 0.250, 1.000)\"}],\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": [
+              {
+                "parent": "Owned_13",
+                "active": false,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              },
+              {
+                "parent": "Owned_14",
+                "active": false,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              },
+              {
+                "parent": "Owned_15",
+                "active": false,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              },
+              {
+                "parent": "Owned_16",
+                "active": true,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              },
+              {
+                "parent": "Owned_17",
+                "active": false,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              },
+              {
+                "parent": "Owned_18",
+                "active": false,
+                "text": "✓",
+                "width": 16,
+                "preferred": 18,
+                "font": "Malgun Gothic",
+                "hasGlyph": true,
+                "color": "RGBA(0.080, 0.160, 0.250, 1.000)"
+              }
+            ],
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-layout-540": {
+      "jsonrpc": "2.0",
+      "id": 1793847338027,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960,\"failures\":[\"staff\",\"slime\",\"shoes\",\"water\",\"fire\",\"catalyst\",\"pet_food\",\"guard_charm\",\"dumbbell\",\"pink_dumbbell\",\"earth\",\"wind\",\"lightning\",\"goblin\",\"magic_sigil\",\"keen_lens\",\"ruin_jewel\",\"lasting_hourglass\",\"spell_core\",\"bond_necklace\",\"rally_banner\",\"resonant_crystal\",\"ward_emblem\",\"honing_stone\"],\"checkedItems\":[{\"id\":\"staff\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"slime\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"shoes\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"water\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"fire\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"catalyst\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"pet_food\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"guard_charm\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Point\"},{\"id\":\"dumbbell\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"pink_dumbbell\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"earth\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"wind\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"lightning\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"goblin\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"magic_sigil\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"keen_lens\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"ruin_jewel\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"lasting_hourglass\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"spell_core\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"bond_necklace\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"rally_banner\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"resonant_crystal\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"ward_emblem\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"},{\"id\":\"honing_stone\",\"nameFits\":true,\"tooltipInside\":true,\"selectionMarked\":true,\"raycastReachable\":false,\"fontSize\":18,\"iconMode\":\"Bilinear\"}],\"levelVisibility\":{\"inventoryHidden\":true,\"mainVisible\":true,\"skillsHidden\":true,\"characterHidden\":true,\"resetHidden\":true}},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960,
+              "failures": [
+                "staff",
+                "slime",
+                "shoes",
+                "water",
+                "fire",
+                "catalyst",
+                "pet_food",
+                "guard_charm",
+                "dumbbell",
+                "pink_dumbbell",
+                "earth",
+                "wind",
+                "lightning",
+                "goblin",
+                "magic_sigil",
+                "keen_lens",
+                "ruin_jewel",
+                "lasting_hourglass",
+                "spell_core",
+                "bond_necklace",
+                "rally_banner",
+                "resonant_crystal",
+                "ward_emblem",
+                "honing_stone"
+              ],
+              "checkedItems": [
+                {
+                  "id": "staff",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "slime",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "shoes",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "water",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "fire",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "catalyst",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "pet_food",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "guard_charm",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Point"
+                },
+                {
+                  "id": "dumbbell",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "pink_dumbbell",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "earth",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "wind",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "lightning",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "goblin",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "magic_sigil",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "keen_lens",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "ruin_jewel",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "lasting_hourglass",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "spell_core",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "bond_necklace",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "rally_banner",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "resonant_crystal",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "ward_emblem",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                },
+                {
+                  "id": "honing_stone",
+                  "nameFits": true,
+                  "tooltipInside": true,
+                  "selectionMarked": true,
+                  "raycastReachable": false,
+                  "fontSize": 18,
+                  "iconMode": "Bilinear"
+                }
+              ],
+              "levelVisibility": {
+                "inventoryHidden": true,
+                "mainVisible": true,
+                "skillsHidden": true,
+                "characterHidden": true,
+                "resetHidden": true
+              }
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-raycast-diagnostic": {
+      "jsonrpc": "2.0",
+      "id": 1793847362808,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"point\":\"(153.00, 322.00)\",\"corners\":[\"(41.00, 298.00, 0.00)\",\"(265.00, 346.00, 0.00)\"],\"rowActive\":true,\"raycast\":true,\"hits\":[\"Owned_19@100/80\",\"InventoryPanel@100/47\",\"MenuShade@100/46\"],\"canvas\":\"PrototypeHUD\",\"display\":\"EventSystem\"},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "point": "(153.00, 322.00)",
+              "corners": [
+                "(41.00, 298.00, 0.00)",
+                "(265.00, 346.00, 0.00)"
+              ],
+              "rowActive": true,
+              "raycast": true,
+              "hits": [
+                "Owned_19@100/80",
+                "InventoryPanel@100/47",
+                "MenuShade@100/46"
+              ],
+              "canvas": "PrototypeHUD",
+              "display": "EventSystem"
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-menu-text-540": {
+      "jsonrpc": "2.0",
+      "id": 1793847805699,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960,\"mainVisible\":true,\"inventoryHiddenImmediately\":true,\"reports\":[{\"menu\":\"SkillsPanel\",\"levelHiddenImmediately\":true,\"clipped\":[{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Damage\",\"preferred\":44.0,\"available\":42.0,\"text\":\"피해 Lv.1\\n+5% · 20골드\"},{\"name\":\"Label\",\"parent\":\"Size\",\"preferred\":44.0,\"available\":42.0,\"text\":\"크기 Lv.1\\n+5% · 20골드\"}]},{\"menu\":\"PermanentUpgrades\",\"levelHiddenImmediately\":true,\"clipped\":[{\"name\":\"StatPreview\",\"parent\":\"PermanentUpgrades\",\"preferred\":385.0,\"available\":348.0,\"text\":\"<b>현재 → 강화 후 최종 능력치</b>\\n\\n물리  10~12 → 11~13\\n  <color=#176A48>최소 +1 / 최대 +1</color>\\n마법  10~12 → 10~12\\n최대 HP  100 → 100\\n물리 방어  0 → 0\\n마법 방어  0 → 0\\n기본 공속 보너스  0% → 0%\\n치명타 확률  0% → 0%\\n치명타 피해  150% → 150%\\n고정 피해 차감  0 → 0\\n펫 배치 한도  1 → 1\\n지속력  0% → 0%\\n유대  0% → 0%\\n공명  0% → 0%\\n\"}]},{\"menu\":\"ResetPanel\",\"levelHiddenImmediately\":true,\"clipped\":[]}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960,
+              "mainVisible": true,
+              "inventoryHiddenImmediately": true,
+              "reports": [
+                {
+                  "menu": "SkillsPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": [
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Damage",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "피해 Lv.1\n+5% · 20골드"
+                    },
+                    {
+                      "name": "Label",
+                      "parent": "Size",
+                      "preferred": 44,
+                      "available": 42,
+                      "text": "크기 Lv.1\n+5% · 20골드"
+                    }
+                  ]
+                },
+                {
+                  "menu": "PermanentUpgrades",
+                  "levelHiddenImmediately": true,
+                  "clipped": [
+                    {
+                      "name": "StatPreview",
+                      "parent": "PermanentUpgrades",
+                      "preferred": 385,
+                      "available": 348,
+                      "text": "<b>현재 → 강화 후 최종 능력치</b>\n\n물리  10~12 → 11~13\n  <color=#176A48>최소 +1 / 최대 +1</color>\n마법  10~12 → 10~12\n최대 HP  100 → 100\n물리 방어  0 → 0\n마법 방어  0 → 0\n기본 공속 보너스  0% → 0%\n치명타 확률  0% → 0%\n치명타 피해  150% → 150%\n고정 피해 차감  0 → 0\n펫 배치 한도  1 → 1\n지속력  0% → 0%\n유대  0% → 0%\n공명  0% → 0%\n"
+                    }
+                  ]
+                },
+                {
+                  "menu": "ResetPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-menu-text-540-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848400206,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960,\"mainVisible\":true,\"inventoryHiddenImmediately\":true,\"reports\":[{\"menu\":\"SkillsPanel\",\"levelHiddenImmediately\":true,\"clipped\":[]},{\"menu\":\"PermanentUpgrades\",\"levelHiddenImmediately\":true,\"clipped\":[]},{\"menu\":\"ResetPanel\",\"levelHiddenImmediately\":true,\"clipped\":[]}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960,
+              "mainVisible": true,
+              "inventoryHiddenImmediately": true,
+              "reports": [
+                {
+                  "menu": "SkillsPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                },
+                {
+                  "menu": "PermanentUpgrades",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                },
+                {
+                  "menu": "ResetPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-menu-text-360-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848594092,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":360,\"height\":640,\"mainVisible\":true,\"inventoryHiddenImmediately\":true,\"reports\":[{\"menu\":\"SkillsPanel\",\"levelHiddenImmediately\":true,\"clipped\":[]},{\"menu\":\"PermanentUpgrades\",\"levelHiddenImmediately\":true,\"clipped\":[]},{\"menu\":\"ResetPanel\",\"levelHiddenImmediately\":true,\"clipped\":[]}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 360,
+              "height": 640,
+              "mainVisible": true,
+              "inventoryHiddenImmediately": true,
+              "reports": [
+                {
+                  "menu": "SkillsPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                },
+                {
+                  "menu": "PermanentUpgrades",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                },
+                {
+                  "menu": "ResetPanel",
+                  "levelHiddenImmediately": true,
+                  "clipped": []
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-preview-scroll-540": {
+      "jsonrpc": "2.0",
+      "id": 1793848100069,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"before\":0.0,\"after\":88.0,\"normalized\":0.0,\"contentHeight\":436.0,\"viewportHeight\":348.0,\"indicator\":true,\"indicatorTakesInput\":false,\"textHeight\":436.0},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "before": 0,
+              "after": 88,
+              "normalized": 0,
+              "contentHeight": 436,
+              "viewportHeight": 348,
+              "indicator": true,
+              "indicatorTakesInput": false,
+              "textHeight": 436
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-preview-scroll-360": {
+      "jsonrpc": "2.0",
+      "id": 1793848651271,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"before\":0.0,\"after\":79.50003,\"normalized\":-3.838689e-7,\"contentHeight\":427.5,\"viewportHeight\":348.0,\"indicator\":true,\"indicatorTakesInput\":false,\"textHeight\":427.5},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "before": 0,
+              "after": 79.50003,
+              "normalized": -3.838689e-7,
+              "contentHeight": 427.5,
+              "viewportHeight": 348,
+              "indicator": true,
+              "indicatorTakesInput": false,
+              "textHeight": 427.5
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-badge-legacy-clipping": {
+      "jsonrpc": "2.0",
+      "id": 1793848443508,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"placed\":24,\"used\":39,\"items\":[{\"id\":\"staff\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"slime\",\"badge\":\"먹이 +0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":40.0,\"width\":114.0},{\"id\":\"shoes\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"water\",\"badge\":\"물+10 %\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":44.0,\"width\":50.0},{\"id\":\"fire\",\"badge\":\"불+10 %\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":44.0,\"width\":50.0},{\"id\":\"catalyst\",\"badge\":\"피해 +10 %\",\"wrongGrowth\":false,\"clipped\":true,\"preferredWidth\":59.0,\"width\":50.0},{\"id\":\"pet_food\",\"badge\":\"펫에게 먹이기\",\"wrongGrowth\":false,\"clipped\":true,\"preferredWidth\":70.0,\"width\":50.0},{\"id\":\"guard_charm\",\"badge\":\"방어+0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":36.0,\"width\":50.0},{\"id\":\"dumbbell\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"pink_dumbbell\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"earth\",\"badge\":\"땅+10 %\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":44.0,\"width\":50.0},{\"id\":\"wind\",\"badge\":\"바람+10 %\",\"wrongGrowth\":false,\"clipped\":true,\"preferredWidth\":55.0,\"width\":50.0},{\"id\":\"lightning\",\"badge\":\"번개+10 %\",\"wrongGrowth\":false,\"clipped\":true,\"preferredWidth\":55.0,\"width\":50.0},{\"id\":\"goblin\",\"badge\":\"먹이 +0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":40.0,\"width\":114.0},{\"id\":\"magic_sigil\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"keen_lens\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"ruin_jewel\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"lasting_hourglass\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"spell_core\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"bond_necklace\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"rally_banner\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"resonant_crystal\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"ward_emblem\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"honing_stone\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "placed": 24,
+              "used": 39,
+              "items": [
+                {
+                  "id": "staff",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "slime",
+                  "badge": "먹이 +0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 40,
+                  "width": 114
+                },
+                {
+                  "id": "shoes",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "water",
+                  "badge": "물+10 %",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 44,
+                  "width": 50
+                },
+                {
+                  "id": "fire",
+                  "badge": "불+10 %",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 44,
+                  "width": 50
+                },
+                {
+                  "id": "catalyst",
+                  "badge": "피해 +10 %",
+                  "wrongGrowth": false,
+                  "clipped": true,
+                  "preferredWidth": 59,
+                  "width": 50
+                },
+                {
+                  "id": "pet_food",
+                  "badge": "펫에게 먹이기",
+                  "wrongGrowth": false,
+                  "clipped": true,
+                  "preferredWidth": 70,
+                  "width": 50
+                },
+                {
+                  "id": "guard_charm",
+                  "badge": "방어+0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 36,
+                  "width": 50
+                },
+                {
+                  "id": "dumbbell",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "pink_dumbbell",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "earth",
+                  "badge": "땅+10 %",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 44,
+                  "width": 50
+                },
+                {
+                  "id": "wind",
+                  "badge": "바람+10 %",
+                  "wrongGrowth": false,
+                  "clipped": true,
+                  "preferredWidth": 55,
+                  "width": 50
+                },
+                {
+                  "id": "lightning",
+                  "badge": "번개+10 %",
+                  "wrongGrowth": false,
+                  "clipped": true,
+                  "preferredWidth": 55,
+                  "width": 50
+                },
+                {
+                  "id": "goblin",
+                  "badge": "먹이 +0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 40,
+                  "width": 114
+                },
+                {
+                  "id": "magic_sigil",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "keen_lens",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "ruin_jewel",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "lasting_hourglass",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "spell_core",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "bond_necklace",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "rally_banner",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "resonant_crystal",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "ward_emblem",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "honing_stone",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-badge-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848559239,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"placed\":24,\"used\":39,\"items\":[{\"id\":\"staff\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"slime\",\"badge\":\"먹이 +0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":40.0,\"width\":114.0},{\"id\":\"shoes\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"water\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"fire\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"catalyst\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"pet_food\",\"badge\":\"간식\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":22.0,\"width\":50.0},{\"id\":\"guard_charm\",\"badge\":\"방어+0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":36.0,\"width\":50.0},{\"id\":\"dumbbell\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"pink_dumbbell\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"earth\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"wind\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"lightning\",\"badge\":\"+10%\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":29.0,\"width\":50.0},{\"id\":\"goblin\",\"badge\":\"먹이 +0\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":40.0,\"width\":114.0},{\"id\":\"magic_sigil\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"keen_lens\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"ruin_jewel\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"lasting_hourglass\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"spell_core\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"bond_necklace\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"rally_banner\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"resonant_crystal\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"ward_emblem\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0},{\"id\":\"honing_stone\",\"badge\":\"\",\"wrongGrowth\":false,\"clipped\":false,\"preferredWidth\":0.0,\"width\":0.0}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "placed": 24,
+              "used": 39,
+              "items": [
+                {
+                  "id": "staff",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "slime",
+                  "badge": "먹이 +0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 40,
+                  "width": 114
+                },
+                {
+                  "id": "shoes",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "water",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "fire",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "catalyst",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "pet_food",
+                  "badge": "간식",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 22,
+                  "width": 50
+                },
+                {
+                  "id": "guard_charm",
+                  "badge": "방어+0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 36,
+                  "width": 50
+                },
+                {
+                  "id": "dumbbell",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "pink_dumbbell",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "earth",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "wind",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "lightning",
+                  "badge": "+10%",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 29,
+                  "width": 50
+                },
+                {
+                  "id": "goblin",
+                  "badge": "먹이 +0",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 40,
+                  "width": 114
+                },
+                {
+                  "id": "magic_sigil",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "keen_lens",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "ruin_jewel",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "lasting_hourglass",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "spell_core",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "bond_necklace",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "rally_banner",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "resonant_crystal",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "ward_emblem",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                },
+                {
+                  "id": "honing_stone",
+                  "badge": "",
+                  "wrongGrowth": false,
+                  "clipped": false,
+                  "preferredWidth": 0,
+                  "width": 0
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-mixed-start": {
+      "jsonrpc": "2.0",
+      "id": 1793848563877,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"wind\":true,\"pets\":2},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "wind": true,
+              "pets": 2
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-mixed-capture": {
+      "jsonrpc": "2.0",
+      "id": 1793848565519,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960,\"actors\":[{\"name\":\"PetSlime\",\"color\":\"RGBA(1.000, 0.530, 0.720, 1.000)\",\"material\":\"ActorSprites\",\"shader\":\"Universal Render Pipeline/2D/Sprite-Unlit-Default\"},{\"name\":\"GoblinHead\",\"color\":\"RGBA(0.480, 0.740, 0.310, 1.000)\",\"material\":\"ActorSprites\",\"shader\":\"Universal Render Pipeline/2D/Sprite-Unlit-Default\"}]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960,
+              "actors": [
+                {
+                  "name": "PetSlime",
+                  "color": "RGBA(1.000, 0.530, 0.720, 1.000)",
+                  "material": "ActorSprites",
+                  "shader": "Universal Render Pipeline/2D/Sprite-Unlit-Default"
+                },
+                {
+                  "name": "GoblinHead",
+                  "color": "RGBA(0.480, 0.740, 0.310, 1.000)",
+                  "material": "ActorSprites",
+                  "shader": "Universal Render Pipeline/2D/Sprite-Unlit-Default"
+                }
+              ]
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-final-fresh-fixture": {
+      "jsonrpc": "2.0",
+      "id": 1793848579408,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"items\":24,\"used\":0,\"unlocked\":9,\"saveOverride\":\"Library\\\\UiQualityChecks-20261105-0245\"},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "items": 24,
+              "used": 0,
+              "unlocked": 9,
+              "saveOverride": "Library\\UiQualityChecks-20261105-0245"
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-final540-capture": {
+      "jsonrpc": "2.0",
+      "id": 1793848711135,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":540,\"height\":960},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 540,
+              "height": 960
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-final360-capture": {
+      "jsonrpc": "2.0",
+      "id": 1793848644979,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"width\":360,\"height\":640},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "width": 360,
+              "height": 640
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-tooltip-final540": {
+      "jsonrpc": "2.0",
+      "id": 1793848711236,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"tooltipSize\":\"(300.00, 158.00)\",\"position\":\"(-108.00, -99.00)\",\"iconOutline\":false},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "tooltipSize": "(300.00, 158.00)",
+              "position": "(-108.00, -99.00)",
+              "iconOutline": false
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-tooltip-final360": {
+      "jsonrpc": "2.0",
+      "id": 1793848646606,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"tooltipSize\":\"(300.00, 156.00)\",\"position\":\"(-108.00, -100.00)\",\"iconOutline\":false},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "tooltipSize": "(300.00, 156.00)",
+              "position": "(-108.00, -100.00)",
+              "iconOutline": false
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-console-live-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848711334,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Retrieved 0 log entries.\",\"data\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Retrieved 0 log entries.",
+          "data": []
+        },
+        "isError": false
+      }
+    },
+    "ui-console-restored-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848803658,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Retrieved 2 log entries.\",\"data\":[\"Invalid index 1 7 2\",\"Invalid index 0 7 2\"]}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Retrieved 2 log entries.",
+          "data": [
+            "Invalid index 1 7 2",
+            "Invalid index 0 7 2"
+          ]
+        },
+        "isError": false
+      }
+    },
+    "ui-probe-hidden-row-error": {
+      "jsonrpc": "2.0",
+      "id": 1793848103367,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":false,\"message\":\"Runtime error: Object reference not set to an instance of an object\",\"data\":{\"exceptionType\":\"NullReferenceException\",\"stackTrace\":\"  at MCPDynamicCode.Execute () [0x00083] in <68f212a39f124a22b1996efd81a14daf>:0 \\r\\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\\r\\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <ee034d2b335a4869bde47687e6ac9c30>:0 \",\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": false,
+          "message": "Runtime error: Object reference not set to an instance of an object",
+          "data": {
+            "exceptionType": "NullReferenceException",
+            "stackTrace": "  at MCPDynamicCode.Execute () [0x00083] in <68f212a39f124a22b1996efd81a14daf>:0 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <ee034d2b335a4869bde47687e6ac9c30>:0 ",
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-probe-badge-before-refresh-error": {
+      "jsonrpc": "2.0",
+      "id": 1793848425326,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":false,\"message\":\"Runtime error: Object reference not set to an instance of an object\",\"data\":{\"exceptionType\":\"NullReferenceException\",\"stackTrace\":\"  at MCPDynamicCode.Execute () [0x000cd] in <fa16ea444a114e5598ea45bdb5af86c7>:0 \\r\\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\\r\\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <ee034d2b335a4869bde47687e6ac9c30>:0 \",\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": false,
+          "message": "Runtime error: Object reference not set to an instance of an object",
+          "data": {
+            "exceptionType": "NullReferenceException",
+            "stackTrace": "  at MCPDynamicCode.Execute () [0x000cd] in <fa16ea444a114e5598ea45bdb5af86c7>:0 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <ee034d2b335a4869bde47687e6ac9c30>:0 ",
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-restore-offset-error": {
+      "jsonrpc": "2.0",
+      "id": 1793848765991,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"dirty\":false,\"timeScale\":1.0,\"background\":false,\"directory\":\"\",\"sizeIndex\":0,\"removedSizes\":[\"Mallow UI Quality Small Check (360x640)\",\"Mallow UI Quality Check (540x960)\"],\"retainedRuntimeMaterials\":[]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "playing": false,
+              "dirty": false,
+              "timeScale": 1,
+              "background": false,
+              "directory": "",
+              "sizeIndex": 0,
+              "removedSizes": [
+                "Mallow UI Quality Small Check (360x640)",
+                "Mallow UI Quality Check (540x960)"
+              ],
+              "retainedRuntimeMaterials": []
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    },
+    "ui-console-cleanup-index-error": {
+      "jsonrpc": "2.0",
+      "id": 1793848767968,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Retrieved 2 log entries.\",\"data\":[\"Invalid index 1 7 2\",\"Invalid index 0 7 2\"]}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Retrieved 2 log entries.",
+          "data": [
+            "Invalid index 1 7 2",
+            "Invalid index 0 7 2"
+          ]
+        },
+        "isError": false
+      }
+    },
+    "ui-restore-final": {
+      "jsonrpc": "2.0",
+      "id": 1793848801980,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"dirty\":false,\"timeScale\":1.0,\"background\":false,\"directory\":\"\",\"sizeIndex\":0,\"removedSizes\":[\"Mallow UI Quality Small Check (360x640)\",\"Mallow UI Quality Check (540x960)\"],\"remainingSizeCount\":7,\"retainedRuntimeMaterials\":[]},\"compiler\":\"codedom\"}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "message": "Code executed successfully.",
+          "data": {
+            "result": {
+              "playing": false,
+              "dirty": false,
+              "timeScale": 1,
+              "background": false,
+              "directory": "",
+              "sizeIndex": 0,
+              "removedSizes": [
+                "Mallow UI Quality Small Check (360x640)",
+                "Mallow UI Quality Check (540x960)"
+              ],
+              "remainingSizeCount": 7,
+              "retainedRuntimeMaterials": []
+            },
+            "compiler": "codedom"
+          }
+        },
+        "isError": false
+      }
+    }
+  },
+  "probes": {
+    "ui-quality-after.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nUnityEngine.Time.timeScale=0;\ntypeof(MallowSpellpack.MallowPrototype).GetProperty(\"Gold\").SetValue(world,100000,null);\nforeach(var definition in MallowSpellpack.GameData.Current.Equipment){\n bool found=false;foreach(var item in world.Inventory.Items)if(item.Definition.Id==definition.Id)found=true;\n if(!found)world.Inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find(definition.Id)));\n}\nhud.ToggleInventory();\ntypeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",flags).SetValue(hud,2);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags).Invoke(hud,null);\nint lens=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"keen_lens\")lens=item.Id;\nhud.SelectInventoryItem(lens);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Selection-540.png\");\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,selected=lens,items=world.Inventory.Items.Count,pixelPerfect=hud.GetComponentInChildren<UnityEngine.Canvas>().pixelPerfect};\n",
+    "ui-quality-arrange.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nUnityEngine.Time.timeScale=0;\ntypeof(MallowSpellpack.MallowPrototype).GetProperty(\"Gold\").SetValue(world,100000,null);\nforeach(var definition in MallowSpellpack.GameData.Current.Equipment){\n bool found=false;foreach(var item in world.Inventory.Items)if(item.Definition.Id==definition.Id)found=true;\n if(!found)world.Inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find(definition.Id)));\n}\nhud.ToggleInventory();\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/Before-Inventory.png\");\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,items=world.Inventory.Items.Count,used=world.Inventory.UsedCells,content=MallowSpellpack.GameData.Current.ContentVersion};\n",
+    "ui-quality-badge-check.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nif(!hud.InventoryOpen){hud.CloseInventory();hud.ToggleInventory();}\nfor(int i=0;i<world.Inventory.Items.Count;i++)if(!world.Inventory.IsPlaced(world.Inventory.Items[i].Id))\n if(!world.ToggleEquipment(i))throw new System.Exception(\"Test item placement failed: \"+world.Inventory.Items[i].name);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(hud,null);\nUnityEngine.Canvas.ForceUpdateCanvases();\nvar result=new System.Collections.Generic.List<object>();\nforeach(var item in world.Inventory.Items){\n var tile=UnityEngine.GameObject.Find(\"Placed_\"+item.Id);\n var band=tile.transform.Find(\"EffectBadge\");\n var text=band==null?null:band.GetComponentInChildren<UnityEngine.UI.Text>();\n bool wrongGrowth=text!=null&&text.text.StartsWith(\"먹이 +\")&&item.Definition.Kind!=MallowSpellpack.EquipmentKind.Pet;\n result.Add(new{id=item.Definition.Id,badge=text==null?\"\":text.text,wrongGrowth=wrongGrowth,clipped=text!=null&&text.preferredHeight>text.rectTransform.rect.height,preferredWidth=text==null?0:text.preferredWidth,width=text==null?0:text.rectTransform.rect.width});\n}\nreturn new {placed=world.Inventory.EquippedCount,used=world.Inventory.UsedCells,items=result};\n",
+    "ui-quality-before.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\ntypeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",flags).SetValue(hud,2);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags).Invoke(hud,null);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/Before-NewItems-540.png\");\nvar observations=new System.Collections.Generic.List<object>();\nforeach(var text in hud.GetComponentsInChildren<UnityEngine.UI.Text>()){\n if(!text.gameObject.activeInHierarchy)continue;\n if(text.name==\"Name\"||text.name==\"DrawWallet\"||text.name==\"Label\"||text.name==\"InventoryStats\")\n observations.Add(new{name=text.name,text=text.text,color=text.color.ToString(),font=text.font.name,fontSize=text.fontSize,size=text.rectTransform.rect.size.ToString(),preferred=text.preferredWidth});\n}\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,observations=observations};\n",
+    "ui-quality-character-capture.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"OpenPermanent\",flags).Invoke(hud,null);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Character-360.png\");\nreturn true;\n",
+    "ui-quality-check-selected.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar list=new System.Collections.Generic.List<object>();\nforeach(var text in hud.GetComponentsInChildren<UnityEngine.UI.Text>(true))\nif(text.name==\"Selected\")list.Add(new{parent=text.transform.parent.name,active=text.gameObject.activeInHierarchy,text=text.text,width=text.rectTransform.rect.width,preferred=text.preferredWidth,font=text.font.name,hasGlyph=text.font.HasCharacter('✓'),color=text.color.ToString()});\nreturn list;\n",
+    "ui-quality-fresh-inventory.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nUnityEngine.Time.timeScale=0;\nhud.CloseInventory();\nvar inventory=new MallowSpellpack.EquipmentInventory();\nforeach(var definition in MallowSpellpack.GameData.Current.Equipment)\n inventory.Add(new MallowSpellpack.EquipmentItem(MallowSpellpack.EquipmentCatalog.Find(definition.Id)));\ntypeof(MallowSpellpack.MallowPrototype).GetProperty(\"Inventory\").SetValue(world,inventory,null);\ntypeof(MallowSpellpack.MallowPrototype).GetProperty(\"Gold\").SetValue(world,100000,null);\nworld.Player.Recalculate(inventory);\ntypeof(MallowSpellpack.MallowPrototype).GetField(\"companionInventoryVersion\",flags).SetValue(world,-1);\ntypeof(MallowSpellpack.MallowPrototype).GetMethod(\"TickPet\",flags).Invoke(world,new object[]{0f});\nhud.ToggleInventory();\nreturn new {items=inventory.Items.Count,used=inventory.UsedCells,unlocked=inventory.UnlockedCount,saveOverride=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\")};\n",
+    "ui-quality-large-backpack.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nUnityEngine.Time.timeScale=0;\nif(world.Inventory.PetCapacity<2)world.BuyPermanentUpgrade(MallowSpellpack.UpgradeStat.Affection);\nfor(int y=0;y<9;y++)for(int x=0;x<9;x++)if(!world.Inventory.IsUnlocked(x,y)){\n world.Inventory.GrantBossExpansion();\n if(!world.Inventory.Unlock(new UnityEngine.Vector2Int(x,y)))throw new System.Exception(\"Test expansion failed\");\n}\nint slime=0,goblin=0,core=0,banner=0,crystal=0,lens=0;\nforeach(var item in world.Inventory.Items){\n if(item.Definition.Id==\"slime\")slime=item.Id;\n if(item.Definition.Id==\"goblin\")goblin=item.Id;\n if(item.Definition.Id==\"spell_core\")core=item.Id;\n if(item.Definition.Id==\"rally_banner\")banner=item.Id;\n if(item.Definition.Id==\"resonant_crystal\")crystal=item.Id;\n if(item.Definition.Id==\"keen_lens\")lens=item.Id;\n}\nworld.PlaceEquipment(slime,0,0);world.PlaceEquipment(goblin,3,0);\nworld.PlaceEquipment(core,0,3);world.PlaceEquipment(banner,2,0);\nworld.PlaceEquipment(crystal,2,2);world.PlaceEquipment(lens,4,3);\nif(!hud.InventoryOpen){hud.CloseInventory();hud.ToggleInventory();}\nhud.SelectInventoryItem(banner);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Backpack81-540.png\");\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar board=(UnityEngine.UI.ScrollRect)typeof(MallowSpellpack.PrototypeHud).GetField(\"boardScroll\",flags).GetValue(hud);\nreturn new{unlocked=world.Inventory.UnlockedCount,used=world.Inventory.UsedCells,petCount=world.Inventory.PlacedPetCount,slimeBonus=world.Inventory.PetPlacementMultiplier(slime),goblinBonus=world.Inventory.PetPlacementMultiplier(goblin),horizontal=board.horizontal,vertical=board.vertical};\n",
+    "ui-quality-layout-check.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar refresh=typeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags);\nvar pageField=typeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",flags);\nvar tip=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"itemTooltip\",flags).GetValue(hud);\nvar viewport=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"viewport\",flags).GetValue(hud);\nvar levelHud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.LevelUpHud>();\nvar levelButton=(UnityEngine.UI.Button)typeof(MallowSpellpack.LevelUpHud).GetField(\"levelButton\",flags).GetValue(levelHud);\nvar results=new System.Collections.Generic.List<object>();\nvar failures=new System.Collections.Generic.List<string>();\nfor(int page=0;page<4;page++){\n pageField.SetValue(hud,page); refresh.Invoke(hud,null); UnityEngine.Canvas.ForceUpdateCanvases();\n foreach(var item in world.Inventory.Items){\n  var row=UnityEngine.GameObject.Find(\"Owned_\"+item.Id);if(row==null||!row.activeInHierarchy)continue;\n  var name=row.transform.Find(\"Name\").GetComponent<UnityEngine.UI.Text>();\n  var source=row.GetComponent<UnityEngine.RectTransform>();\n  var corners=new UnityEngine.Vector3[4];source.GetWorldCorners(corners);\n  var pointer=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);\n  pointer.button=UnityEngine.EventSystems.PointerEventData.InputButton.Left;\n  pointer.position=(corners[0]+corners[2])*.5f;\n  var raycasts=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();\n  UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer,raycasts);\n  bool reachable=raycasts.Count>0&&(raycasts[0].gameObject==row||raycasts[0].gameObject.transform.IsChildOf(row.transform));\n  UnityEngine.EventSystems.ExecuteEvents.Execute<UnityEngine.EventSystems.IPointerClickHandler>(row,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);\n  UnityEngine.Canvas.ForceUpdateCanvases();\n  var check=row.transform.Find(\"Selected\").GetComponent<UnityEngine.UI.Text>();\n  var tipCorners=new UnityEngine.Vector3[4];tip.GetWorldCorners(tipCorners);\n  var lower=(UnityEngine.Vector2)viewport.InverseTransformPoint(tipCorners[0]);\n  var upper=(UnityEngine.Vector2)viewport.InverseTransformPoint(tipCorners[2]);\n  var bounds=viewport.rect;\n  bool inside=lower.x>=bounds.xMin&&lower.y>=bounds.yMin&&upper.x<=bounds.xMax&&upper.y<=bounds.yMax;\n  bool fits=name.preferredWidth<=name.rectTransform.rect.width&&name.preferredHeight<=name.rectTransform.rect.height;\n  bool marked=check.gameObject.activeInHierarchy&&check.preferredWidth<=check.rectTransform.rect.width;\n  if(!fits||!inside||!marked||!reachable)failures.Add(item.Definition.Id);\n  results.Add(new{id=item.Definition.Id,nameFits=fits,tooltipInside=inside,selectionMarked=marked,raycastReachable=reachable,fontSize=name.fontSize,iconMode=MallowSpellpack.GameData.Texture(item.Definition.Id).filterMode.ToString()});\n  hud.HideInventoryTooltip();\n }\n}\nbool inventoryHidden=!levelButton.gameObject.activeSelf;\nhud.CloseInventory();bool mainVisible=levelButton.gameObject.activeSelf;\nhud.OpenSkills();bool skillsHidden=!levelButton.gameObject.activeSelf;\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"OpenPermanent\",flags).Invoke(hud,null);bool characterHidden=!levelButton.gameObject.activeSelf;\nhud.OpenReset();bool resetHidden=!levelButton.gameObject.activeSelf;\nhud.CloseInventory();hud.ToggleInventory();\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,failures=failures,checkedItems=results,levelVisibility=new{inventoryHidden=inventoryHidden,mainVisible=mainVisible,skillsHidden=skillsHidden,characterHidden=characterHidden,resetHidden=resetHidden}};\n",
+    "ui-quality-layout-page.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar tip=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"itemTooltip\",flags).GetValue(hud);\nvar viewport=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"viewport\",flags).GetValue(hud);\nvar results=new System.Collections.Generic.List<object>();\nvar failures=new System.Collections.Generic.List<string>();\nforeach(var item in world.Inventory.Items){\n var row=UnityEngine.GameObject.Find(\"Owned_\"+item.Id);if(row==null||!row.activeInHierarchy)continue;\n var name=row.transform.Find(\"Name\").GetComponent<UnityEngine.UI.Text>();\n var source=row.GetComponent<UnityEngine.RectTransform>();\n var corners=new UnityEngine.Vector3[4];source.GetWorldCorners(corners);\n var pointer=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);\n pointer.button=UnityEngine.EventSystems.PointerEventData.InputButton.Left;\n pointer.position=(corners[0]+corners[2])*.5f;\n var raycasts=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();\n UnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer,raycasts);\n bool reachable=raycasts.Count>0&&(raycasts[0].gameObject==row||raycasts[0].gameObject.transform.IsChildOf(row.transform));\n UnityEngine.EventSystems.ExecuteEvents.Execute<UnityEngine.EventSystems.IPointerClickHandler>(row,pointer,UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);\n UnityEngine.Canvas.ForceUpdateCanvases();\n var check=row.transform.Find(\"Selected\").GetComponent<UnityEngine.UI.Text>();\n var tipCorners=new UnityEngine.Vector3[4];tip.GetWorldCorners(tipCorners);\n var lower=(UnityEngine.Vector2)viewport.InverseTransformPoint(tipCorners[0]);\n var upper=(UnityEngine.Vector2)viewport.InverseTransformPoint(tipCorners[2]);\n var bounds=viewport.rect;\n bool inside=lower.x>=bounds.xMin&&lower.y>=bounds.yMin&&upper.x<=bounds.xMax&&upper.y<=bounds.yMax;\n bool fits=name.preferredWidth<=name.rectTransform.rect.width&&name.preferredHeight<=name.rectTransform.rect.height;\n bool marked=check.gameObject.activeInHierarchy&&check.preferredWidth<=check.rectTransform.rect.width;\n if(!fits||!inside||!marked||!reachable)failures.Add(item.Definition.Id);\n results.Add(new{id=item.Definition.Id,nameFits=fits,tooltipInside=inside,selectionMarked=marked,raycastReachable=reachable,fontSize=name.fontSize,iconMode=MallowSpellpack.GameData.Texture(item.Definition.Id).filterMode.ToString()});\n hud.HideInventoryTooltip();\n}\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,failures=failures,checkedItems=results};\n",
+    "ui-quality-menu-text.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar reports=new System.Collections.Generic.List<object>();\nvar levelHud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.LevelUpHud>();\nvar levelButton=(UnityEngine.UI.Button)typeof(MallowSpellpack.LevelUpHud).GetField(\"levelButton\",flags).GetValue(levelHud);\nhud.CloseInventory();bool mainVisible=levelButton.gameObject.activeSelf;\nfor(int mode=0;mode<3;mode++){\n if(mode==0)hud.OpenSkills();else if(mode==1)typeof(MallowSpellpack.PrototypeHud).GetMethod(\"OpenPermanent\",flags).Invoke(hud,null);else hud.OpenReset();\n bool levelHidden=!levelButton.gameObject.activeSelf;\n var menu=(UnityEngine.GameObject)typeof(MallowSpellpack.PrototypeHud).GetField(\"activeMenu\",flags).GetValue(hud);\n UnityEngine.Canvas.ForceUpdateCanvases();\n var clipped=new System.Collections.Generic.List<object>();\n foreach(var text in menu.GetComponentsInChildren<UnityEngine.UI.Text>()){\n  if(text.preferredHeight>text.rectTransform.rect.height+.1f)clipped.Add(new{name=text.name,parent=text.transform.parent.name,preferred=text.preferredHeight,available=text.rectTransform.rect.height,text=text.text});\n }\n reports.Add(new{menu=menu.name,levelHiddenImmediately=levelHidden,clipped=clipped});\n}\nhud.CloseInventory();hud.ToggleInventory();bool inventoryHidden=!levelButton.gameObject.activeSelf;\nreturn new{width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,mainVisible=mainVisible,inventoryHiddenImmediately=inventoryHidden,reports=reports};\n",
+    "ui-quality-mixed-capture.cs.txt": "UnityEngine.Time.timeScale=0;\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-PetsAndSkills-540.png\");\nvar world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar actors=new System.Collections.Generic.List<object>();\nforeach(var renderer in world.GetComponentsInChildren<UnityEngine.SpriteRenderer>())\nif(renderer.name==\"PetSlime\"||renderer.name==\"GoblinHead\")actors.Add(new{name=renderer.name,color=renderer.color.ToString(),material=renderer.sharedMaterial.name,shader=renderer.sharedMaterial.shader.name});\nreturn new{width=UnityEngine.Screen.width,height=UnityEngine.Screen.height,actors=actors};\n",
+    "ui-quality-mixed-start.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nhud.CloseInventory();\nworld.Player.transform.position=UnityEngine.Vector3.zero;\nworld.Player.MoveSpeed=0;\nworld.Player.LoadHealth(world.Player.MaxHealth);\nworld.SpawnInterval=10000;\ntypeof(MallowSpellpack.MallowPrototype).GetMethod(\"TickPet\",flags).Invoke(world,new object[]{0f});\nforeach(var pet in world.GetComponentsInChildren<MallowSpellpack.PetCompanion>(true))pet.ResetAttack();\nvar saved=world.Skills.Capture(world.LevelBalance,UnityEngine.Time.unscaledTime);\nforeach(var skill in saved.Skills)if(skill.Id==MallowSpellpack.SkillId.WindWall)skill.Rank=1;\nworld.Skills.Restore(saved,world.LevelBalance,UnityEngine.Time.unscaledTime);\nbool wind=world.CastWindWall(true);\ntypeof(MallowSpellpack.MallowPrototype).GetMethod(\"FireSkillArea\",flags).Invoke(world,new object[]{new UnityEngine.Vector2(0,-.5f)});\nUnityEngine.Time.timeScale=.1f;\nreturn new{wind=wind,pets=world.GetComponentsInChildren<MallowSpellpack.PetCompanion>(true).Length};\n",
+    "ui-quality-normal-capture.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nif(!hud.InventoryOpen){hud.CloseInventory();hud.ToggleInventory();}\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\ntypeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",flags).SetValue(hud,2);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags).Invoke(hud,null);\nint lens=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"keen_lens\")lens=item.Id;\nhud.SelectInventoryItem(lens);hud.HideInventoryTooltip();\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Selection-540.png\");\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height};\n",
+    "ui-quality-normal-size.cs.txt": "var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar type=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(type);\ntype.GetProperty(\"selectedSizeIndex\",flags).SetValue(window,UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.AddedSizeIndex\",0),null);\nwindow.Repaint();\nreturn true;\n",
+    "ui-quality-preview-scroll.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"OpenPermanent\",flags).Invoke(hud,null);\nUnityEngine.Canvas.ForceUpdateCanvases();\nvar scroll=(UnityEngine.UI.ScrollRect)typeof(MallowSpellpack.PrototypeHud).GetField(\"permanentPreviewScroll\",flags).GetValue(hud);\nfloat before=scroll.content.anchoredPosition.y;\nvar pointer=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);\npointer.scrollDelta=new UnityEngine.Vector2(0,-8);\nUnityEngine.EventSystems.ExecuteEvents.Execute<UnityEngine.EventSystems.IScrollHandler>(scroll.gameObject,pointer,UnityEngine.EventSystems.ExecuteEvents.scrollHandler);\nUnityEngine.Canvas.ForceUpdateCanvases();\nreturn new {before=before,after=scroll.content.anchoredPosition.y,normalized=scroll.verticalNormalizedPosition,contentHeight=scroll.content.rect.height,viewportHeight=scroll.viewport.rect.height,indicator=scroll.verticalScrollbar.gameObject.activeInHierarchy,indicatorTakesInput=scroll.verticalScrollbar.interactable,textHeight=scroll.content.GetComponent<UnityEngine.UI.Text>().preferredHeight};\n",
+    "ui-quality-raycast-diagnostic.cs.txt": "var row=UnityEngine.GameObject.Find(\"Owned_19\");\nvar rect=row.GetComponent<UnityEngine.RectTransform>();\nvar corners=new UnityEngine.Vector3[4];rect.GetWorldCorners(corners);\nvar pointer=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);\npointer.position=(corners[0]+corners[2])*.5f;\nvar hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();\nUnityEngine.EventSystems.EventSystem.current.RaycastAll(pointer,hits);\nvar names=new System.Collections.Generic.List<string>();\nforeach(var hit in hits)names.Add(hit.gameObject.name+\"@\"+hit.sortingOrder+\"/\"+hit.depth);\nreturn new{point=pointer.position.ToString(),corners=new[]{corners[0].ToString(),corners[2].ToString()},rowActive=row.activeInHierarchy,raycast=row.GetComponent<UnityEngine.UI.Image>().raycastTarget,hits=names,canvas=row.GetComponentInParent<UnityEngine.Canvas>().name,display=UnityEngine.EventSystems.EventSystem.current.name};\n",
+    "ui-quality-restore.cs.txt": "var assembly=typeof(UnityEditor.Editor).Assembly;\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar type=assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(type);\nint original=UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.SizeIndex\",0);\ntype.GetProperty(\"selectedSizeIndex\",flags).SetValue(window,original,null);\nvar sizesType=assembly.GetType(\"UnityEditor.GameViewSizes\");\nvar singleton=typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType);\nvar sizes=singleton.GetProperty(\"instance\",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public).GetValue(null,null);\nvar group=sizesType.GetMethod(\"GetGroup\",flags).Invoke(sizes,new object[]{Enum.Parse(assembly.GetType(\"UnityEditor.GameViewSizeGroupType\"),\"Standalone\")});\nint builtin=(int)group.GetType().GetMethod(\"GetBuiltinCount\",flags).Invoke(group,null);\nvar removed=new System.Collections.Generic.List<string>();\nforeach(int index in new[]{UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.AddedSmallSizeIndex\",-1),UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.AddedSizeIndex\",-1)}){\n var labels=(string[])group.GetType().GetMethod(\"GetDisplayTexts\",flags).Invoke(group,null);\n if(index>=builtin&&index<labels.Length&&labels[index].Contains(\"Mallow UI Quality\")){\n  string label=labels[index];\n  group.GetType().GetMethod(\"RemoveCustomSize\",flags).Invoke(group,new object[]{index});\n  var after=(string[])group.GetType().GetMethod(\"GetDisplayTexts\",flags).Invoke(group,null);\n  if(after.Length!=labels.Length-1)throw new System.Exception(\"Temporary Game View size was not removed\");\n  removed.Add(label);\n }\n}\nUnityEditor.SessionState.SetString(\"Mallow.SaveChecks.Directory\",UnityEditor.SessionState.GetString(\"Mallow.UiQuality.PreviousDirectory\",\"\"));\nUnityEngine.Application.runInBackground=UnityEditor.SessionState.GetBool(\"Mallow.UiQuality.Background\",false);\nUnityEngine.Time.timeScale=1;\nvar retained=new System.Collections.Generic.List<string>();\nforeach(var material in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Material>())\nif(material.name==\"ActorSprites\"||material.name==\"SkillSprites\"||material.name==\"SkillLines\")retained.Add(material.name);\nreturn new{playing=UnityEditor.EditorApplication.isPlaying,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty,timeScale=UnityEngine.Time.timeScale,background=UnityEngine.Application.runInBackground,directory=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\"),sizeIndex=type.GetProperty(\"selectedSizeIndex\",flags).GetValue(window,null),removedSizes=removed,remainingSizeCount=(int)group.GetType().GetMethod(\"GetTotalCount\",flags).Invoke(group,null),retainedRuntimeMaterials=retained};\n",
+    "ui-quality-resume.cs.txt": "UnityEngine.Application.runInBackground=true;\nreturn new {directory=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\"),sizeIndex=UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.SizeIndex\",-1)};\n",
+    "ui-quality-select-small.cs.txt": "var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar type=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(type);\ntype.GetProperty(\"selectedSizeIndex\",flags).SetValue(window,UnityEditor.SessionState.GetInt(\"Mallow.UiQuality.AddedSmallSizeIndex\",0),null);\nwindow.Repaint();\nreturn true;\n",
+    "ui-quality-selected-before.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nint lens=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"keen_lens\")lens=item.Id;\nhud.HideInventoryTooltip();\nhud.SelectInventoryItem(lens);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/Before-Selection-540.png\");\nreturn new {selected=lens};\n",
+    "ui-quality-setup.cs.txt": "var scene=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();\nvar type=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(type);\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar index=type.GetProperty(\"selectedSizeIndex\",flags);\nUnityEditor.SessionState.SetInt(\"Mallow.UiQuality.SizeIndex\",(int)index.GetValue(window,null));\nUnityEditor.SessionState.SetString(\"Mallow.UiQuality.PreviousDirectory\",UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\"));\nUnityEditor.SessionState.SetBool(\"Mallow.UiQuality.Background\",UnityEngine.Application.runInBackground);\nUnityEditor.SessionState.SetString(\"Mallow.SaveChecks.Directory\",System.IO.Path.GetFullPath(\"Library/UiQualityChecks-20261105-0245\"));\nUnityEngine.Application.runInBackground=true;\nSystem.IO.Directory.CreateDirectory(\"Temp/UiQuality\");\nreturn new {dirty=scene.isDirty,sizeIndex=index.GetValue(window,null),size=window.position.ToString(),directory=UnityEditor.SessionState.GetString(\"Mallow.SaveChecks.Directory\",\"\")};\n",
+    "ui-quality-size.cs.txt": "var assembly=typeof(UnityEditor.Editor).Assembly;\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar sizesType=assembly.GetType(\"UnityEditor.GameViewSizes\");\nvar singleton=typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType);\nvar sizes=singleton.GetProperty(\"instance\",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public).GetValue(null,null);\nvar group=sizesType.GetMethod(\"GetGroup\",flags).Invoke(sizes,new object[]{Enum.Parse(assembly.GetType(\"UnityEditor.GameViewSizeGroupType\"),\"Standalone\")});\nvar sizeType=assembly.GetType(\"UnityEditor.GameViewSize\");\nvar sizeMode=assembly.GetType(\"UnityEditor.GameViewSizeType\");\nvar size=Activator.CreateInstance(sizeType,new object[]{Enum.Parse(sizeMode,\"FixedResolution\"),540,960,\"Mallow UI Quality Check\"});\ngroup.GetType().GetMethod(\"AddCustomSize\",flags).Invoke(group,new[]{size});\nint index=(int)group.GetType().GetMethod(\"GetTotalCount\",flags).Invoke(group,null)-1;\nUnityEditor.SessionState.SetInt(\"Mallow.UiQuality.AddedSizeIndex\",index);\nvar gameViewType=assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(gameViewType);\ngameViewType.GetProperty(\"selectedSizeIndex\",flags).SetValue(window,index,null);\nwindow.Repaint();\nreturn new {index=index};\n",
+    "ui-quality-skills-capture.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nhud.OpenSkills();\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Skills-360.png\");\nreturn true;\n",
+    "ui-quality-small-capture.cs.txt": "var hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nvar world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nif(!hud.InventoryOpen){hud.CloseInventory();hud.ToggleInventory();}\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\ntypeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",flags).SetValue(hud,2);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",flags).Invoke(hud,null);\nint lens=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"keen_lens\")lens=item.Id;\nhud.SelectInventoryItem(lens);hud.HideInventoryTooltip();\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Selection-360.png\");\nreturn new {width=UnityEngine.Screen.width,height=UnityEngine.Screen.height};\n",
+    "ui-quality-small-size.cs.txt": "var assembly=typeof(UnityEditor.Editor).Assembly;\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\nvar sizesType=assembly.GetType(\"UnityEditor.GameViewSizes\");\nvar singleton=typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType);\nvar sizes=singleton.GetProperty(\"instance\",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public).GetValue(null,null);\nvar group=sizesType.GetMethod(\"GetGroup\",flags).Invoke(sizes,new object[]{Enum.Parse(assembly.GetType(\"UnityEditor.GameViewSizeGroupType\"),\"Standalone\")});\nvar sizeType=assembly.GetType(\"UnityEditor.GameViewSize\");\nvar sizeMode=assembly.GetType(\"UnityEditor.GameViewSizeType\");\nvar size=Activator.CreateInstance(sizeType,new object[]{Enum.Parse(sizeMode,\"FixedResolution\"),360,640,\"Mallow UI Quality Small Check\"});\ngroup.GetType().GetMethod(\"AddCustomSize\",flags).Invoke(group,new[]{size});\nint index=(int)group.GetType().GetMethod(\"GetTotalCount\",flags).Invoke(group,null)-1;\nUnityEditor.SessionState.SetInt(\"Mallow.UiQuality.AddedSmallSizeIndex\",index);\nvar gameViewType=assembly.GetType(\"UnityEditor.GameView\");\nvar window=UnityEditor.EditorWindow.GetWindow(gameViewType);\ngameViewType.GetProperty(\"selectedSizeIndex\",flags).SetValue(window,index,null);\nwindow.Repaint();\nreturn new {index=index};\n",
+    "ui-quality-small-tooltip.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nint sigil=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"magic_sigil\")sigil=item.Id;\nvar source=UnityEngine.GameObject.Find(\"Owned_\"+sigil).GetComponent<UnityEngine.RectTransform>();\nhud.ShowInventoryItemTooltip(sigil,source);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Tooltip-360.png\");\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar rect=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"itemTooltip\",flags).GetValue(hud);\nreturn new {tooltipSize=rect.rect.size.ToString(),position=rect.anchoredPosition.ToString(),iconOutline=source.GetComponentInChildren<UnityEngine.UI.Outline>()!=null};\n",
+    "ui-quality-stop.cs.txt": "UnityEngine.Time.timeScale=1;\nUnityEditor.EditorApplication.isPlaying=false;\nreturn new{stopRequested=true};\n",
+    "ui-quality-tooltip-after.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nint sigil=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"magic_sigil\")sigil=item.Id;\nif(!hud.InventoryOpen){hud.CloseInventory();hud.ToggleInventory();}\nvar menuFlags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nint storageIndex=0;foreach(var item in world.Inventory.Items){if(world.Inventory.IsPlaced(item.Id))continue;if(item.Id==sigil)break;storageIndex++;}\ntypeof(MallowSpellpack.PrototypeHud).GetField(\"inventoryPage\",menuFlags).SetValue(hud,storageIndex/6);\ntypeof(MallowSpellpack.PrototypeHud).GetMethod(\"Refresh\",menuFlags).Invoke(hud,null);\nUnityEngine.Canvas.ForceUpdateCanvases();\nvar source=UnityEngine.GameObject.Find(\"Owned_\"+sigil).GetComponent<UnityEngine.RectTransform>();\nhud.ShowInventoryItemTooltip(sigil,source);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/After-Tooltip-540.png\");\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar rect=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"itemTooltip\",flags).GetValue(hud);\nreturn new {tooltipSize=rect.rect.size.ToString(),position=rect.anchoredPosition.ToString(),iconOutline=source.GetComponentInChildren<UnityEngine.UI.Outline>()!=null};\n",
+    "ui-quality-tooltip-before.cs.txt": "var world=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.MallowPrototype>();\nvar hud=UnityEngine.Object.FindFirstObjectByType<MallowSpellpack.PrototypeHud>();\nint sigil=0;foreach(var item in world.Inventory.Items)if(item.Definition.Id==\"magic_sigil\")sigil=item.Id;\nvar source=UnityEngine.GameObject.Find(\"Owned_\"+sigil).GetComponent<UnityEngine.RectTransform>();\nhud.ShowInventoryItemTooltip(sigil,source);\nUnityEngine.Canvas.ForceUpdateCanvases();\nUnityEngine.ScreenCapture.CaptureScreenshot(\"Temp/UiQuality/Before-Tooltip-540.png\");\nvar flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;\nvar rect=(UnityEngine.RectTransform)typeof(MallowSpellpack.PrototypeHud).GetField(\"itemTooltip\",flags).GetValue(hud);\nreturn new {tooltipSize=rect.rect.size.ToString(),position=rect.anchoredPosition.ToString(),iconOutline=source.GetComponentInChildren<UnityEngine.UI.Outline>()!=null};\n"
+  },
+  "layout": {
+    "360": [
+      {
+        "page": 0,
+        "width": 360,
+        "height": 640,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "staff",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "slime",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "shoes",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "water",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "fire",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "catalyst",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "width": 360,
+        "height": 640,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "pet_food",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "guard_charm",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "dumbbell",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "pink_dumbbell",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "earth",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "wind",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "width": 360,
+        "height": 640,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "lightning",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "goblin",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "magic_sigil",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "keen_lens",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "ruin_jewel",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "lasting_hourglass",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "width": 360,
+        "height": 640,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "spell_core",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "bond_necklace",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "rally_banner",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "resonant_crystal",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "ward_emblem",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "honing_stone",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      }
+    ],
+    "540": [
+      {
+        "page": 0,
+        "width": 540,
+        "height": 960,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "staff",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "slime",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "shoes",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "water",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "fire",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "catalyst",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "width": 540,
+        "height": 960,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "pet_food",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "guard_charm",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Point"
+          },
+          {
+            "id": "dumbbell",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "pink_dumbbell",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "earth",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "wind",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "width": 540,
+        "height": 960,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "lightning",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "goblin",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "magic_sigil",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "keen_lens",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "ruin_jewel",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "lasting_hourglass",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "width": 540,
+        "height": 960,
+        "failures": [],
+        "checkedItems": [
+          {
+            "id": "spell_core",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "bond_necklace",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "rally_banner",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "resonant_crystal",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "ward_emblem",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          },
+          {
+            "id": "honing_stone",
+            "nameFits": true,
+            "tooltipInside": true,
+            "selectionMarked": true,
+            "raycastReachable": true,
+            "fontSize": 18,
+            "iconMode": "Bilinear"
+          }
+        ]
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Backpack81-540.png",
+      "sha256": "19c1c26509b2632d699624d6663eafb0aec8f3f07eb00e19b0e56f9469395535",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Character-360.png",
+      "sha256": "4be79f96c550c4d8c906c105ca7b80435971ab3d94785372db1e50fcda7f7b69",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-PetsAndSkills-540.png",
+      "sha256": "b9f7ab6523604f72cd370c501ee780d8bda91b8e79a966518c41e402717e9da6",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Selection-360.png",
+      "sha256": "bc3a7eea4df7b3c88fb2f2bdf6060de7031a16c8d0f0b10f2225be3085b23183",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Selection-540.png",
+      "sha256": "3e03494d95f5d472a0051059ba75e56ca9784f0cb92550c7e02df3da501c4f48",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Skills-360.png",
+      "sha256": "c92f10bdaf567d0c5389694bb271aab4cd4ff2d7380e502744dbf52e786995f9",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Tooltip-360.png",
+      "sha256": "1bf93d1366f1552bfe779fc6f88aaba1b719c7755ffa5e5505c54a00e2132146",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/After-Tooltip-540.png",
+      "sha256": "07abdf5245341ea49bb28fa921cf64f921ba99544d18a35ad357ccbbc5853e7f",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-Inventory.png",
+      "sha256": "73b3c87a99c2e5629ba667f252ca512d77e2c08b1e2b5c44c4c4c5ee297bca14",
+      "width": 751,
+      "height": 829
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-NewEffectBadges-540.png",
+      "sha256": "94d9471793eaa1fda3828673b02d2558187e9edbb54559bd1f9ab6c3449d48b0",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-NewItems-540.png",
+      "sha256": "edb632c0fdcc33ecb82398755851fff8865b3eefddd58af326f717ac903a3d58",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-Selection-540.png",
+      "sha256": "9c8580a6ab99254c6c47cd5d2af933d7b961e898847976aa015806e3961aa1e7",
+      "width": 540,
+      "height": 960
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-SkillText-360.png",
+      "sha256": "0755ef5a74e29af60f5a8d429c6388d2084b99372521c71c8fb39be97eebbd30",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-StatPreview-360.png",
+      "sha256": "9ad66fddae79b1f8cd6af0af28f7765b44565a102b73f7c95c4e76769a96a3a2",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "path": "문서/기능/모바일UI/기록/검증자료/2026-11-05-아이템UI/Before-Tooltip-540.png",
+      "sha256": "311bc19a80edeb76ecb0d74490c9813c37b04d023f75872da8c75b0ca8ba154f",
+      "width": 540,
+      "height": 960
+    }
+  ],
+  "artUnchanged": true,
+  "artFileCount": 42,
+  "workbookUnchanged": true,
+  "contentVersion": "2026-11-05.1",
+  "dataSchema": 4,
+  "sourceHash": "543ca7adc81656e7f8ed05f81bb1518a94893ec390c3adfaaf1561d39dff70f1",
+  "savePayload": 10,
+  "compile": {
+    "runtimeLog": "",
+    "editorLog": "Assets\\Editor\\PrototypeChecks.cs(196,128): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(196,50): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(201,128): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(201,50): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(213,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(213,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(314,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(314,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(446,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(446,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\n",
+    "errors": 0,
+    "warnings": 10
+  },
+  "cleanupProbeErrors": [
+    "Invalid index 1 7 2",
+    "Invalid index 0 7 2"
+  ],
+  "consoleCleared": false
+}

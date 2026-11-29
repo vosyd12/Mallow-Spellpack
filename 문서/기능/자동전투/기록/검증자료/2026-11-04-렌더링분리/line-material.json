@@ -1,0 +1,25 @@
+{
+  "jsonrpc": "2.0",
+  "id": 47,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"changedLines\":12,\"shader\":\"Sprites/Default\",\"time\":96.30305},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "changedLines": 12,
+          "shader": "Sprites/Default",
+          "time": 96.30305
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// 스킬 공통 획득·강화 규칙과 자동 시전 성공 이후의 쿨다운을 관리한다.
 public abstract class SkillBehaviour : MonoBehaviour
 {
     private float _nextCastTime;
@@ -50,6 +51,7 @@ public abstract class SkillBehaviour : MonoBehaviour
             return false;
         }
 
+        // 성공한 시전의 쿨다운 길이를 슬롯 표시에도 전달한다.
         CooldownDuration = Mathf.Max(0f, Data._coolDown);
         _nextCastTime = Time.time + CooldownDuration;
         return true;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
+// 속성별 착지 효과를 재사용하고 스테이지 초기화 시 재생 중인 효과를 정리한다.
 public class LandingDustPool : MonoBehaviour
 {
     [Serializable]

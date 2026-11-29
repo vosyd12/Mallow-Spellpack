@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// 획득 순서에 해당하는 스킬의 아이콘과 남은 쿨다운을 슬롯에 표시한다.
 public class SkillSlotUI : MonoBehaviour
 {
     [SerializeField] 

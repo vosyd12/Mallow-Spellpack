@@ -1,0 +1,7 @@
+UnityEditor.SessionState.EraseString("Mallow.SaveChecks.Directory");
+UnityEngine.Time.timeScale=1;
+UnityEngine.Application.runInBackground=false;
+int materials=0;
+foreach(var material in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Material>())
+    if(material.name=="ActorSprites" || material.name=="SkillSprites" || material.name=="SkillLines") materials++;
+return new {playing=UnityEditor.EditorApplication.isPlaying,sceneDirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty,saveOverride=UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory",""),timeScale=UnityEngine.Time.timeScale,background=UnityEngine.Application.runInBackground,runtimeMaterialsRemaining=materials};

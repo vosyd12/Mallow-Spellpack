@@ -1,0 +1,335 @@
+{
+  "date": "2026-11-05",
+  "dataSchema": 4,
+  "contentVersion": "2026-11-05.1",
+  "savePayload": 10,
+  "status": "implemented_static_checks_only",
+  "mcpForThisItemTask": false,
+  "playForThisItemTask": false,
+  "modelChecksExecuted": false,
+  "artApproved": false,
+  "balanceApproved": false,
+  "compiler": {
+    "environment": "Unity 6000.5.10f1 Roslyn, existing Bee runtime/editor response files; output to Temp only",
+    "runtimeErrors": 0,
+    "editorErrors": 0,
+    "runtimeWarnings": 0,
+    "editorWarnings": 10,
+    "runtimeLog": "",
+    "editorLog": "Assets\\Editor\\PrototypeChecks.cs(196,128): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(196,50): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(201,128): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(201,50): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(213,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(213,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(314,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(314,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\nAssets\\Editor\\PrototypeChecks.cs(446,117): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'\r\nAssets\\Editor\\PrototypeChecks.cs(446,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'\r\n"
+  },
+  "dataCheck": {
+    "ChangedWorkbookEntries": [
+      "xl/worksheets/sheet2.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "EquipmentCount": 24,
+    "DtoColumns": 23,
+    "Versions": {
+      "SchemaVersion": "4",
+      "ContentVersion": "2026-11-05.1"
+    },
+    "SourceHash": "543ca7adc81656e7f8ed05f81bb1518a94893ec390c3adfaaf1561d39dff70f1",
+    "AllCellsMatch": true,
+    "OtherWorkbookEntriesUnchanged": true
+  },
+  "dtoFields": [
+    "SellPrice",
+    "Id",
+    "Name",
+    "Width",
+    "Height",
+    "Attack",
+    "Health",
+    "Defense",
+    "Kind",
+    "Element",
+    "ElementalBonus",
+    "Effect",
+    "EffectValue",
+    "Strength",
+    "MinimumAttack",
+    "CriticalChance",
+    "CriticalDamage",
+    "DurationPercent",
+    "PetDamagePercent",
+    "MagicalDefense",
+    "PetAppearance",
+    "PetAttackScale",
+    "PetAttackInterval"
+  ],
+  "visualBindings": 29,
+  "csvImplementedCount": 24,
+  "cooldownHooks": 7,
+  "rendering": "ActorShape only for new actor visuals; existing actor/skill/line material separation unchanged",
+  "sources": [
+    {
+      "path": "Assets/Scripts/Prototype/GameDataDtos.cs",
+      "sha256": "e64241d223e397d2b0580ad2b828f9df2305a073f10a97e5eab1ec15d3e21ee3"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/CombatRules.cs",
+      "sha256": "ca44c0ecf75df56ea5b53f396f1d963ec5885f9d14fa6cd20e177a25fc651388"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/AttributeStats.cs",
+      "sha256": "0160db1835f31055e973d5e2ef1aafb602d09ea9c33577e799401d347bef99d7"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PlayerAgent.cs",
+      "sha256": "a5f07245e2a02c3970ae00d18ee324495649af3120e680daaf6341f0174988b7"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventoryBuildBonuses.cs",
+      "sha256": "e19f056603480e6dc79f75032f8b3a161d950bac4ba36436bf8e3a8972adc405"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventorySynergy.cs",
+      "sha256": "6e445ac12874c78a7dd3f2a69823f5103509fe88dd41910fe560048b347b58fc"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/MallowPrototype.cs",
+      "sha256": "000ab4cd0cfcb90df48dfd9dfa195cf5f0ba103c3c245d50b846dc0575440696"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs",
+      "sha256": "5025768145181958568a3d1c7497cd1c46bea867122309f9b0601278dd7e0fc8"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs",
+      "sha256": "617da408f7b714f7786dd07dba59c9375b762065a932b36c8d64e7e40a764332"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PetCompanion.cs",
+      "sha256": "ea4e4831298d9eb6d78da4b9f757b285c21d5559d605c87bb3aa72c49c13ebf3"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventoryItemMotion.cs",
+      "sha256": "149e8e45d7c52583d83cfee380c205f3885d4d980be23a4c249b9544d82d363b"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventorySynergyGraphic.cs",
+      "sha256": "221cd8733f6919a7ca20a92c6254be1f3e5314330f42bcac5e0ad0ebc73cd97f"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeHud.cs",
+      "sha256": "7c8284dab76d5531aefee21292100c200fb2f9d3e1564e273de9b8ee724591ab"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/PrototypeHud.ItemTooltip.cs",
+      "sha256": "17f39de042e36142fdcc1a773a417131bd2de4940a5a8d30b8a57a4ad7bdfe12"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/GameData.cs",
+      "sha256": "49c7f3f214ffe92efa7c82070e32844265ada1630da771f171fd2dd6e0ca0c93"
+    },
+    {
+      "path": "Assets/Editor/GameDataImporter.cs",
+      "sha256": "623f5f782d644f8b08739e354d208669f4d32e180bb6520367a5e7fafd8e0142"
+    },
+    {
+      "path": "Assets/Editor/ItemBuildChecks.cs",
+      "sha256": "be784b10eae3c44b453bad59af8c0a8c3ae2d37f87c422bd07bff0116a34d9e4"
+    },
+    {
+      "path": "Assets/Editor/ItemBuildChecks.cs.meta",
+      "sha256": "d1b0fef5f4c1273d2acb2d83690cc3b76b70c1d42530205f1803b2439cc74316"
+    },
+    {
+      "path": "Assets/Scripts/Prototype/InventoryBuildBonuses.cs.meta",
+      "sha256": "7463f09d14dd09e1344d61f7463e77f141ebf3b845efb996eb267f2239c238a4"
+    },
+    {
+      "path": "GameData/GameData.xlsx",
+      "sha256": "543ca7adc81656e7f8ed05f81bb1518a94893ec390c3adfaaf1561d39dff70f1"
+    },
+    {
+      "path": "GameData/GameData.json",
+      "sha256": "db82d3d6709f5485b12e6ab35923f2bada9ac5072b1a97dab22fa5f05cca1aa0"
+    },
+    {
+      "path": "Assets/Resources/GameData/Tables.json",
+      "sha256": "02b88e6ce49325df4be33d0d28b3f24e775bf813999e8459b1343e36efb9df20"
+    },
+    {
+      "path": "Assets/Resources/GameData/GameDataCatalog.asset",
+      "sha256": "58ca18c505a52fafc41530a9e82bbd649f106f86de1dfeedc8c9aa202ed6e314"
+    },
+    {
+      "path": "GameData/임시아트/GenerateItemIcons.ps1",
+      "sha256": "197ae7eb7e08a4a5d32b33d5d988aa93247e3e2fa4ec67a4c26251b24f134ef4"
+    },
+    {
+      "path": "추가적인 아이템 목록.txt",
+      "sha256": "e0eecfe901234e519e61d343eae5cdaf6534a0418597df691eaef4e798a5bc8f"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/dumbbell.png",
+      "sha256": "7d1d6ba5bd35d84946c6fa40de9be3f9c82f813de2f075152221769255c032cd"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/dumbbell.png.meta",
+      "sha256": "4cb604f053acc5c47b38f178b181c0ebe1a3159889e12fb8b23c15b231ef775a"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/pink_dumbbell.png",
+      "sha256": "954d12dc978b63f0352ce784117df17c8a6a7dedff444d64aa46a6c9e2ee5d42"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/pink_dumbbell.png.meta",
+      "sha256": "c5720e665aaec3f74237a2b42388b81734725931e0177a213077824771de80cc"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/earth.png",
+      "sha256": "f15218d4aabbb86d378b3d430dce69baeffdb4c39fa9ef9cb2a6cd5e192c372d"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/earth.png.meta",
+      "sha256": "aaed40dfdc350e522de78ac24720c2304c9c0dd495e4a81c49e751c3f0460219"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/wind.png",
+      "sha256": "c0158092d085c3ae0eb0c95e248adde3dd0f8356d9257503ba42019c2d241c74"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/wind.png.meta",
+      "sha256": "ac7aaa8a38c8fb312cdf401300b96ef99e1b7f3496dab5d79d939b79caad0ff2"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/lightning.png",
+      "sha256": "c58848ac1f096a037bee2fa62b37e982a73aef0e234cc45b154b6537a938d2a8"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/lightning.png.meta",
+      "sha256": "ecdd4382afc339b908c3a82a8407ac38f72a56cad68f8b1f5bd9eb28a43c97f3"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin.png",
+      "sha256": "e6f2035855f90edaf41203be72d4b9db2cd51359ae363e76ab48abf7dd15a406"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin.png.meta",
+      "sha256": "aa9df4a6fd53ac8302221a87b89a8f88fd28f6115933db0e3e95d51fe5d30ae9"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin_waiting.png",
+      "sha256": "363284d615b21b06f27b42846885d3b7aebbbb7ec88b9880bbffbd10ec103e4b"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin_waiting.png.meta",
+      "sha256": "b91a443d007f342d4e77be9318ad4c48e7cbb961b12ca558e93aedd382c318e6"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin_open_mouth.png",
+      "sha256": "d00637548f2f234e8cc9840dc6cdb6b0c1f84d552fa57f5426bf24b5af42265a"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/goblin_open_mouth.png.meta",
+      "sha256": "740e3027ddeabda8ef049ae2e561a38858fc22c5300202a2d73f3a1414aefe97"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/magic_sigil.png",
+      "sha256": "9842d7aab173b52b92aef9d75e9274fd7f2d3def0ca98a27a456533c271b78bd"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/magic_sigil.png.meta",
+      "sha256": "58cbf1f83528827c40cf1d44ae9fcc3ecacf6e1904cf2872548a19d477a6dbfd"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/keen_lens.png",
+      "sha256": "0a374d7131a82e71b68d89a4e94e3c5cb45f8e7299e2bf0a02d4a9f565e4490c"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/keen_lens.png.meta",
+      "sha256": "04f1f6ee79ec1bc0dcdc4d9cdc38ced95a85fb0a56ec0c552d3ce151f3dee52c"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/ruin_jewel.png",
+      "sha256": "dd81b39c5e75bc99a71f739c5a17e3891d28a6c491074a3b503a8edc59d468be"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/ruin_jewel.png.meta",
+      "sha256": "c9ca7a7e879b8326708356f84b779686ade127d295d46e832a80699005e0738b"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/lasting_hourglass.png",
+      "sha256": "2fb6982d53eb285aa321407fad61f84d53ff668827fe5144ea7f32aca7e234c3"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/lasting_hourglass.png.meta",
+      "sha256": "2cbd21556c04944917195b59063213a2ee09c581a46fc375e854efba061d2082"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/spell_core.png",
+      "sha256": "e87068bf7255c25c230aef544712e016dac66f62628d933966386945c764a206"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/spell_core.png.meta",
+      "sha256": "6c7bd94bc87cd67bdd815c41f29f46ef38f7ae4d17c451a90ab5c5fc9067f968"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/bond_necklace.png",
+      "sha256": "53207bcb4a1f51bf331f628bc6726d5eb853b6f3ce35c0e4ad1429fd3688a159"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/bond_necklace.png.meta",
+      "sha256": "e0df8a64cf69dda739aacbae3877307c9a47e586468e3a0a50fcf4c64f5ff0ff"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/rally_banner.png",
+      "sha256": "cd7faae150c0fb6f738b1f42ccba60c0b0a8d6900f3756b1ada3f23cd4841c93"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/rally_banner.png.meta",
+      "sha256": "2fac54a1b7c04e6628619f324522ee8aebd6de6ec8664b5f06d1d0c220359ee3"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/resonant_crystal.png",
+      "sha256": "fe237529a1eada2e866d287728b13418891d0f101febf4ed1b5d2f4ea4220346"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/resonant_crystal.png.meta",
+      "sha256": "c5180fc49fffc929264e8a8349c65b79633a58c2decde00a72eddc2d60221587"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/ward_emblem.png",
+      "sha256": "e2492f59cbbbbb9d0aeeaab1f59fe93ce9ff8aa09b6e3dc82f0730046fb534fc"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/ward_emblem.png.meta",
+      "sha256": "8a7be5f12f79d6899362106654ece7cdb96b07a076ce66810e63b9d171f137ab"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/honing_stone.png",
+      "sha256": "8f96ddd576b514be23d7fa7f2473a757761710e30e36cadbc31cb502f59c8566"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/honing_stone.png.meta",
+      "sha256": "32843ab84c2d8728eb2f9897af250d68909544b7e1c036803be56b6bee30a259"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime.png",
+      "sha256": "f35c42d790b2cf1670328199d91497593bb7085e5c3cf9b1f9d6917a35041224"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime.png.meta",
+      "sha256": "60260e87b8619d92b0f3e9b907667ae7fe927a5f2b800b81845e9d94200cbd09"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime_waiting.png",
+      "sha256": "25bbc62ba8f8f31b8729747de17154d7b903d9620d46ea8ba23d0672be601d44"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime_waiting.png.meta",
+      "sha256": "0bc53686fa40185ac38c73f5190ea3a92e2a3c3e33d403ab4d1c7a2a9fe265e9"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime_open_mouth.png",
+      "sha256": "f877eb41f3c202a295454866bf7e5186d544cad025bbdc549755011925c07d9a"
+    },
+    {
+      "path": "Assets/Resources/PrototypeItems/slime_open_mouth.png.meta",
+      "sha256": "feb41405e6184354017dfa227b8f325c7fa5682caed4543321716cdf65b35f83"
+    }
+  ]
+}

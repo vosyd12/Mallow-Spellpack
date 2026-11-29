@@ -1,0 +1,6 @@
+UnityEngine.Time.timeScale=1;
+double until=UnityEditor.EditorApplication.timeSinceStartup+.8;
+UnityEditor.EditorApplication.CallbackFunction freeze=null;
+freeze=()=>{if(UnityEditor.EditorApplication.timeSinceStartup>=until){UnityEngine.Time.timeScale=0;UnityEditor.EditorApplication.update-=freeze;}};
+UnityEditor.EditorApplication.update+=freeze;
+return new {started=UnityEngine.Time.time};

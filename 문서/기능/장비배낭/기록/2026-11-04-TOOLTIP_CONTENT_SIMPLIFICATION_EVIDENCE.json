@@ -1,0 +1,26 @@
+{
+  "baseCommit": "f3af5691f8eb77d420ebe5d4bf25257e0477c0e4",
+  "workingTree": "Uncommitted tooltip simplification after isolated MCP wall diagnosis",
+  "sourceHashes": {
+    "Assets\\Scripts\\Prototype\\PrototypeHud.ItemTooltip.cs": "a44b383816fcada054ca8a7291155873d11cf97fd286abc5a72ef77e76de45b6",
+    "Assets\\Scripts\\Prototype\\PrototypeHud.cs": "8e71daf27ead73ad6092a447068aa89617c1e6fdceab3285335eb2154fbfc6a0",
+    "Assets\\Scripts\\Prototype\\InventoryDragItem.cs": "d1c18e51abe16be0b71f5d72bd1da7375f4305e99800fd027a90b160d8374917"
+  },
+  "compilation": [
+    {
+      "Assembly": "Assembly-CSharp",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 0
+    },
+    {
+      "Assembly": "Assembly-CSharp-Editor",
+      "ExitCode": 0,
+      "Errors": 0,
+      "Warnings": 10
+    }
+  ],
+  "tooltipRuntimeVerification": false,
+  "sceneSaved": false,
+  "slimeProductionCodeModifiedThisTurn": false
+}

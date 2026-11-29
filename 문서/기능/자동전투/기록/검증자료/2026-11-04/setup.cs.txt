@@ -1,0 +1,14 @@
+if (UnityEditor.EditorApplication.isPlaying) return new { error = "Already playing; setup not changed" };
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var initial = new {
+    playing = UnityEditor.EditorApplication.isPlaying,
+    scene = scene.path,
+    dirty = scene.isDirty,
+    saveOverride = UnityEditor.SessionState.GetString("Mallow.SaveChecks.Directory", ""),
+    timeScale = UnityEngine.Time.timeScale,
+    background = UnityEngine.Application.runInBackground,
+    projectPath = UnityEngine.Application.dataPath
+};
+UnityEditor.SessionState.SetString("Mallow.SaveChecks.Directory", System.IO.Path.GetFullPath("Library/WindWallObservation-20261104/IsolatedSave"));
+UnityEditor.EditorWindow.GetWindow(System.Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
+return initial;

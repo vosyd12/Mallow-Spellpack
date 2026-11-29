@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// 흔적과 처음 겹친 적들에게 피해를 적용하고 효과를 재생한 뒤 제거된다.
 public class PureTrailMark : MonoBehaviour
 {
     [SerializeField] private GameObject _impactPrefab;

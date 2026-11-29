@@ -1,0 +1,568 @@
+{
+  "Date": "2026-11-01T16:49:37.672477+09:00",
+  "CodeFingerprint": "2026-11-01-SAVE_RESTORE_FIX_CODE.json",
+  "Environment": {
+    "playing": false,
+    "paused": false,
+    "key": "",
+    "unity": "6000.5.10f1",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor ",
+    "os": "Windows 10  (10.0.19045) 64bit"
+  },
+  "Regression": {
+    "Passed": [
+      "current-normal-growth-and-equipment",
+      "legacy-empty-selection-migration",
+      "current-active-selection",
+      "legacy-active-selection",
+      "redistribution-investment-preserved",
+      "capture-time-bounded-at-long-session",
+      "legacy-small-time-rounding",
+      "reject-active-with-empty-selection",
+      "reject-inactive-with-real-cards",
+      "reject-partial-legacy-selection",
+      "reject-invalid-card-id",
+      "reject-excessive-selection-time",
+      "reject-unknown-schema",
+      "both-invalid-preserve-and-block-writes",
+      "backup-recovery-does-not-back-up-invalid-primary",
+      "missing-primary-valid-backup",
+      "existing-profile-requires-validated-load",
+      "locked-primary-keeps-backup-write-protected",
+      "hash-mismatch-is-rejected",
+      "archive-only-is-not-a-new-profile",
+      "new-profile-can-save",
+      "legacy-migrates-to-current-on-save",
+      "invalid-load-does-not-partially-commit-world"
+    ],
+    "Failed": []
+  },
+  "PlayModeCases": [
+    {
+      "Case": "legacy-normal",
+      "AssertionsPassed": true,
+      "Schema": 2,
+      "Choosing": false,
+      "Redistributing": false,
+      "WritesBlocked": false,
+      "CombatPaused": false,
+      "SavedSchema": 2
+    },
+    {
+      "Case": "current-normal-restart",
+      "AssertionsPassed": true,
+      "Schema": 2,
+      "Choosing": false,
+      "Redistributing": false,
+      "WritesBlocked": false,
+      "CombatPaused": false,
+      "SavedSchema": 2
+    },
+    {
+      "Case": "active-choice",
+      "AssertionsPassed": true,
+      "Schema": 2,
+      "Choosing": true,
+      "Redistributing": false,
+      "WritesBlocked": false,
+      "CombatPaused": true,
+      "SavedSchema": 2
+    },
+    {
+      "Case": "redistribution",
+      "AssertionsPassed": true,
+      "Schema": 2,
+      "Choosing": true,
+      "Redistributing": true,
+      "WritesBlocked": false,
+      "CombatPaused": true,
+      "SavedSchema": 2
+    },
+    {
+      "Case": "invalid-protected",
+      "AssertionsPassed": true,
+      "Schema": 2,
+      "Choosing": false,
+      "Redistributing": false,
+      "WritesBlocked": true,
+      "CombatPaused": true,
+      "SavedSchema": null
+    }
+  ],
+  "LoadPerformance": {
+    "Before": {
+      "SamplesExcludingWarmup": 20,
+      "SuccessfulExcludingWarmup": 0,
+      "MedianMs": 1.6289,
+      "MinMs": 1.2394,
+      "MaxMs": 2.7594000000000003,
+      "Rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "success": false,
+          "recovered": false,
+          "ms": 7.0315,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 1,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.542,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.3436000000000001,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.7265000000000001,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.1246,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.3013,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.2465000000000002,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.7132,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.2855000000000003,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.4067,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.7597,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.6019,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.7594000000000003,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.3940000000000001,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.2732,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.5446,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.2394,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.4879,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.1020000000000003,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 1.3658000000000001,
+          "archiveCount": 2,
+          "primaryExists": false
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "success": false,
+          "recovered": false,
+          "ms": 2.3434,
+          "archiveCount": 2,
+          "primaryExists": false
+        }
+      ],
+      "RecordedAtUtc": "2026-11-01T05:38:06.788775+00:00"
+    },
+    "After": {
+      "SamplesExcludingWarmup": 20,
+      "SuccessfulExcludingWarmup": 20,
+      "MedianMs": 0.35155000000000003,
+      "MinMs": 0.2998,
+      "MaxMs": 0.41650000000000004,
+      "Rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "success": true,
+          "recovered": false,
+          "ms": 5.7039,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 1,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3835,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.40540000000000004,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3105,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3119,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3642,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.35500000000000004,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3365,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3798,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3885,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.313,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.2998,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3095,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.373,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.30870000000000003,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.41650000000000004,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3619,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3816,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3481,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3136,
+          "archiveCount": 0,
+          "primaryExists": true
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "success": true,
+          "recovered": false,
+          "ms": 0.3279,
+          "archiveCount": 0,
+          "primaryExists": true
+        }
+      ],
+      "RecordedAtUtc": "2026-11-01T07:29:11.121147+00:00"
+    },
+    "ObservedMedianReductionPercent": 78.41795076431947,
+    "Caveat": "Same isolated legacy save copies and ApplySavedProgress callback. Before is a failed load/backup fallback; after is successful migration. Samples were not simultaneous. File cache/OS load vary. Not FPS or combat-save improvement.",
+    "AllocationCounterUsable": false,
+    "AllocationCounterReason": "GetAllocatedBytesForCurrentThread returned zero in both conditions; no allocation improvement claimed."
+  },
+  "OriginalUserSaveFileCount": 12,
+  "OriginalUserSaveFilesUnchanged": true,
+  "EditorFinalState": {
+    "playing": false,
+    "paused": false,
+    "key": "",
+    "unity": "6000.5.10f1",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor ",
+    "os": "Windows 10  (10.0.19045) 64bit"
+  },
+  "Console": {
+    "success": true,
+    "message": "Retrieved 0 log entries.",
+    "data": []
+  },
+  "NotTested": [
+    "Android/iOS device",
+    "offline rewards",
+    "periodic save removal",
+    "graphics presentation wait",
+    "whole gameplay regression"
+  ],
+  "LocalRawArtifacts": "Library/SaveRestoreFix-20261101 and Library/SaveRestoreChecks (ignored by Git; no private save contents copied into this evidence)",
+  "RepeatedRegression": [
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    },
+    {
+      "Passed": 23,
+      "Failed": []
+    }
+  ],
+  "EarlierObservedFailure": {
+    "Case": "backup-recovery-does-not-back-up-invalid-primary",
+    "Observation": "One isolated run failed to write the replacement primary; primary and valid backup remained unchanged, and tmp remained. That assertion originally combined Save and backup equality, so no OS exception was captured. Split assertions for diagnosis. Latest run and 10 repeats passed, with no runtime code change. Cause is unconfirmed; do not claim this transient I/O failure fixed.",
+    "LocalReport": "Library/SaveRestoreChecks/6d31c1a42334477390a612c0a11c2cc9/report.json",
+    "PrimaryPreserved": true,
+    "ValidBackupPreserved": true
+  }
+}

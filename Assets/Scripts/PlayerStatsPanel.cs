@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+// 플레이어 상태 변경을 구독해 스탯과 비용을 표시하고 강화 요청을 전달한다.
 public class PlayerStatsPanel : MonoBehaviour
 {
     [Serializable]

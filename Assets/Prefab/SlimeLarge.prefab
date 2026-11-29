@@ -185,6 +185,10 @@ MonoBehaviour:
   _useDefaultMovement: 0
   _moveSpeed: 3
   _healthBar: {fileID: 5434031264842715825}
+  _smallMaxHP: 1
+  _mediumMaxHP: 1
+  _largeMaxHP: 1
+  _bossMaxHP: 1
   _hitReaction: {fileID: 7400000000000000100}
   _enemy:
     HP: 0

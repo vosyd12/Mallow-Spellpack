@@ -1,0 +1,452 @@
+{
+  "setup": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"scene\":\"Assets/Scenes/SampleScene.unity\",\"dirty\":false,\"saveOverride\":\"\",\"timeScale\":1.0,\"background\":false,\"projectPath\":\"Assets\"},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "playing": false,
+            "scene": "Assets/Scenes/SampleScene.unity",
+            "dirty": false,
+            "saveOverride": "",
+            "timeScale": 1.0,
+            "background": false,
+            "projectPath": "Assets"
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "arrange": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"rank\":1,\"enemies\":[{\"spawn\":19,\"pos\":\"(1.60, 0.00)\"},{\"spawn\":20,\"pos\":\"(1.13, 1.13)\"},{\"spawn\":21,\"pos\":\"(0.00, 1.60)\"},{\"spawn\":22,\"pos\":\"(-1.13, 1.13)\"},{\"spawn\":23,\"pos\":\"(-1.60, 0.00)\"},{\"spawn\":24,\"pos\":\"(-1.13, -1.13)\"},{\"spawn\":25,\"pos\":\"(0.00, -1.60)\"},{\"spawn\":26,\"pos\":\"(1.13, -1.13)\"},{\"spawn\":27,\"pos\":\"(3.00, 0.00)\"},{\"spawn\":28,\"pos\":\"(2.12, 2.12)\"}],\"camera\":\"(0.00, 0.00, -10.00)\",\"cameraRotation\":\"(0.00, 0.00, 0.00)\",\"focused\":false,\"timeScale\":0.0,\"paused\":false},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "rank": 1,
+            "enemies": [
+              {
+                "spawn": 19,
+                "pos": "(1.60, 0.00)"
+              },
+              {
+                "spawn": 20,
+                "pos": "(1.13, 1.13)"
+              },
+              {
+                "spawn": 21,
+                "pos": "(0.00, 1.60)"
+              },
+              {
+                "spawn": 22,
+                "pos": "(-1.13, 1.13)"
+              },
+              {
+                "spawn": 23,
+                "pos": "(-1.60, 0.00)"
+              },
+              {
+                "spawn": 24,
+                "pos": "(-1.13, -1.13)"
+              },
+              {
+                "spawn": 25,
+                "pos": "(0.00, -1.60)"
+              },
+              {
+                "spawn": 26,
+                "pos": "(1.13, -1.13)"
+              },
+              {
+                "spawn": 27,
+                "pos": "(3.00, 0.00)"
+              },
+              {
+                "spawn": 28,
+                "pos": "(2.12, 2.12)"
+              }
+            ],
+            "camera": "(0.00, 0.00, -10.00)",
+            "cameraRotation": "(0.00, 0.00, 0.00)",
+            "focused": false,
+            "timeScale": 0.0,
+            "paused": false
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "cast": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"cast\":true,\"rank\":1,\"started\":6.65629864},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "cast": true,
+            "rank": 1,
+            "started": 6.65629864
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "pursuit-cast": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"cast\":true,\"comparison\":{\"tightVertexCount\":10,\"quadVertexCount\":4},\"time\":7.53365564},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "cast": true,
+            "comparison": {
+              "tightVertexCount": 10,
+              "quadVertexCount": 4
+            },
+            "time": 7.53365564
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "flame": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"cast\":true,\"time\":8.761665},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "cast": true,
+            "time": 8.761665
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "sample": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"time\":9.240581,\"scale\":0.0,\"windRemaining\":3.29307461,\"windObject\":false,\"enemies\":[{\"spawn\":19,\"state\":\"Pursuit\",\"hits\":5,\"health\":99961,\"position\":\"(1.60, 0.00, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":20,\"state\":\"Pursuit\",\"hits\":5,\"health\":99961,\"position\":\"(1.13, 1.13, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":21,\"state\":\"Pursuit\",\"hits\":5,\"health\":99958,\"position\":\"(0.00, 1.60, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":22,\"state\":\"Pursuit\",\"hits\":5,\"health\":99959,\"position\":\"(-1.13, 1.13, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":23,\"state\":\"Pursuit\",\"hits\":5,\"health\":99958,\"position\":\"(-1.60, 0.00, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":24,\"state\":\"Pursuit\",\"hits\":5,\"health\":99960,\"position\":\"(-1.13, -1.13, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":25,\"state\":\"Pursuit\",\"hits\":5,\"health\":99960,\"position\":\"(0.00, -1.60, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":26,\"state\":\"Pursuit\",\"hits\":5,\"health\":99960,\"position\":\"(1.13, -1.13, 0.00)\",\"scale\":\"(0.72, 0.71, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":27,\"state\":\"Pursuit\",\"hits\":1,\"health\":99993,\"position\":\"(3.00, 0.00, 0.00)\",\"scale\":\"(0.96, 0.53, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2},{\"spawn\":28,\"state\":\"Pursuit\",\"hits\":1,\"health\":99993,\"position\":\"(2.12, 2.12, 0.00)\",\"scale\":\"(0.90, 0.57, 1.00)\",\"rotation\":\"(0.00, 0.00, 0.00)\",\"vertices\":4,\"triangleCount\":2}]},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "time": 9.240581,
+            "scale": 0.0,
+            "windRemaining": 3.29307461,
+            "windObject": false,
+            "enemies": [
+              {
+                "spawn": 19,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99961,
+                "position": "(1.60, 0.00, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 20,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99961,
+                "position": "(1.13, 1.13, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 21,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99958,
+                "position": "(0.00, 1.60, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 22,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99959,
+                "position": "(-1.13, 1.13, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 23,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99958,
+                "position": "(-1.60, 0.00, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 24,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99960,
+                "position": "(-1.13, -1.13, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 25,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99960,
+                "position": "(0.00, -1.60, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 26,
+                "state": "Pursuit",
+                "hits": 5,
+                "health": 99960,
+                "position": "(1.13, -1.13, 0.00)",
+                "scale": "(0.72, 0.71, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 27,
+                "state": "Pursuit",
+                "hits": 1,
+                "health": 99993,
+                "position": "(3.00, 0.00, 0.00)",
+                "scale": "(0.96, 0.53, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              },
+              {
+                "spawn": 28,
+                "state": "Pursuit",
+                "hits": 1,
+                "health": 99993,
+                "position": "(2.12, 2.12, 0.00)",
+                "scale": "(0.90, 0.57, 1.00)",
+                "rotation": "(0.00, 0.00, 0.00)",
+                "vertices": 4,
+                "triangleCount": 2
+              }
+            ]
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "isolate-flames": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"flames\":12,\"sameMaterial\":true,\"textureSizes\":\"64x64 / 32x48\",\"bodyVertices\":4,\"bodyScale\":\"(0.72, 0.71, 1.00)\",\"time\":9.240581},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "flames": 12,
+            "sameMaterial": true,
+            "textureSizes": "64x64 / 32x48",
+            "bodyVertices": 4,
+            "bodyScale": "(0.72, 0.71, 1.00)",
+            "time": 9.240581
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "material-compare": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"flames\":12,\"materialSeparated\":true,\"time\":9.240581},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "flames": 12,
+            "materialSeparated": true,
+            "time": 9.240581
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "cleanup": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"sceneDirty\":false,\"saveOverride\":\"Library\\\\WindWallObservation-20261104\\\\IsolatedSave\",\"timeScale\":1.0},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "sceneDirty": false,
+            "saveOverride": "Library\\WindWallObservation-20261104\\IsolatedSave",
+            "timeScale": 1.0
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "restore-editor": {
+    "jsonrpc": "2.0",
+    "id": 47,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"playing\":false,\"sceneDirty\":false,\"saveOverride\":\"\",\"timeScale\":1.0,\"background\":false},\"compiler\":\"codedom\"}}"
+        }
+      ],
+      "structuredContent": {
+        "success": true,
+        "message": "Code executed successfully.",
+        "data": {
+          "result": {
+            "playing": false,
+            "sceneDirty": false,
+            "saveOverride": "",
+            "timeScale": 1.0,
+            "background": false
+          },
+          "compiler": "codedom"
+        }
+      },
+      "isError": false
+    }
+  },
+  "observations": {
+    "windAttackSampleFromToolOutput": {
+      "time": 8.761665,
+      "nearEnemies": 8,
+      "nearHitCount": 4,
+      "nearState": "Recovery",
+      "outerEnemies": 2,
+      "outerHitCount": 1
+    },
+    "flameSilhouetteReproduced": true,
+    "hiddenFlamesRestoredCircles": true,
+    "separateMaterialAloneDidNotRestoreCircles": true,
+    "productionSlimeSourceChangedThisTurn": false,
+    "sceneSaved": false
+  },
+  "sourceHashes": {
+    "PrototypeVisuals.cs": "7dabb123432d9bfc49261a86b87784d113ed14dae92aa632f3aaa0470b47b212",
+    "SlimeEnemy.cs": "a26068d6927d802f24e4cc2fe33ee6bccb885b314ddd124e3d09647bc395bd2e",
+    "SlimeElasticVisual.cs": "43ad21f46d9093b3d3f5832e21d221624ca56af8111600381716e7c3e0bfedf1",
+    "SlimeMotion.cs": "3c6246d2b80bef5323be2fbc29ea45a810a2a72d4f326ca4606a50b3864d840e",
+    "MallowPrototype.ElementalSkills.cs": "7998bd4ac9616769e0ca17cf747ecfddee05c6ba55732ee6db5f3dfa492c5c27",
+    "MallowPrototype.FusionSkills.cs": "fccb39c1fd629a9c152b411ed7c5ec42fccd1febaea1b702c2daeb27cb41a678"
+  },
+  "captures": {
+    "wind-baseline.png": "6e6681a96eb0a976a17de5bf34067bba40e3b0d8ff6c4afc050f5ccd5f451ded",
+    "wind-active-hit.png": "bd1cf8d118b36208b8b4e14ede92e8f4ae4d8fafa8efdd4df1c809bbef119df2",
+    "wind-approach-attack.png": "600a5345fe63ed1a9b7b7b39ec5036b94a7cb4cad05e2f25d0bb17427bfe1e88",
+    "flame-active-hit.png": "349c28b851e2bdd8d062182ef1fe4fcecf302044cb915894316e7111a517cb87",
+    "flame-renderers-hidden.png": "91e2a34e34a3d78b3d35a586db6e4e0dac6133a4d7f7e286d7ca6c9d4029759b",
+    "flame-separate-material-runtime.png": "2913a70f28039a86e7ba88bf86f48b0a3fc0c0d6aaf94a3c1ef53248e2aa870b"
+  }
+}

@@ -1,0 +1,4 @@
+int count=0;
+foreach(var material in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Material>())
+    if(material.name=="DiagnosticSpriteShader"){material.shader=UnityEngine.Shader.Find("Sprites/Default");count++;}
+return new {changedMaterials=count,shader="Sprites/Default",time=UnityEngine.Time.time,scale=UnityEngine.Time.timeScale};
