@@ -17,6 +17,9 @@ public class LandingDustPool : MonoBehaviour
     [SerializeField]
     private ElementDust[] _elementDusts;
 
+    [SerializeField]
+    private LandingDust _attackImpactPrefab;
+
     [SerializeField, Min(0)]
     private int _prewarmCountPerElement = 6;
 
@@ -26,6 +29,7 @@ public class LandingDustPool : MonoBehaviour
     public static LandingDustPool Instance { get; private set; }
     private readonly Dictionary<Element, ObjectPool<LandingDust>> _pools =
         new Dictionary<Element, ObjectPool<LandingDust>>();
+    private ObjectPool<LandingDust> _attackImpactPool;
 
     private void Awake()
     {
@@ -54,6 +58,12 @@ public class LandingDustPool : MonoBehaviour
 
             _pools.Add(entry.Element, pool);
             Prewarm(pool);
+        }
+
+        if (_attackImpactPrefab != null)
+        {
+            _attackImpactPool = CreatePool(_attackImpactPrefab);
+            Prewarm(_attackImpactPool);
         }
     }
 
@@ -121,6 +131,20 @@ public class LandingDustPool : MonoBehaviour
         dust.Play(landingSpeed, particleCount, spreadMultiplier);
     }
 
+    public void PlayAttackImpact(Vector3 position, float hitRadius)
+    {
+        if (_attackImpactPool == null || hitRadius <= 0f)
+        {
+            return;
+        }
+
+        LandingDust impact = _attackImpactPool.Get();
+        impact.transform.position = position;
+        impact.transform.localScale = Vector3.one * (hitRadius * 2f);
+        impact.gameObject.SetActive(true);
+        impact.PlayBurst(1);
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)
@@ -134,6 +158,7 @@ public class LandingDustPool : MonoBehaviour
         }
 
         _pools.Clear();
+        _attackImpactPool?.Clear();
     }
 
     public void ClearActiveEffects()

@@ -140,6 +140,11 @@ public class Enemy : MonoBehaviour
 
         if (_enemy.HP > 0)
         {
+            if(TryGetComponent<SlimeMotion>(out var slimeMotion))
+            {
+                slimeMotion.Stop();
+            }
+
             return;
         }
 

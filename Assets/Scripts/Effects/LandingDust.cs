@@ -41,9 +41,6 @@ public class LandingDust : MonoBehaviour
         int particleCount,
         float spreadMultiplier = 1f)
     {
-        _isInUse = true;
-        _particles.Clear(true);
-
         float strength = Mathf.Clamp(
             landingSpeed / _referenceLandingSpeed,
             0.5f,
@@ -54,7 +51,14 @@ public class LandingDust : MonoBehaviour
             1f,
             3f);
 
-        float speedMultiplier = strength * spread;
+        ApplyVelocity(strength * spread);
+        PlayBurst(particleCount);
+    }
+
+    public void PlayBurst(int particleCount)
+    {
+        _isInUse = true;
+        _particles.Clear(true);
 
         var main = _particles.main;
 
@@ -62,8 +66,6 @@ public class LandingDust : MonoBehaviour
             particleCount,
             1,
             main.maxParticles);
-
-        ApplyVelocity(speedMultiplier);
 
         var emission = _particles.emission;
 
@@ -77,7 +79,7 @@ public class LandingDust : MonoBehaviour
     private void ApplyVelocity(float multiplier)
     {
         var velocity = _particles.velocityOverLifetime;
-        velocity.enabled = true;
+        velocity.enabled = false;
 
         velocity.x = new ParticleSystem.MinMaxCurve(
             -_horizontalSpeed * multiplier,
@@ -94,6 +96,8 @@ public class LandingDust : MonoBehaviour
         velocity.y = new ParticleSystem.MinMaxCurve(
             minimum * multiplier,
             maximum * multiplier);
+        velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        velocity.enabled = true;
     }
 
     private void OnParticleSystemStopped()

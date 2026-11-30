@@ -41,17 +41,17 @@ public class SlimeMotion : MonoBehaviour
     [SerializeField, Min(0.01f)]
     private float _attackDuration = 0.8f;
 
-    [SerializeField, Min(0f)] 
+    [SerializeField, Min(0f)]
     private float _attackRange = 1.5f;
-    [SerializeField, Min(0.01f)] 
+    [SerializeField, Min(0.01f)]
     private float _attackCooldown = 2f;
-    [SerializeField, Min(1f)] 
+    [SerializeField, Min(1f)]
     private float _attackMoveSpeedMultiplier = 4f;
-    [SerializeField, Min(0f)] 
+    [SerializeField, Min(0f)]
     private float _attackHopHeight = 1.4f;
-    [SerializeField, Range(1f, 3f)] 
+    [SerializeField, Range(1f, 3f)]
     private float _attackDustSpread = 1.8f;
-    [SerializeField, Range(1, 3)] 
+    [SerializeField, Range(1, 3)]
     private int _attackDustCountMultiplier = 2;
 
     // 실제 도약 클립의 최고 높이에 맞추는 먼지 연출 기준값.
@@ -72,6 +72,11 @@ public class SlimeMotion : MonoBehaviour
 
     [SerializeField]
     private GameObject _groundShadow;
+
+    [SerializeField]
+    private float _stopDuration = 0.5f;
+
+    private float _stopRemaining;
 
     private Enemy _enemy;
     private Rigidbody2D _rd;
@@ -111,6 +116,7 @@ public class SlimeMotion : MonoBehaviour
     {
         _enemy.Died += PlayDeath;
 
+        _stopRemaining = 0f;
         ChangeState(MotionState.Idle);
         _attackCooldownRemaining = Random.Range(0f, _attackCooldown);
     }
@@ -119,7 +125,7 @@ public class SlimeMotion : MonoBehaviour
     {
         _knockbackTimeRemaining = 0f;
 
-        if(_enemy != null)
+        if (_enemy != null)
         {
             _enemy.Died -= PlayDeath;
         }
@@ -140,6 +146,21 @@ public class SlimeMotion : MonoBehaviour
         _rd.linearVelocity = Vector2.zero;
         _attackCooldownRemaining = Mathf.Max(
             0f, _attackCooldownRemaining - Time.fixedDeltaTime);
+
+        if (_stopRemaining > 0f)
+        {
+            _stopRemaining = Mathf.Max(
+                0f, _stopRemaining - Time.fixedDeltaTime);
+
+            MoveWithKnockback(Vector2.zero);
+
+            if (_stopRemaining <= 0f)
+            {
+                _animator.speed = 1f / _stateDuration;
+            }
+
+            return;
+        }
 
         if (_enemy.Target == null)
         {
@@ -204,6 +225,14 @@ public class SlimeMotion : MonoBehaviour
 
             TryHitPlayer();
             SpawnLandingDust(true);
+            LandingDustPool.Instance?.PlayAttackImpact(_rd.position, _attackHitRange);
+
+            if (_stopDuration > 0f)
+            {
+                _animator.Play(
+                    AnimationStates[(int)MotionState.Attack], 0, AttackImpactTime);
+                Stop();
+            }
         }
 
         if (_stateTime < _stateDuration)
@@ -310,7 +339,7 @@ public class SlimeMotion : MonoBehaviour
     {
         Transform target = _enemy.Target;
 
-        if(target == null)
+        if (target == null)
         {
             return;
         }
@@ -318,12 +347,12 @@ public class SlimeMotion : MonoBehaviour
         Vector2 offset =
             (Vector2)target.position - _rd.position;
 
-        if(offset.sqrMagnitude > _attackHitRange * _attackHitRange)
+        if (offset.sqrMagnitude > _attackHitRange * _attackHitRange)
         {
             return;
         }
 
-        if(target.TryGetComponent<Player>(out var player))
+        if (target.TryGetComponent<Player>(out var player))
         {
             player.TakeDamage(_enemy.EnemyState.Attack);
         }
@@ -386,5 +415,19 @@ public class SlimeMotion : MonoBehaviour
         {
             _rd.MovePosition(_rd.position + displacement);
         }
+    }
+
+    public void Stop()
+    {
+        if(!isActiveAndEnabled ||
+            _enemy.IsDead ||
+            _stopDuration <= 0f)
+        {
+            return;
+        }
+
+        _stopRemaining = _stopDuration;
+        _rd.linearVelocity = Vector2.zero;
+        _animator.speed = 0f;
     }
 }

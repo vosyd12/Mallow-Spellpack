@@ -13089,6 +13089,7 @@ MonoBehaviour:
     Prefab: {fileID: 4916308919100026255, guid: 660974d4a54c413d8373c8a2004c9fc1, type: 3}
   - Element: 5
     Prefab: {fileID: 4916308919100026255, guid: 83540e6cc3d1448ebebe53a0c36fbee5, type: 3}
+  _attackImpactPrefab: {fileID: 5961113356045312929, guid: ee24de241d65f854cbd88914de21c7c1, type: 3}
   _prewarmCountPerElement: 6
   _maxPoolSizePerElement: 16
 --- !u!1 &1601969490

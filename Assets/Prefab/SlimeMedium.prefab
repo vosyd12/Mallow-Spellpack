@@ -291,9 +291,9 @@ MonoBehaviour:
   _useDefaultMovement: 0
   _moveSpeed: 2.5
   _healthBar: {fileID: 9179286580302712166}
-  _smallMaxHP: 1
-  _mediumMaxHP: 1
-  _largeMaxHP: 1
+  _smallMaxHP: 10
+  _mediumMaxHP: 20
+  _largeMaxHP: 30
   _bossMaxHP: 1
   _hitReaction: {fileID: 7400000000000000100}
   _enemy:
@@ -336,6 +336,7 @@ MonoBehaviour:
   _attackHitRange: 0.6
   _deathClip: {fileID: 7400000, guid: cf9b41ee9795436fa4aee03f4e9af98e, type: 2}
   _groundShadow: {fileID: 9200000000000000031}
+  _stopDuration: 0.5
 --- !u!114 &9179286580302712166
 MonoBehaviour:
   m_ObjectHideFlags: 0
