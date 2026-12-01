@@ -142,7 +142,7 @@ public class Enemy : MonoBehaviour
         {
             if(TryGetComponent<SlimeMotion>(out var slimeMotion))
             {
-                slimeMotion.Stop();
+                slimeMotion.PlayHitStop();
             }
 
             return;

@@ -336,7 +336,7 @@ MonoBehaviour:
   _attackHitRange: 0.6
   _deathClip: {fileID: 7400000, guid: 86f14f9fb69f4bed968725c0c4cdfc51, type: 2}
   _groundShadow: {fileID: 9200000000000000031}
-  _stopDuration: 0.5
+  _stopDuration: 0.18
 --- !u!114 &3441239441603555928
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -27,7 +27,8 @@ public class SlimeMotion : MonoBehaviour
         Animator.StringToHash("Base Layer.Attack")
     };
 
-    [SerializeField] private Animator _animator;
+    [SerializeField] 
+    private Animator _animator;
 
     [SerializeField, Min(0.01f)]
     private float _prepareDuration = 0.15f;
@@ -73,8 +74,14 @@ public class SlimeMotion : MonoBehaviour
     [SerializeField]
     private GameObject _groundShadow;
 
-    [SerializeField]
+    [SerializeField, Min(0f)]
     private float _stopDuration = 0.5f;
+
+    private const float AttackLandingHold = 0.05f;
+    private const float HitStopDuration = 0.06f;
+    private const float HitStopInterval = 0.2f;
+
+    private float _nextHitStopTime;
 
     private float _stopRemaining;
 
@@ -117,6 +124,7 @@ public class SlimeMotion : MonoBehaviour
         _enemy.Died += PlayDeath;
 
         _stopRemaining = 0f;
+        _nextHitStopTime = 0f;
         ChangeState(MotionState.Idle);
         _attackCooldownRemaining = Random.Range(0f, _attackCooldown);
     }
@@ -227,15 +235,23 @@ public class SlimeMotion : MonoBehaviour
             SpawnLandingDust(true);
             LandingDustPool.Instance?.PlayAttackImpact(_rd.position, _attackHitRange);
 
-            if (_stopDuration > 0f)
+            float landingHold = Mathf.Min(_stopDuration, AttackLandingHold);
+            if (landingHold > 0f)
             {
                 _animator.Play(
                     AnimationStates[(int)MotionState.Attack], 0, AttackImpactTime);
-                Stop();
+                PauseMotion(landingHold);
+                return;
             }
         }
 
-        if (_stateTime < _stateDuration)
+        float stateEndTime = _stateDuration;
+        if (_state == MotionState.Attack)
+        {
+            stateEndTime += Mathf.Max(0f, _stopDuration - AttackLandingHold);
+        }
+
+        if (_stateTime < stateEndTime)
         {
             return;
         }
@@ -417,17 +433,23 @@ public class SlimeMotion : MonoBehaviour
         }
     }
 
-    public void Stop()
+    public void PlayHitStop()
     {
-        if(!isActiveAndEnabled ||
-            _enemy.IsDead ||
-            _stopDuration <= 0f)
+        if (!isActiveAndEnabled || _enemy.IsDead ||
+            _stopRemaining > 0f || Time.time < _nextHitStopTime)
         {
             return;
         }
 
-        _stopRemaining = _stopDuration;
+        _nextHitStopTime = Time.time + HitStopInterval;
+        PauseMotion(HitStopDuration);
+    }
+
+    private void PauseMotion(float duration)
+    {
+        _stopRemaining = duration;
         _rd.linearVelocity = Vector2.zero;
         _animator.speed = 0f;
     }
+
 }
