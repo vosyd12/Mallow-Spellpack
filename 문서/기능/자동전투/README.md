@@ -1,6 +1,6 @@
 # 자동전투
 
-## 현행 `IngameScene` 기준 · 2026-12-01
+## 현행 `IngameScene` 기준 · 2026-12-02
 
 `Stage.prefab`에서 일반 슬라임 6속성 × 3크기와 왕관 보스를 연결한다. 공격 클립은 이륙 직후와 착지 직전의 몸체 변형을 강조한다. `SlimeMotion`은 첫 공격 착지에서 타격·먼지·충격파를 한 번 처리한 뒤 짧은 자세 고정, 착지 반동, 제자리 대기를 순서대로 적용한다. 생존 피격은 현재 도약과 몸체 재생을 잠시 멈추며, 정지 중 추가 피해는 타이머를 갱신하지 않는다. [현행 규칙과 시범값](../../../GAME_DESIGN.md#2026-11-30-슬라임-공격과-피격-정지) · [대화·분석·결정 기록](기록/2026-12-01-SLIME-MOTION-DECISIONS.md) · [검증 범위](VALIDATION.md)
 
@@ -8,10 +8,12 @@
 
 ### 씬과 코드 연결
 
+공격 애니메이션은 크기별로 준비·도약·착지·복귀 자세가 다르며 첫 착지에서 공격 범위를 검사한다. 일반 슬라임은 개체별 준비 간격으로 공격 시점을 분산한다. 최신 구현과 검증 범위는 [크기별 공격 모션 작업 기록](기록/2026-12-02-SLIME-ATTACK-READABILITY.md)을 따른다.
+
 | 위치 | 역할 |
 | --- | --- |
 | [씬](../../../Assets/Scenes/IngameScene.unity) · [스테이지 프리팹](../../../Assets/Prefab/Stage.prefab) · [EnemySpawner](../../../Assets/Scripts/Enemy/EnemySpawner.cs) | 일반 적과 보스 프리팹을 등록하고, 등장한 적에 플레이어와 스테이지를 전달한다. |
-| [SlimeMotion](../../../Assets/Scripts/Enemy/SlimeMotion.cs) · [공격 클립](../../../Assets/Animations/Slime) | 일반 도약과 공격을 나누고 이동·Animator·착지 판정을 맞춘다. 공격 클립 18%에서 이륙하고 68% 첫 착지에서 판정한다. 왕관 보스는 대형 공격 클립을 공유한다. |
+| [SlimeMotion](../../../Assets/Scripts/Enemy/SlimeMotion.cs) · [공격 클립](../../../Assets/Animations/Slime) | 일반 도약과 공격을 나누고 이동·Animator·착지 판정을 맞춘다. 공격 클립의 소형 22%, 중형 30%, 대형 38%에서 이륙하며 68% 첫 착지에서 판정한다. 왕관 보스는 대형 공격 클립을 공유한다. |
 | [Enemy](../../../Assets/Scripts/Enemy/Enemy.cs) · [착지 효과 풀](../../../Assets/Scripts/Effects/LandingDustPool.cs) | 피해와 색상 반응 후 생존한 적에만 피격 정지를 요청한다. 공격 충격파는 명중과 빗나감 모두에 표시한다. |
 | [소형](../../../Assets/Prefab/SlimeSmall.prefab) · [중형](../../../Assets/Prefab/SlimeMedium.prefab) · [대형](../../../Assets/Prefab/SlimeLarge.prefab) | `Stop Duration` 0.18초를 세 기본 프리팹에서 설정한다. 이 값은 공격 클립 재생에 더하는 시간이며, 자세 고정 0.05초와 반동 뒤 대기 0.13초로 쓰인다. 속성 변형과 보스는 이를 상속한다. |
 

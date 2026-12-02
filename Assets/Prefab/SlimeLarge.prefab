@@ -227,7 +227,7 @@ MonoBehaviour:
   _hopHeight: 0.85
   _dustParticleCount: 26
   _dustOffset: {x: 0, y: -0.15}
-  _attackHitRange: 0.6
+  _attackHitRange: 0.75
   _deathClip: {fileID: 7400000, guid: 32d949767b4e44c4a86b433e3294c527, type: 2}
   _groundShadow: {fileID: 9200000000000000031}
   _stopDuration: 0.18

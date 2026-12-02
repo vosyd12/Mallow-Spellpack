@@ -5,9 +5,11 @@ using System.Collections;
 // 슬라임의 도약·착지·공격 타이밍을 물리 이동과 Animator 상태에 맞춘다.
 public class SlimeMotion : MonoBehaviour
 {
-    // Attack 클립의 이륙·첫 착지 키 시간과 함께 유지한다.
-    private const float AttackTakeoffTime = 0.18f;
+    // Attack 클립의 하강·첫 착지 키 시간과 함께 유지한다.
+    private const float AttackDescentTime = 0.64f;
     private const float AttackImpactTime = 0.68f;
+    private const float AnimationTimeTolerance = 0.0001f;
+    private const float AttackTravelReference = 0.50f;
 
     private enum MotionState
     {
@@ -78,6 +80,8 @@ public class SlimeMotion : MonoBehaviour
     private float _stopDuration = 0.5f;
 
     private const float AttackLandingHold = 0.05f;
+    private const float AttackStartDelayMin = 0.04f;
+    private const float AttackStartDelayMax = 0.22f;
     private const float HitStopDuration = 0.06f;
     private const float HitStopInterval = 0.2f;
 
@@ -95,13 +99,24 @@ public class SlimeMotion : MonoBehaviour
     private Vector2 _jumpDirection;
     private float _jumpSpeed;
     private float _attackCooldownRemaining;
-    private bool _attackDustSpawned;
+    private float? _attackStartTime;
+    private float _attackRecoveryRemaining;
+    private bool _attackLanded;
 
     private Vector2 _knockbackVelocity;
     private float _knockbackTimeRemaining;
 
     private static readonly int DeathState =
         Animator.StringToHash("Base Layer.Death");
+
+    // 각 Attack 클립에서 몸체가 지면을 떠나는 지점.
+    private float AttackTakeoffTime => _enemy.EnemyState.Size switch
+    {
+        EnemySize.Small => 0.22f,
+        EnemySize.Medium => 0.30f,
+        EnemySize.Large => 0.38f,
+        _ => 0.18f
+    };
 
     private void Awake()
     {
@@ -203,22 +218,29 @@ public class SlimeMotion : MonoBehaviour
             // 압축과 착지 반동 사이의 공중 구간에서 전진한다.
             float flightStart = _stateDuration * AttackTakeoffTime;
             float flightEnd = _stateDuration * AttackImpactTime;
+            if (_stateTime <= flightStart && _stateTime + Time.fixedDeltaTime > flightStart)
+            {
+                AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
+                if (animation.fullPathHash != AnimationStates[(int)MotionState.Attack] ||
+                    animation.normalizedTime < AttackTakeoffTime - AnimationTimeTolerance)
+                {
+                    _stateTime = flightStart;
+                    MoveWithKnockback(Vector2.zero);
+                    return;
+                }
+
+                // 보스는 실제 이륙 시점에 착지 방향을 확정한다.
+                if (_enemy.EnemyState.IsBoss)
+                {
+                    SetAttackTrajectory();
+                }
+            }
+
             float moveTime = Mathf.Max(
                 0f,
                 Mathf.Min(_stateTime + Time.fixedDeltaTime, flightEnd) -
                 Mathf.Max(_stateTime, flightStart));
-
-            if (moveTime > 0f)
-            {
-                // 보스는 실제 이륙 시점에 착지 방향을 확정한다.
-                if (_enemy.EnemyState.IsBoss && _stateTime <= flightStart)
-                {
-                    SetJumpTrajectory(
-                        flightEnd - flightStart, _attackMoveSpeedMultiplier);
-                }
-
-                movement = _jumpDirection * _jumpSpeed * moveTime;
-            }
+            movement = _jumpDirection * _jumpSpeed * moveTime;
         }
 
         // 도약 이동과 넉백을 합쳐 물리 프레임당 한 번 이동한다.
@@ -226,32 +248,7 @@ public class SlimeMotion : MonoBehaviour
         MoveWithKnockback(movement);
         _stateTime += Time.fixedDeltaTime;
 
-        if (_state == MotionState.Attack && !_attackDustSpawned &&
-            _stateTime >= _stateDuration * AttackImpactTime)
-        {
-            _attackDustSpawned = true;
-
-            TryHitPlayer();
-            SpawnLandingDust(true);
-            LandingDustPool.Instance?.PlayAttackImpact(_rd.position, _attackHitRange);
-
-            float landingHold = Mathf.Min(_stopDuration, AttackLandingHold);
-            if (landingHold > 0f)
-            {
-                _animator.Play(
-                    AnimationStates[(int)MotionState.Attack], 0, AttackImpactTime);
-                PauseMotion(landingHold);
-                return;
-            }
-        }
-
-        float stateEndTime = _stateDuration;
-        if (_state == MotionState.Attack)
-        {
-            stateEndTime += Mathf.Max(0f, _stopDuration - AttackLandingHold);
-        }
-
-        if (_stateTime < stateEndTime)
+        if (_stateTime < _stateDuration)
         {
             return;
         }
@@ -262,6 +259,15 @@ public class SlimeMotion : MonoBehaviour
                 Vector2 offset = (Vector2)_enemy.Target.position - _rd.position;
                 bool attack = _attackCooldownRemaining <= 0f &&
                     offset.sqrMagnitude <= _attackRange * _attackRange;
+                if (attack && !_enemy.EnemyState.IsBoss)
+                {
+                    _attackStartTime ??= _stateTime +
+                        Random.Range(AttackStartDelayMin, AttackStartDelayMax);
+                    if (_stateTime < _attackStartTime.Value)
+                    {
+                        break;
+                    }
+                }
                 BeginJump(attack);
                 break;
 
@@ -271,28 +277,111 @@ public class SlimeMotion : MonoBehaviour
                 break;
 
             case MotionState.Land:
-            case MotionState.Attack:
                 ChangeState(MotionState.Prepare);
+                break;
+
+            case MotionState.Attack:
+                AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
+                if (_attackLanded &&
+                    animation.fullPathHash == AnimationStates[(int)MotionState.Attack] &&
+                    animation.normalizedTime >= 1f)
+                {
+                    _attackRecoveryRemaining -= Time.fixedDeltaTime;
+                    if (_attackRecoveryRemaining <= 0f)
+                    {
+                        ChangeState(MotionState.Prepare);
+                    }
+                }
                 break;
         }
     }
 
+    private void Update()
+    {
+        if (!CanLandAttack() || Time.deltaTime <= 0f)
+        {
+            return;
+        }
+
+        AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
+        if (animation.fullPathHash != AnimationStates[(int)MotionState.Attack])
+        {
+            return;
+        }
+
+        // 한 프레임이 길어도 이륙, 하강, 첫 착지 자세를 차례로 표시한다.
+        float boundary = AttackTakeoffTime;
+        if (animation.normalizedTime >= boundary - AnimationTimeTolerance)
+        {
+            boundary = animation.normalizedTime < AttackDescentTime - AnimationTimeTolerance
+                ? AttackDescentTime
+                : AttackImpactTime;
+        }
+        float remaining = Mathf.Max(0f, boundary - animation.normalizedTime);
+        _animator.speed = Mathf.Min(1f / _stateDuration, remaining / Time.deltaTime);
+    }
+
+    private void LateUpdate()
+    {
+        if (!CanLandAttack() || Time.deltaTime <= 0f)
+        {
+            return;
+        }
+
+        AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
+        if (animation.fullPathHash != AnimationStates[(int)MotionState.Attack] ||
+            animation.normalizedTime < AttackImpactTime - AnimationTimeTolerance ||
+            _stateTime < _stateDuration * AttackImpactTime)
+        {
+            return;
+        }
+
+        _attackLanded = true;
+
+        TryHitPlayer();
+        SpawnLandingDust(true);
+        LandingDustPool.Instance?.PlayAttackImpact(_rd.position, _attackHitRange);
+
+        float landingHold = Mathf.Min(_stopDuration, AttackLandingHold);
+        if (landingHold > 0f)
+        {
+            PauseMotion(landingHold);
+        }
+        else
+        {
+            _animator.speed = 1f / _stateDuration;
+        }
+    }
+
+    private bool CanLandAttack()
+    {
+        return _state == MotionState.Attack && !_attackLanded && _enemy.CanAct &&
+            _enemy.Target != null && _stopRemaining <= 0f && Time.timeScale > 0f;
+    }
+
     private void BeginJump(bool attack)
     {
-        float duration = attack
-            ? _attackDuration * (AttackImpactTime - AttackTakeoffTime)
-            : _jumpDuration;
-        float speedMultiplier = attack ? _attackMoveSpeedMultiplier : 1f;
-
-        SetJumpTrajectory(duration, speedMultiplier);
-
         if (attack)
         {
+            SetAttackTrajectory();
             _attackCooldownRemaining = _attackCooldown;
-            _attackDustSpawned = false;
+            _attackLanded = false;
+            _attackRecoveryRemaining = Mathf.Max(0f, _stopDuration - AttackLandingHold);
+        }
+        else
+        {
+            SetJumpTrajectory(_jumpDuration, 1f);
         }
 
         ChangeState(attack ? MotionState.Attack : MotionState.Jump);
+    }
+
+    private void SetAttackTrajectory()
+    {
+        float flight = AttackImpactTime - AttackTakeoffTime;
+        // 준비가 길어져도 속도 상한이 허용하는 공격 도달 거리를 유지한다.
+        float speedMultiplier = _attackMoveSpeedMultiplier * AttackTravelReference / flight;
+        SetJumpTrajectory(_attackDuration * flight, speedMultiplier);
     }
 
     private void SetJumpTrajectory(float duration, float speedMultiplier)
@@ -310,6 +399,7 @@ public class SlimeMotion : MonoBehaviour
     {
         _state = state;
         _stateTime = 0f;
+        _attackStartTime = null;
 
         float duration = state switch
         {
@@ -333,9 +423,7 @@ public class SlimeMotion : MonoBehaviour
             return;
 
         float height = attack ? _attackHopHeight : _hopHeight;
-        float duration = attack
-            ? _attackDuration * (AttackImpactTime - AttackTakeoffTime)
-            : _jumpDuration;
+        float duration = attack ? _attackDuration * AttackTravelReference : _jumpDuration;
         float worldHeight = height * Mathf.Abs(transform.lossyScale.y);
 
         // 실제 충돌 속도가 아닌 먼지 연출용 기준값.
