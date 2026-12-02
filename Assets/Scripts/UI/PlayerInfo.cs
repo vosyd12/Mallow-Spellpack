@@ -34,7 +34,7 @@ public class PlayerInfo : MonoBehaviour
 
         _expText.text = $"{exp} / {levelExp}";
 
-        _expFill.fillAmount = ratio;
+        RoundedBarFill.SetAmount(_expFill, ratio);
 
         // 레벨업 버튼이 있는 씬에서만 클릭 가능 상태를 갱신한다.
         if (_levelUpButton != null)

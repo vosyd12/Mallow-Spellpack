@@ -259,6 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
   _fill: {fileID: 8099999999989379906}
   _damageFill: {fileID: 8099999999989379905}
+  _holdAfterDamage: 0.35
   _visualRoot: {fileID: 8100000000000000001}
   _damageDelay: 0.2
   _damageSpeed: 1
@@ -1233,14 +1234,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8100000000000000002}
     m_Modifications:
-    - target: {fileID: 11400001, guid: 82523c5aa5e04bb390d1d15b380153a1, type: 3}
-      propertyPath: m_Type
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 82523c5aa5e04bb390d1d15b380153a1, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 22400000, guid: 82523c5aa5e04bb390d1d15b380153a1, type: 3}
       propertyPath: m_SizeDelta.x
       value: 85

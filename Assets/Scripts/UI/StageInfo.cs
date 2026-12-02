@@ -35,7 +35,7 @@ public class StageInfo : MonoBehaviour
         _stageNumberText.text = $"STAGE {stageNumber:00}";
 
         float ratio = Mathf.Clamp01(gaugeRatio);
-        _bossFill.fillAmount = ratio;
+        RoundedBarFill.SetAmount(_bossFill, ratio);
 
         // 처치 게이지가 가득 찼을 때만 등장 안내를 표시한다.
         _bossAppearText.gameObject.SetActive(!showingBossHealth && ratio >= 1f);

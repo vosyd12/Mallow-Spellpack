@@ -283,9 +283,10 @@ public class Player : MonoBehaviour
             return;
         }
 
-        _player.HP = Mathf.Max(0, _player.HP - damage);
+        int previousHP  = _player.HP;
+        _player.HP = Mathf.Max(0, previousHP - damage);
 
-        _healthBar.SetHealth(_player.HP, _maxHP);
+        _healthBar.ShowDamage(previousHP, _player.HP, _maxHP);
         _hitReaction.Play();
 
         // HP가 소진됐는지 검사하는 위치
@@ -375,7 +376,7 @@ public class Player : MonoBehaviour
         IsDead = false;
 
         _hitReaction.ResetEffect();
-        _healthBar.Show();
+        _healthBar.Hide();
         _healthBar.SetHealth(_player.HP, _maxHP);
 
         Revived?.Invoke();

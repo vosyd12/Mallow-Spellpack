@@ -1,8 +1,13 @@
 # 모바일 UI
 
-## 현행 `IngameScene` 기준 · 2026-11-29
+## 현행 `IngameScene` 기준 · 2026-12-03
 
 전투 HUD는 `Screen Space - Overlay`와 `SafeAreaLayout`을 사용한다. 스탯 창의 HP 툴팁은 창 내부의 앵커를 기준으로 배치한다. 현재 스케일러와 지난 Free Aspect·시뮬레이터 확인 범위는 인수인계에 기록했다. [HUD와 Safe Area](../../기록/2026-11-29-GAMEPLAY-HANDOFF.md#구현과-검증-범위)
+
+플레이어와 적의 머리 위 체력바는 실제 피격에 잠시 표시된다. 상단 보스 게이지와 EXP 바는 동일한 둥근 외형을 사용한다. 피해 숫자는 실제 HP 차감을 보여주며, 보호막 차단 때는 표시하지 않는다. 타이틀 진입을 포함한 Play Mode의 기본 출력과 540×960 화면을 확인했다. [전투 HUD 작업 기록](기록/2026-12-03-COMBAT-HEALTH-AND-DAMAGE-HUD.md)
+
+- 머리 위 표시의 진입점은 플레이어와 적이 공통으로 호출하는 `ShowDamage()`다. 공용 프리팹은 플레이어와 기본 슬라임 3종이 사용하며 속성·보스 프리팹에 상속된다. [HealthBar.cs](../../../Assets/Scripts/UI/HealthBar.cs) · [HealthBar.prefab](../../../Assets/Prefab/UI/HealthBar.prefab) · [DamageNumberDisplay.cs](../../../Assets/Scripts/UI/DamageNumberDisplay.cs)
+- 상단 보스·EXP 바는 인게임 씬의 채움 이미지를 사용한다. `StageInfo`가 보스 진행도·체력, `PlayerInfo`가 경험치를 전달한다. [IngameScene.unity](../../../Assets/Scenes/IngameScene.unity) · [StageInfo.cs](../../../Assets/Scripts/UI/StageInfo.cs) · [PlayerInfo.cs](../../../Assets/Scripts/UI/PlayerInfo.cs)
 
 타이틀과 인게임에서 공용 설정창을 사용한다. 사망 정산 패널은 별도 Canvas의 Safe Area 안에 표시된다. [타이틀과 앱 복귀](../../2026-11-29-TITLE-AND-APP-LIFECYCLE.md) · [정산 팝업 연결](../보상전리품/기록/2026-11-29-RUN-RESULT-SCENE.md)
 

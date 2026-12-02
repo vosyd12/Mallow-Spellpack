@@ -131,10 +131,12 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        _enemy.HP = Mathf.Max(0, _enemy.HP - damage);
+        int previousHP = _enemy.HP;
+        _enemy.HP = Mathf.Max(0, previousHP - damage);
 
-        _healthBar.SetHealth(_enemy.HP, _maxHP);
+        _healthBar.ShowDamage(previousHP, _enemy.HP, _maxHP);
         _hitReaction.Play();
+
         // 외부 HUD가 방금 적용된 체력을 조회할 수 있도록 알린다.
         HealthChanged?.Invoke();
 
