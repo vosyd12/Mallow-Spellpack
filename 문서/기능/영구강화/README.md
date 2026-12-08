@@ -4,13 +4,26 @@
 
 `LobbyScene`에서 정산 포인트로 직접 스탯을 저장하거나 성장 카드를 뽑는다. 카드 목록에서 최대 세 장을 장착하고 `GAME START`로 미저장 강화와 장착 상태를 저장한 뒤 다음 판에 적용한다. 사망 정산 보상은 남은 포인트에 더해진다.
 
-- [LobbyProgression](../../../Assets/LobbyScripts/LobbyProgression.cs)에서 포인트·임시 강화·보유 카드·장착을 관리한다.
+- [LobbyProgression](../../../Assets/LobbyScripts/Progression/LobbyProgression.cs)에서 포인트·임시 강화·보유 카드·장착을 관리한다.
 - [LobbyScene](../../../Assets/Scenes/LobbyScene.unity)에서 창·버튼·슬롯·애니메이션을 편집한다.
 - [PlayerHitDamage](../../../Assets/Scripts/Player/PlayerHitDamage.cs)에서 타격 시 스킬과 속성 보너스, 치명타를 적용한다.
 
-로비 우측의 보유 포인트 표시는 구현 전이다. 새 콘셉트는 [초원 거점 시안](기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안)을 검토 중이다.
+로비 우측 상단의 `POINTS` 표시는 [LobbyPointDisplay](../../../Assets/LobbyScripts/UI/LobbyPointDisplay.cs)에서 보유 잔액을 표시한다. [보유 포인트 표시](기록/2026-12-08-LOBBY-POINT-DISPLAY.md) · [초원 거점 시안](기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안)
+
+스탯 강화창에서 입력 전후 수치와 예상 비용을 표시하고, `+`·`−`와 저장 성공 효과를 재생한다. 포인트 차감 표시, 카드 뽑기·장착, 창 배경 효과는 `LOBBY-UI-INTERACTIONS` 검토안에 있다. [스탯 강화창 구현·검증](기록/2026-12-08-LOBBY-STAT-FEEDBACK.md) · [로비 UI 인터랙션 개선안](기록/2026-12-08-LOBBY-UI-INTERACTIONS.md)
 
 [포인트 표시와 로비 콘셉트 변경 기록](기록/2026-12-08-LOBBY-UI-DIRECTION.md) · [Play Mode 실행 확인과 패널 보정](기록/2026-12-08-LOBBY-PLAYABLE-FLOW.md) · [초기 기획과 당시 코드 전환 기록](기록/2026-12-08-LOBBY-STATS-AND-CARDS.md)
+
+### 로비 스크립트 구성
+
+| `Assets/LobbyScripts` 하위 폴더 | 담당 영역 |
+| --- | --- |
+| `Flow` | 창 전환과 입력 잠금, 출전 시 저장과 다음 씬 연결 |
+| `Progression` | 포인트·임시 강화·장착 상태와 성장 카드 정의 |
+| `UI` | 스탯 강화창과 로비 공용 포인트 표시 |
+| `UI/Cards` | 후보 뽑기, 보유 카드 목록, 드래그 미리보기, 장착 슬롯과 카드 표시 |
+
+스크립트를 이동할 때는 Unity Project 창에서 기존 `.meta`와 GUID를 보존하고 관련 문서의 경로를 함께 갱신한다.
 
 ## 이전 프로토타입 기록
 

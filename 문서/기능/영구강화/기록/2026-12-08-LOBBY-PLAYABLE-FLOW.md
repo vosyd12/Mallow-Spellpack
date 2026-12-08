@@ -31,7 +31,7 @@ Git 메타데이터가 없는 작업 폴더에서 확인했다. 아래 지문은
 | --- | --- |
 | [LobbyScene.unity](../../../../Assets/Scenes/LobbyScene.unity) | `A77033F7A63D830A` |
 | [IngameScene.unity](../../../../Assets/Scenes/IngameScene.unity) | `5BABF5526104702B` |
-| [LobbyProgression.cs](../../../../Assets/LobbyScripts/LobbyProgression.cs) | `3DCA3D7980A60417` |
+| [LobbyProgression.cs](../../../../Assets/LobbyScripts/Progression/LobbyProgression.cs) | `3DCA3D7980A60417` |
 | [PlayerHitDamage.cs](../../../../Assets/Scripts/Player/PlayerHitDamage.cs) | `3B82E245BD502229` |
 
 ## 패널 표시 크기와 글자 비율 조정

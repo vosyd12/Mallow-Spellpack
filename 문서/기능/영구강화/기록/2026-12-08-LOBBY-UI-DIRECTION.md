@@ -11,7 +11,7 @@
 
 - 사용자는 보유 영구 강화 포인트를 로비 화면 우측에서 확인하도록 요청했다. 화면 중앙의 창이 가로 996px를 차지하므로, 패널과 겹치지 않는 우측 상단에 표시를 고정하는 안을 제안했다.
 - 현재 스탯 창은 전체 잔액인 `PointBalance`를 `points available`로 표시한다. 뽑기 가능 여부는 그 잔액에서 임시 강화 비용을 뺀 `AvailablePoints`로 판단한다. 보유 20포인트 중 10포인트를 임시 강화에 배정한 경우, 보유 20을 기본으로 보여주고 사용 가능 10을 보조 표기로 보여주는 안을 논의했다.
-- 상시 표시는 구현 전이다. 배치·앵커·폰트는 Inspector에서 잡고, 화면 표시 컴포넌트가 기존 `LobbyProgression.Changed`를 받아 숫자를 갱신하는 구조를 제안했다. 강화와 뽑기 비용의 차감 시점은 기존 성장 흐름을 따른다. [포인트 상태](../../../../Assets/LobbyScripts/LobbyProgression.cs) · [스탯 창 표시](../../../../Assets/LobbyScripts/PlayerStatsPanel.cs)
+- 이 논의에서는 배치·앵커·폰트를 Inspector에서 잡고, 표시 컴포넌트가 `LobbyProgression.Changed`를 받아 갱신하는 구조를 제안했다. 이후 로비 우측 상단에 상시 표시를 연결했다. 강화와 뽑기 비용의 차감 시점은 기존 성장 흐름을 따른다. [보유 포인트 구현 기록](2026-12-08-LOBBY-POINT-DISPLAY.md) · [포인트 상태](../../../../Assets/LobbyScripts/Progression/LobbyProgression.cs) · [스탯 창 표시](../../../../Assets/LobbyScripts/UI/PlayerStatsPanel.cs)
 
 ## 마법책 콘셉트 폐기
 
