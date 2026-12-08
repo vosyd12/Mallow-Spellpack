@@ -6,9 +6,14 @@ public class DamageNumberDisplay : MonoBehaviour
 {
     private static DamageNumberDisplay _activeDisplay;
 
-    [SerializeField] private TextMeshPro _labelPrefab;
-    [SerializeField, Min(0f)] private float _heightOffset = 0.22f;
-    [SerializeField, Min(0.1f)] private float _displayDuration = 0.65f;
+    [SerializeField] 
+    private TextMeshPro _labelPrefab;
+
+    [SerializeField, Min(0f)] 
+    private float _heightOffset = 0.22f;
+
+    [SerializeField, Min(0.1f)] 
+    private float _displayDuration = 0.65f;
 
     private void OnEnable()
     {
@@ -25,7 +30,9 @@ public class DamageNumberDisplay : MonoBehaviour
 
     public static void Show(Vector3 position, int damage)
     {
-        if (_activeDisplay == null || _activeDisplay._labelPrefab == null || damage <= 0)
+        if (_activeDisplay == null || 
+            _activeDisplay._labelPrefab == null || 
+            damage <= 0)
         {
             return;
         }
@@ -39,13 +46,16 @@ public class DamageNumberDisplay : MonoBehaviour
         TextMeshPro label = Instantiate(
             _labelPrefab, position + Vector3.up * _heightOffset,
             Quaternion.identity, transform);
+
         label.text = damage.ToString();
+
         StartCoroutine(RemoveNumber(label));
     }
 
     private IEnumerator RemoveNumber(TextMeshPro label)
     {
         yield return new WaitForSecondsRealtime(_displayDuration);
+
         Destroy(label.gameObject);
     }
 }

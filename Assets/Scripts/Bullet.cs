@@ -11,7 +11,9 @@ public class Bullet : MonoBehaviour
 
     private Enemy _target;
     private Rigidbody2D _rd;
-    private int _damage;
+    private float _damage;
+    private Player _owner;
+    private Element? _element;
     private bool _hasHit;
 
     private void Awake()
@@ -19,9 +21,12 @@ public class Bullet : MonoBehaviour
         _rd = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(Enemy target, int damage)
+    // 시전한 플레이어와 원본 피해를 보존해 실제 충돌에서 계산한다.
+    public void Initialize(Enemy target, float damage, Player owner, Element? element = null)
     {
         _target = target;
+        _owner = owner;
+        _element = element;
         _damage = damage;
 
         Destroy(gameObject, _lifeTime);
@@ -50,7 +55,7 @@ public class Bullet : MonoBehaviour
 
         Enemy enemy = other.GetComponent<Enemy>();
 
-        if (enemy != _target) return;
+        if (enemy != _target || !enemy.CanAct) return;
 
         _hasHit = true;
         _rd.linearVelocity = Vector2.zero;
@@ -65,7 +70,7 @@ public class Bullet : MonoBehaviour
                 Quaternion.identity);
         }
 
-        enemy.TakeDamage(_damage);
+        enemy.TakeDamage(PlayerHitDamage.Resolve(_owner, _damage, _element));
         Destroy(gameObject);
     }
 }

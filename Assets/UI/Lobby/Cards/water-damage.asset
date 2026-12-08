@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de0e20604e8d9ac478fcb82f613bf4aa, type: 3}
+  m_Name: water-damage
+  m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
+  _info:
+    Id: water-damage
+    DisplayName: Water Damage
+    Icon: {fileID: 21300000, guid: 92dee614642c7e44284272f9f6c8fe3f, type: 3}
+    Effect: 3
+    Element: 1
+    BonusPerLevel: 0.01

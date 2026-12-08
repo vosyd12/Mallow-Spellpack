@@ -4,18 +4,26 @@ using UnityEngine;
 // 공격 대상을 고정하고 모션의 발사 신호에 맞춰 기본 공격 투사체를 생성한다.
 public class PlayerAttack : MonoBehaviour
 { 
-    [SerializeField] private Bullet _bulletPrefab;
-    [SerializeField] private float _attackRange = 5f;
-    [SerializeField] private float _attackInterval = 1f;
-    [SerializeField] private Player _player;
-    [SerializeField] private Transform _firePos;
+    [SerializeField] 
+    private Bullet _bulletPrefab;
+    [SerializeField] 
+    private float _attackRange = 5f;
+    [SerializeField] 
+    private float _attackInterval = 1f;
+    [SerializeField] 
+    private Player _player;
+    [SerializeField] 
+    private Transform _firePos;
+
+    // 기존 기본 마법탄 피해 범위에는 초기 INT 보너스 5가 포함돼 있었다.
+    [SerializeField, Min(1)] 
+    private int _baseMinDamage = 10;
+    [SerializeField, Min(1)] 
+    private int _baseMaxDamage = 15;
 
     private Enemy _target;
     private float _attackTimer;
     private bool _hasFired;
-
-    private int _baseMinDamage = 5;
-    private int _baseMaxDamage = 10;
 
     public bool IsAttacking { get; private set; }
     public event Action AttackStarted;
@@ -114,22 +122,18 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-        int statBonus = _player.PlayerState.INT;
+        int maxDamage = 
+            Mathf.Max(_baseMinDamage, _baseMaxDamage);
 
-        int minDamage =
-            Mathf.Max(1, _baseMinDamage + statBonus);
-
-        int maxDamage =
-            Mathf.Max(minDamage, _baseMaxDamage + statBonus);
-
-        int damage = UnityEngine.Random.Range(minDamage, maxDamage + 1);
+        int damage = 
+            UnityEngine.Random.Range(_baseMinDamage, maxDamage + 1);
 
         Bullet bullet = Instantiate(
             _bulletPrefab,
             _firePos.position,
             Quaternion.identity);
 
-        bullet.Initialize(_target, damage);
+        bullet.Initialize(_target, damage, _player);
     }
 
     public void FinishAttack()

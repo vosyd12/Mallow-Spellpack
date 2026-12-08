@@ -22,7 +22,7 @@ public class PureTrailSkill : SkillBehaviour
     private Vector2 _previousPosition;
     private float _distanceSinceMark;
     private float _activeUntil;
-    private int _damage;
+    private float _damage;
 
     public override SkillData Data => _data;
 
@@ -41,7 +41,7 @@ public class PureTrailSkill : SkillBehaviour
             return false;
         }
 
-        int damage = _data.GetDamage();
+        float damage = _data.GetDamage();
         if (damage <= 0)
         {
             return false;
@@ -89,7 +89,7 @@ public class PureTrailSkill : SkillBehaviour
         {
             Vector2 markPosition = _previousPosition + direction * nextMarkDistance;
             PureTrailMark mark = Instantiate(_markPrefab, markPosition, Quaternion.identity);
-            mark.Initialize(_owner, _damage);
+            mark.Initialize(_owner, _damage, _data._element);
 
             nextMarkDistance += spacing;
         }

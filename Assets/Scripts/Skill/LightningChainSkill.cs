@@ -48,7 +48,7 @@ public class LightningChainSkill : SkillBehaviour
             return false;
         }
 
-        int damage = _data.GetDamage();
+        float damage = _data.GetDamage();
         if (damage <= 0)
         {
             return false;
@@ -83,7 +83,7 @@ public class LightningChainSkill : SkillBehaviour
             origin = hitPosition;
             range = _chainRange;
 
-            target.TakeDamage(damage);
+            target.TakeDamage(PlayerHitDamage.Resolve(player, damage, _data._element));
         }
 
         // 첫 대상이 없으면 쿨다운을 시작할 필요가 없다.

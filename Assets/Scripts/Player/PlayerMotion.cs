@@ -208,6 +208,12 @@ public class PlayerMotion : MonoBehaviour
     {
         _playerAttack.FinishAttack();
 
+        // 씬 복귀로 오브젝트가 꺼질 때는 공격 상태만 정리한다.
+        if (!_animator.isActiveAndEnabled)
+        {
+            return;
+        }
+
         _animator.Play(EmptyState, _attackLayer, 0f);
         _animator.SetLayerWeight(_attackLayer, 0f);
     }

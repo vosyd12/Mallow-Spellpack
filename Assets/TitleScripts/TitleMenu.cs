@@ -14,6 +14,6 @@ public class TitleMenu : MonoBehaviour
             return;
         }
 
-        _sceneLoad = SceneManager.LoadSceneAsync("IngameScene");
+        _sceneLoad = SceneManager.LoadSceneAsync("LobbyScene");
     }
 }

@@ -17,6 +17,7 @@ public class ScreenTransition : MonoBehaviour
         Animator.StringToHash("Base Layer.RevealUp");
 
     private const string TitleSceneName = "TitleScene";
+    private const string LobbySceneName = "LobbyScene";
 
     [SerializeField]
     private Animator _animator;
@@ -75,7 +76,8 @@ public class ScreenTransition : MonoBehaviour
                 break;
             }
 
-            if (_isFinished || (!info.loop && info.normalizedTime >= 1f))
+            if (_isFinished || 
+                (!info.loop && info.normalizedTime >= 1f))
             {
                 Succeeded = true;
                 yield break;
@@ -96,12 +98,13 @@ public class ScreenTransition : MonoBehaviour
 
     public void ReturnToTitle(GameObject resultPanel)
     {
-        if (_isReturningToTitle || resultPanel == null)
+        if (_isReturningToTitle || 
+            resultPanel == null)
         {
             return;
         }
 
-        if (!Application.CanStreamedLevelBeLoaded(TitleSceneName))
+        if (!Application.CanStreamedLevelBeLoaded(LobbySceneName))
         {
             Debug.LogError("빌드 씬 목록에서 TitleScene을 확인해주세요.", this);
             return;
@@ -119,7 +122,7 @@ public class ScreenTransition : MonoBehaviour
         resultPanel.SetActive(false);
 
         yield return SceneManager.LoadSceneAsync(
-            TitleSceneName, LoadSceneMode.Single);
+            LobbySceneName, LoadSceneMode.Single);
 
         yield return PlayTransition(RevealUpState);
 

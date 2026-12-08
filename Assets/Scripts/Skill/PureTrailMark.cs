@@ -15,12 +15,14 @@ public class PureTrailMark : MonoBehaviour
     private ContactFilter2D _filter;
     private Player _owner;
     private float _expiresAt;
-    private int _damage;
+    private float _damage;
+    private Element _element;
 
-    public void Initialize(Player owner, int damage)
+    public void Initialize(Player owner, float damage, Element element)
     {
         _owner = owner;
         _damage = damage;
+        _element = element;
         _expiresAt = Time.time + _lifetime;
 
         _filter = new ContactFilter2D { useTriggers = true };
@@ -58,7 +60,7 @@ public class PureTrailMark : MonoBehaviour
 
         foreach (Enemy enemy in _targets)
         {
-            enemy.TakeDamage(_damage);
+            enemy.TakeDamage(PlayerHitDamage.Resolve(_owner, _damage, _element));
         }
 
         if (_impactPrefab != null)

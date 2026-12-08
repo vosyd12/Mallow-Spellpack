@@ -2,9 +2,10 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 플레이어의 이동 입력, 생존, 성장, 피해 판정과 보호막 상태를 관리한다.
+// 로비에서 받은 출전 스탯으로 플레이어의 전투 상태를 관리한다.
 public class Player : MonoBehaviour
 {
+    private const int StartingLevelExp = 100;
     private const float ShieldExpireEffectDuration = 0.33f;
     private static readonly int ShieldExpireTrigger = Animator.StringToHash("Expire");
 
@@ -14,18 +15,11 @@ public class Player : MonoBehaviour
     [SerializeField]
     private GameObject _shieldBlockEffectPrefab;
 
-    [SerializeField] 
+    [SerializeField]
     private EnemySpawner _enemySpawner;
-    [SerializeField] 
-    private float _moveSpeed = 1f;
 
     [SerializeField]
     private HitReaction _hitReaction;
-
-    [SerializeField]
-    private int _maxHP;
-    [SerializeField]
-    private int _maxMP;
 
     [SerializeField]
     private HealthBar _healthBar;
@@ -36,98 +30,89 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Stage _stage;
 
-    [SerializeField, Min(0)] 
-    private int _statUpgradeCost;
-
-    [SerializeField, Min(0)] 
-    private int _statUpgradeIncrease;
-
-    [SerializeField]
-    private float _playerMoveSpeed;
-
-    public int MaxHP => _maxHP;
-    public int MaxMP => _maxMP;
-
-    public event Action ProgressionChanged;
-
-    public event Action Revived;
-    public event Action LeveledUp;
-
-    public bool CanAct =>
-        !IsDead &&
-        _stage != null &&
-        _stage.CanFight;
-
     private PlayerState _player;
-    public PlayerState PlayerState => _player;
-
-    private EPlayerJob _job;
-    public EPlayerJob Job => _job;
+    private bool _isInitialized;
+    private int _levelExp = StartingLevelExp;
 
     private Rigidbody2D _rd;
+    private PlayerSkill _playerSkill;
+    private InputAction _moveAction;
+    private Vector2 _moveVelocity;
 
     private Enemy _target;
-    public Enemy Target => _target;
-
     private float _targetSearchTimer;
-    private PlayerSkill _playerSKill;
+    private float _shieldExpiresAt;
+    private Animator _shieldEffect;
+
+    public PlayerState PlayerState => _player;
+    public EPlayerJob Job => EPlayerJob.EWizard;
+    public Enemy Target => _target;
+    public int MaxHP => _player.MaxHP;
+    public int RunGold { get; private set; }
 
     public bool IsDead { get; private set; }
     public bool IsLevelUpCardOpen { get; private set; }
 
+    public bool CanAct =>
+        _isInitialized &&
+        !IsDead &&
+        _stage != null &&
+        _stage.CanFight;
+
     public bool IsMoving =>
         CanAct && _moveVelocity.sqrMagnitude > 0.0001f;
 
-    public event Action Damaged; // 살아있는 상태에서 피해를 받을때 알림
-    public event Action Died;    // 사망 알림
-
-    private Vector3 _pos;
-
-    private int _levelExp = 100;
-
-    private InputAction _moveAction;
-    private Vector2 _moveVelocity;
-    private float _shieldExpiresAt;
-    private Animator _shieldEffect;
+    public event Action ProgressionChanged;
+    public event Action Revived;
+    public event Action LeveledUp;
+    public event Action Damaged;
+    public event Action Died;
 
     private void Awake()
     {
-        _player.Level = 1;
-        _player.Exp = 0;
-        _player.Gold = 0;
-        _player.HP = _maxHP;
-        _player.MP = _maxMP;
-        _player.STR = 5;
-        _player.DEX = 5;
-        _player.CON = 5;
-        _player.INT = 5;
-        _player.WIS = 5;
-        _player.LUK = 5;
-        _player.AFF = 1;
-        _job = EPlayerJob.EWizard;
-
         _rd = GetComponent<Rigidbody2D>();
-        _playerSKill = GetComponent<PlayerSkill>();
-
+        _playerSkill = GetComponent<PlayerSkill>();
         _moveAction = InputSystem.actions?.FindAction("Player/Move");
 
         if (_moveAction == null)
         {
             Debug.LogError("프로젝트 입력 에셋의 Player/Move를 확인하세요.", this);
         }
+    }
 
-        _healthBar.SetHealth(_player.HP, _maxHP);
+    public void InitializeRun(PlayerState startingState)
+    {
+        if (_isInitialized)
+        {
+            return;
+        }
+
+        if (startingState.MaxHP <= 0)
+        {
+            Debug.LogError("출전 스탯의 최대 HP를 확인하세요.", this);
+            return;
+        }
+
+        // 로비에서 계산한 스탯을 적용하고 이번 판의 진행 상태를 시작한다.
+        _player = startingState;
+        _player.HP = _player.MaxHP;
+        _player.Level = 1;
+        _player.Exp = 0;
+        _levelExp = StartingLevelExp;
+        RunGold = 0;
+        _isInitialized = true;
+
+        _healthBar.SetHealth(_player.HP, _player.MaxHP);
         RefreshPlayerInfo();
+        ProgressionChanged?.Invoke();
     }
 
     private void Update()
     {
         UpdateShieldEffect();
 
-        if (!CanAct ||
-            IsLevelUpCardOpen)
+        if (!CanAct || IsLevelUpCardOpen)
         {
-            // 사망, 재시작, 보스 등장 중에는 이동 입력을 비운다.
             _moveVelocity = Vector2.zero;
             return;
         }
@@ -135,9 +120,9 @@ public class Player : MonoBehaviour
         UpdateTarget();
 
         Vector2 input = _moveAction?.ReadValue<Vector2>() ?? Vector2.zero;
-        float speed = Mathf.Max(0f, _moveSpeed + _player.DEX);
+        float speed = Mathf.Max(0f, _player.MoveSpeed);
 
-        // 대각선 속도를 제한하면서 스틱을 조금 밀었을 때의 입력 세기는 유지한다.
+        // 대각선 속도를 제한하면서 스틱의 입력 세기를 유지한다.
         _moveVelocity = Vector2.ClampMagnitude(input, 1f) * speed;
     }
 
@@ -154,7 +139,7 @@ public class Player : MonoBehaviour
 
     private void UpdateTarget()
     {
-        if(_enemySpawner == null)
+        if (_enemySpawner == null)
         {
             _target = null;
             return;
@@ -174,107 +159,39 @@ public class Player : MonoBehaviour
 
     public void GainExperience(int amount)
     {
-        if (amount <= 0)
+        if (!_isInitialized || amount <= 0)
         {
             return;
         }
 
         _player.Exp += amount;
-
         RefreshPlayerInfo();
     }
 
     public void GainGold(int amount)
     {
-        if (amount <= 0)
+        if (!_isInitialized || amount <= 0)
         {
             return;
         }
 
-        _player.Gold += amount;
+        // 적 처치 골드는 사망 정산에서 지급하는 영구 포인트와 별도로 관리한다.
+        RunGold += amount;
         ProgressionChanged?.Invoke();
-    }
-
-    public int GetStatUpgradeCost(PlayerStat stat)
-    {
-        return Enum.IsDefined(typeof(PlayerStat), stat) ? _statUpgradeCost : 0;
-    }
-
-    public bool CanUpgradeStat(PlayerStat stat)
-    {
-        int cost = GetStatUpgradeCost(stat);
-        return cost > 0 && _statUpgradeIncrease > 0 && _player.Gold >= cost;
-    }
-
-    // 강화 조건을 다시 검사한 뒤 능력치와 골드를 한 호출에서 갱신한다.
-    public bool TryUpgradeStat(PlayerStat stat)
-    {
-        if (!CanUpgradeStat(stat))
-        {
-            return false;
-        }
-
-        int cost = GetStatUpgradeCost(stat);
-        int increase = _statUpgradeIncrease;
-
-        switch (stat)
-        {
-            case PlayerStat.MaxHP:
-                _maxHP += increase;
-                break;
-            case PlayerStat.MaxMP:
-                _maxMP += increase;
-                break;
-            case PlayerStat.STR:
-                _player.STR += increase;
-                break;
-            case PlayerStat.DEX:
-                _player.DEX += increase;
-                break;
-            case PlayerStat.CON:
-                _player.CON += increase;
-                break;
-            case PlayerStat.INT:
-                _player.INT += increase;
-                break;
-            case PlayerStat.WIS:
-                _player.WIS += increase;
-                break;
-            case PlayerStat.LUK:
-                _player.LUK += increase;
-                break;
-            case PlayerStat.AFF:
-                _player.AFF += increase;
-                break;
-            default:
-                return false;
-        }
-
-        _player.Gold -= cost;
-
-        // 최대 HP가 바뀌면 현재 HP 기준으로 체력바 비율을 다시 계산한다.
-        if (stat == PlayerStat.MaxHP)
-        {
-            _healthBar.SetHealth(_player.HP, _maxHP);
-        }
-
-        ProgressionChanged?.Invoke();
-        return true;
     }
 
     public void TakeDamage(int damage)
     {
-        if (!CanAct || 
-            _player.HP <= 0 || 
-            damage <= 0)
+        if (!CanAct || _player.HP <= 0 || damage <= 0)
         {
             return;
         }
 
-        // 보호막이 유효하면 이번 피해를 막고 즉시 소모한다.
+        // 유효한 보호막은 이번 피해를 막고 즉시 소모된다.
         if (Time.time < _shieldExpiresAt)
         {
             ClearShield();
+
             if (_shieldBlockEffectPrefab != null)
             {
                 Instantiate(_shieldBlockEffectPrefab, transform.position, Quaternion.identity);
@@ -283,13 +200,12 @@ public class Player : MonoBehaviour
             return;
         }
 
-        int previousHP  = _player.HP;
+        int previousHP = _player.HP;
         _player.HP = Mathf.Max(0, previousHP - damage);
 
-        _healthBar.ShowDamage(previousHP, _player.HP, _maxHP);
+        _healthBar.ShowDamage(previousHP, _player.HP, _player.MaxHP);
         _hitReaction.Play();
 
-        // HP가 소진됐는지 검사하는 위치
         if (_player.HP <= 0)
         {
             Die();
@@ -320,29 +236,23 @@ public class Player : MonoBehaviour
 
     private void RefreshPlayerInfo()
     {
-        if(_playerInfo == null)
+        if (_playerInfo == null)
         {
             return;
         }
 
-        _playerInfo.SetInfo(
-            _player.Level,
-            _player.Exp,
-            _levelExp);
+        _playerInfo.SetInfo(_player.Level, _player.Exp, _levelExp);
     }
 
     public void TryLevelUp()
     {
-        if (!CanAct || 
-            IsLevelUpCardOpen || 
-            _player.Exp < _levelExp)
+        if (!CanAct || IsLevelUpCardOpen || _player.Exp < _levelExp)
         {
             return;
         }
 
-        // 선택할 강화가 없으면 경험치와 레벨을 보존한다.
-        if(_playerSKill == null ||
-            !_playerSKill.HasAvailableUpgrade)
+        // 선택할 카드가 없으면 경험치와 레벨을 보존한다.
+        if (_playerSkill == null || !_playerSkill.HasAvailableUpgrade)
         {
             return;
         }
@@ -362,12 +272,12 @@ public class Player : MonoBehaviour
             return;
         }
 
-        _player.HP = _maxHP;
+        // 부활은 현재 판의 성장 상태를 유지하고 HP와 움직임을 복구한다.
+        _player.HP = _player.MaxHP;
         _moveVelocity = Vector2.zero;
         _target = null;
         _targetSearchTimer = 0f;
 
-        // 물리 시뮬레이션을 다시 켜기 전에 위치와 속도를 복구한다.
         _rd.position = spawnPosition;
         _rd.linearVelocity = Vector2.zero;
         _rd.angularVelocity = 0f;
@@ -377,7 +287,7 @@ public class Player : MonoBehaviour
 
         _hitReaction.ResetEffect();
         _healthBar.Hide();
-        _healthBar.SetHealth(_player.HP, _maxHP);
+        _healthBar.SetHealth(_player.HP, _player.MaxHP);
 
         Revived?.Invoke();
     }
@@ -386,7 +296,7 @@ public class Player : MonoBehaviour
     {
         IsLevelUpCardOpen = isOpen;
 
-        if(isOpen)
+        if (isOpen)
         {
             _moveVelocity = Vector2.zero;
         }
@@ -404,6 +314,7 @@ public class Player : MonoBehaviour
 
         UpdateShieldEffect();
         _shieldExpiresAt = Time.time + duration;
+
         if (_shieldEffectPrefab != null)
         {
             _shieldEffect = Instantiate(_shieldEffectPrefab, transform.position, Quaternion.identity);
@@ -421,6 +332,7 @@ public class Player : MonoBehaviour
         }
 
         _shieldExpiresAt = 0f;
+
         if (_shieldEffect != null)
         {
             _shieldEffect.SetTrigger(ShieldExpireTrigger);
@@ -432,6 +344,7 @@ public class Player : MonoBehaviour
     private void ClearShield()
     {
         _shieldExpiresAt = 0f;
+
         if (_shieldEffect != null)
         {
             _shieldEffect.gameObject.SetActive(false);

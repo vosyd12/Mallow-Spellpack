@@ -45,12 +45,12 @@ public class SkillData
             (level - 1) * Mathf.Max(0f, _damagePerLevel);
     }
 
-    public int GetDamage()
+    public float GetDamage()
     {
         float baseDamage = Mathf.Max(0f, _baseDamage);
 
-        return Mathf.RoundToInt(
-            baseDamage * GetDamageMultiplier());
+        return
+            baseDamage * GetDamageMultiplier();
     }
 
     public bool CanLevelUp => Mathf.Max(1, _level) < Mathf.Max(1, _maxLevel);

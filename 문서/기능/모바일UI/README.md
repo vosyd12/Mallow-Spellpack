@@ -6,6 +6,8 @@
 
 플레이어와 적의 머리 위 체력바는 실제 피격에 잠시 표시된다. 상단 보스 게이지와 EXP 바는 동일한 둥근 외형을 사용한다. 피해 숫자는 실제 HP 차감을 보여주며, 보호막 차단 때는 표시하지 않는다. 타이틀 진입을 포함한 Play Mode의 기본 출력과 540×960 화면을 확인했다. [전투 HUD 작업 기록](기록/2026-12-03-COMBAT-HEALTH-AND-DAMAGE-HUD.md)
 
+전투 일시정지 중 피해 숫자의 표시 시간도 멈추기로 했다. 현재 코드는 실시간을 사용해 정지 중에도 숫자가 사라질 수 있다. [기획과 현재 코드](기록/2026-12-08-DAMAGE-NUMBER-PAUSE.md)
+
 - 머리 위 표시의 진입점은 플레이어와 적이 공통으로 호출하는 `ShowDamage()`다. 공용 프리팹은 플레이어와 기본 슬라임 3종이 사용하며 속성·보스 프리팹에 상속된다. [HealthBar.cs](../../../Assets/Scripts/UI/HealthBar.cs) · [HealthBar.prefab](../../../Assets/Prefab/UI/HealthBar.prefab) · [DamageNumberDisplay.cs](../../../Assets/Scripts/UI/DamageNumberDisplay.cs)
 - 상단 보스·EXP 바는 인게임 씬의 채움 이미지를 사용한다. `StageInfo`가 보스 진행도·체력, `PlayerInfo`가 경험치를 전달한다. [IngameScene.unity](../../../Assets/Scenes/IngameScene.unity) · [StageInfo.cs](../../../Assets/Scripts/UI/StageInfo.cs) · [PlayerInfo.cs](../../../Assets/Scripts/UI/PlayerInfo.cs)
 

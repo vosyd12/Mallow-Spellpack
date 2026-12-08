@@ -60,7 +60,7 @@ public class FireAreaSkill : SkillBehaviour
             return false;
         }
 
-        int damage = _data.GetDamage();
+        float damage = _data.GetDamage();
 
         if (damage <= 0)
         {
@@ -75,6 +75,7 @@ public class FireAreaSkill : SkillBehaviour
         area.Initialize(
             player,
             damage,
+            _data._element,
             Mathf.Max(0.1f, _radius),
             Mathf.Max(0.1f, _duration),
             Mathf.Max(0.05f, _damageInterval));

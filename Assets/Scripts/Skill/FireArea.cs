@@ -16,7 +16,8 @@ public class FireArea : MonoBehaviour
     private ContactFilter2D _filter;
 
     private Player _owner;
-    private int _damage;
+    private float _damage;
+    private Element _element;
     private float _radius;
     private float _damageInterval;
     private float _expireTime;
@@ -25,7 +26,8 @@ public class FireArea : MonoBehaviour
 
     public void Initialize(
         Player owner,
-        int damage,
+        float damage,
+        Element element,
         float radius,
         float duration,
         float damageInterval)
@@ -38,6 +40,7 @@ public class FireArea : MonoBehaviour
 
         _owner = owner;
         _damage = damage;
+        _element = element;
         _radius = Mathf.Max(0.1f, radius);
         _damageInterval = Mathf.Max(0.05f, damageInterval);
 
@@ -112,7 +115,7 @@ public class FireArea : MonoBehaviour
                 continue;
             }
 
-            enemy.TakeDamage(_damage);
+            enemy.TakeDamage(PlayerHitDamage.Resolve(_owner, _damage, _element));
         }
     }
 }

@@ -1,6 +1,6 @@
 # 로비 진입과 영구 성장 기획
 
-2027-01-06에 나눈 대화와 정적 확인 기록이다. 현행 기준은 [게임 기획](../../GAME_DESIGN.md#2027-01-06-로비-진입과-영구-성장)을 따른다.
+2026-12-08에 나눈 대화와 정적 확인 기록이다. 현행 기준은 [게임 기획](../../GAME_DESIGN.md#2026-12-08-로비-진입과-영구-성장)을 따른다.
 
 ## 결정과 배경
 
@@ -9,7 +9,9 @@
 - 관통, 피해량 증가, 최대 HP 증가는 각각 특성·강화·스탯을 설명하는 예시다. 구체적인 효과·비용·상한과 책 안의 메뉴 배치·연출 타이밍은 미정이다.
 - 사용자는 피격 체력바와 피해 숫자의 현재 상태를 초기형으로 긍정 평가했다. [기존 HUD 구현·검증](../기능/모바일UI/기록/2026-12-03-COMBAT-HEALTH-AND-DAMAGE-HUD.md)
 
-## 현재 연결과 확인 범위
+후속 논의에서 책을 덮는 출전 연출과 직접 강화·성장 카드 규칙을 구체화했다. 아래 파일 상태는 최초 확인 당시 기준이다. [후속 성장 규칙과 최신 로컬 상태](../기능/영구강화/기록/2026-12-08-LOBBY-STATS-AND-CARDS.md)
+
+## 당시 연결과 확인 범위
 
 - [`Stage.ShowRunResult()`](../../Assets/Scripts/Stage/Stage.cs)는 정산 점수를 영구 강화 포인트로 환산해 저장한다. [기존 정산 기록](../기능/보상전리품/기록/2026-11-29-RUN-RESULT-SCENE.md)
 - [`IngameScene`](../../Assets/Scenes/IngameScene.unity)의 정산 확인 Timeline은 [`ScreenTransition.ReturnToTitle()`](../../Assets/Scripts/Stage/ScreenTransition.cs)을 호출한다. 확인 당시 메서드는 이미 로비를 검사하고 로드하도록 수정돼 있었다. [`LobbyScene`](../../Assets/Scenes/LobbyScene.unity)은 존재하지만 [빌드 씬 목록](../../ProjectSettings/EditorBuildSettings.asset)에 없어 로드 가능 여부 검사에서 전환이 중단된다. 오류 메시지에는 `TitleScene`이 남아 있다.

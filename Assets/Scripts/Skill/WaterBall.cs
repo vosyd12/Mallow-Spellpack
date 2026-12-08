@@ -54,7 +54,7 @@ public class WaterBall : SkillBehaviour
             return false;
         }
 
-        int damage = _data.GetDamage();
+        float damage = _data.GetDamage();
 
         if (damage <= 0)
         {
@@ -66,7 +66,7 @@ public class WaterBall : SkillBehaviour
             _firePos.position,
             Quaternion.identity);
 
-        bullet.Initialize(target, damage);
+        bullet.Initialize(target, damage, player, _data._element);
 
         return true;
     }

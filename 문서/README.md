@@ -67,6 +67,9 @@ AGENTS.md는 작업 진입점, 게임 디자인·마일스톤은 현재 기준, 
 ## 작업 방법
 
 - [AI 활용·협업 사례](기록/2026-10-30-AI_COLLABORATION_WORKFLOW.md) — 대화에서 정리한 목적·역할·요청 방법·인계·검증의 근거. 실제 작업 규칙은 아래 룰북을 따름
+- [요청 유형별 작업 범위와 승인](작업규칙/REQUEST_SCOPE.md)
+- [C# 주석 작성](작업규칙/COMMENT_RULES.md)
+- [종료 보고](작업규칙/COMPLETION_REPORT.md)
 - [문서화](작업규칙/DOCUMENTATION.md)
 - [게임 규칙 판단·갱신](작업규칙/GAME_DESIGN_RULES.md)
 - [마일스톤 관리](작업규칙/MILESTONE_RULES.md)

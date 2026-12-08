@@ -810,48 +810,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &94318233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7395600200000120010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c941060ac774cb489b41d343dceafeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsPanel
-  _player: {fileID: 741759331}
-  _goldText: {fileID: 550945615}
-  _rows:
-  - Stat: 0
-    ValueText: {fileID: 982861187}
-    UpgradeButton: {fileID: 342087002}
-  - Stat: 1
-    ValueText: {fileID: 115677119}
-    UpgradeButton: {fileID: 873346222}
-  - Stat: 2
-    ValueText: {fileID: 1971907108}
-    UpgradeButton: {fileID: 585207409}
-  - Stat: 3
-    ValueText: {fileID: 148634809}
-    UpgradeButton: {fileID: 714792736}
-  - Stat: 4
-    ValueText: {fileID: 1089229284}
-    UpgradeButton: {fileID: 1690026584}
-  - Stat: 5
-    ValueText: {fileID: 255162566}
-    UpgradeButton: {fileID: 1553010324}
-  - Stat: 6
-    ValueText: {fileID: 1186117819}
-    UpgradeButton: {fileID: 1225456462}
-  - Stat: 7
-    ValueText: {fileID: 72449236}
-    UpgradeButton: {fileID: 1968449832}
-  - Stat: 8
-    ValueText: {fileID: 2028989975}
-    UpgradeButton: {fileID: 1994937418}
 --- !u!95 &94318234
 Animator:
   serializedVersion: 7
@@ -2769,18 +2727,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 982861184}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -4677,18 +4623,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 2
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1971907105}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -5944,18 +5878,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 3
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 148634806}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -6071,16 +5993,10 @@ MonoBehaviour:
   _shieldEffectPrefab: {fileID: 8895976382693844167, guid: 9622e188293dcaf44a3b284d604b67f3, type: 3}
   _shieldBlockEffectPrefab: {fileID: 2824062748815635145, guid: 5cecb3ec4a0e679488beb240083e918b, type: 3}
   _enemySpawner: {fileID: 1238217183}
-  _moveSpeed: 1
   _hitReaction: {fileID: 7400000000000000100}
-  _maxHP: 100
-  _maxMP: 50
   _healthBar: {fileID: 741759337}
   _playerInfo: {fileID: 1434674416}
   _stage: {fileID: 7600000000000000004}
-  _statUpgradeCost: 0
-  _statUpgradeIncrease: 0
-  _playerMoveSpeed: 0
 --- !u!61 &741759332
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6249,6 +6165,8 @@ MonoBehaviour:
   _attackInterval: 1
   _player: {fileID: 741759331}
   _firePos: {fileID: 769203030}
+  _baseMinDamage: 10
+  _baseMaxDamage: 15
 --- !u!114 &741759337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7453,18 +7371,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 115677116}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -10427,18 +10333,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 6
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1186117816}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -12592,18 +12486,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 255162563}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -13519,18 +13401,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 4
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1089229281}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -14936,18 +14806,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 7
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 72449233}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -15261,18 +15119,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 94318233}
-        m_TargetAssemblyTypeName: PlayerStatsPanel, Assembly-CSharp
-        m_MethodName: UpgradeRow
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 8
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2028989974}
         m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
         m_MethodName: SetTrigger
@@ -17098,7 +16944,6 @@ GameObject:
   - component: {fileID: 7395600200000120013}
   - component: {fileID: 94318235}
   - component: {fileID: 94318234}
-  - component: {fileID: 94318233}
   m_Layer: 5
   m_Name: StatsWindow
   m_TagString: Untagged
@@ -18309,7 +18154,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7395600200000120062
 RectTransform:
   m_ObjectHideFlags: 0
