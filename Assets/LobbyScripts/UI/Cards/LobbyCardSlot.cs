@@ -20,6 +20,14 @@ public class LobbyCardSlot : MonoBehaviour,
     [SerializeField] 
     private Animation _replaceAnimation;
 
+    // 유효한 드롭이 확정됐을 때 슬롯의 발광 효과를 재생한다.
+    [SerializeField]
+    private Animation _equipFeedback;
+
+    // 슬롯 전체에서 장착된 카드를 집을 수 있도록 슬롯 부모에 둔 입력 컴포넌트다.
+    [SerializeField]
+    private LobbyCardDragHandle _slotDragHandle;
+
     public int SlotIndex => _slotIndex;
 
     // 창이 열릴 때 장착 카드와 외곽선 상태를 갱신한다.
@@ -39,10 +47,17 @@ public class LobbyCardSlot : MonoBehaviour,
     // 놓을 수 있는 카드가 슬롯 위에 올라왔을 때만 외곽선을 표시한다.
     public void OnPointerEnter(PointerEventData eventData)
     {
-        LobbtyCardDragItem card = GetCardFromList(eventData);
+        LobbtyCardDragItem card = GetDraggedCard(eventData, out _);
+        bool canEquip = false;
 
-        bool canEquip = card != null &&
-            _progression.CanEquipCard(_slotIndex, card.CardId);
+        // 목록에서 가져온 카드와 이미 장착된 카드는 허용되는 대상이 다르다.
+        if (card != null)
+        {
+            LobbyCardSlot sourceSlot = card.GetComponentInParent<LobbyCardSlot>();
+            canEquip = sourceSlot == null
+                ? _progression.CanEquipCard(_slotIndex, card.CardId)
+                : _progression.CanMoveEquippedCard(sourceSlot.SlotIndex, _slotIndex, card.CardId);
+        }
 
         _validDropOutline.SetActive(canEquip);
     }
@@ -53,26 +68,32 @@ public class LobbyCardSlot : MonoBehaviour,
         _validDropOutline.SetActive(false);
     }
 
-    // 목록에서 놓은 카드를 장착하고, 찬 슬롯이면 교체 연출을 재생한다.
+    // 유효한 드롭이면 장착을 즉시 확정하고 슬롯에 성공 효과를 표시한다.
     public void OnDrop(PointerEventData eventData)
     {
         _validDropOutline.SetActive(false);
 
-        LobbtyCardDragItem card = GetCardFromList(eventData);
-
+        LobbtyCardDragItem card = GetDraggedCard(eventData, out LobbyCardDragHandle drag);
+        // 유효한 카드 드래그가 아니면 슬롯을 갱신하지 않는다.
         if (card == null)
         {
             return;
         }
 
-        bool wasOccupied = _cardView.gameObject.activeSelf;
+        LobbyCardSlot sourceSlot = card.GetComponentInParent<LobbyCardSlot>();
+        bool equipped = sourceSlot == null
+            ? _progression.TryEquipCard(_slotIndex, card.CardId)
+            : _progression.TryMoveEquippedCard(sourceSlot.SlotIndex, _slotIndex, card.CardId);
 
-        if (_progression.TryEquipCard(_slotIndex, card.CardId) &&
-            wasOccupied &&
-            _replaceAnimation != null)
+        // 놓는 순간 장착 조건을 충족하지 못하면 미리보기를 출발점으로 돌려보낸다.
+        if (!equipped)
         {
-            _replaceAnimation.Play();
+            return;
         }
+
+        drag.CompleteDrop();
+        PlayFeedback(_replaceAnimation);
+        PlayFeedback(_equipFeedback);
     }
 
     // 현재 장착 카드를 표시하고, 빈칸이면 카드 그림만 숨긴다.
@@ -87,26 +108,38 @@ public class LobbyCardSlot : MonoBehaviour,
         }
 
         _cardView.gameObject.SetActive(hasCard);
+
+        // 빈 슬롯은 드롭만 받고, 카드가 있을 때만 슬롯 전체에서 드래그를 시작한다.
+        if (_slotDragHandle != null)
+        {
+            _slotDragHandle.enabled = hasCard;
+        }
     }
 
-    // 장착 칸에서 시작한 드래그는 목록에 놓았을 때만 해제할 수 있다.
-    private static LobbtyCardDragItem GetCardFromList(PointerEventData eventData)
+    // 실제 카드 드래그에서 카드 ID를 가진 컴포넌트와 미리보기 핸들을 얻는다.
+    private static LobbtyCardDragItem GetDraggedCard(PointerEventData eventData, out LobbyCardDragHandle drag)
     {
+        drag = null;
+        // 목록 스크롤과 종료된 드래그는 슬롯 입력에서 제외한다.
         if (eventData.pointerDrag == null ||
-            !eventData.pointerDrag.TryGetComponent(out LobbyCardDragHandle drag) || !drag.IsCardDrag)
+            !eventData.pointerDrag.TryGetComponent(out drag) || !drag.IsCardDrag)
         {
             return null;
         }
 
-        LobbtyCardDragItem card =
-            eventData.pointerDrag.GetComponentInParent<LobbtyCardDragItem>();
+        return eventData.pointerDrag.GetComponentInParent<LobbtyCardDragItem>();
+    }
 
-        if (card == null || 
-            card.GetComponentInParent<LobbyCardSlot>() != null)
+    // 연결된 효과를 처음부터 재생한다.
+    private static void PlayFeedback(Animation feedback)
+    {
+        // 클립 연결이 없어도 이미 확정된 장착은 유지한다.
+        if (feedback == null || feedback.clip == null)
         {
-            return null;
+            return;
         }
 
-        return card;
+        feedback.Stop();
+        feedback.Play();
     }
 }

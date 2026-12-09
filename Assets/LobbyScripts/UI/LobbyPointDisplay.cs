@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 
 public class LobbyPointDisplay : MonoBehaviour
@@ -9,7 +9,30 @@ public class LobbyPointDisplay : MonoBehaviour
     [SerializeField] 
     private TMP_Text _pointsText;
 
-    // ·Îºñ¿¡ µé¾î¿À¸é ÇöÀç ÀÜ¾×À» Ç¥½ÃÇÏ°í ÀÌÈÄ º¯°æÀ» ±¸µ¶ÇÑ´Ù.
+    [SerializeField]
+    private TMP_Text _spentText;
+
+    [SerializeField]
+    private Animation _spentFeedback;
+
+#if UNITY_EDITOR
+    [SerializeField, Min(0)] private int _pointCount;
+    private int _displayedPointCount;
+
+    // Inspectorì—ì„œ ê°’ì„ ë°”ê¾¼ í”„ë ˆì„ì—ë§Œ ì‹¤ì œ ì”ì•¡ì— ì ìš©í•œë‹¤.
+    private void Update()
+    {
+        if (_progression == null || _pointsText == null ||
+            _pointCount == _displayedPointCount)
+        {
+            return;
+        }
+
+        _progression.SetTestPointBalance(_pointCount);
+    }
+#endif
+
+    // ë¡œë¹„ì— ë“¤ì–´ì˜¤ë©´ í˜„ì¬ ì”ì•¡ì„ í‘œì‹œí•˜ê³  ì´í›„ ë³€ê²½ì„ êµ¬ë…í•œë‹¤.
     private void OnEnable()
     {
         if (_progression == null || 
@@ -19,21 +42,44 @@ public class LobbyPointDisplay : MonoBehaviour
         }
 
         _progression.Changed += Refresh;
+        _progression.PointsSpent += PlaySpentFeedback;
         Refresh();
     }
 
-    // Ç¥½Ã°¡ ºñÈ°¼ºÈ­µÇ¸é ÀÜ¾× º¯°æ ±¸µ¶À» ÇØÁ¦ÇÑ´Ù.
+    // í‘œì‹œê°€ ë¹„í™œì„±í™”ë˜ë©´ ì”ì•¡ ë³€ê²½ êµ¬ë…ì„ í•´ì œí•œë‹¤.
     private void OnDisable()
     {
         if (_progression != null)
         {
             _progression.Changed -= Refresh;
+            _progression.PointsSpent -= PlaySpentFeedback;
         }
     }
 
-    // ÀúÀåµÈ ¿µ±¸ °­È­ Æ÷ÀÎÆ® ÀÜ¾×À» Ç¥½ÃÇÑ´Ù.
+    // í˜„ì¬ ì”ì•¡ì„ ìš°ì¸¡ ìƒë‹¨ê³¼ Inspectorì— í‘œì‹œí•œë‹¤.
     private void Refresh()
     {
-        _pointsText.text = $"POINTS {_progression.PointBalance}";
+        int balance = _progression.PointBalance;
+        _pointsText.text = $"POINTS {balance}";
+
+#if UNITY_EDITOR
+        _pointCount = balance;
+        _displayedPointCount = balance;
+#endif
+    }
+
+    // ì‹¤ì œ ì°¨ê°ì•¡ì„ í‘œì‹œí•˜ê³  ì°¨ê° íš¨ê³¼ë¥¼ ì²˜ìŒë¶€í„° ì¬ìƒí•œë‹¤.
+    private void PlaySpentFeedback(int amount)
+    {
+        if (_spentText == null || 
+            _spentFeedback == null ||
+            _spentFeedback.clip == null)
+        {
+            return;
+        }
+
+        _spentText.text = $"âˆ’{amount}";
+        _spentFeedback.Stop();
+        _spentFeedback.Play();
     }
 }

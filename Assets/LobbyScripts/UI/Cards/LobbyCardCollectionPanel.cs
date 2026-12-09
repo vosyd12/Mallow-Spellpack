@@ -4,10 +4,20 @@ using UnityEngine.EventSystems;
 
 public class LobbyCardCollectionPanel : MonoBehaviour, IDropHandler
 {
-    [SerializeField] private LobbyProgression _progression;
-    [SerializeField] private Transform _listContent;
-    [SerializeField] private LobbyCardView _cardPrefab;
-    [SerializeField] private GameObject _emptyMessage;
+    [SerializeField] 
+    private LobbyProgression _progression;
+
+    [SerializeField] 
+    private Transform _listContent;
+
+    [SerializeField] 
+    private LobbyCardView _cardPrefab;
+
+    [SerializeField] 
+    private GameObject _emptyMessage;
+
+    [SerializeField]
+    private Animation _unequipFeedback;
 
     private readonly List<LobbyCardView> _cardViews = new();
 
@@ -21,19 +31,40 @@ public class LobbyCardCollectionPanel : MonoBehaviour, IDropHandler
     // 닫힌 목록은 화면 갱신을 중단한다.
     private void OnDisable() => _progression.Changed -= RefreshOwnedCards;
 
-    // 카드 목록의 스크롤 영역에 장착 카드를 놓았을 때만 슬롯을 비운다.
+    // 장착 카드를 목록에 놓으면 슬롯을 비우고 해제 성공 효과를 재생한다.
     public void OnDrop(PointerEventData eventData)
     {
+        // 목록 스크롤과 카드 드래그를 구분한다.
         GameObject source = eventData.pointerDrag;
-        if (source == null || !source.TryGetComponent(out LobbyCardDragHandle drag) || !drag.IsCardDrag)
+
+        if (source == null ||
+            !source.TryGetComponent(out LobbyCardDragHandle drag) ||
+            !drag.IsCardDrag)
         {
             return;
         }
 
+        // 슬롯에서 집은 카드만 목록에 놓아 장착을 해제할 수 있다.
         LobbyCardSlot slot = source.GetComponentInParent<LobbyCardSlot>();
-        if (slot != null && source.TryGetComponent(out LobbtyCardDragItem card))
+
+        if (slot == null || 
+            !source.TryGetComponent(out LobbtyCardDragItem card))
         {
-            _progression.TryUnequipCard(slot.SlotIndex, card.CardId);
+            return;
+        }
+
+        // 해제에 실패하면 슬롯을 유지하고 미리보기는 기존 복귀 처리를 따른다.
+        if (!_progression.TryUnequipCard(slot.SlotIndex, card.CardId))
+        {
+            return;
+        }
+
+        // 슬롯 표시가 갱신된 뒤 목록에서 해제 성공을 보여준다.
+        if (_unequipFeedback != null && 
+            _unequipFeedback.clip != null)
+        {
+            _unequipFeedback.Stop();
+            _unequipFeedback.Play();
         }
     }
 
@@ -41,9 +72,11 @@ public class LobbyCardCollectionPanel : MonoBehaviour, IDropHandler
     private void RefreshOwnedCards()
     {
         int visibleCount = 0;
+
         foreach (OwnedLobbyCard ownedCard in _progression.OwnedCards)
         {
-            if (!_progression.TryGetCardDefinition(ownedCard.CardId, out LobbyCardDefinition definition))
+            if (!_progression.TryGetCardDefinition(
+                ownedCard.CardId, out LobbyCardDefinition definition))
             {
                 continue;
             }
@@ -54,6 +87,7 @@ public class LobbyCardCollectionPanel : MonoBehaviour, IDropHandler
             }
 
             LobbyCardView view = _cardViews[visibleCount];
+
             view.Bind(definition, ownedCard.Level);
             view.gameObject.SetActive(true);
             visibleCount++;

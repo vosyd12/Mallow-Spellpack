@@ -8,9 +8,11 @@
 - [LobbyScene](../../../Assets/Scenes/LobbyScene.unity)에서 창·버튼·슬롯·애니메이션을 편집한다.
 - [PlayerHitDamage](../../../Assets/Scripts/Player/PlayerHitDamage.cs)에서 타격 시 스킬과 속성 보너스, 치명타를 적용한다.
 
-로비 우측 상단의 `POINTS` 표시는 [LobbyPointDisplay](../../../Assets/LobbyScripts/UI/LobbyPointDisplay.cs)에서 보유 잔액을 표시한다. [보유 포인트 표시](기록/2026-12-08-LOBBY-POINT-DISPLAY.md) · [초원 거점 시안](기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안)
+로비 우측 상단의 `POINTS`는 보유 잔액을 표시하고, 강화 저장이나 카드 뽑기에 쓴 양을 바로 옆에 띄운다. 스탯 강화창은 `+`·`−` 입력 시 짧은 전후 비교와 저장 성공 표시를 보여준다. 창을 열 때는 공용 배경 페이드가 적용된다. [포인트 표시](../../../Assets/LobbyScripts/UI/LobbyPointDisplay.cs) · [스탯 강화창 최초 구현](기록/2026-12-08-LOBBY-STAT-FEEDBACK.md)
 
-스탯 강화창에서 입력 전후 수치와 예상 비용을 표시하고, `+`·`−`와 저장 성공 효과를 재생한다. 포인트 차감 표시, 카드 뽑기·장착, 창 배경 효과는 `LOBBY-UI-INTERACTIONS` 검토안에 있다. [스탯 강화창 구현·검증](기록/2026-12-08-LOBBY-STAT-FEEDBACK.md) · [로비 UI 인터랙션 개선안](기록/2026-12-08-LOBBY-UI-INTERACTIONS.md)
+뽑기 카드는 굵은 외곽선과 주변 카드의 어둡기로 선택 대상을 강조한다. 장착 카드는 슬롯 전체에서 집되 아이콘만 움직이며, 유효한 드롭에는 외곽선·반동·발광이 적용된다. 장착 카드를 빈 슬롯으로 옮기거나 찬 슬롯과 맞바꾸는 코드가 연결돼 있다. [장착과 슬롯 연출의 이전 검증](기록/2026-12-09-LOBBY-CARD-SLOT-FEEDBACK.md)
+
+2026-12-09에 배경 페이드를 Play 모드로 확인했다. 찬 슬롯 맞교환은 현재 코드에서 확인했으며 실행 재검증이 남아 있다. `P` 포인트 아이콘, 카드별 전용 아이콘, 신규·중복 획득 표시, 창 닫기와 밝기 복원, 맞교환 대상 두 슬롯의 강조는 후속 후보다. [현재 적용 상태·검증·후속 논의](기록/2026-12-09-LOBBY-UI-FOLLOW-UP.md) · [후속 후보 표](../../../MILESTONES.md#추가개선-후보)
 
 [포인트 표시와 로비 콘셉트 변경 기록](기록/2026-12-08-LOBBY-UI-DIRECTION.md) · [Play Mode 실행 확인과 패널 보정](기록/2026-12-08-LOBBY-PLAYABLE-FLOW.md) · [초기 기획과 당시 코드 전환 기록](기록/2026-12-08-LOBBY-STATS-AND-CARDS.md)
 

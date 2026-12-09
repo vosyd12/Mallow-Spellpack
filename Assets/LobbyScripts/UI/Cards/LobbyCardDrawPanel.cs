@@ -59,11 +59,20 @@ public class LobbyCardDrawPanel : MonoBehaviour
     [SerializeField] 
     private AnimationClip _pulseClip;
 
-    [SerializeField] private CanvasGroup[] _candidateVisuals;
-    [SerializeField] private RectTransform[] _cardPositions;
-    [SerializeField] private RectTransform _listButton;
-    [SerializeField] private RectTransform _light;
-    [SerializeField] private RectTransform _flightProgress;
+    [SerializeField] 
+    private CanvasGroup[] _candidateVisuals;
+
+    [SerializeField] 
+    private RectTransform[] _cardPositions;
+
+    [SerializeField] 
+    private RectTransform _listButton;
+
+    [SerializeField] 
+    private RectTransform _light;
+
+    [SerializeField] 
+    private RectTransform _flightProgress;
     private Vector3 _flightStart;
     private Animation _cardAnimation;
     private DrawState _state;
@@ -127,11 +136,13 @@ public class LobbyCardDrawPanel : MonoBehaviour
         {
             _candidateVisuals[i].alpha = 1f;
             _slots[i].Icon.sprite = candidates[i].Icon;
-            _slots[i].Label.text = $"{candidates[i].DisplayName}\n+{candidates[i].BonusPerLevel:0.##%}";
+            _slots[i].Label.text = 
+                $"{candidates[i].DisplayName}\n+{candidates[i].BonusPerLevel:0.##%}";
         }
 
         _cardRoot.SetActive(true);
         RefreshDrawButton();
+
         _cardAnimation.Play(_openClip.name);
     }
 
@@ -159,10 +170,12 @@ public class LobbyCardDrawPanel : MonoBehaviour
         _state = DrawState.Collecting;
         _flightStart = _cardPositions[index].position;
         _light.position = _flightStart;
+
         for (int i = 0; i < CardCount; i++)
         {
             _candidateVisuals[i].alpha = i == index ? 1f : 0f;
         }
+
         _cardInput.interactable = false;
         _cardAnimation.Play(_slots[index].CollectClip.name);
     }
@@ -198,9 +211,16 @@ public class LobbyCardDrawPanel : MonoBehaviour
         int shortage = 
             Mathf.Max(0, cost - _progression.AvailablePoints);
 
-        _costText.text = $"{cost} points";
-        _shortageText.text = shortage > 0 ? $"Need {shortage} more points" : "";
-        _drawButton.interactable = _state == DrawState.Ready && shortage == 0 && _progression.HasDrawPool;
+        _costText.text = 
+            $"{cost} points";
+
+        _shortageText.text = 
+            shortage > 0 ? $"Need {shortage} more points" : "";
+
+        _drawButton.interactable = 
+            _state == DrawState.Ready && 
+            shortage == 0 
+            && _progression.HasDrawPool;
     }
 
     // 클립의 비행 진행도를 읽어 화면 크기가 달라져도 목록 버튼 중심에 도착하게 한다.
@@ -208,8 +228,11 @@ public class LobbyCardDrawPanel : MonoBehaviour
     {
         if (_state == DrawState.Collecting)
         {
-            Vector3 destination = _listButton.TransformPoint(_listButton.rect.center);
-            _light.position = Vector3.Lerp(_flightStart, destination, _flightProgress.localPosition.x);
+            Vector3 destination = 
+                _listButton.TransformPoint(_listButton.rect.center);
+
+            _light.position = 
+                Vector3.Lerp(_flightStart, destination, _flightProgress.localPosition.x);
         }
     }
 
