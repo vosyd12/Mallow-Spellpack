@@ -15,7 +15,7 @@ MonoBehaviour:
   _info:
     Id: critical-chance
     DisplayName: Crit Chance
-    Icon: {fileID: 21300000, guid: f9dcf31220c34974991cd66a62a9699d, type: 3}
+    Icon: {fileID: 21300000, guid: e8327c9e529d469f8ed4853cc7a4308e, type: 3}
     Effect: 1
     Element: 5
     BonusPerLevel: 0.01

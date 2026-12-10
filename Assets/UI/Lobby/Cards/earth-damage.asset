@@ -15,7 +15,7 @@ MonoBehaviour:
   _info:
     Id: earth-damage
     DisplayName: Earth Damage
-    Icon: {fileID: 21300000, guid: b5f10022e58acf64f8734d3045d94c82, type: 3}
+    Icon: {fileID: 21300000, guid: 3db3b5e6f5e040c29f8c065bbd604d76, type: 3}
     Effect: 3
     Element: 2
     BonusPerLevel: 0.01

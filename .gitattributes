@@ -223,4 +223,6 @@ Assets/UI/SkillIcons/*.png -filter -diff -merge -text
 
 # Lobby card art and storyboard published through the GitHub Git Data API.
 Assets/UI/Lobby/LobbyCardFace.png -filter -diff -merge -text
+Assets/UI/Lobby/CardIcons/*.png -filter -diff -merge -text
+Assets/UI/Lobby/Style/*.png -filter -diff -merge -text
 "문서/아트시안/LobbyMeadowStoryboard.png" -filter -diff -merge -text

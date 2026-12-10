@@ -15,7 +15,7 @@ MonoBehaviour:
   _info:
     Id: pure-damage
     DisplayName: Pure Damage
-    Icon: {fileID: 21300000, guid: ccd0b362fef194c4492648a222d39f5e, type: 3}
+    Icon: {fileID: 21300000, guid: 392e72b474a04a3a9a9b1cd2bf488a77, type: 3}
     Effect: 3
     Element: 5
     BonusPerLevel: 0.01

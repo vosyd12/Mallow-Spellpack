@@ -15,7 +15,7 @@ MonoBehaviour:
   _info:
     Id: critical-damage
     DisplayName: Crit Damage
-    Icon: {fileID: 21300000, guid: 9308f06e08317534892ba162541327ad, type: 3}
+    Icon: {fileID: 21300000, guid: 9bf421f248bd419b8629d09a8808746a, type: 3}
     Effect: 2
     Element: 5
     BonusPerLevel: 0.01

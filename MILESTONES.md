@@ -340,6 +340,7 @@
 | --- | --- | --- | --- |
 | LOBBY-TRANSITION | 제안 | [로비 성장](문서/기능/영구강화/README.md) | [초원 거점과 복귀·출전 연출](문서/기능/영구강화/기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안) |
 | LOBBY-UI-INTERACTIONS | 검토 | [로비 성장](문서/기능/영구강화/README.md) | [포인트·카드 아이콘, 획득 결과, 창 닫기와 슬롯 맞교환 피드백](문서/기능/영구강화/기록/2026-12-09-LOBBY-UI-FOLLOW-UP.md#후속-제안) |
+| INGAME-COMBAT-EXPANSION | 검토 | [자동전투](문서/기능/자동전투/README.md) · [스킬](문서/기능/스킬/README.md) · [아트표현](문서/기능/아트표현/README.md) | [카메라·맵·스테이지, 적 구성과 성장, 속성·피해 표시, 플레이어 리깅과 모션](문서/기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md) |
 
 ## 검증
 

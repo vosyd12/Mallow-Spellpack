@@ -60,7 +60,7 @@ public class LobbyPointDisplay : MonoBehaviour
     private void Refresh()
     {
         int balance = _progression.PointBalance;
-        _pointsText.text = $"POINTS {balance}";
+        _pointsText.text = balance.ToString();
 
 #if UNITY_EDITOR
         _pointCount = balance;

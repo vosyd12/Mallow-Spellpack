@@ -15,7 +15,7 @@ MonoBehaviour:
   _info:
     Id: water-damage
     DisplayName: Water Damage
-    Icon: {fileID: 21300000, guid: 92dee614642c7e44284272f9f6c8fe3f, type: 3}
+    Icon: {fileID: 21300000, guid: a559e440f86e48aab459d28c77161c93, type: 3}
     Effect: 3
     Element: 1
     BonusPerLevel: 0.01
