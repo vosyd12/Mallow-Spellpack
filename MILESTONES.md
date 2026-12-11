@@ -340,7 +340,11 @@
 | --- | --- | --- | --- |
 | LOBBY-TRANSITION | 제안 | [로비 성장](문서/기능/영구강화/README.md) | [초원 거점과 복귀·출전 연출](문서/기능/영구강화/기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안) |
 | LOBBY-UI-INTERACTIONS | 검토 | [로비 성장](문서/기능/영구강화/README.md) | [포인트·카드 아이콘, 획득 결과, 창 닫기와 슬롯 맞교환 피드백](문서/기능/영구강화/기록/2026-12-09-LOBBY-UI-FOLLOW-UP.md#후속-제안) |
-| INGAME-COMBAT-EXPANSION | 검토 | [자동전투](문서/기능/자동전투/README.md) · [스킬](문서/기능/스킬/README.md) · [아트표현](문서/기능/아트표현/README.md) | [카메라·맵·스테이지, 적 구성과 성장, 속성·피해 표시, 플레이어 리깅과 모션](문서/기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md) |
+| INGAME-COMBAT-EXPANSION | 검토 | [자동전투](문서/기능/자동전투/README.md) · [스킬](문서/기능/스킬/README.md) · [아트표현](문서/기능/아트표현/README.md) | [카메라·맵·적·피해 표시·플레이어 모션](문서/기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md) · [경험치 수집·12종 스킬 확장](GAME_DESIGN.md#2026-12-10-인게임-경험치-수집과-스킬-확장) |
+| INGAME-POST-PROCESSING | 검토 | [아트표현](문서/기능/아트표현/README.md) | [기존 Bloom, 색 보정과 비네트 비교안](문서/기록/2026-12-11-MEADOW-LAYOUT-AND-POST-PROCESSING.md#후처리-비교안) |
+| MEADOW-VIEW-AND-SCENERY | 검토 | [자동전투](문서/기능/자동전투/README.md) · [아트표현](문서/기능/아트표현/README.md) | [일반·보스 카메라 경계와 식생 연출](문서/기록/2026-12-11-CAMERA-BOUNDS-AND-SCENERY-MOTION.md) |
+| AUDIO-PRODUCTION | 검토 | [사운드](문서/기능/사운드/README.md) | [BGM·효과음 제작 범위](GAME_DESIGN.md#2026-12-10-사운드-제작-방향) |
+| EXP-PICKUP-RANGE-CARD | 제안 | [로비 성장](문서/기능/영구강화/README.md) · [자동전투](문서/기능/자동전투/README.md) | [경험치 구슬 흡수 범위 카드](문서/기록/2026-12-11-EXPERIENCE-PICKUP.md#흡수-범위-카드) |
 
 ## 검증
 

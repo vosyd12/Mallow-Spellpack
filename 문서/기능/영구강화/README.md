@@ -4,6 +4,8 @@
 
 `LobbyScene`에서 정산 포인트로 직접 스탯을 저장하거나 성장 카드를 뽑는다. 카드 목록에서 최대 세 장을 장착하고 `GAME START`로 미저장 강화와 장착 상태를 저장한 뒤 다음 판에 적용한다. 사망 정산 보상은 남은 포인트에 더해진다.
 
+경험치 구슬의 흡수 반경을 넓히는 성장 카드는 제안 단계다. [흡수 범위 카드 기획](../../기록/2026-12-11-EXPERIENCE-PICKUP.md#흡수-범위-카드)
+
 - [LobbyProgression](../../../Assets/LobbyScripts/Progression/LobbyProgression.cs)에서 포인트·임시 강화·보유 카드·장착을 관리한다.
 - [LobbyScene](../../../Assets/Scenes/LobbyScene.unity)에서 창·버튼·슬롯·애니메이션을 편집한다.
 - [PlayerHitDamage](../../../Assets/Scripts/Player/PlayerHitDamage.cs)에서 타격 시 스킬과 속성 보너스, 치명타를 적용한다.
