@@ -226,3 +226,9 @@ Assets/UI/Lobby/LobbyCardFace.png -filter -diff -merge -text
 Assets/UI/Lobby/CardIcons/*.png -filter -diff -merge -text
 Assets/UI/Lobby/Style/*.png -filter -diff -merge -text
 "문서/아트시안/LobbyMeadowStoryboard.png" -filter -diff -merge -text
+
+# Meadow verification captures published through the GitHub Git Data API.
+"문서/기능/아트표현/기록/2026-12-14-MEADOW-DENSE-VIEW.jpg" -filter -diff -merge -text
+"문서/기능/아트표현/기록/2026-12-14-MEADOW-PULSE.jpg" -filter -diff -merge -text
+"문서/기능/아트표현/기록/2026-12-14-MEADOW-TRAIL.jpg" -filter -diff -merge -text
+"문서/기능/아트표현/기록/2026-12-14-MEADOW-WIND.jpg" -filter -diff -merge -text

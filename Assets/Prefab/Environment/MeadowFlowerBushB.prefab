@@ -91,7 +91,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3b4e4e5ed7ae8334c8e30aca07804f33, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133,6 +133,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1185184768113273954}
     m_Modifications:
+    - target: {fileID: 388435170491855331, guid: 22c57d7534172da4eb1acf10b8a406ee, type: 3}
+      propertyPath: m_Color.a
+      value: 0.195
+      objectReference: {fileID: 0}
     - target: {fileID: 3702254323437919265, guid: 22c57d7534172da4eb1acf10b8a406ee, type: 3}
       propertyPath: m_Name
       value: GroundShadow
@@ -184,6 +188,10 @@ PrefabInstance:
     - target: {fileID: 7745252089438959700, guid: 22c57d7534172da4eb1acf10b8a406ee, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9194513882909385192, guid: 22c57d7534172da4eb1acf10b8a406ee, type: 3}
+      propertyPath: m_Color.a
+      value: 0.08
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

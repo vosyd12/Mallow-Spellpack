@@ -4053,6 +4053,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraFollow
   _target: {fileID: 741759335}
+  _leftWall: {fileID: 1351250264453349619}
+  _rightWall: {fileID: 1351250264453349618}
+  _topWall: {fileID: 1351250264453349617}
+  _bottomWall: {fileID: 1351250264453349616}
 --- !u!1 &520625196
 GameObject:
   m_ObjectHideFlags: 0
@@ -5971,6 +5975,7 @@ GameObject:
   - component: {fileID: 7861118000000000015}
   - component: {fileID: 7861118000000000014}
   - component: {fileID: 7861118000000000013}
+  - component: {fileID: 7861118000000000017}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -16528,6 +16533,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 72820300345489171, guid: ed8b47ae089bbd74cb9885d3fbbc88f8, type: 3}
   m_PrefabInstance: {fileID: 1351250264453349614}
   m_PrefabAsset: {fileID: 0}
+--- !u!61 &1351250264453349616 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 9000000000000000014, guid: ed8b47ae089bbd74cb9885d3fbbc88f8, type: 3}
+  m_PrefabInstance: {fileID: 1351250264453349614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1351250264453349617 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 9000000000000000011, guid: ed8b47ae089bbd74cb9885d3fbbc88f8, type: 3}
+  m_PrefabInstance: {fileID: 1351250264453349614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1351250264453349618 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 9000000000000000008, guid: ed8b47ae089bbd74cb9885d3fbbc88f8, type: 3}
+  m_PrefabInstance: {fileID: 1351250264453349614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1351250264453349619 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 9000000000000000005, guid: ed8b47ae089bbd74cb9885d3fbbc88f8, type: 3}
+  m_PrefabInstance: {fileID: 1351250264453349614}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4772985990133348588
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19277,6 +19302,22 @@ MonoBehaviour:
     _damagePerLevel: 0.2
     _coolDown: 4
     _iconSprite: {fileID: 21300000, guid: 9308f06e08317534892ba162541327ad, type: 3}
+--- !u!114 &7861118000000000017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741759330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95cf70e743610348b115553be50c2a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrassInteraction
+  _interactionRadius: 1.2
+  _fullBendSpeed: 2.2
+  _movementResponse: 12
+  _windPulseDuration: 0.95
 --- !u!1 &7900000000000000001
 GameObject:
   m_ObjectHideFlags: 0

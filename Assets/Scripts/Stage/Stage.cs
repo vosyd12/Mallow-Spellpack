@@ -175,11 +175,28 @@ public class Stage : MonoBehaviour
                     ? Mathf.Clamp01(_bossIntroCurve.Evaluate(progress))
                     : Mathf.SmoothStep(0f, 1f, Mathf.PingPong(progress * 2f, 1f));
 
-                camera.transform.position =
-                    Vector3.Lerp(originalPosition, bossPosition, weight);
+                // 보스 등장 연출에 사용할 위치와 확대 크기를 계산한다.
+                Vector3 position = Vector3.Lerp(
+                    originalPosition,
+                    bossPosition,
+                    weight);
 
-                camera.orthographicSize =
-                    Mathf.Lerp(originalSize, originalSize * _bossZoomFactor, weight);
+                float size = Mathf.Lerp(
+                    originalSize,
+                    originalSize * _bossZoomFactor,
+                    weight);
+
+                // 카메라 추적 컴포넌트가 있으면 공통 경계 계산을 적용한다.
+                if (follow != null)
+                {
+                    follow.ApplyCameraView(position, size);
+                }
+
+                else
+                {
+                    camera.transform.position = position;
+                    camera.orthographicSize = size;
+                }
 
                 yield return null;
                 elapsed += Time.unscaledDeltaTime;
@@ -189,12 +206,21 @@ public class Stage : MonoBehaviour
         finally
         {
             // 연출 종료나 재시작 시 원래 전투 구도를 복구한다.
-            camera.transform.position = originalPosition;
-            camera.orthographicSize = originalSize;
+            // 보스 연출 종료 시 현재 화면 비율에 맞춰 카메라를 복구한다.
+            if (follow != null)
+            {
+                follow.ApplyCameraView(originalPosition, originalSize);
+            }
+            else
+            {
+                camera.transform.position = originalPosition;
+                camera.orthographicSize = originalSize;
+            }
             _isBossIntroPlaying = false;
 
             // 카메라 복귀 후 숫자 카운트다운과 모래시계를 함께 시작한다.
-            if (CanFight && _activeBoss != null)
+            if (CanFight && 
+                _activeBoss != null)
             {
                 _bossFightEndsAt = Time.time + _bossFightDuration;
                 _stageInfo?.StartBossTimerAnimation();
@@ -260,24 +286,37 @@ public class Stage : MonoBehaviour
     public void GameOver()
     {
         // LateUpdate에서 반복 호출되므로 사망 정산은 한 번만 시작한다.
-        if (_isRunEnding || _isRestarting || _player == null || !_player.IsDead)
+        if (_isRunEnding || 
+            _isRestarting || 
+            _player == null || 
+            !_player.IsDead)
         {
             return;
         }
 
         _isRunEnding = true;
         ResetBossPresentation();
+
         ClearBullets();
         StartCoroutine(ShowRunResult());
     }
 
     private IEnumerator ShowRunResult()
     {
-        var small = (Count: _smallKills, Score: _smallKills * _smallSlimePoints);
-        var medium = (Count: _mediumKills, Score: _mediumKills * _mediumSlimePoints);
-        var large = (Count: _largeKills, Score: _largeKills * _largeSlimePoints);
-        var boss = (Count: _bossKills, Score: _bossKills * _bossPoints);
-        var stages = (Count: _clearedStages, Score: _clearedStages * _stageClearPoints);
+        var small = (Count: _smallKills, 
+                     Score: _smallKills * _smallSlimePoints);
+
+        var medium = (Count: _mediumKills, 
+                      Score: _mediumKills * _mediumSlimePoints);
+
+        var large = (Count: _largeKills, 
+                     Score: _largeKills * _largeSlimePoints);
+
+        var boss = (Count: _bossKills, 
+                    Score: _bossKills * _bossPoints);
+
+        var stages = (Count: _clearedStages, 
+                      Score: _clearedStages * _stageClearPoints);
 
         int totalScore = small.Score + medium.Score + large.Score
             + boss.Score + stages.Score;
@@ -410,9 +449,12 @@ public class Stage : MonoBehaviour
     private void UpdateBossTimer()
     {
         if (_bossFightEndsAt < 0f)
+        {
             return;
+        }
 
-        if (!CanFight || _activeBoss == null)
+        if (!CanFight || 
+            _activeBoss == null)
         {
             ResetBossPresentation();
             return;
@@ -448,14 +490,22 @@ public class Stage : MonoBehaviour
         switch (size)
         {
             case EnemySize.Small:
-                _smallKills++;
-                break;
+                {
+                    _smallKills++;
+                    break;
+                }
+
             case EnemySize.Medium:
-                _mediumKills++;
-                break;
+                {
+                    _mediumKills++;
+                    break;
+                }
+
             case EnemySize.Large:
-                _largeKills++;
-                break;
+                {
+                    _largeKills++;
+                    break;
+                }
         }
 
         BossGauge();

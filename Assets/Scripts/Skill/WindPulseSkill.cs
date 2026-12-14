@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 // 범위 내 일반 적을 밀어내고 넉백이 적용됐을 때 돌풍 효과를 표시한다.
 public class WindPulseSkill : SkillBehaviour
@@ -30,6 +31,8 @@ public class WindPulseSkill : SkillBehaviour
     };
 
     public override SkillData Data => _data;
+
+    public event Action<Vector2, float> WindPulseCast;
 
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -77,12 +80,27 @@ public class WindPulseSkill : SkillBehaviour
             }
         }
 
-        if (pushedAnyEnemy && _pulsePrefab != null)
+
+        // 밀어낸 적이 없으면 돌풍 연출과 쿨다운을 시작하지 않는다.
+        if (!pushedAnyEnemy)
         {
-            GameObject pulse = Instantiate(_pulsePrefab, origin, Quaternion.identity);
+            return false;
+        }
+
+        // 실제 스킬 반경에 맞춰 돌풍 이펙트를 생성한다.
+        if (_pulsePrefab != null)
+        {
+            GameObject pulse = Instantiate(
+                _pulsePrefab,
+                origin,
+                Quaternion.identity);
+
             pulse.transform.localScale *= radius / EffectPrefabRadius;
         }
 
-        return pushedAnyEnemy;
+        // 돌풍에 반응하는 외부 연출에 발동 정보를 전달한다.
+        WindPulseCast?.Invoke(origin, radius);
+
+        return true;
     }
 }

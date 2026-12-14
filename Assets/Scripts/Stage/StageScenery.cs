@@ -17,13 +17,15 @@ public class StageScenery : MonoBehaviour
     [SerializeField]
     private Transform _sceneryRoot;
 
-    [SerializeField, Header("나무")]
+    [SerializeField, Header("외곽 나무")]
+    private SceneryGroup _boundaryTrees;
+
+    [SerializeField, Header("내부 나무")]
     private SceneryGroup _trees;
 
-    // x는 최소 값, y는 최대 값이다.
-    // 같은 값을 넣으면 고정 수량으로 배치된다.
+    // 내부 나무에만 적용하는 최소·최대 생성 수량
     [SerializeField]
-    private Vector2Int _treeCountRange = new Vector2Int(3, 4);
+    private Vector2Int _treeCountRange = new Vector2Int(6, 10);
 
     [SerializeField, Header("풀숲")]
     private SceneryGroup _bushes;
@@ -53,9 +55,12 @@ public class StageScenery : MonoBehaviour
 
     private readonly List<Vector3> _placedPositions = new List<Vector3>();
 
-    // 이전 배경을 지우고 타입별로 다시 배치한다.
+    private readonly List<Vector2> _treePositions = new();
+
+    // 기존 배경을 정리하고 외곽 나무부터 순서대로 배치한다.
     public void Rebuild()
     {
+        // 배경 부모가 없으면 기존 배치 상태를 유지한다.
         if (_sceneryRoot == null)
         {
             Debug.LogError("배경 부모를 연결해주세요.", this);
@@ -64,10 +69,44 @@ public class StageScenery : MonoBehaviour
 
         ClearSpawnedObjects();
 
-        SpawnGroup(_trees, _treeCountRange, "나무");
+        // 외곽 나무는 등록된 모든 위치에 고정 배치한다.
+        SpawnBoundaryTrees();
+
+        // 내부 오브젝트는 설정된 수량 범위에서 무작위 배치한다.
+        SpawnGroup(_trees, _treeCountRange, "내부 나무");
         SpawnGroup(_bushes, _bushCountRange, "풀숲");
         SpawnGroup(_flowerBushes, _flowerBushCountRange, "꽃풀숲");
         SpawnGroup(_flowers, _flowerCountRange, "꽃");
+    }
+
+    // 외곽 나무를 등록된 모든 후보 지점에 하나씩 배치한다.
+    private void SpawnBoundaryTrees()
+    {
+        // 외곽 나무 설정이 없으면 내부 배치만 진행한다.
+        if (_boundaryTrees == null)
+        {
+            return;
+        }
+
+        List<GameObject> prefabs =
+            GetAvailablePrefabs(_boundaryTrees.Prefabs);
+
+        List<Transform> points =
+            GetAvailablePoints(_boundaryTrees.SpawnPoints);
+
+        // 사용할 프리팹이나 위치가 없으면 외곽 배치를 생략한다.
+        if (prefabs.Count == 0 || points.Count == 0)
+        {
+            Debug.LogWarning("외곽 나무 설정을 확인해주세요.", this);
+            return;
+        }
+
+        foreach (Transform point in points)
+        {
+            GameObject prefab = prefabs[Random.Range(0, prefabs.Count)];
+
+            SpawnScenery(_boundaryTrees, prefab, point.position);
+        }
     }
 
     private void ClearSpawnedObjects()
@@ -86,6 +125,7 @@ public class StageScenery : MonoBehaviour
 
         _spawnedObjects.Clear();
         _placedPositions.Clear();
+        _treePositions.Clear();
     }
 
     private void SpawnGroup(
@@ -119,18 +159,11 @@ public class StageScenery : MonoBehaviour
             return;
         }
 
-        float minimumScale = Mathf.Max(
-            0.01f,
-            Mathf.Min(group.ScaleRange.x, group.ScaleRange.y));
-
-        float maximumScale = Mathf.Max(
-            minimumScale,
-            Mathf.Max(group.ScaleRange.x, group.ScaleRange.y));
-
         int placedCount = 0;
 
         while (placedCount < count)
         {
+            // 사용할 수 있는 배치 후보가 없으면 생성을 종료한다.
             if (!TryGetPosition(points, out Vector3 position))
             {
                 break;
@@ -138,17 +171,8 @@ public class StageScenery : MonoBehaviour
 
             GameObject prefab = prefabs[Random.Range(0, prefabs.Count)];
 
-            GameObject scenery = Instantiate(
-                prefab,
-                position,
-                Quaternion.identity,
-                _sceneryRoot);
+            SpawnScenery(group, prefab, position);
 
-            float scale = Random.Range(minimumScale, maximumScale);
-            scenery.transform.localScale = prefab.transform.localScale * scale;
-
-            _spawnedObjects.Add(scenery);
-            _placedPositions.Add(position);
             placedCount++;
         }
 
@@ -251,5 +275,60 @@ public class StageScenery : MonoBehaviour
         }
 
         return true;
+    }
+
+    // 배경을 생성하고 배치 간격과 나무 위치 검사에 사용할 좌표를 등록한다.
+    private void SpawnScenery(
+        SceneryGroup group,
+        GameObject prefab,
+        Vector3 position)
+    {
+        float minimumScale = Mathf.Max(
+            0.01f,
+            Mathf.Min(group.ScaleRange.x, group.ScaleRange.y));
+
+        float maximumScale = Mathf.Max(
+            minimumScale,
+            Mathf.Max(group.ScaleRange.x, group.ScaleRange.y));
+
+        GameObject scenery = Instantiate(
+            prefab,
+            position,
+            Quaternion.identity,
+            _sceneryRoot);
+
+        float scale = Random.Range(minimumScale, maximumScale);
+
+        scenery.transform.localScale =
+            prefab.transform.localScale * scale;
+
+        // 다음 배치 검사와 스테이지 재생성을 위해 등록한다.
+        _spawnedObjects.Add(scenery);
+        _placedPositions.Add(position);
+
+        // 나무에 해당하는 경우에만 적 생성 검사에 사용할 위치를 저장한다.
+        if (group == _trees || group == _boundaryTrees)
+        {
+            _treePositions.Add(position);
+        }
+    }
+
+    // 지정한 월드 좌표 주변에 나무가 있는지 확인한다.
+    public bool IsNearTree(Vector2 position, float radius)
+    {
+        float radiusSquared = radius * radius;
+
+        foreach (Vector2 treePosition in _treePositions)
+        {
+            Vector2 offset = treePosition - position;
+
+            // 검사 반경 안에 나무가 하나라도 있으면 해당 위치를 제외한다.
+            if (offset.sqrMagnitude < radiusSquared)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

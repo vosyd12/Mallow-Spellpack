@@ -1,43 +1,75 @@
 using UnityEngine;
 using System.Collections.Generic;
-using TMPro;
 
 // 스테이지의 적 생성 가능 상태를 확인하고, 생성한 적과 대상 조회를 관리한다.
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] 
-    private Enemy[] _enemyPrefabs;
-
-    [SerializeField] 
-    private GameObject _player;
-
-    [SerializeField] 
-    private Transform _stage;
-
-    [SerializeField] 
-    private Transform _enemyParent;
+    [SerializeField, Header("스테이지 정보")]
+    private Stage _stageController;            // 스테이지 진행 상태 관리
 
     [SerializeField]
-    private Enemy _bossPrefab;
-
-    [SerializeField] 
-    private int _stageSpawnerEnemyCount;
-
-    [SerializeField] 
-    private float _playerSafeDistance = 1.5f;
-
-    [SerializeField] 
-    private Vector2 _stageSize = new Vector2(6f, 7.5f);
+    private Transform _stage;                  // 스테이지 좌표 변환 기준
 
     [SerializeField]
-    private Stage _stageController;
+    private StageScenery _stageScenery;        // 배경 오브젝트 위치 검사
 
-    private float _edgePadding = 0.3f;
-    private readonly List<Enemy> _enemies = new List<Enemy>();
-    private float _nextSpawnAttemptTime;
+    [SerializeField]
+    private Vector2 _stageSize =
+        new Vector2(13.4f, 16.8f);             // 스테이지 로컬 가로·세로 크기
+
+    [SerializeField, Header("플레이어 정보")]
+    private GameObject _player;                // 적의 추적 대상
+
+    [SerializeField]
+    private Camera _spawnCamera;               // 적 생성 영역 검사 카메라
+
+    [SerializeField, Header("적 생성 정보")]
+    private Enemy[] _enemyPrefabs;             // 일반 적 프리팹 목록
+
+    [SerializeField]
+    private Enemy _bossPrefab;                 // 보스 프리팹
+
+    [SerializeField]
+    private Transform _enemyParent;            // 생성된 적의 부모 오브젝트
+
+    [SerializeField, Min(0)]
+    private int _stageSpawnerEnemyCount = 4;   // 일반 적 최대 유지 수량
+
+    [SerializeField, Header("생성 위치 검사"), Min(0f)]
+    private float _playerSafeDistance = 5f;    // 플레이어 최소 안전거리
+
+    [SerializeField, Min(0f)]
+    private float _maxSpawnDistance = 15f;     // 플레이어 기준 최대 생성 거리
+
+    [SerializeField, Min(0f)]
+    private float _treeSafeDistance = 1.2f;    // 나무 중심과의 최소 거리
+
+    [SerializeField, Min(0f)]
+    private float _edgePadding = 0.3f;         // 맵 경계 내부 여유 거리
+
+    [SerializeField, Min(0f)]
+    private float _viewportPadding = 0.05f;    // 화면 바깥쪽 여유 비율
+
+    [SerializeField, Min(1)]
+    private int _maxSpawnAttempts = 40;        // 생성 위치 탐색 최대 횟수
+
+    private readonly List<Enemy> _enemies =
+        new List<Enemy>();                     // 현재 생성된 적 목록
+
+    private float _nextSpawnAttemptTime;       // 다음 적 생성 시도 시간
 
     public IReadOnlyList<Enemy> SpawnedEnemies =>
         _enemies;
+
+    // 별도로 연결된 카메라가 없으면 메인 카메라를 사용한다.
+    private void Awake()
+    {
+        // Inspector에서 지정한 카메라가 있으면 해당 참조를 유지한다.
+        if (_spawnCamera == null)
+        {
+            _spawnCamera = Camera.main;
+        }
+    }
 
     private void Update()
     {
@@ -62,97 +94,131 @@ public class EnemySpawner : MonoBehaviour
         Spawn();
     }
 
+    // 생성 가능한 위치를 확보한 후 일반 적을 생성한다.
     private void Spawn()
     {
-        if (_enemyPrefabs == null
-            || _enemyPrefabs.Length == 0)
+        // 등록된 적 프리팹이 없으면 생성을 진행하지 않는다.
+        if (_enemyPrefabs == null ||
+            _enemyPrefabs.Length == 0)
         {
             return;
         }
 
-        if (_player == null ||
-            _stage == null)
+        // 유효한 위치를 찾지 못하면 다음 생성 주기까지 기다린다.
+        if (!TryGetSpawnPosition(out Vector3 position))
         {
             return;
         }
 
-        // 랜덤한 size하고 element를 추출한다.
-        EnemySize size = (EnemySize)Random.Range(0, (int)EnemySize.Max);
-        Element element = (Element)Random.Range(0, (int)Element.Max);
+        // 기존 크기와 속성 조합에 따라 적을 선택한다.
+        EnemySize size =
+            (EnemySize)Random.Range(0, (int)EnemySize.Max);
+
+        Element element =
+            (Element)Random.Range(0, (int)Element.Max);
 
         Enemy prefab = FindEnemyPrefab(size, element);
 
+        // 해당 조합의 프리팹이 없으면 이번 생성을 취소한다.
         if (prefab == null)
         {
             Debug.LogWarning(
-                  $"등록되지 않은 적 조합: {size} / {element}");
+                $"등록되지 않은 적 조합: {size} / {element}");
             return;
+        }
+
+        Enemy enemy = Instantiate(
+            prefab,
+            position,
+            Quaternion.identity,
+            _enemyParent);
+
+        enemy.Initialize(_player, _stageController);
+
+        _enemies.Add(enemy);
+    }
+
+    // 플레이어 주변에서 맵 경계와 생성 조건을 만족하는 위치를 찾는다.
+    private bool TryGetSpawnPosition(out Vector3 position)
+    {
+        position = default;
+
+        // 필수 참조가 없으면 이번 일반 적 생성을 보류한다.
+        if (_player == null ||
+            _stage == null ||
+            _stageScenery == null ||
+            _spawnCamera == null)
+        {
+            return false;
         }
 
         Vector2 halfSize =
             _stageSize * 0.5f - Vector2.one * _edgePadding;
 
-        if (halfSize.x <= 0f || halfSize.y <= 0f)
+        // 생성 영역이나 거리 설정이 유효하지 않으면 탐색하지 않는다.
+        if (halfSize.x <= 0f ||
+            halfSize.y <= 0f ||
+            _maxSpawnDistance <= _playerSafeDistance)
         {
-            return;
+            return false;
         }
 
-        float safeDistanceSquared =
-           _playerSafeDistance * _playerSafeDistance;
+        Vector2 playerPosition = _player.transform.position;
 
-        for (int attempt = 0; attempt < 40; attempt++)
+        float minimumSquared =
+            _playerSafeDistance * _playerSafeDistance;
+
+        float maximumSquared =
+            _maxSpawnDistance * _maxSpawnDistance;
+
+        for (int attempt = 0; attempt < _maxSpawnAttempts; attempt++)
         {
-            Vector2 localPosition = GetRandomEdgePosition(halfSize);
+            // 원형 영역에서 면적에 고르게 분포하는 후보를 계산한다.
+            float angle = Random.Range(0f, Mathf.PI * 2f);
 
-            Vector3 position = _stage.TransformPoint(
-                new Vector3(localPosition.x, localPosition.y, 0f));
+            float distance = Mathf.Sqrt(
+                Random.Range(minimumSquared, maximumSquared));
 
-            Vector2 distance =
-                (Vector2)position - (Vector2)_player.transform.position;
+            Vector2 direction = new Vector2(
+                Mathf.Cos(angle),
+                Mathf.Sin(angle));
 
-            if (distance.sqrMagnitude < safeDistanceSquared)
+            Vector2 candidate = playerPosition + direction * distance;
+
+            Vector3 worldPosition = new Vector3(
+                candidate.x,
+                candidate.y,
+                _stage.position.z);
+
+            // 맵의 실제 배율을 반영해 로컬 좌표로 경계를 검사한다.
+            Vector3 localPosition =
+                _stage.InverseTransformPoint(worldPosition);
+
+            // 맵 경계를 벗어난 후보는 제외한다.
+            if (Mathf.Abs(localPosition.x) > halfSize.x ||
+                Mathf.Abs(localPosition.y) > halfSize.y)
+            {
                 continue;
+            }
 
-            Enemy enemy = Instantiate(
-                prefab,
-                position,
-                Quaternion.identity,
-                _enemyParent);
+            // 플레이어 화면 안에서 적이 나타나는 것을 방지한다.
+            if (IsInsideCamera(worldPosition))
+            {
+                continue;
+            }
 
-            enemy.Initialize(_player, _stageController);
-            _enemies.Add(enemy);
+            // 나무와 겹치는 후보는 제외한다.
+            if (_stageScenery.IsNearTree(candidate, _treeSafeDistance))
+            {
+                continue;
+            }
 
-            return;
+            // 모든 생성 조건을 통과한 위치를 반환한다.
+            position = worldPosition;
+            return true;
         }
-    }
 
-    private Vector2 GetRandomEdgePosition(Vector2 halfSize)
-    { 
-
-        int edge = Random.Range(0, 4);
-
-        switch (edge)
-        {
-            case 0: // 왼쪽
-                return new Vector2(
-                    -halfSize.x,
-                    Random.Range(-halfSize.y, halfSize.y));
-
-            case 1: // 오른쪽
-                return new Vector2(
-                    halfSize.x,
-                    Random.Range(-halfSize.y, halfSize.y));
-
-            case 2: // 아래쪽
-                return new Vector2(
-                    Random.Range(-halfSize.x, halfSize.x),
-                    -halfSize.y);
-
-            default: // 위쪽
-                return new Vector2(
-                    Random.Range(-halfSize.x, halfSize.x),
-                    halfSize.y);
-        }
+        return false;
     }
 
     // 플레이어 기준 가장 가까운 적을 찾는 함수
@@ -257,5 +323,18 @@ public class EnemySpawner : MonoBehaviour
         boss.Initialize(_player, _stageController);
         _enemies.Add(boss);
         return true;
+    }
+
+    // 생성 후보가 카메라 화면과 여유 영역 안에 있는지 확인한다.
+    private bool IsInsideCamera(Vector3 position)
+    {
+        Vector3 viewport =
+            _spawnCamera.WorldToViewportPoint(position);
+
+        return viewport.z > 0f &&
+               viewport.x >= -_viewportPadding &&
+               viewport.x <= 1f + _viewportPadding &&
+               viewport.y >= -_viewportPadding &&
+               viewport.y <= 1f + _viewportPadding;
     }
 }
