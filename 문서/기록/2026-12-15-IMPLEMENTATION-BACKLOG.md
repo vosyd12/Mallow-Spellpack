@@ -10,6 +10,8 @@
 
 ## 전투와 성장
 
+> 아래 표는 12월 15일 작업 시작 전의 비교 기록이다. 구슬 수집과 상성 계산은 이후 구현했다. 현재 동작과 남은 확인 항목은 [전투와 성장 작업 정리](2026-12-15-COMBAT-STATUS.md)를 따른다.
+
 | 영역 | 확인한 기존 동작 | 남은 범위 |
 | --- | --- | --- |
 | 경험치 | [Enemy](../../Assets/Scripts/Enemy/Enemy.cs)가 처치 시 [Player.GainExperience](../../Assets/Scripts/Player/Player.cs)를 직접 호출 | 지급 시점을 수집 성공으로 옮기고 만료·일시정지·EXP 바·이월을 연결한다. [흡수 반경과 전환 시 처리](2026-12-11-EXPERIENCE-PICKUP.md)는 미정이다. |

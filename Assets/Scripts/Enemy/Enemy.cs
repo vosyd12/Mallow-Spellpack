@@ -32,6 +32,9 @@ public class Enemy : MonoBehaviour
     private HitReaction _hitReaction;
 
     [SerializeField]
+    private SlimeHitMotion _slimeHitMotion;
+
+    [SerializeField]
     private EnemyState _enemy;
     public EnemyState EnemyState => _enemy;
 
@@ -76,7 +79,6 @@ public class Enemy : MonoBehaviour
         _enemy.MP = 50;
         _enemy.Attack = 5;
         _enemy.Defense = 1;
-        _enemy.Exp = 10;
         _enemy.MoveSpeed = _moveSpeed;
         _enemy.AttackSpeed = 5f;
 
@@ -122,50 +124,75 @@ public class Enemy : MonoBehaviour
         _rd.MovePosition(nextPosition);
     }
 
-    public void TakeDamage(int damage)
+    // 최종 피해를 적용하고 타격 결과에 맞는 피격 반응을 재생한다.
+    public void TakeDamage(
+        DamageResult result,
+        Vector2 hitDirection)
     {
-        if(!CanAct ||
-            _enemy.HP <= 0 || 
-            damage <= 0)
+        // 행동할 수 없거나 유효한 피해가 없는 경우 기존 상태를 유지한다.
+        if (!CanAct ||
+            _enemy.HP <= 0 ||
+            result.Damage <= 0)
         {
             return;
         }
 
         int previousHP = _enemy.HP;
-        _enemy.HP = Mathf.Max(0, previousHP - damage);
 
-        _healthBar.ShowDamage(previousHP, _enemy.HP, _maxHP);
-        _hitReaction.Play();
+        _enemy.HP = Mathf.Max(
+            0,
+            previousHP - result.Damage);
 
-        // 외부 HUD가 방금 적용된 체력을 조회할 수 있도록 알린다.
+        // 실제 HP 감소량과 타격 판정 정보를 체력바에 전달한다.
+        _healthBar.ShowDamage(
+            previousHP,
+            _enemy.HP,
+            _maxHP,
+            result);
+
+        // 치명타 여부에 따라 피격 발광 효과를 재생한다.
+        _hitReaction.Play(result.IsCritical);
+
+        // 보스 게이지 등 외부 UI에 체력 변경을 알린다.
         HealthChanged?.Invoke();
 
-        if (_enemy.HP > 0)
+        // 사망 시 피격 반동보다 기존 사망 모션을 우선한다.
+        if (_enemy.HP <= 0)
         {
-            if(TryGetComponent<SlimeMotion>(out var slimeMotion))
-            {
-                slimeMotion.PlayHitStop();
-            }
-
+            Die();
             return;
         }
 
-        Die();
+        // 기존 슬라임 이동 및 공격 상태를 유지하며 HitStop을 적용한다.
+        if (TryGetComponent<SlimeMotion>(out var slimeMotion))
+        {
+            slimeMotion.PlayHitStop(result.IsCritical);
+        }
+
+        // 치명타를 맞은 생존 몬스터에만 추가 반동 모션을 적용한다.
+        if (result.IsCritical && _slimeHitMotion != null)
+        {
+            _slimeHitMotion.Play(
+                hitDirection,
+                _enemy.IsBoss);
+        }
     }
 
+    // 적의 사망을 처리하고 처치 보상과 경험치 구슬 생성을 요청한다.
     private void Die()
     {
-        if(IsDead)
+        // 이미 사망한 적은 보상과 처치 수를 중복 처리하지 않는다.
+        if (IsDead)
         {
             return;
         }
 
         IsDead = true;
 
+        // 골드는 기존과 동일하게 몬스터 처치 시 즉시 지급한다.
         if (_traceObject != null &&
             _traceObject.TryGetComponent<Player>(out var player))
         {
-            player.GainExperience(_enemy.Exp);
             player.GainGold(_enemy.IsBoss ? 100 : 10);
         }
 
@@ -174,10 +201,14 @@ public class Enemy : MonoBehaviour
         _rd.simulated = false;
 
         _healthBar.Hide();
-        // 적의 크기와 보스 여부를 정산 집계에 전달한다.
-        _stage?.RegisterEnemyKill(_enemy.Size, _enemy.IsBoss);
 
-        // 사망 연출을 처리하는 컴포넌트가 없으면 바로 제거
+        // 사망 위치와 몬스터 정보를 전달해 처치 집계와 구슬 생성을 요청한다.
+        _stage?.RegisterEnemyKill(
+            _enemy.Size,
+            _enemy.IsBoss,
+            transform.position);
+
+        // 사망 연출을 처리하는 컴포넌트가 없으면 바로 제거한다.
         if (Died == null)
         {
             Destroy(gameObject);

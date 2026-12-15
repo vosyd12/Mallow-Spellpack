@@ -79,11 +79,23 @@ public class SlimeMotion : MonoBehaviour
     [SerializeField, Min(0f)]
     private float _stopDuration = 0.5f;
 
+
+    [Header("피격 정지 설정")]
+    [SerializeField, Min(0f)]
+    private float _hitStopDuration = 0.06f;         // 일반 피격 정지 시간(초)
+
+    [SerializeField, Min(0f)]
+    private float _criticalHitStopDuration = 0.09f; // 치명타 피격 정지 시간(초)
+
+    [SerializeField, Min(0f)]
+    private float _bossHitStopDuration = 0.07f;     // 보스 치명타 정지 시간(초)
+
+    [SerializeField, Min(0f)]
+    private float _hitStopInterval = 0.2f;          // 연속 피격 정지 제한 시간(초)
+
     private const float AttackLandingHold = 0.05f;
     private const float AttackStartDelayMin = 0.04f;
     private const float AttackStartDelayMax = 0.22f;
-    private const float HitStopDuration = 0.06f;
-    private const float HitStopInterval = 0.2f;
 
     private float _nextHitStopTime;
 
@@ -521,16 +533,37 @@ public class SlimeMotion : MonoBehaviour
         }
     }
 
-    public void PlayHitStop()
+    // 일반 피격과 치명타에 따라 몬스터의 정지 시간을 결정한다.
+    public void PlayHitStop(bool isCritical = false)
     {
-        if (!isActiveAndEnabled || _enemy.IsDead ||
-            _stopRemaining > 0f || Time.time < _nextHitStopTime)
+        // 사망 상태와 연속 피격 제한 중에는 추가 정지를 적용하지 않는다.
+        if (!isActiveAndEnabled ||
+            _enemy.IsDead ||
+            _stopRemaining > 0f ||
+            Time.time < _nextHitStopTime)
         {
             return;
         }
 
-        _nextHitStopTime = Time.time + HitStopInterval;
-        PauseMotion(HitStopDuration);
+        float duration = _hitStopDuration;
+
+        // 치명타 발생 시 보스와 일반 몬스터의 정지 시간을 구분한다.
+        if (isCritical)
+        {
+            duration = _enemy.EnemyState.IsBoss
+                ? _bossHitStopDuration
+                : _criticalHitStopDuration;
+        }
+
+        // 정지 시간이 0이면 기존 애니메이션을 유지한다.
+        if (duration <= 0f)
+        {
+            return;
+        }
+
+        _nextHitStopTime = Time.time + _hitStopInterval;
+
+        PauseMotion(duration);
     }
 
     private void PauseMotion(float duration)

@@ -58,6 +58,10 @@ public class Bullet : MonoBehaviour
         if (enemy != _target || !enemy.CanAct) return;
 
         _hasHit = true;
+
+        // 투사체가 정지하기 전에 충돌 직전의 진행 방향을 보관한다.
+        Vector2 hitDirection = _rd.linearVelocity.normalized;
+
         _rd.linearVelocity = Vector2.zero;
 
         if (_hitEffectPrefab != null && 
@@ -70,7 +74,16 @@ public class Bullet : MonoBehaviour
                 Quaternion.identity);
         }
 
-        enemy.TakeDamage(PlayerHitDamage.Resolve(_owner, _damage, _element));
+        // 충돌한 적의 속성과 보스 여부를 포함해 최종 피해를 계산한다.
+        DamageResult result = PlayerHitDamage.Resolve(
+            _owner,
+            enemy,
+            _damage,
+            _element);
+
+        // 실제 투사체의 진행 방향을 피격 반동에 사용한다.
+        enemy.TakeDamage(result, hitDirection);
+
         Destroy(gameObject);
     }
 }

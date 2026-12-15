@@ -203,7 +203,11 @@ public class Player : MonoBehaviour
         int previousHP = _player.HP;
         _player.HP = Mathf.Max(0, previousHP - damage);
 
-        _healthBar.ShowDamage(previousHP, _player.HP, _player.MaxHP);
+        _healthBar.ShowDamage(
+            previousHP,
+            _player.HP,
+            _player.MaxHP);
+
         _hitReaction.Play();
 
         if (_player.HP <= 0)

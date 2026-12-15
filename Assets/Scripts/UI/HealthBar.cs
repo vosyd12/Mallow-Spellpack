@@ -62,8 +62,10 @@ public class HealthBar : MonoBehaviour
     public void SetHealth(int currentHP, int maxHP)
     {
         float ratio = GetHealthRatio(currentHP, maxHP);
+
         RoundedBarFill.SetAmount(_fill, ratio);
         RoundedBarFill.SetAmount(_damageFill, ratio);
+
         _delayTimer = 0f;
     }
 
@@ -79,7 +81,11 @@ public class HealthBar : MonoBehaviour
         _holdTimer = 0f;
     }
 
-    public void ShowDamage(int previousHP, int currentHP, int maxHP)
+    public void ShowDamage(
+        int previousHP,
+        int currentHP,
+        int maxHP,
+        DamageResult? result = null)
     {
         if (currentHP >= previousHP)
         {
@@ -88,15 +94,22 @@ public class HealthBar : MonoBehaviour
 
         // 연속 피격 시 아직 줄어드는 중인 잔상에서 이어간다.
         float previousRatio = GetHealthRatio(previousHP, maxHP);
+
         float trailRatio = _visualRoot.activeSelf
             ? Mathf.Max(_damageFill.fillAmount, previousRatio)
             : previousRatio;
 
         RoundedBarFill.SetAmount(_damageFill, trailRatio);
         RoundedBarFill.SetAmount(_fill, GetHealthRatio(currentHP, maxHP));
+
         _delayTimer = _damageDelay;
         _holdTimer = _holdAfterDamage;
         _visualRoot.SetActive(true);
-        DamageNumberDisplay.Show(_fill.rectTransform.parent.position, previousHP - currentHP);
+
+        // 실제 감소한 체력만 표시하고 치명타와 상성 정보를 함께 전달한다.
+        DamageNumberDisplay.Show(
+            _fill.rectTransform.parent.position,
+            previousHP - currentHP,
+            result);
     }
 }

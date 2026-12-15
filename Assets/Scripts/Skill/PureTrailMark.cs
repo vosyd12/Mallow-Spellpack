@@ -60,7 +60,18 @@ public class PureTrailMark : MonoBehaviour
 
         foreach (Enemy enemy in _targets)
         {
-            enemy.TakeDamage(PlayerHitDamage.Resolve(_owner, _damage, _element));
+            // 발자국 중심에서 피격 대상 방향으로 반동 방향을 계산한다.
+            Vector2 hitDirection =
+                (enemy.transform.position - transform.position).normalized;
+
+            // 무속성 스킬은 기존 피해 보너스와 치명타를 적용한다.
+            DamageResult result = PlayerHitDamage.Resolve(
+                _owner,
+                enemy,
+                _damage,
+                _element);
+
+            enemy.TakeDamage(result, hitDirection);
         }
 
         if (_impactPrefab != null)

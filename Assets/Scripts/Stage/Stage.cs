@@ -29,6 +29,9 @@ public class Stage : MonoBehaviour
     private EnemySpawner _enemySpawner;
 
     [SerializeField]
+    private ExperienceOrbSpawner _experienceOrbSpawner;
+
+    [SerializeField]
     private Transform _playerSpawnPoint;
 
 
@@ -283,21 +286,30 @@ public class Stage : MonoBehaviour
         _stageInfo.SetInfo(_stageNumber, gaugeRatio);
     }
 
+
+    // 플레이어 사망 시 전투를 종료하고 정산 화면을 준비한다.
     public void GameOver()
     {
-        // LateUpdate에서 반복 호출되므로 사망 정산은 한 번만 시작한다.
-        if (_isRunEnding || 
-            _isRestarting || 
-            _player == null || 
+        // 이미 종료 처리 중이거나 플레이어가 살아 있다면 기존 상태를 유지한다.
+        if (_isRunEnding ||
+            _isRestarting ||
+            _player == null ||
             !_player.IsDead)
         {
             return;
         }
 
         _isRunEnding = true;
-        ResetBossPresentation();
 
+        ResetBossPresentation();
         ClearBullets();
+
+        // 회차 종료 후 미수집 구슬이 경험치를 지급하지 않도록 회수한다.
+        if (_experienceOrbSpawner != null)
+        {
+            _experienceOrbSpawner.ClearAll();
+        }
+
         StartCoroutine(ShowRunResult());
     }
 
@@ -478,15 +490,23 @@ public class Stage : MonoBehaviour
         _stageInfo?.HideBossPresentation();
     }
 
-    public void RegisterEnemyKill(EnemySize size, bool isBoss)
+    // 몬스터 처치 정보를 집계하고 사망 위치에 경험치 구슬 생성을 요청한다.
+    public void RegisterEnemyKill(
+        EnemySize size,
+        bool isBoss,
+        Vector3 deathPosition)
     {
-        // 보스는 크기와 관계없이 보스 항목에 한 번만 집계한다.
+        // 일반 몬스터와 보스 모두 사망 위치에 경험치 구슬을 생성한다.
+        SpawnExperienceOrb(deathPosition, size, isBoss);
+
+        // 보스는 일반 몬스터 처치 수와 별도로 집계한다.
         if (isBoss)
         {
             _bossKills++;
             return;
         }
 
+        // 몬스터 크기에 따라 정산에 사용할 처치 수를 증가시킨다.
         switch (size)
         {
             case EnemySize.Small:
@@ -509,5 +529,37 @@ public class Stage : MonoBehaviour
         }
 
         BossGauge();
+    }
+
+    // 몬스터 정보와 현재 클리어 횟수를 구슬 생성기에 전달한다.
+    private void SpawnExperienceOrb(
+        Vector3 position,
+        EnemySize size,
+        bool isBoss)
+    {
+        // 생성기가 연결되지 않은 경우 설정 오류를 알리고 처치 집계는 유지한다.
+        if (_experienceOrbSpawner == null)
+        {
+            Debug.LogError(
+                "ExperienceOrbSpawner가 연결되지 않았습니다.",
+                this);
+
+            return;
+        }
+
+        // 회차 종료 중이거나 플레이어가 사망했다면 구슬을 생성하지 않는다.
+        if (_isRunEnding ||
+            _player == null ||
+            _player.IsDead)
+        {
+            return;
+        }
+
+        _experienceOrbSpawner.Spawn(
+            position,
+            size,
+            isBoss,
+            _clearedStages,
+            _player);
     }
 }

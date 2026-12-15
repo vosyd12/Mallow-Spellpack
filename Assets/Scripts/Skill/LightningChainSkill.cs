@@ -72,18 +72,30 @@ public class LightningChainSkill : SkillBehaviour
 
             _hitEnemies.Add(target);
 
-            // 대상이 이번 공격으로 죽어도 타격 위치에서 다음 연쇄를 시작한다.
             Vector2 hitPosition = target.transform.position;
+
+            // 이전 연쇄 위치에서 현재 피격 지점으로 향하는 방향을 계산한다.
+            Vector2 hitDirection = (hitPosition - origin).normalized;
+
+            // 번개 연출을 사용하는 경우 현재 연결 구간을 기록한다.
             if (playEffects)
             {
                 effectLinks ??= new List<(Vector2, Vector2)>(_maxTargets);
                 effectLinks.Add((origin, hitPosition));
             }
 
+            // 연쇄 대상마다 치명타와 상성 배율을 독립적으로 판정한다.
+            DamageResult result = PlayerHitDamage.Resolve(
+                player,
+                target,
+                damage,
+                _data._element);
+
+            target.TakeDamage(result, hitDirection);
+
+            // 다음 연쇄 공격의 시작 위치와 탐색 범위를 갱신한다.
             origin = hitPosition;
             range = _chainRange;
-
-            target.TakeDamage(PlayerHitDamage.Resolve(player, damage, _data._element));
         }
 
         // 첫 대상이 없으면 쿨다운을 시작할 필요가 없다.

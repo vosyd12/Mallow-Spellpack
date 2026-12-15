@@ -232,3 +232,8 @@ Assets/UI/Lobby/Style/*.png -filter -diff -merge -text
 "문서/기능/아트표현/기록/2026-12-14-MEADOW-PULSE.jpg" -filter -diff -merge -text
 "문서/기능/아트표현/기록/2026-12-14-MEADOW-TRAIL.jpg" -filter -diff -merge -text
 "문서/기능/아트표현/기록/2026-12-14-MEADOW-WIND.jpg" -filter -diff -merge -text
+
+# Keep mobile combat review images viewable in GitHub and source archives.
+"문서/기능/모바일UI/기록/2026-12-15-DAMAGE-FEEDBACK.png" -filter -diff -merge -text
+"문서/기능/모바일UI/기록/2026-12-15-DAMAGE-MOBILE.png" -filter -diff -merge -text
+"문서/기능/모바일UI/기록/2026-12-15-DAMAGE-PORTRAIT.png" -filter -diff -merge -text

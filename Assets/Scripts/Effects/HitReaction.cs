@@ -9,6 +9,9 @@ public class HitReaction : MonoBehaviour
     private static readonly int HitState =
         Animator.StringToHash("Base Layer.Hit");
 
+    private static readonly int CriticalHitState =
+        Animator.StringToHash("Base Layer.CriticalHit");
+
     [SerializeField]
     private Animator _effectAnimator;
 
@@ -47,15 +50,28 @@ public class HitReaction : MonoBehaviour
         _effectVisual.ResetEffect();
     }
 
-    public void Play()
+    // 타격 종류에 맞는 피격 효과를 처음부터 재생한다.
+    public void Play(bool isCritical = false)
     {
+        // 피격 효과가 준비되지 않았거나 비활성 상태라면 재생하지 않는다.
         if (!_isReady || !isActiveAndEnabled)
         {
             return;
         }
 
-        // 연속 피격도 처음부터 다시 재생한다.
-        _effectAnimator.Play(HitState, 0, 0f);
+        _effectVisual.SetCritical(isCritical);
+
+        int state = isCritical
+            ? CriticalHitState
+            : HitState;
+
+        // 치명타 전용 상태가 아직 연결되지 않았다면 기존 피격 모션을 사용한다.
+        if (!_effectAnimator.HasState(0, state))
+        {
+            state = HitState;
+        }
+
+        _effectAnimator.Play(state, 0, 0f);
     }
 
     private void OnDisable()

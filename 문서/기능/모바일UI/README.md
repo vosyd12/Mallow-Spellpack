@@ -1,6 +1,14 @@
 # 모바일 UI
 
-## 현행 `IngameScene` 기준 · 2026-12-03
+2026-12-15 [모바일 피해 숫자 가독성 및 연타 배치](기록/2026-12-15-DAMAGE-FEEDBACK.md#모바일-가독성-보강)를 적용했다.
+
+2026-12-15 [피해 숫자 스타일·HDR 별 입자와 검증 화면](기록/2026-12-15-DAMAGE-FEEDBACK.md) · 일반, 약점, 저항, 치명타 표시를 연결했다.
+
+후속 검토 항목은 [DAMAGE-STYLE-ASSET · 피해 숫자 스타일 공유](기록/2026-12-15-DAMAGE-STYLE-FOLLOW-UP.md)를 참고한다.
+
+## 현행 `IngameScene` 기준 · 2026-12-15
+
+[타격 판정과 실제 HP 손실](../../기록/2026-12-15-COMBAT-STATUS.md#타격에서-표시까지)을 받아 표시한다. 360×640과 540×960에서 연타 분산과 화면 경계 보정을 확인했다. 모바일 실기기와 전체 전투 회귀는 미확인이다.
 
 전투 HUD는 `Screen Space - Overlay`와 `SafeAreaLayout`을 사용한다. 스탯 창의 HP 툴팁은 창 내부의 앵커를 기준으로 배치한다. 현재 스케일러와 지난 Free Aspect·시뮬레이터 확인 범위는 인수인계에 기록했다. [HUD와 Safe Area](../../기록/2026-11-29-GAMEPLAY-HANDOFF.md#구현과-검증-범위)
 
@@ -8,7 +16,7 @@
 
 전투 일시정지 중 피해 숫자의 표시 시간도 멈추기로 했다. 현재 코드는 실시간을 사용해 정지 중에도 숫자가 사라질 수 있다. [기획과 현재 코드](기록/2026-12-08-DAMAGE-NUMBER-PAUSE.md)
 
-- 머리 위 표시의 진입점은 플레이어와 적이 공통으로 호출하는 `ShowDamage()`다. 공용 프리팹은 플레이어와 기본 슬라임 3종이 사용하며 속성·보스 프리팹에 상속된다. [HealthBar.cs](../../../Assets/Scripts/UI/HealthBar.cs) · [HealthBar.prefab](../../../Assets/Prefab/UI/HealthBar.prefab) · [DamageNumberDisplay.cs](../../../Assets/Scripts/UI/DamageNumberDisplay.cs)
+- 머리 위 표시의 진입점은 플레이어와 적이 공통으로 호출하는 `ShowDamage()`다. 공용 프리팹은 플레이어와 기본 슬라임 3종이 사용하며 속성·보스 프리팹에 상속된다. [HealthBar.cs](../../../Assets/Scripts/UI/HealthBar.cs) · [HealthBar.prefab](../../../Assets/Prefab/UI/HealthBar.prefab) · [DamageNumberDisplay.cs](../../../Assets/Scripts/Damage/DamageNumberDisplay.cs)
 - 상단 보스·EXP 바는 인게임 씬의 채움 이미지를 사용한다. `StageInfo`가 보스 진행도·체력, `PlayerInfo`가 경험치를 전달한다. [IngameScene.unity](../../../Assets/Scenes/IngameScene.unity) · [StageInfo.cs](../../../Assets/Scripts/UI/StageInfo.cs) · [PlayerInfo.cs](../../../Assets/Scripts/UI/PlayerInfo.cs)
 
 타이틀과 인게임에서 공용 설정창을 사용한다. 사망 정산 패널은 별도 Canvas의 Safe Area 안에 표시된다. [타이틀과 앱 복귀](../../2026-11-29-TITLE-AND-APP-LIFECYCLE.md) · [정산 팝업 연결](../보상전리품/기록/2026-11-29-RUN-RESULT-SCENE.md)

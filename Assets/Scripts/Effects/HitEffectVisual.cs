@@ -32,6 +32,17 @@ public class HitEffectVisual : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     private float _hitAmount;
 
+    [Header("치명타 피격 효과")]
+    [SerializeField, ColorUsage(true, true)]
+    private Color _criticalHitColor =
+    new Color(2f, 1.35f, 0.35f, 1f);
+
+    [SerializeField, Min(0f)]
+    private float _criticalRimWidth = 0.8f;        // 치명타 외곽 발광 폭
+
+    [SerializeField, Range(0f, 1f)]
+    private float _criticalCenterStrength = 0.9f; // 치명타 중심부 발광 강도
+
     // 피격색
     [SerializeField]
     private Color _hitColor = new Color(1f, 0.4f, 0.4f, 1f);
@@ -48,6 +59,7 @@ public class HitEffectVisual : MonoBehaviour
     private Transform _cachedRoot;
     private MaterialPropertyBlock _propertyBlock;
     private bool _wasVisible;
+    private bool _isCritical;
 
     private void OnEnable()
     {
@@ -107,8 +119,22 @@ public class HitEffectVisual : MonoBehaviour
             ? _hitArea.worldToLocalMatrix
             : Matrix4x4.identity;
 
+        // 현재 타격 종류에 맞는 색상과 발광 강도를 선택한다.
+        Color hitColor = _isCritical
+            ? _criticalHitColor
+            : _hitColor;
+
+        float rimWidth = _isCritical
+            ? _criticalRimWidth
+            : _rimWidth;
+
+        float centerStrength = _isCritical
+            ? _criticalCenterStrength
+            : _centerStrength;
+
         foreach (SpriteRenderer renderer in _renderers)
         {
+            // 제거되었거나 연결되지 않은 렌더러는 제외한다.
             if (renderer == null)
             {
                 continue;
@@ -116,16 +142,24 @@ public class HitEffectVisual : MonoBehaviour
 
             renderer.GetPropertyBlock(_propertyBlock);
 
+            // Animator에서 전달받은 현재 피격 강도를 적용한다.
             _propertyBlock.SetFloat(HitAmountId, amount);
-            _propertyBlock.SetColor(HitColorId, _hitColor);
+
+            // 일반 피격과 치명타에 따라 선택된 색상을 적용한다.
+            _propertyBlock.SetColor(HitColorId, hitColor);
+
+            // 월드 좌표를 피격 효과 영역의 로컬 좌표로 변환한다.
             _propertyBlock.SetMatrix(HitWorldToAreaId, worldToArea);
+
+            // 외곽에서 안쪽으로 퍼지는 발광 범위를 설정한다.
             _propertyBlock.SetFloat(
                 RimWidthId,
-                Mathf.Clamp(_rimWidth, 0.01f, 1f));
+                Mathf.Clamp(rimWidth, 0.01f, 1f));
 
+            // 몸체 중심부에 적용할 발광 강도를 설정한다.
             _propertyBlock.SetFloat(
                 CenterStrengthId,
-                Mathf.Clamp01(_centerStrength));
+                Mathf.Clamp01(centerStrength));
 
             renderer.SetPropertyBlock(_propertyBlock);
         }
@@ -133,9 +167,12 @@ public class HitEffectVisual : MonoBehaviour
         _wasVisible = amount > 0f;
     }
 
+    // 기존 피격 강도와 치명타 상태를 초기화한다.
     public void ResetEffect()
     {
+        _isCritical = false;
         _hitAmount = 0f;
+
         Apply(0f);
     }
 
@@ -168,5 +205,11 @@ public class HitEffectVisual : MonoBehaviour
 
         Gizmos.matrix = previousMatrix;
         Gizmos.color = previousColor;
+    }
+
+    // 다음 피격 연출에 사용할 발광 설정을 선택한다.
+    public void SetCritical(bool isCritical)
+    {
+        _isCritical = isCritical;
     }
 }
