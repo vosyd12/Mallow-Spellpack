@@ -94,4 +94,47 @@ void MeadowBend_float(float3 Local, float2 PlayerPosition, float2 PlayerMovement
     float weight = h * (0.5 + 0.5 * h);
     Bent.xy += clamp(bend, float2(-0.78, -0.38), float2(0.78, 0.38)) * weight / max(InverseHeight, 0.01);
 }
+
+// 나무의 변형 후 월드 좌표와 원본 스프라이트 알파만 사용한다.
+void MeadowCutout_float(float SourceAlpha, float3 World, float2 PlayerPosition,
+    float Active, float Radius, float Softness, float MinAlpha, float OffsetY,
+    float Speed, out float Result)
+{
+    Result = SourceAlpha;
+    if (Active < 0.5 || Radius <= 0.0 || SourceAlpha <= 0.0)
+        return;
+
+    float rootY = TransformObjectToWorld(float3(0, 0, 0)).y;
+    float2 delta = World.xy - PlayerPosition - float2(0.0, OffsetY);
+    float d2 = dot(delta, delta);
+    float outer = Radius + max(Softness, 0.001);
+    if (PlayerPosition.y <= rootY || d2 >= outer * outer)
+        return;
+
+    float innerAlpha = saturate(MinAlpha);
+    if (d2 <= Radius * Radius)
+    {
+        Result = SourceAlpha * innerAlpha;
+        return;
+    }
+
+    // 나무 앞뒤를 넘을 때 경계만 완화한다. 이전 위치로 마스크를 늘리지 않는다.
+    float fade = smoothstep(Radius, outer, sqrt(d2));
+    float rate = max(Speed, 0.01);
+    float transition = 0.0;
+    [loop]
+    for (int i = 0; i < min((int)_VegetationTrailCount, MEADOW_TRAIL_CAPACITY); ++i)
+    {
+        float3 samplePos = _VegetationTrailPositions[i].xyz;
+        float age = _Time.y - samplePos.z;
+        if (samplePos.y > rootY || age < 0.0 || age * rate >= 1.0)
+            continue;
+
+        transition = max(transition, 1.0 - age * rate);
+    }
+
+    fade += transition * fade * (1.0 - fade);
+    Result = SourceAlpha * lerp(innerAlpha, 1.0, fade);
+}
+
 #endif

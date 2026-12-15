@@ -54,10 +54,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CutoutMinAlpha: 0.2
-    - _CutoutOffsetY: 0.15
-    - _CutoutRadius: 0.8
-    - _CutoutSoftness: 0.35
+    - _CutoutMinAlpha: 0
+    - _CutoutOffsetY: 0.03
+    - _CutoutRadius: 0.6
+    - _CutoutSoftness: 0.48
+    - _CutoutTransitionSpeed: 8
     - _InverseHeight: 0.66
     - _PlayerBend: 0.015
     - _PulseBend: 0.14

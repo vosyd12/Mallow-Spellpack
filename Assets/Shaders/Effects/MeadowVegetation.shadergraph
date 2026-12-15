@@ -53,6 +53,9 @@
         },
         {
             "m_Id": "bd88726f79c12ba5dd058ea027199dfb"
+        },
+        {
+            "m_Id": "9ab134205e1843008a50e10107da775b"
         }
     ],
     "m_Keywords": [],
@@ -149,6 +152,9 @@
         },
         {
             "m_Id": "e632bfee0151adc5ca2c4ebc55daa2bb"
+        },
+        {
+            "m_Id": "11aff6faf1cd4419b64d2dad4161f8e7"
         }
     ],
     "m_GroupDatas": [],
@@ -489,6 +495,20 @@
                 },
                 "m_SlotId": 0
             }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "11aff6faf1cd4419b64d2dad4161f8e7"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "b4d9d6b5e414b976468f406fab317d7b"
+                },
+                "m_SlotId": 9
+            }
         }
     ],
     "m_VertexContext": {
@@ -605,6 +625,9 @@
         },
         {
             "m_Id": "bd88726f79c12ba5dd058ea027199dfb"
+        },
+        {
+            "m_Id": "9ab134205e1843008a50e10107da775b"
         }
     ]
 }
@@ -2677,6 +2700,9 @@
             "m_Id": "d40b7657ac9c71e9fb144be87d76b185"
         },
         {
+            "m_Id": "a1c5846137914133ba45c72a1f6917bb"
+        },
+        {
             "m_Id": "747b74498a28026159e51aafbab62ba5"
         }
     ],
@@ -2687,10 +2713,10 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     },
-    "m_SourceType": 1,
+    "m_SourceType": 0,
     "m_FunctionName": "MeadowCutout",
-    "m_FunctionSource": "",
-    "m_FunctionBody": "Result = SourceAlpha;\nif (Active > 0.5 && Radius > 0.0)\n{\n    float rootY = TransformObjectToWorld(float3(0,0,0)).y;\n    float behind = smoothstep(0.0, 0.16, PlayerPosition.y - rootY);\n    float2 delta = World.xy - PlayerPosition - float2(0, OffsetY);\n    float outer = Radius + max(Softness, 0.001);\n    float fade = smoothstep(Radius * Radius, outer * outer, dot(delta,delta));\n    Result *= 1.0 - behind * (1.0 - fade) * (1.0 - saturate(MinAlpha));\n}"
+    "m_FunctionSource": "239381269f07f4c469c8df14ac178501",
+    "m_FunctionBody": ""
 }
 
 {
@@ -3231,6 +3257,100 @@
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0,
+    "m_DefaultValue": 0,
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "9ab134205e1843008a50e10107da775b",
+    "m_Guid": {
+        "m_GuidSerialized": "c20d7e31-31ff-426d-8c79-c7eaaffb9710"
+    },
+    "m_Name": "Cutout Transition Speed",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Cutout Transition Speed",
+    "m_DefaultReferenceName": "_CutoutTransitionSpeed",
+    "m_OverrideReferenceName": "_CutoutTransitionSpeed",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 1,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 2,
+    "m_Hidden": false,
+    "m_Value": 8,
+    "m_FloatType": 1,
+    "m_RangeValues": {
+        "x": 2.5,
+        "y": 24
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "11aff6faf1cd4419b64d2dad4161f8e7",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -670,
+            "y": 1280,
+            "width": 140,
+            "height": 36
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "831e3cba60b04f36bad4082107d2b4f2"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "9ab134205e1843008a50e10107da775b"
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "831e3cba60b04f36bad4082107d2b4f2",
+    "m_Id": 0,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0,
+    "m_DefaultValue": 0,
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "a1c5846137914133ba45c72a1f6917bb",
+    "m_Id": 9,
+    "m_DisplayName": "Speed",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Speed",
     "m_StageCapability": 3,
     "m_Value": 0,
     "m_DefaultValue": 0,
