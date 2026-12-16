@@ -2,6 +2,8 @@
 
 ## 로비 성장
 
+[스탯 저장 시 눈 입자 연출과 조정 기록](기록/2026-12-10-STATS-SAVE-SNOW-BURST.md)
+
 `LobbyScene`에서 정산 포인트로 직접 스탯을 저장하거나 성장 카드를 뽑는다. 카드 목록에서 최대 세 장을 장착하고 `GAME START`로 미저장 강화와 장착 상태를 저장한 뒤 다음 판에 적용한다. 사망 정산 보상은 남은 포인트에 더해진다.
 
 경험치 구슬의 흡수 반경을 넓히는 성장 카드는 제안 단계다. [흡수 범위 카드 기획](../../기록/2026-12-11-EXPERIENCE-PICKUP.md#흡수-범위-카드)
@@ -61,13 +63,13 @@ P4 구현 완료. 우측 캐릭터 강화에서 힘·민첩·지능·인내·애
 
 ## 코드와 처리 흐름
 
-- [AttributeStats](../../../Assets/Scripts/Prototype/AttributeStats.cs): 범위/치명타 스냅샷·정수 합산/방어·후보 스탯 독립 계산.
+- AttributeStats (이전 경로 `Assets/Scripts/Prototype/AttributeStats.cs`): 범위/치명타 스냅샷·정수 합산/방어·후보 스탯 독립 계산.
 
-- [PermanentProgression](../../../Assets/Scripts/Prototype/PermanentProgression.cs): 정의/단계 조회·비용·구매 가능 조건·투자 보존.
-- [MallowPrototype.BuyPermanentUpgrade](../../../Assets/Scripts/Prototype/MallowPrototype.cs): 골드 차감·재계산·구매 HP 처리·저장.
-- [PlayerAgent.Recalculate](../../../Assets/Scripts/Prototype/PlayerAgent.cs) · [CharacterState](../../../Assets/Scripts/Prototype/CharacterState.cs): 기본값·영구 투자·배낭 합산과 실제 HP.
-- [PrototypeHud](../../../Assets/Scripts/Prototype/PrototypeHud.cs): 캐릭터 강화 창·전후 값·비용 표시.
-- [GameDataDtos](../../../Assets/Scripts/Prototype/GameDataDtos.cs) · [PlayerSaveStore](../../../Assets/Scripts/Prototype/PlayerSaveStore.cs): 골드·투자 단계를 같은 저장 묶음으로 기록.
+- PermanentProgression (이전 경로 `Assets/Scripts/Prototype/PermanentProgression.cs`): 정의/단계 조회·비용·구매 가능 조건·투자 보존.
+- MallowPrototype.BuyPermanentUpgrade (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): 골드 차감·재계산·구매 HP 처리·저장.
+- PlayerAgent.Recalculate (이전 경로 `Assets/Scripts/Prototype/PlayerAgent.cs`) · CharacterState (이전 경로 `Assets/Scripts/Prototype/CharacterState.cs`): 기본값·영구 투자·배낭 합산과 실제 HP.
+- PrototypeHud (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`): 캐릭터 강화 창·전후 값·비용 표시.
+- GameDataDtos (이전 경로 `Assets/Scripts/Prototype/GameDataDtos.cs`) · PlayerSaveStore (이전 경로 `Assets/Scripts/Prototype/PlayerSaveStore.cs`): 골드·투자 단계를 같은 저장 묶음으로 기록.
 
 자세한 선택 이유·자료구조·정수 상한은 [구조 설명](ARCHITECTURE.md)을 따른다. 장비 재계산은 회복을 일으키지 않고 기존 탄환의 성능을 소급 갱신하지 않는다.
 
@@ -77,7 +79,7 @@ P4 구현 완료. 우측 캐릭터 강화에서 힘·민첩·지능·인내·애
 
 런타임·Editor 정적 컴파일과 데이터 구조를 확인했다. 게임 실행·구매·저장 복원·경제·실기기 확인과 사용자 최종 승인은 남아 있다. [사용자 확인 목록](VALIDATION.md)과 [프로젝트 상태표](../../기록/MILESTONE_VALIDATION.md)를 따른다.
 
-기존 [설계 제안](기록/2026-10-31-PERMANENT_UPGRADE_DESIGN.md)은 당시 자료다. 현재는 캐릭터 창의 전용 리셋으로 영구 투자 골드를 환급하고 초기화하며 스킬 세부 초기화와 분리한다. 다중 구매·자동 강화는 [C-029](../../../MILESTONES.md#3-추가개선-후보) 후속 제안이다.
+기존 [설계 제안](기록/2026-10-31-PERMANENT_UPGRADE_DESIGN.md)은 당시 자료다. 현재는 캐릭터 창의 전용 리셋으로 영구 투자 골드를 환급하고 초기화하며 스킬 세부 초기화와 분리한다. 다중 구매·자동 강화는 [C-029](../../../MILESTONES.md#추가개선-후보) 후속 제안이다.
 
 ## 게임성 참고 대화
 

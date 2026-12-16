@@ -1,5 +1,9 @@
 # 저장·오프라인
 
+로비 성장은 [LobbyProgression](../../../Assets/LobbyScripts/Progression/LobbyProgression.cs)의 PlayerPrefs 저장과 [영구 강화](../영구강화/README.md)를 기준으로 확인한다. 아래 저장 형식 번호와 호환성 결과는 이전 프로토타입에 한정한다.
+
+## 이전 프로토타입 기록
+
 현재 구현: [창별 세부 강화/캐릭터 초기화·HP 비율·배낭 판매](../../기록/2026-11-04-MENU_RESETS_BACKPACK_AND_SALES.md). 상시 재분배 버튼은 제거했고 스킬 카드/합체는 리셋하지 않는다. 저장 10/내용 2026-11-04.4, 정적 컴파일만 확인했다. 선행 실행 결과는 변경 전 상태다.
 
 현재 수정: [탄성 슬라임·펫 표시 분산·전기 물방울 속도](../../기록/2026-11-04-ELASTIC_SLIME_PET_SPACING_AND_ORB_SPEED.md). 속도 강화와 저장 9를 연결했고 정적 컴파일만 확인했다. 선행 MCP 결과는 수정 전 코드 기준이다.
@@ -28,10 +32,10 @@ Application.persistentDataPath/Saves/player.json의 해시·임시 파일·원�
 
 ## 코드 진입점
 
-- [PlayerSaveStore](../../../Assets/Scripts/Prototype/PlayerSaveStore.cs): 기존 파일/해시/교체/백업/원본 보호. 이번에 변경하지 않았다.
-- [GameDataDtos](../../../Assets/Scripts/Prototype/GameDataDtos.cs): payload 5·개별 펫 성장·슬롯·합체 카드·투사체 단계·AUTO.
-- [SkillProgression](../../../Assets/Scripts/Prototype/SkillProgression.cs): 단계/원장/합체/슬롯·Capture/Restore·호환 검사.
-- [MallowPrototype](../../../Assets/Scripts/Prototype/MallowPrototype.cs): 캡처/적용·기록 시점·전투 전환·쿨다운 경계.
+- PlayerSaveStore (이전 경로 `Assets/Scripts/Prototype/PlayerSaveStore.cs`): 기존 파일/해시/교체/백업/원본 보호. 이번에 변경하지 않았다.
+- GameDataDtos (이전 경로 `Assets/Scripts/Prototype/GameDataDtos.cs`): payload 5·개별 펫 성장·슬롯·합체 카드·투사체 단계·AUTO.
+- SkillProgression (이전 경로 `Assets/Scripts/Prototype/SkillProgression.cs`): 단계/원장/합체/슬롯·Capture/Restore·호환 검사.
+- MallowPrototype (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): 캡처/적용·기록 시점·전투 전환·쿨다운 경계.
 
 형식 4는 7개 상태·5슬롯·카드 종류를 검사하고 누락/중복/소모된 슬롯·조건 불일치를 거부한다. 이전 저장의 실제 이탈 시각은 없으므로 임의 오프라인 보상을 지급하지 않는다. 새 형식 5를 이전 코드에서 읽는 하위 호환·범용 손상 수리는 제공하지 않는다.
 

@@ -4,6 +4,8 @@
 
 2026-12-16 [보스전 HUD와 정산 검증](../모바일UI/기록/2026-12-16-BOSS-HUD.md) · 등장 2초와 제한 시간 30초를 유지한다. Stage에서 보스 처치가 확정되면 타이머를 취소하고, 시간 초과 시 TIME UP 후 회차를 정산한다.
 
+## 이전 프로토타입 기록
+
 현재 수정: [탄성 슬라임·펫 표시 분산·전기 물방울 속도](../../기록/2026-11-04-ELASTIC_SLIME_PET_SPACING_AND_ORB_SPEED.md). 속도 강화와 저장 9를 연결했고 정적 컴파일만 확인했다. 선행 MCP 결과는 수정 전 코드 기준이다.
 
 최신 실행 확인: [8099 MCP 검증](../../기록/2026-11-04-MCP_LIVE_VALIDATION_RESULTS.md). 격리 Play에서 빌드/드래그 유지·물방울 크기·다중 펫·거절/복원을 확인했다. 슬라임 변형 중첩·펫 착지 겹침을 기록했으며 수정하지 않았다. 아래 이전 미실행/연결 실패는 당시 상태다.
@@ -33,17 +35,17 @@ P6 구현 완료. StageRules.Goal로 최초·재도전·HUD·다음 스테이지
 
 ## 규칙과 구현 범위
 
-[현행 기획](../../../GAME_DESIGN.md#7-스테이지보스반복-파밍) · [미확정·보류 사항](../../../GAME_DESIGN.md#11-미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#p6-보스-도전과-반복-파밍--구현-완료)
+[현행 기획](../../../GAME_DESIGN.md#조작과-진행) · [미확정·보류 사항](../../../GAME_DESIGN.md#미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#이전-체크리스트)
 
 현재 수치·규칙은 기획서에서 확인한다. 이 문서는 기획 전체를 복제하거나 후속 기능의 구현 순서를 확정하지 않는다.
 
 ## 코드와 처리 흐름
 
-- [MallowPrototype: RecordKill·ApplyPendingTransition·TickBossIntro](../../../Assets/Scripts/Prototype/MallowPrototype.cs)
-- [StageRules](../../../Assets/Scripts/Prototype/StageRules.cs)
-- [PlayerAgent.OnPlayerRevived 호출](../../../Assets/Scripts/Prototype/PlayerAgent.cs)
-- [SlimeEnemy](../../../Assets/Scripts/Prototype/SlimeEnemy.cs)
-- [PrototypeHud.RefreshStage](../../../Assets/Scripts/Prototype/PrototypeHud.cs)
+- MallowPrototype: RecordKill·ApplyPendingTransition·TickBossIntro (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`)
+- StageRules (이전 경로 `Assets/Scripts/Prototype/StageRules.cs`)
+- PlayerAgent.OnPlayerRevived 호출 (이전 경로 `Assets/Scripts/Prototype/PlayerAgent.cs`)
+- SlimeEnemy (이전 경로 `Assets/Scripts/Prototype/SlimeEnemy.cs`)
+- PrototypeHud.RefreshStage (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`)
 
 PlayerAgent.ReceiveDamage → HandleHealthDepleted → OnPlayerRevived → RequestTransition → ApplyPendingTransition. 처치 전환도 RequestTransition을 사용한다. 상세 상태 머신·카메라·수치 계산은 ARCHITECTURE.md에서 확인한다.
 
@@ -67,7 +69,7 @@ P6 실행 확인은 남아 있다. 인벤토리 닫기·쿨다운 보존·임시
 
 짧은 전투/성장 구간에서 강화·배치 변경의 돌파 경험을 평가하는 방향은 후속 검토다. 배낭 확장은 이번 사용자 지시로 보스당 재화/선택 개방에 연결했으며 과거 C-007의 10스테이지 지정 제안은 대체되었다. C-006의 초기 10스테이지 콘텐츠 범위와 C-017의 큰 수 표현은 별도 후보다.
 
-[C-006](../../../MILESTONES.md#3-추가개선-후보) · [C-017](../../../MILESTONES.md#3-추가개선-후보)
+[C-006](../../../MILESTONES.md#추가개선-후보) · [C-017](../../../MILESTONES.md#추가개선-후보)
 
 큰 수 표현의 기존 검토안은 [후보 추적 기록](../../기록/2026-10-30-CANDIDATE_TRACEABILITY.md#c-017--장기-진행의-큰-수-표현)과 연결한다. 현재 정수 포화 처리와 성장 규칙은 유지한다.
 

@@ -55,7 +55,7 @@
 
 [Ground 개선 R-14](../../기록/2026-11-04-GAMEPLAY_UI_REVISION_REQUESTS.md): 시작 시 개별 타일 생성 대신 환경 프리팹 관리를 검토한다. Tilemap/단일 배경 방식은 미정이며 아직 구현하지 않았다.
 
-갱신일: 2026-11-04. 현재 구현·수치·설계·확인은 [일반 적 3종·착지 공격·풀](기록/2026-11-03-ENEMY_VARIETY_AND_LEAP.md), 파일 기준은 [증거](기록/2026-11-03-ENEMY_VARIETY_EVIDENCE.json)를 따른다. [현행 규칙](../../../GAME_DESIGN.md#3-자동-전투와-hp-0-처리)과 [마일스톤](../../../MILESTONES.md#p1-자동-전투--구현-완료)을 구분한다.
+갱신일: 2026-11-04. 현재 구현·수치·설계·확인은 [일반 적 3종·착지 공격·풀](기록/2026-11-03-ENEMY_VARIETY_AND_LEAP.md), 파일 기준은 [증거](기록/2026-11-03-ENEMY_VARIETY_EVIDENCE.json)를 따른다. [현행 규칙](../../../GAME_DESIGN.md#조작과-진행)과 [마일스톤](../../../MILESTONES.md#이전-체크리스트)을 구분한다.
 
 ## 확장 전투 스탯 — 구현
 
@@ -71,12 +71,12 @@ P1의 물리/마법 범위 피해·타격별 치명타·기본 공속·방어 �
 
 ## 코드·데이터·연결
 
-- [PlayerAgent](../../../Assets/Scripts/Prototype/PlayerAgent.cs): 탐지·자동 이동·공격·플레이어 피격 보호.
-- [SlimeEnemy](../../../Assets/Scripts/Prototype/SlimeEnemy.cs): 종류별 지면 반경·공격 상태/잔여 시간·시각 표현·사망 비활성화.
-- [등장·풀](../../../Assets/Scripts/Prototype/MallowPrototype.Enemies.cs): 그룹 가중 추첨·초기 예열·종류별 풀·SpawnId·반환 경계.
-- [MallowPrototype](../../../Assets/Scripts/Prototype/MallowPrototype.cs): Update·처치 순서·보스/사망/스테이지 전환 정리.
-- [SpellBolt](../../../Assets/Scripts/Prototype/SpellBolt.cs)·[연쇄 번개](../../../Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs): 등장 ID 기반 타격 이력. 장수 공격 중 같은 오브젝트가 재등장해도 별도 적으로 처리.
-- [StageRules](../../../Assets/Scripts/Prototype/StageRules.cs)·[데이터 안내](../../../GameData/README.md): 기준 수치·종류/스테이지 배율·종류별 경험치·엑셀 3개 시트와 DTO.
+- PlayerAgent (이전 경로 `Assets/Scripts/Prototype/PlayerAgent.cs`): 탐지·자동 이동·공격·플레이어 피격 보호.
+- SlimeEnemy (이전 경로 `Assets/Scripts/Prototype/SlimeEnemy.cs`): 종류별 지면 반경·공격 상태/잔여 시간·시각 표현·사망 비활성화.
+- 등장·풀 (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.Enemies.cs`): 그룹 가중 추첨·초기 예열·종류별 풀·SpawnId·반환 경계.
+- MallowPrototype (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): Update·처치 순서·보스/사망/스테이지 전환 정리.
+- SpellBolt (이전 경로 `Assets/Scripts/Prototype/SpellBolt.cs`)·연쇄 번개 (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs`): 등장 ID 기반 타격 이력. 장수 공격 중 같은 오브젝트가 재등장해도 별도 적으로 처리.
+- StageRules (이전 경로 `Assets/Scripts/Prototype/StageRules.cs`)·데이터 안내 (이전 경로 `GameData/README.md`): 기준 수치·종류/스테이지 배율·종류별 경험치·엑셀 3개 시트와 DTO.
 
 수치 형식 2·내용 버전 2026-11-03.3이며 개인 저장 payload 4는 유지한다. 카드/보스 정지에서 공격 상태를 보존하고 사망/전환에서는 취소한다. 재분배는 기존대로 적을 제거하지 않고 카드 선택 전투 정지를 따른다.
 
@@ -84,7 +84,7 @@ P1의 물리/마법 범위 피해·타격별 치명타·기본 공속·방어 �
 
 런타임 22개/Editor 3개 정적 컴파일 오류 0·기존 경고 10개와 활성 엑셀 파싱/검사·생성 데이터 대조를 확인했다. 전투·풀 검사는 정의만 보강했고 이번에는 Play·화면·저장 회귀 35개·실기기·성능을 실행하지 않았다. [확인 목록](VALIDATION.md)을 따른다. 경험치 6/25와 비중/군집 수·공격 수치는 에이전트 임시값이며 실제 사용감/최종 밸런스는 미확인이다.
 
-예열은 14개이며 종류별 최고 수요에 따라 현재 3종+보스 최대 121개까지 보유할 수 있다. 활성 40과 비활성 풀 메모리를 구분한다. 풀 부족 시 생성·피격 FlashAt·기존 저장/다른 효과 비용은 남아 있으며 FPS 개선을 측정한 것은 아니다. [C-004 효과 풀](../../../MILESTONES.md#3-추가개선-후보)·[C-001 AI](../../../MILESTONES.md#3-추가개선-후보)·C-031 카드 지연은 후속 후보다.
+예열은 14개이며 종류별 최고 수요에 따라 현재 3종+보스 최대 121개까지 보유할 수 있다. 활성 40과 비활성 풀 메모리를 구분한다. 풀 부족 시 생성·피격 FlashAt·기존 저장/다른 효과 비용은 남아 있으며 FPS 개선을 측정한 것은 아니다. [C-004 효과 풀](../../../MILESTONES.md#추가개선-후보)·[C-001 AI](../../../MILESTONES.md#추가개선-후보)·C-031 카드 지연은 후속 후보다.
 
 ## 선행 기록
 

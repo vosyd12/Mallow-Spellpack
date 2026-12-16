@@ -1,10 +1,14 @@
 ﻿# 보상전리품
 
+2026-12-16 [정산 검증](../모바일UI/기록/2026-12-16-BOSS-HUD.md)에서 시간 초과 정산 후 로비 복귀와 보상 중복 방지를 확인했다. [포인트 사용과 저장](../영구강화/README.md)
+
+## 이전 정산 경위
+
 2026-12-08 사망 정산 후 목적지를 `LobbyScene`으로 정했다. 공유 전 원격 코드는 타이틀을 로드한다. 현재 로컬 코드의 로드 대상은 로비이며, 로컬 빌드 씬 목록에도 로비가 등록돼 있다. 로비에서는 정산 포인트를 직접 강화와 성장 카드 뽑기에 사용할 예정이다. [최신 로컬 상태와 성장 규칙](../영구강화/기록/2026-12-08-LOBBY-STATS-AND-CARDS.md)
 
-2026-11-29 현재 플레이어가 사망하면 처치·클리어 점수를 정산하고 영구 강화 포인트를 저장한다. `Stage.ShowRunResult()`가 점수와 지급량을 계산하고, 팝업의 확인 버튼은 Timeline 신호로 `ScreenTransition.ReturnToTitle()`을 호출한다. [현행 점수 규칙](../../../GAME_DESIGN.md#2026-11-29-사망-정산과-타이틀-복귀) · [연출 연결과 확인](기록/2026-11-29-RUN-RESULT-SCENE.md)
+2026-11-29 현재 플레이어가 사망하면 처치·클리어 점수를 정산하고 영구 강화 포인트를 저장한다. `Stage.ShowRunResult()`가 점수와 지급량을 계산하고, 팝업의 확인 버튼은 Timeline 신호로 `ScreenTransition.ReturnToTitle()`을 호출한다. [정산 규칙](../../../GAME_DESIGN.md#2026-11-29-사망-정산과-로비-복귀) · [연출 연결과 확인](기록/2026-11-29-RUN-RESULT-SCENE.md)
 
-현재 적용 범위는 지급·저장과 타이틀 복귀까지다. 11월 30일 Play Mode에서 사망을 유도해 418점·4포인트 저장과 새 판 초기화를 확인했다. 포인트 사용처와 Stage 5 최종 클리어 흐름은 남았다. [플레이테스트 결과](../../기록/2026-11-30-FIRST-GOAL-PLAYTEST.md#1차-목표별-결과)
+11월 30일 당시 적용 범위는 지급·저장과 타이틀 복귀까지다. 11월 30일 Play Mode에서 사망을 유도해 418점·4포인트 저장과 새 판 초기화를 확인했다. 포인트 사용처와 Stage 5 최종 클리어 흐름은 남았다. [플레이테스트 결과](../../기록/2026-11-30-FIRST-GOAL-PLAYTEST.md#1차-목표별-결과)
 
 ## 이전 프로토타입 기록
 
@@ -27,15 +31,15 @@ P2 일부 구현. 경험치·골드 지급·표시와 일반 슬라임 경험치
 
 ## 규칙과 구현 범위
 
-[현행 기획](../../../GAME_DESIGN.md#2-핵심-경험과-플레이-루프) · [미확정·보류 사항](../../../GAME_DESIGN.md#11-미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#p2-보상과-자원-축적--일부-구현)
+[현행 기획](../../../GAME_DESIGN.md#조작과-진행) · [미확정·보류 사항](../../../GAME_DESIGN.md#미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#이전-체크리스트)
 
 현재 수치·규칙은 기획서에서 확인한다. 이 문서는 기획 전체를 복제하거나 후속 기능의 구현 순서를 확정하지 않는다.
 
 ## 코드와 처리 흐름
 
-- [MallowPrototype.RecordKill](../../../Assets/Scripts/Prototype/MallowPrototype.cs)
-- [StageRules.Stats](../../../Assets/Scripts/Prototype/StageRules.cs)
-- [SlimeEnemy.TakeDamage](../../../Assets/Scripts/Prototype/SlimeEnemy.cs)
+- MallowPrototype.RecordKill (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`)
+- StageRules.Stats (이전 경로 `Assets/Scripts/Prototype/StageRules.cs`)
+- SlimeEnemy.TakeDamage (이전 경로 `Assets/Scripts/Prototype/SlimeEnemy.cs`)
 
 적 생성 시 보상 계산 → 실제 처치에서 RecordKill → 경험치·골드 누적. 전투 전환으로 제거된 적은 처치 보상 대상이 아니다.
 

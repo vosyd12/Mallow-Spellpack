@@ -1,5 +1,9 @@
 # 배낭
 
+이전 배낭 기능의 기록을 보존한다. 현행 빌드에서 같은 기능을 사용할 수 있는지는 이 기록으로 판단하지 않는다. [현행 기획과 검토 범위](../../../GAME_DESIGN.md#미확정보류검토-사항)
+
+## 이전 프로토타입 기록
+
 2026-11-05 [UI·표시 품질 MCP 개선](../모바일UI/기록/2026-11-05-INVENTORY_UI_QUALITY.md): 24종을 두 해상도에서 확인하고 보관함 선택/크기·필터·툴팁과 새 지원 장비에 잘못 붙던 먹이 배지를 수정했다. 81칸/24종 배치에서 배지 잘림 0을 확인했다. 아이템 밸런스·전체 저장/전투 기능 검증과 구분하며 임시 그림 상태를 유지한다.
 
 2026-11-05 [빌드 아이템 24종·고블린·분홍 슬라임](기록/2026-11-05-BUILD_ITEMS_AND_GOBLIN.md): 신규 16종과 치명타/마법/펫 장비·문양 쿨타임 감소 최대 30%·변 인접 깃발/수정 효과를 뽑기/배치/툴팁/전투/저장에 연결했다. InventoryBuildBonuses.cs가 변경 캐시와 증폭/대상 맵을 담당하고 PetCompanion은 정의별 외형/공격을 사용한다. 수치 형식 4/내용 2026-11-05.1, 저장 10 유지. 새 그림은 임시이며 정적 확인과 실행 미검증을 구분한다. 아래 8종/슬라임 한 종류 설명은 선행 기록이다.
@@ -32,7 +36,7 @@
 - 배치된 모든 펫이 개별 동행하며 적과 같은 준비·도약·착지 공격을 한다. 투사체 발사 방식은 대체되었다. 아이템 그림만 미세하게 일렁여 조작 영역은 움직이지 않는다.
 - 보스를 처치하면 확장 재화 2개를 받는다. 배낭의 반투명 `+ / 1 재화` 칸을 누르면 한 칸을 개방한다. 사용한 확장량+잔액은 최대 추가 72칸이다. 기존 저장에는 과거 보상을 소급하지 않는다.
 
-세부 수치와 판정은 [현행 기획 6절](../../../GAME_DESIGN.md#6-영구-강화배낭-장비골드-경제), 구현 체크는 [P5](../../../MILESTONES.md#p5-장비-뽑기와-배낭-빌드--일부-구현), 사용자 확인은 [VALIDATION](VALIDATION.md)을 따른다. 아이템 회전·펫 장비와 그 밖의 추가 효과는 이번 범위가 아니다.
+세부 수치와 판정은 [정산과 영구 성장](../../../GAME_DESIGN.md#정산과-영구-성장), 구현 체크는 [P5](../../../MILESTONES.md#이전-체크리스트), 사용자 확인은 [VALIDATION](VALIDATION.md)을 따른다. 아이템 회전·펫 장비와 그 밖의 추가 효과는 이번 범위가 아니다.
 
 ## 애정에 따른 펫 배치 한도 — 구현
 
@@ -48,12 +52,12 @@
 
 ## 코드와 연결
 
-- [CombatRules](../../../Assets/Scripts/Prototype/CombatRules.cs) · [BackpackShape](../../../Assets/Scripts/Prototype/BackpackShape.cs): 보유/배치, 개방 좌표, 확장 재화·후보·저장 이행.
-- [InventorySynergy](../../../Assets/Scripts/Prototype/InventorySynergy.cs): 왼쪽 대상·유효 빈칸·먹이 소모/성장·변경 캐시.
-- [PrototypeHud](../../../Assets/Scripts/Prototype/PrototypeHud.cs) · [InventoryDragItem](../../../Assets/Scripts/Prototype/InventoryDragItem.cs) · [InventorySynergyGraphic](../../../Assets/Scripts/Prototype/InventorySynergyGraphic.cs): 보드·스크롤·좌표 변환·드래그·대상 테두리.
-- [InventoryItemMotion](../../../Assets/Scripts/Prototype/InventoryItemMotion.cs) · [BackpackCellReveal](../../../Assets/Scripts/Prototype/BackpackCellReveal.cs): 그림 일렁임/먹이 제스처·칸 개방 알파/테두리.
-- [MallowPrototype](../../../Assets/Scripts/Prototype/MallowPrototype.cs): 정상 보스 처치 → 재화 → 다음 스테이지, 칸 클릭/먹이 → 모델 → 스탯 재계산 → 저장 변경 표시.
-- [PetCompanion](../../../Assets/Scripts/Prototype/PetCompanion.cs) · [SlimeMotion](../../../Assets/Scripts/Prototype/SlimeMotion.cs): 동행·공유 공격 모션·착지 판정. [보스](../보스/README.md) · [모바일 UI](../모바일UI/README.md) · [저장](../저장오프라인/README.md).
+- CombatRules (이전 경로 `Assets/Scripts/Prototype/CombatRules.cs`) · BackpackShape (이전 경로 `Assets/Scripts/Prototype/BackpackShape.cs`): 보유/배치, 개방 좌표, 확장 재화·후보·저장 이행.
+- InventorySynergy (이전 경로 `Assets/Scripts/Prototype/InventorySynergy.cs`): 왼쪽 대상·유효 빈칸·먹이 소모/성장·변경 캐시.
+- PrototypeHud (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`) · InventoryDragItem (이전 경로 `Assets/Scripts/Prototype/InventoryDragItem.cs`) · InventorySynergyGraphic (이전 경로 `Assets/Scripts/Prototype/InventorySynergyGraphic.cs`): 보드·스크롤·좌표 변환·드래그·대상 테두리.
+- InventoryItemMotion (이전 경로 `Assets/Scripts/Prototype/InventoryItemMotion.cs`) · BackpackCellReveal (이전 경로 `Assets/Scripts/Prototype/BackpackCellReveal.cs`): 그림 일렁임/먹이 제스처·칸 개방 알파/테두리.
+- MallowPrototype (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): 정상 보스 처치 → 재화 → 다음 스테이지, 칸 클릭/먹이 → 모델 → 스탯 재계산 → 저장 변경 표시.
+- PetCompanion (이전 경로 `Assets/Scripts/Prototype/PetCompanion.cs`) · SlimeMotion (이전 경로 `Assets/Scripts/Prototype/SlimeMotion.cs`): 동행·공유 공격 모션·착지 판정. [보스](../보스/README.md) · [모바일 UI](../모바일UI/README.md) · [저장](../저장오프라인/README.md).
 
 정의 원본은 기존 [공통 데이터](../../공통/데이터관리/README.md)를 유지한다. 이번에는 엑셀/JSON의 아이템 정의·확률을 바꾸지 않고 저장 payload만 6으로 확장했다. 구조·대안은 [ARCHITECTURE](ARCHITECTURE.md)에 정리한다.
 
@@ -61,4 +65,4 @@
 
 이전 [세 아이템 구현](기록/2026-11-03-ITEM_SYNERGY_AND_PET_FEEDING.md)과 [CanvasRenderer 수정](기록/2026-11-03-SYNERGY_CANVAS_RENDERER_FIX.md)은 당시 자료다. CanvasRenderer 필수 구성은 유지하며 현재 메시 변경의 실행 결과로 이전 20회 결과를 소급하지 않는다.
 
-현재 요청의 남은 확인은 실제 보스 보상/확장·음수 좌표 드래그/스크롤·제스처/직접 공격·저장 재접속·실기기 사용감이다. 구현하지 않은 기능과 실행 미확인을 구분한다. [후속 설계](기록/2026-11-03-SYNERGY_AND_ITEM_EXTENSIBILITY.md)의 C-033 범용 역색인과 C-034 소지/소켓/합성은 검토이며 추가 아이템은 캐릭터 스탯 확장 후 논의한다. C-032의 추가 발동/통계 표현도 후보로 유지한다. [후보 표](../../../MILESTONES.md#3-추가개선-후보)는 자동 착수 승인이 아니다.
+현재 요청의 남은 확인은 실제 보스 보상/확장·음수 좌표 드래그/스크롤·제스처/직접 공격·저장 재접속·실기기 사용감이다. 구현하지 않은 기능과 실행 미확인을 구분한다. [후속 설계](기록/2026-11-03-SYNERGY_AND_ITEM_EXTENSIBILITY.md)의 C-033 범용 역색인과 C-034 소지/소켓/합성은 검토이며 추가 아이템은 캐릭터 스탯 확장 후 논의한다. C-032의 추가 발동/통계 표현도 후보로 유지한다. [후보 표](../../../MILESTONES.md#추가개선-후보)는 자동 착수 승인이 아니다.

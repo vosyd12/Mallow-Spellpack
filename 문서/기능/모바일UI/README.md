@@ -2,7 +2,7 @@
 
 2026-12-16 [보스 방향 표시](../보스/기록/2026-12-16-BOSS-NAVIGATION.md) · 보스가 화면 밖에 있을 때 SafeArea에 80×80 왕관을 표시한다. 실제 기기 확인은 남았다.
 
-2026-12-16 [보스전 HUD와 정산 검증](기록/2026-12-16-BOSS-HUD.md) · StageInfo가 회중시계와 중앙 숫자에 시간을 전달한다. 종료 연출이 끝나면 정산창을 표시한다. 하단 중앙에 정사각형 스킬 슬롯 5개를 배치했다.
+2026-12-16 [보스전 HUD와 정산 검증](기록/2026-12-16-BOSS-HUD.md) · StageInfo가 회중시계와 중앙 숫자에 시간을 전달한다. 종료 연출이 끝나면 정산창을 표시한다. 하단 중앙에 정사각형 스킬 슬롯 5개를 배치했다. [확대 후 저장값 대조](../../기록/2026-12-16-WORKFLOW-CHECK.md#슬롯-확인)까지 마쳤고 확대 후 화면은 별도 확인이 필요하다.
 
 2026-12-15 [모바일 피해 숫자 가독성 및 연타 배치](기록/2026-12-15-DAMAGE-FEEDBACK.md#모바일-가독성-보강)를 적용했다.
 
@@ -62,15 +62,15 @@
 - 카드: 기존 카드 크기/등장·선택 규칙을 유지하고 보조 도구/확정 버튼 높이를 줄였다.
 - 펫 간식: 원래 입 위치의 기다림/벌림 표정으로 교체한다. 반투명 후보/개방 효과는 내부가 투명한 독립 테두리를 사용한다.
 
-수치/행동 규칙은 [기획 9절](../../../GAME_DESIGN.md#9-모바일-ui), UI 판단 기준은 [UI_RULES](../../작업규칙/UI_RULES.md)를 따른다. 구체 크기는 조정 가능한 구현값이며 모든 화면에서의 사용감 승인이 아니다. 버튼 크기를 늘려 문구를 수용하기보다 글꼴/여백/읽기 영역을 함께 조정한다.
+수치/행동 규칙은 [화면과 사운드](../../../GAME_DESIGN.md#화면과-사운드), UI 판단 기준은 [UI_RULES](../../작업규칙/UI_RULES.md)를 따른다. 구체 크기는 조정 가능한 구현값이며 모든 화면에서의 사용감 승인이 아니다. 버튼 크기를 늘려 문구를 수용하기보다 글꼴/여백/읽기 영역을 함께 조정한다.
 
 ## 코드와 연결
 
-- [PrototypeUi](../../../Assets/Scripts/Prototype/PrototypeUi.cs): 세로 안전 영역·공통 크기/스타일·글자 맞춤·중앙이 투명한 테두리 캐시.
-- [PrototypeHud](../../../Assets/Scripts/Prototype/PrototypeHud.cs): 상단/우측/하단·배낭/강화/재분배·6개 보관함/드롭.
-- [LevelUpHud](../../../Assets/Scripts/Prototype/LevelUpHud.cs): 레벨업/재분배 버튼과 카드 선택 창. 표시 글꼴은 OS 대체 목록을 사용하며 새 폰트 파일은 포함하지 않았다.
-- [InventoryItemMotion](../../../Assets/Scripts/Prototype/InventoryItemMotion.cs) · [BackpackCellReveal](../../../Assets/Scripts/Prototype/BackpackCellReveal.cs): 표정/일렁임·칸 개방 알파/테두리.
-- [GameDataImporter](../../../Assets/Editor/GameDataImporter.cs) · [장비배낭](../장비배낭/README.md): 표정 텍스처 참조와 배낭/펫 규칙. 저장/성장 수치는 유지한다.
+- PrototypeUi (이전 경로 `Assets/Scripts/Prototype/PrototypeUi.cs`): 세로 안전 영역·공통 크기/스타일·글자 맞춤·중앙이 투명한 테두리 캐시.
+- PrototypeHud (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`): 상단/우측/하단·배낭/강화/재분배·6개 보관함/드롭.
+- LevelUpHud (이전 경로 `Assets/Scripts/Prototype/LevelUpHud.cs`): 레벨업/재분배 버튼과 카드 선택 창. 표시 글꼴은 OS 대체 목록을 사용하며 새 폰트 파일은 포함하지 않았다.
+- InventoryItemMotion (이전 경로 `Assets/Scripts/Prototype/InventoryItemMotion.cs`) · BackpackCellReveal (이전 경로 `Assets/Scripts/Prototype/BackpackCellReveal.cs`): 표정/일렁임·칸 개방 알파/테두리.
+- GameDataImporter (이전 경로 `Assets/Editor/GameDataImporter.cs`) · [장비배낭](../장비배낭/README.md): 표정 텍스처 참조와 배낭/펫 규칙. 저장/성장 수치는 유지한다.
 
 ## 확인·남은 범위
 
@@ -78,4 +78,4 @@
 
 이전 근거: [11-03 비정형 확장](../장비배낭/기록/2026-11-03-FREEFORM_EXPANSION_AND_PET_FEEDBACK.md) · [CanvasRenderer 구성](../장비배낭/기록/2026-11-03-SYNERGY_CANVAS_RENDERER_FIX.md) · [외곽선 화면](기록/2026-11-01-BUTTON_BORDER_REFINEMENT.md) · [영역 분리/드래그 배치](기록/2026-10-31-PLAYABLE_LAYOUT.md). 각 기록은 당시 코드의 결과다.
 
-후속 후보 C-005의 배포용 폰트 에셋, C-018의 변경 알림 기반 HUD는 [후보 표](../../../MILESTONES.md#3-추가개선-후보)에 유지한다. 전체 HUD를 이벤트 구조로 바꾸거나 새 패키지를 설치한 작업은 아니다.
+후속 후보 C-005의 배포용 폰트 에셋, C-018의 변경 알림 기반 HUD는 [후보 표](../../../MILESTONES.md#추가개선-후보)에 유지한다. 전체 HUD를 이벤트 구조로 바꾸거나 새 패키지를 설치한 작업은 아니다.

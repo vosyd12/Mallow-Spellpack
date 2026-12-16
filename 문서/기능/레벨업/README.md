@@ -1,5 +1,9 @@
 # 레벨업
 
+[경험치와 스킬](../../../GAME_DESIGN.md#경험치와-스킬) · [카드 처리](../../../Assets/Scripts/Effects/LevelUpCardPanel.cs) · [스킬 현황](../스킬/README.md). 이전 P3 체크와 수동 재분배 설명은 현행 동작의 검증 근거로 사용하지 않는다.
+
+## 이전 프로토타입 기록
+
 현재 구현: [창별 세부 강화/캐릭터 초기화·HP 비율·배낭 판매](../../기록/2026-11-04-MENU_RESETS_BACKPACK_AND_SALES.md). 상시 재분배 버튼은 제거했고 스킬 카드/합체는 리셋하지 않는다. 저장 10/내용 2026-11-04.4, 정적 컴파일만 확인했다. 선행 실행 결과는 변경 전 상태다.
 
 현재 기준: [합체 2종·레벨업 카드·동적 슬롯·형식 4](../스킬/기록/2026-11-03-FUSION_IMPLEMENTATION.md). 영문 LEVEL UP 버튼·합체 카드 효과·독립 투사체 수 강화와 C-031 지연 우려를 반영했다. 런타임/Editor 정적 컴파일만 확인했으며 새 35개 회귀·Play·화면·실기기·성능은 미실행이다. 아래 이전 5종/형식 3·28개 정의와 과거 실행 결과는 해당 시점 자료다.
@@ -15,7 +19,7 @@ P3 구현 완료. 기본 실행의 비용·성장표·시간·카드 도구·재
 
 ## 현행 규칙과 사용
 
-[기획 4절](../../../GAME_DESIGN.md#4-경험치-누적형-수동-레벨업과-스킬) · [P3](../../../MILESTONES.md#p3-수동-레벨업과-카드-선택)
+[경험치와 스킬](../../../GAME_DESIGN.md#경험치와-스킬) · [P3](../../../MILESTONES.md#이전-체크리스트)
 
 첫 요구량은 70 XP다. 우측 레벨업 버튼은 경험치가 충분하면 활성화된다. 카드 미리보기 후 확정하거나 5초 무입력 시 무작위 확정한다. 재추첨/삭제/제외는 회차별 각 1회 무료다. 정확한 계산·후보·정산 규칙은 기획서 한 곳에서 관리한다.
 
@@ -23,10 +27,10 @@ P3 구현 완료. 기본 실행의 비용·성장표·시간·카드 도구·재
 
 ## 코드와 연결
 
-- [SkillProgression](../../../Assets/Scripts/Prototype/SkillProgression.cs): 요구량·스킬 단계·3칸 추첨·제외·제한시간·선택권·강화 투자 원장.
-- [MallowPrototype](../../../Assets/Scripts/Prototype/MallowPrototype.cs): 경험치/골드 차감·환급·전투/쿨다운 정지·실제 시전 적용.
-- [LevelUpHud](../../../Assets/Scripts/Prototype/LevelUpHud.cs): 우측 레벨업/재분배 진입·카드 연출/미리보기/확정.
-- [PrototypeHud](../../../Assets/Scripts/Prototype/PrototypeHud.cs): 강화·재분배 확인 창과 실제 비용/단계 표시.
+- SkillProgression (이전 경로 `Assets/Scripts/Prototype/SkillProgression.cs`): 요구량·스킬 단계·3칸 추첨·제외·제한시간·선택권·강화 투자 원장.
+- MallowPrototype (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): 경험치/골드 차감·환급·전투/쿨다운 정지·실제 시전 적용.
+- LevelUpHud (이전 경로 `Assets/Scripts/Prototype/LevelUpHud.cs`): 우측 레벨업/재분배 진입·카드 연출/미리보기/확정.
+- PrototypeHud (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`): 강화·재분배 확인 창과 실제 비용/단계 표시.
 - [자료구조와 흐름](ARCHITECTURE.md) · [사용자 확인 목록](VALIDATION.md).
 
 보상·스킬·보스·배낭·저장과 연결된다. 카드 동안 전투는 멈추고 일반 메뉴에서는 전투가 계속된다. 현재 스킬·재분배 저장은 구현했으며 오프라인 보상과 구분한다.
@@ -37,4 +41,4 @@ P3 구현 완료. 기본 실행의 비용·성장표·시간·카드 도구·재
 
 컴파일·Editor 화면과 기본 설정 연결을 확인한 범위는 최신 기록을 따른다. 전체 기능 회귀·실기기·장기 경제·사용자 최종 승인은 아직 없다. 별도 마법공격력·합체·상황 인지 AI는 이번 완료 범위가 아니다.
 
-후속 후보: [C-020 상황 인지 선택·C-021 자동 시작·C-022 일부 환급·C-024 계산 분리](../../../MILESTONES.md#3-추가개선-후보). 후보 등록은 착수 승인이 아니다.
+후속 후보: [C-020 상황 인지 선택·C-021 자동 시작·C-022 일부 환급·C-024 계산 분리](../../../MILESTONES.md#추가개선-후보). 후보 등록은 착수 승인이 아니다.

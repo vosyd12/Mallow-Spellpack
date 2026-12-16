@@ -12,6 +12,8 @@
 
 플레이어 외형을 새로 설계하고 파츠 리깅과 모션을 다시 구성하는 방향을 검토한다. [플레이어 외형·리깅·모션](../../기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md#플레이어-외형리깅모션)
 
+## 이전 프로토타입 기록
+
 갱신일: 2026-10-30. 코드 기준: [대조 가능한 스냅샷](../../기록/2026-10-30-DOCUMENTATION_BEST_PRACTICE_REVIEW.md#코드-기준과-보존-확인). 미커밋 변경을 포함하며 [대조 방법](../../기록/2026-10-30-DOCUMENTATION_FOLLOWUP.md#코드-기준과-대조-방법)을 따른다. 이번 문서 정리에서 새 실행 검증은 하지 않았다.
 
 캐릭터·슬라임·스킬의 시각 표현과 가독성 관련 문서를 관리한다.
@@ -22,15 +24,15 @@
 
 ## 규칙과 구현 범위
 
-[현행 기획](../../../GAME_DESIGN.md#10-아트비주얼-방향) · [미확정·보류 사항](../../../GAME_DESIGN.md#11-미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#p8-모바일-통합과-재접속)
+[현행 기획](../../../GAME_DESIGN.md#화면과-사운드) · [미확정·보류 사항](../../../GAME_DESIGN.md#미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#이전-체크리스트)
 
 현재 수치·규칙은 기획서에서 확인한다. 이 문서는 기획 전체를 복제하거나 후속 기능의 구현 순서를 확정하지 않는다.
 
 ## 코드와 처리 흐름
 
-- [PrototypeVisuals](../../../Assets/Scripts/Prototype/PrototypeVisuals.cs)
-- [SlimeEnemy 시각 표현](../../../Assets/Scripts/Prototype/SlimeEnemy.cs)
-- [PlayerAgent 시각 표현](../../../Assets/Scripts/Prototype/PlayerAgent.cs)
+- PrototypeVisuals (이전 경로 `Assets/Scripts/Prototype/PrototypeVisuals.cs`)
+- SlimeEnemy 시각 표현 (이전 경로 `Assets/Scripts/Prototype/SlimeEnemy.cs`)
+- PlayerAgent 시각 표현 (이전 경로 `Assets/Scripts/Prototype/PlayerAgent.cs`)
 
 PrototypeVisuals.Shape·ElementColor를 각 전투 객체가 사용한다. 현행 도형 표현을 최종 아트 채택이나 모든 원안 기술 권장안의 승인으로 해석하지 않는다.
 
@@ -50,6 +52,6 @@ PrototypeVisuals.Shape·ElementColor를 각 전투 객체가 사용한다. 현�
 
 ## 후속 후보
 
-[C-014](../../../MILESTONES.md#3-추가개선-후보) · [C-015](../../../MILESTONES.md#3-추가개선-후보) · [C-016](../../../MILESTONES.md#3-추가개선-후보)
+[C-014](../../../MILESTONES.md#추가개선-후보) · [C-015](../../../MILESTONES.md#추가개선-후보) · [C-016](../../../MILESTONES.md#추가개선-후보)
 
 후보 등록·폴더 생성은 착수 승인이 아니다. 현재 요청의 범위를 넘어 자동으로 다음 기능을 시작하지 않는다.

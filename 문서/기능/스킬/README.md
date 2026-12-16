@@ -56,18 +56,18 @@
 
 바람 벽/화염 장벽은 원형 띠와 적 반경이 겹칠 때 주기적으로 피해를 준다. 몸 전체가 띠 안쪽으로 들어오면 무피해이며 회전 이펙트의 개별 빈틈은 판정하지 않는다. [판정 확인](../보스/기록/2026-11-03-BOSS_SHARED_LEAP.md#두-장벽의-판정-확인)을 따른다.
 
-합체 순간 원본 골드는 환급/승계하지 않는다. 원본 단계·투자 원장은 보존하되 재분배 전까지 비활성/후보 제외다. 합체기는 Lv.1·독립 강화 0으로 시작하는 구현 기본값이며 기존 별도 재분배의 원장 환급은 유지한다. 투사체 수의 비용/상한/각도와 독립 계수는 에이전트 선택 임시값이다. [현행 기획](../../../GAME_DESIGN.md#5-속성과-스킬-합체)을 따른다.
+합체 순간 원본 골드는 환급/승계하지 않는다. 원본 단계·투자 원장은 보존하되 재분배 전까지 비활성/후보 제외다. 합체기는 Lv.1·독립 강화 0으로 시작하는 구현 기본값이며 기존 별도 재분배의 원장 환급은 유지한다. 투사체 수의 비용/상한/각도와 독립 계수는 에이전트 선택 임시값이다. [현행 기획](../../../GAME_DESIGN.md#경험치와-스킬)을 따른다.
 
 합체 카드는 FUSION/합체·재료/결과 문구, 금빛 바탕/테두리·추가 회전/맥동으로 구분한다. 레벨업 버튼은 영문 LEVEL UP과 판타지 분위기의 파랑/금색·굵은 영문 폰트로 변경했다. 실제 화면/사용감은 아직 확인하지 않았다.
 
 ## 코드·저장·정지 경계
 
-- [SkillProgression](../../../Assets/Scripts/Prototype/SkillProgression.cs): 후보·합체 조건/확정·원장·독립 강화·실제 5슬롯·재분배·Capture/Restore.
-- [MallowPrototype](../../../Assets/Scripts/Prototype/MallowPrototype.cs): 자원·전투·카드 정지와 저장 연결.
-- [합체 공격](../../../Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs) · [기본 새 효과](../../../Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs): 독립 AUTO/쿨다운·부채꼴·화염 띠·효과 정리.
-- [SpellBolt](../../../Assets/Scripts/Prototype/SpellBolt.cs): 기존 풀을 재사용하는 전기 방전 모드·이동 선분 범위·투사체별 타격 이력.
-- [LevelUpHud](../../../Assets/Scripts/Prototype/LevelUpHud.cs) · [PrototypeHud](../../../Assets/Scripts/Prototype/PrototypeHud.cs): 합체 카드/영문 버튼·동적 슬롯·7종 강화/투사체 항목.
-- [외부 수치](../../../GameData/README.md) · [저장 구조](../저장오프라인/ARCHITECTURE.md): 내용 버전 2026-11-03.3·payload 4·기존 1/2/3 호환. 원본 투자/합체·선택 중 종류·슬롯·AUTO를 함께 기록한다.
+- SkillProgression (이전 경로 `Assets/Scripts/Prototype/SkillProgression.cs`): 후보·합체 조건/확정·원장·독립 강화·실제 5슬롯·재분배·Capture/Restore.
+- MallowPrototype (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.cs`): 자원·전투·카드 정지와 저장 연결.
+- 합체 공격 (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.FusionSkills.cs`) · 기본 새 효과 (이전 경로 `Assets/Scripts/Prototype/MallowPrototype.ElementalSkills.cs`): 독립 AUTO/쿨다운·부채꼴·화염 띠·효과 정리.
+- SpellBolt (이전 경로 `Assets/Scripts/Prototype/SpellBolt.cs`): 기존 풀을 재사용하는 전기 방전 모드·이동 선분 범위·투사체별 타격 이력.
+- LevelUpHud (이전 경로 `Assets/Scripts/Prototype/LevelUpHud.cs`) · PrototypeHud (이전 경로 `Assets/Scripts/Prototype/PrototypeHud.cs`): 합체 카드/영문 버튼·동적 슬롯·7종 강화/투사체 항목.
+- 외부 수치 (이전 경로 `GameData/README.md`) · [저장 구조](../저장오프라인/ARCHITECTURE.md): 내용 버전 2026-11-03.3·payload 4·기존 1/2/3 호환. 원본 투자/합체·선택 중 종류·슬롯·AUTO를 함께 기록한다.
 
 모든 액티브의 카드/보스 쿨다운 보존·사망/프로세스 재접속 초기화를 유지한다. 이미 발사한 공격의 수치는 소급하지 않는다. 소모되는 바람 잔류 효과만 합체 때 정리하고 다른 합체기 공격을 일괄 취소하지 않는다.
 
