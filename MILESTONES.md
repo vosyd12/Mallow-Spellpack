@@ -115,6 +115,7 @@
 
 > **플레이어 3D 모델링은 2026-12-15에 지정한 PC에서만 진행한다.** [작업 환경과 중단 기준](문서/기록/2026-12-15-IMPLEMENTATION-BACKLOG.md#플레이어-3d-작업-환경)
 
+- [ ] [신규 마법사](문서/기능/아트표현/기록/2026-12-16-PLAYER-DESIGN.md)의 28개 기본 파츠와 몸통·얼굴 교체, 머리카락·옷자락 프레임을 본편에 연결한다.
 - [ ] 좌우 ¾ 외형을 이동 방향에 맞춰 전환하고 Animator와 Animation Clip에 연결한다.
 - [ ] 팔·다리를 리깅해 실제 게임 화면에서도 발 교대와 팔의 움직임이 구분되도록 걷기 자세를 만든다.
 - [ ] 이동 중에도 하체 걷기를 유지하고, 지팡이를 크게 휘두르는 순간에 투사체가 발사되도록 공격 자세와 발사 지점을 맞춘다.
@@ -138,7 +139,7 @@
 | LOBBY-TRANSITION | 제안 | M1 | [로비 성장](문서/기능/영구강화/README.md) | [초원 거점과 복귀·출전 연출](문서/기능/영구강화/기록/2026-12-08-LOBBY-UI-DIRECTION.md#초원-거점-시안) |
 | LOBBY-UI-INTERACTIONS | 검토 | M1 | [로비 성장](문서/기능/영구강화/README.md) | [포인트·카드 아이콘, 획득 결과, 창 닫기와 슬롯 맞교환 피드백](문서/기능/영구강화/기록/2026-12-09-LOBBY-UI-FOLLOW-UP.md#후속-제안) |
 | INGAME-COMBAT-EXPANSION | 검토 | M1·M4·M5 | [자동전투](문서/기능/자동전투/README.md) | [적 성장·피해 표시 등 남은 검토 범위](문서/기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md) |
-| PLAYER-3D | 검토 | M4 | [아트표현](문서/기능/아트표현/README.md) | [플레이어만 3D로 제작하는 안 · 지정 PC 한정](GAME_DESIGN.md#플레이어와-전투-연출) |
+| PLAYER-3D | 보류 | M4 | [아트표현](문서/기능/아트표현/README.md) | [플레이어만 3D로 제작하는 안 · 지정 PC 한정](GAME_DESIGN.md#플레이어와-모션) |
 | INGAME-POST-PROCESSING | 검토 | M4 | [아트표현](문서/기능/아트표현/README.md) | [기존 Bloom, 색 보정과 비네트 비교안](문서/기록/2026-12-11-MEADOW-LAYOUT-AND-POST-PROCESSING.md#후처리-비교안) |
 | MEADOW-SPRITE-RENDERERS | 보류 | M4 | [아트표현](문서/기능/아트표현/README.md) | [1차 빌드 후 식생 그림자 통합 효과 측정](문서/기능/아트표현/기록/2026-12-14-MEADOW-BALANCE.md#spriterenderer-개선-후보) |
 | MEADOW-EXPANSION | 검토 | M5 | [자동전투](문서/기능/자동전투/README.md) | [화면 비율별 모서리 생성과 나무 우회 이동](문서/기능/아트표현/기록/2026-12-14-MEADOW-BALANCE.md#변경-전-실행-결과) |
