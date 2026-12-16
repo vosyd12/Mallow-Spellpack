@@ -57,6 +57,10 @@ public class StageScenery : MonoBehaviour
 
     private readonly List<Vector2> _treePositions = new();
 
+    private readonly List<Collider2D> _treeColliders = new();
+
+    public IReadOnlyList<Collider2D> TreeColliders => _treeColliders;
+
     // 기존 배경을 정리하고 외곽 나무부터 순서대로 배치한다.
     public void Rebuild()
     {
@@ -126,6 +130,7 @@ public class StageScenery : MonoBehaviour
         _spawnedObjects.Clear();
         _placedPositions.Clear();
         _treePositions.Clear();
+        _treeColliders.Clear();
     }
 
     private void SpawnGroup(
@@ -310,6 +315,12 @@ public class StageScenery : MonoBehaviour
         if (group == _trees || group == _boundaryTrees)
         {
             _treePositions.Add(position);
+
+            // 실제로 이동을 막는 나무 뿌리만 경로 탐색에 전달한다.
+            if (scenery.TryGetComponent(out Collider2D trunk) && !trunk.isTrigger)
+            {
+                _treeColliders.Add(trunk);
+            }
         }
     }
 

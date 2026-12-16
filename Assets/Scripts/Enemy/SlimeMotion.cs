@@ -3,7 +3,7 @@ using System.Collections;
 
 [RequireComponent(typeof(Enemy), typeof(Rigidbody2D))]
 // 슬라임의 도약·착지·공격 타이밍을 물리 이동과 Animator 상태에 맞춘다.
-public class SlimeMotion : MonoBehaviour
+public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
 {
     // Attack 클립의 하강·첫 착지 키 시간과 함께 유지한다.
     private const float AttackDescentTime = 0.64f;
@@ -103,6 +103,7 @@ public class SlimeMotion : MonoBehaviour
 
     private Enemy _enemy;
     private Rigidbody2D _rd;
+    private IEnemyNavigation _navigation;
 
     private MotionState _state;
     private float _stateTime;
@@ -129,6 +130,12 @@ public class SlimeMotion : MonoBehaviour
         EnemySize.Large => 0.38f,
         _ => 0.18f
     };
+
+    // 스포너가 우회 기능을 연결한 개체에서만 이동 경로를 보정한다.
+    public void SetNavigation(IEnemyNavigation navigation)
+    {
+        _navigation = navigation;
+    }
 
     private void Awake()
     {
@@ -270,7 +277,8 @@ public class SlimeMotion : MonoBehaviour
             case MotionState.Prepare:
                 Vector2 offset = (Vector2)_enemy.Target.position - _rd.position;
                 bool attack = _attackCooldownRemaining <= 0f &&
-                    offset.sqrMagnitude <= _attackRange * _attackRange;
+                    offset.sqrMagnitude <= _attackRange * _attackRange &&
+                    CanReachAttackRange();
                 if (attack && !_enemy.EnemyState.IsBoss)
                 {
                     _attackStartTime ??= _stateTime +
@@ -371,6 +379,20 @@ public class SlimeMotion : MonoBehaviour
             _enemy.Target != null && _stopRemaining <= 0f && Time.timeScale > 0f;
     }
 
+    // 나무 앞에서 착지해도 피해 반경이 닿는 경우에만 공격을 준비한다.
+    private bool CanReachAttackRange()
+    {
+        // 우회를 사용하지 않는 슬라임은 기존 거리와 재사용 대기시간만 검사한다.
+        if (_navigation == null)
+        {
+            return true;
+        }
+
+        Vector2 target = _enemy.Target.position;
+        Vector2 landing = _navigation.LimitTravel(_rd.position, target);
+        return (target - landing).sqrMagnitude <= _attackHitRange * _attackHitRange;
+    }
+
     private void BeginJump(bool attack)
     {
         if (attack)
@@ -382,7 +404,10 @@ public class SlimeMotion : MonoBehaviour
         }
         else
         {
-            SetJumpTrajectory(_jumpDuration, 1f);
+            // 추적 도약에만 경유지를 사용하고 실제 공격 대상은 유지한다.
+            Vector2 target = _enemy.Target.position;
+            Vector2 waypoint = _navigation?.GetWaypoint(_rd.position, target) ?? target;
+            SetJumpTrajectory(waypoint, _jumpDuration, 1f);
         }
 
         ChangeState(attack ? MotionState.Attack : MotionState.Jump);
@@ -393,12 +418,16 @@ public class SlimeMotion : MonoBehaviour
         float flight = AttackImpactTime - AttackTakeoffTime;
         // 준비가 길어져도 속도 상한이 허용하는 공격 도달 거리를 유지한다.
         float speedMultiplier = _attackMoveSpeedMultiplier * AttackTravelReference / flight;
-        SetJumpTrajectory(_attackDuration * flight, speedMultiplier);
+        // 이륙 직전 플레이어가 나무 뒤로 이동해도 장애물까지만 전진한다.
+        Vector2 target = _enemy.Target.position;
+        Vector2 landing = _navigation?.LimitTravel(_rd.position, target) ?? target;
+        SetJumpTrajectory(landing, _attackDuration * flight, speedMultiplier);
     }
 
-    private void SetJumpTrajectory(float duration, float speedMultiplier)
+    // 선택한 지점까지 도약할 방향과 속도만 계산한다.
+    private void SetJumpTrajectory(Vector2 destination, float duration, float speedMultiplier)
     {
-        Vector2 offset = (Vector2)_enemy.Target.position - _rd.position;
+        Vector2 offset = destination - _rd.position;
         _jumpDirection = offset.normalized;
 
         // 도약 중 목표 지점을 지나치지 않도록 속도를 제한한다.

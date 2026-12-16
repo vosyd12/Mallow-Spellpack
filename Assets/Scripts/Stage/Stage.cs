@@ -1,6 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
+// 현재 회차가 종료된 원인을 구분한다.
+public enum RunEndReason
+{
+    PlayerDeath,
+    BossTimeOut
+}
+
 // 일반 전투, 카드 선택, 보스전과 스테이지 재시작의 진행 순서를 관리한다.
 public class Stage : MonoBehaviour
 {
@@ -36,7 +43,7 @@ public class Stage : MonoBehaviour
 
 
     [SerializeField, Min(0.1f)]
-    private float _bossIntroDuration = 1f;
+    private float _bossIntroDuration = 2f;
 
     [SerializeField, Range(0.2f, 1f)]
     private float _bossZoomFactor = 0.5f;
@@ -45,10 +52,13 @@ public class Stage : MonoBehaviour
     private AnimationCurve _bossIntroCurve;
 
     [SerializeField]
-    private float _bossFightDuration = 15f;
+    private float _bossFightDuration = 30f;
 
     [SerializeField]
     private RunResultPanel _runResultPanel;
+
+    [SerializeField]
+    private GameOverPresentation _gameOverPresentation;
 
     [Header("정산 배점")]
     [SerializeField, Min(0)] 
@@ -73,6 +83,13 @@ public class Stage : MonoBehaviour
 
     private bool _isRestarting;
 
+    private float _runStartedAt;             // 현재 회차 시작 시각
+    private float _runSurvivalTime;          // 종료 시점의 생존 시간
+    private float? _remainingBossHealth;     // 종료 시점의 보스 체력 비율
+    private int _reachedLevel;               // 종료 시점의 플레이어 레벨
+
+    private RunEndReason _runEndReason;
+
     public bool IsRestarting => _isRestarting;
 
     private int _killCount;
@@ -88,27 +105,42 @@ public class Stage : MonoBehaviour
     private bool _isBossIntroPlaying;
 
     private bool CanContinueStage =>
-        _player != null && !_player.IsDead && !_isRestarting;
+        _player != null &&
+        !_player.IsDead &&
+        !_isRestarting &&
+        !_isRunEnding;
 
     public bool CanSpawnNormalEnemies =>
-        CanContinueStage && !_isBossIntroPlaying && _activeBoss == null;
+        CanContinueStage && 
+        !_isBossIntroPlaying && 
+        _activeBoss == null;
 
     public bool CanFight =>
-        CanContinueStage && !_isBossIntroPlaying &&
-        (_activeBoss == null || !_activeBoss.IsDead);
+        CanContinueStage && 
+        !_isBossIntroPlaying &&
+        (_activeBoss == null || 
+        !_activeBoss.IsDead);
 
     private void Start()
     {
+        _runStartedAt = Time.time;
+
         EnterStage(_stageNumber);
     }
 
     private void LateUpdate()
     {
-        // 게이지 만충과 플레이어 사망이 겹치면 재시작을 우선한다.
+        // 회차 종료가 확정되면 추가 전투 처리를 중단한다.
+        if (_isRunEnding)
+        {
+            return;
+        }
+
         GameOver();
         UpdateBossTimer();
 
-        if(!CanFight)
+        // 사망 또는 시간 초과로 전투가 종료되면 후속 처리를 막는다.
+        if (!CanFight)
         {
             return;
         }
@@ -208,33 +240,30 @@ public class Stage : MonoBehaviour
 
         finally
         {
-            // 연출 종료나 재시작 시 원래 전투 구도를 복구한다.
-            // 보스 연출 종료 시 현재 화면 비율에 맞춰 카메라를 복구한다.
+            // 연출이 종료되면 기존 카메라 위치와 확대 크기를 복구한다.
             if (follow != null)
             {
                 follow.ApplyCameraView(originalPosition, originalSize);
             }
+
             else
             {
                 camera.transform.position = originalPosition;
                 camera.orthographicSize = originalSize;
             }
+
             _isBossIntroPlaying = false;
 
-            // 카메라 복귀 후 숫자 카운트다운과 모래시계를 함께 시작한다.
-            if (CanFight && 
-                _activeBoss != null)
-            {
-                _bossFightEndsAt = Time.time + _bossFightDuration;
-                _stageInfo?.StartBossTimerAnimation();
-            }
-
-            if(resumeFollow)
+            // 연출 이전에 카메라 추적을 사용했다면 다시 활성화한다.
+            if (resumeFollow && follow != null)
             {
                 follow.enabled = true;
             }
         }
+
+        StartBossFight();
     }
+
 
     public void EnterStage(int stageNumber)
     {
@@ -287,24 +316,51 @@ public class Stage : MonoBehaviour
     }
 
 
-    // 플레이어 사망 시 전투를 종료하고 정산 화면을 준비한다.
+    // 플레이어가 사망하면 현재 회차의 종료를 요청한다.
     public void GameOver()
     {
-        // 이미 종료 처리 중이거나 플레이어가 살아 있다면 기존 상태를 유지한다.
-        if (_isRunEnding ||
-            _isRestarting ||
-            _player == null ||
+        // 플레이어가 없거나 살아 있다면 현재 전투를 유지한다.
+        if (_player == null || 
             !_player.IsDead)
         {
             return;
         }
 
-        _isRunEnding = true;
+        EndRun(RunEndReason.PlayerDeath);
+    }
 
-        ResetBossPresentation();
+
+    // 회차 종료를 확정하고 정산에 필요한 데이터를 저장한다.
+    private void EndRun(RunEndReason reason)
+    {
+        // 종료 또는 재시작이 진행 중이면 중복 정산을 방지한다.
+        if (_isRunEnding || 
+            _isRestarting)
+        {
+            return;
+        }
+
+        // 추가 전투 처리를 차단하고 종료 원인을 기록한다.
+        _isRunEnding = true;
+        _runEndReason = reason;
+
+        CaptureRunResult();
+
+        // 시간 초과 시 마지막 숫자 0을 전달하고 타이머를 정지한다.
+        if (reason == RunEndReason.BossTimeOut)
+        {
+            _bossFightEndsAt = -1f;
+            _stageInfo?.ShowBossTimeOut();
+        }
+
+        else
+        {
+            ResetBossPresentation();
+        }
+
         ClearBullets();
 
-        // 회차 종료 후 미수집 구슬이 경험치를 지급하지 않도록 회수한다.
+        // 회차 종료 시 남아 있는 경험치 구슬을 회수한다.
         if (_experienceOrbSpawner != null)
         {
             _experienceOrbSpawner.ClearAll();
@@ -313,38 +369,90 @@ public class Stage : MonoBehaviour
         StartCoroutine(ShowRunResult());
     }
 
+    // 전투 상태를 정리하기 전에 정산에 필요한 값을 저장한다.
+    private void CaptureRunResult()
+    {
+        _runSurvivalTime = Mathf.Max(0f, Time.time - _runStartedAt);
+        _reachedLevel = _player.PlayerState.Level;
+
+        // 보스가 없는 일반 전투에서는 잔여 체력 정보를 비워 둔다.
+        _remainingBossHealth = _activeBoss != null
+            ? Mathf.Clamp01(_activeBoss.HealthRatio)
+            : (float?)null;
+    }
+
+    // 현재 회차의 점수와 보상을 계산하고 종료 연출 후 정산창을 표시한다.
     private IEnumerator ShowRunResult()
     {
-        var small = (Count: _smallKills, 
-                     Score: _smallKills * _smallSlimePoints);
+        var small = (
+            Count: _smallKills,
+            Score: _smallKills * _smallSlimePoints);
 
-        var medium = (Count: _mediumKills, 
-                      Score: _mediumKills * _mediumSlimePoints);
+        var medium = (
+            Count: _mediumKills,
+            Score: _mediumKills * _mediumSlimePoints);
 
-        var large = (Count: _largeKills, 
-                     Score: _largeKills * _largeSlimePoints);
+        var large = (
+            Count: _largeKills,
+            Score: _largeKills * _largeSlimePoints);
 
-        var boss = (Count: _bossKills, 
-                    Score: _bossKills * _bossPoints);
+        var boss = (
+            Count: _bossKills,
+            Score: _bossKills * _bossPoints);
 
-        var stages = (Count: _clearedStages, 
-                      Score: _clearedStages * _stageClearPoints);
+        var stages = (
+            Count: _clearedStages,
+            Score: _clearedStages * _stageClearPoints);
 
-        int totalScore = small.Score + medium.Score + large.Score
-            + boss.Score + stages.Score;
+        int totalScore = small.Score
+            + medium.Score
+            + large.Score
+            + boss.Score
+            + stages.Score;
 
-        // 100점당 1포인트를 지급하며 최소 지급량은 1이다.
+        // 기존 정산 공식에 따라 영구 강화 포인트를 한 번만 지급한다.
         int earnedPoints = Mathf.Max(1, totalScore / 100);
+
         PermanentUpgradePoints.Add(earnedPoints);
 
-        if (_screenTransition != null)
+
+        // 게임 종료 전용 연출이 연결되어 있으면 해당 연출을 우선 재생한다.
+        if (_gameOverPresentation != null &&
+            _gameOverPresentation.isActiveAndEnabled)
         {
-            yield return _screenTransition.Cover();
+            yield return _gameOverPresentation.Play(_runEndReason);
         }
 
+        // 전용 연출이 준비되지 않은 경우 기존 화면 전환을 유지한다.
+        else
+        {
+            // 시간 초과 시 마지막 카운트다운 표시 시간을 확보한다.
+            if (_runEndReason == RunEndReason.BossTimeOut)
+            {
+                yield return new WaitForSecondsRealtime(0.3f);
+            }
+
+            if (_screenTransition != null)
+            {
+                yield return _screenTransition.Cover();
+            }
+        }
+
+        ResetBossPresentation();
+
         _runResultPanel.Show(
-            _stageNumber, small, medium, large, boss, stages,
-            totalScore, earnedPoints);
+            _runEndReason,
+            _stageNumber,
+            _runSurvivalTime,
+            _reachedLevel,
+            _remainingBossHealth,
+            small,
+            medium,
+            large,
+            boss,
+            stages,
+            totalScore,
+            earnedPoints);
     }
 
 
@@ -457,31 +565,43 @@ public class Stage : MonoBehaviour
         CompleteStage();
     }
 
-
+    // 실제 보스전 종료 시각을 기준으로 남은 시간과 UI를 갱신한다.
     private void UpdateBossTimer()
     {
-        if (_bossFightEndsAt < 0f)
+        // 진행 중인 보스전이 없거나 회차가 종료됐다면 갱신하지 않는다.
+        if (_bossFightEndsAt < 0f || 
+            _isRunEnding)
         {
             return;
         }
 
-        if (!CanFight || 
-            _activeBoss == null)
+        // 보스 처치가 확정되면 시간 초과 처리와 카운트다운을 중단한다.
+        if (_activeBoss == null || 
+            _activeBoss.IsDead)
         {
             ResetBossPresentation();
             return;
         }
 
-        float remaining = _bossFightEndsAt - Time.time;
-
-        if(remaining <= 0f)
+        // 전투를 계속할 수 없는 상태에서는 시간 초과를 처리하지 않는다.
+        if (!CanFight)
         {
-            // 타이머가 만료되면 같은 스테이지의 일반 전투로 돌아간다.
-            BeginStageRestart();
+            ResetBossPresentation();
             return;
         }
 
-        _stageInfo?.SetBossTimerSeconds(Mathf.CeilToInt(remaining));
+        float remaining = 
+            Mathf.Max(0f, _bossFightEndsAt - Time.time);
+
+        // 제한 시간이 만료되면 시간 초과 원인으로 회차를 종료한다.
+        if (remaining <= 0f)
+        {
+            EndRun(RunEndReason.BossTimeOut);
+            return;
+        }
+
+        // 실수 단위의 남은 시간을 전달해 시계와 숫자를 함께 갱신한다.
+        _stageInfo?.UpdateBossTimer(remaining, _bossFightDuration);
     }
 
     private void ResetBossPresentation()
@@ -561,5 +681,27 @@ public class Stage : MonoBehaviour
             isBoss,
             _clearedStages,
             _player);
+    }
+
+    // 보스 등장 연출 종료 후 전투 제한 시간과 타이머 표시를 시작한다.
+    private void StartBossFight()
+    {
+        // 전투 조건을 충족하지 못하면 기존 보스 UI를 정리한다.
+        if (!CanFight || _activeBoss == null)
+        {
+            ResetBossPresentation();
+            return;
+        }
+
+        // 이미 진행 중인 보스전의 제한 시간을 다시 설정하지 않는다.
+        if (_bossFightEndsAt >= 0f)
+        {
+            return;
+        }
+
+        _bossFightEndsAt = Time.time + _bossFightDuration;
+
+        _stageInfo?.StartBossTimer(_bossFightDuration);
+        _stageInfo?.TrackBoss(_activeBoss.transform, Camera.main);
     }
 }

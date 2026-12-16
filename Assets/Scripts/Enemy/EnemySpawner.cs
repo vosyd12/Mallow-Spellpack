@@ -53,6 +53,15 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField, Min(1)]
     private int _maxSpawnAttempts = 40;        // 생성 위치 탐색 최대 횟수
 
+    [SerializeField, Header("보스 생성 거리"), Min(0f)]
+    private float _bossMinDistance = 7f;       // 플레이어 기준 최소 거리(월드 단위)
+
+    [SerializeField, Min(0f)]
+    private float _bossMaxDistance = 10f;      // 플레이어 기준 최대 거리(월드 단위)
+
+    private readonly EnemyNavigationGrid _bossGrid = new();
+    private float _nextBossAttemptTime;
+
     private readonly List<Enemy> _enemies =
         new List<Enemy>();                     // 현재 생성된 적 목록
 
@@ -105,7 +114,7 @@ public class EnemySpawner : MonoBehaviour
         }
 
         // 유효한 위치를 찾지 못하면 다음 생성 주기까지 기다린다.
-        if (!TryGetSpawnPosition(out Vector3 position))
+        if (!TryGetSpawnPosition(_playerSafeDistance, _maxSpawnDistance, out Vector3 position))
         {
             return;
         }
@@ -139,15 +148,16 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // 플레이어 주변에서 맵 경계와 생성 조건을 만족하는 위치를 찾는다.
-    private bool TryGetSpawnPosition(out Vector3 position)
+    private bool TryGetSpawnPosition(float minimum, float maximum,
+        out Vector3 position, EnemyNavigationGrid grid = null)
     {
         position = default;
 
-        // 필수 참조가 없으면 이번 일반 적 생성을 보류한다.
+        // 필수 참조가 없으면 이번 생성을 보류한다.
         if (_player == null ||
             _stage == null ||
             _stageScenery == null ||
-            _spawnCamera == null)
+            (grid == null && _spawnCamera == null))
         {
             return false;
         }
@@ -158,18 +168,17 @@ public class EnemySpawner : MonoBehaviour
         // 생성 영역이나 거리 설정이 유효하지 않으면 탐색하지 않는다.
         if (halfSize.x <= 0f ||
             halfSize.y <= 0f ||
-            _maxSpawnDistance <= _playerSafeDistance)
+            maximum < minimum || maximum <= 0f ||
+            (grid == null && maximum == minimum))
         {
             return false;
         }
 
         Vector2 playerPosition = _player.transform.position;
 
-        float minimumSquared =
-            _playerSafeDistance * _playerSafeDistance;
-
-        float maximumSquared =
-            _maxSpawnDistance * _maxSpawnDistance;
+        float minimumSquared = minimum * minimum;
+        float maximumSquared = maximum * maximum;
+        float bestRemaining = float.PositiveInfinity;
 
         for (int attempt = 0; attempt < _maxSpawnAttempts; attempt++)
         {
@@ -201,8 +210,8 @@ public class EnemySpawner : MonoBehaviour
                 continue;
             }
 
-            // 플레이어 화면 안에서 적이 나타나는 것을 방지한다.
-            if (IsInsideCamera(worldPosition))
+            // 일반 적은 기존 화면 밖 조건을 사용하고 보스는 등장 줌으로 보여준다.
+            if (grid == null && IsInsideCamera(worldPosition))
             {
                 continue;
             }
@@ -213,12 +222,34 @@ public class EnemySpawner : MonoBehaviour
                 continue;
             }
 
-            // 모든 생성 조건을 통과한 위치를 반환한다.
+            // 보스는 몸체 전체가 들어가는 후보 중 플레이어까지 길이 열린 곳을 우선한다.
+            if (grid != null)
+            {
+                if (!grid.CanStand(candidate))
+                {
+                    continue;
+                }
+
+                // 직선이 막힐 때는 가장 가까이 접근할 수 있는 후보를 남긴다.
+                Vector2 approach = grid.LimitTravel(candidate, playerPosition);
+                float remaining = (approach - playerPosition).sqrMagnitude;
+                if (remaining > 0.0001f)
+                {
+                    if (remaining < bestRemaining)
+                    {
+                        position = worldPosition;
+                        bestRemaining = remaining;
+                    }
+
+                    continue;
+                }
+            }
+
             position = worldPosition;
             return true;
         }
 
-        return false;
+        return !float.IsPositiveInfinity(bestRemaining);
     }
 
     // 플레이어 기준 가장 가까운 적을 찾는 함수
@@ -289,30 +320,31 @@ public class EnemySpawner : MonoBehaviour
 
         _enemies.Clear();
         _nextSpawnAttemptTime = 0f;
+        _nextBossAttemptTime = 0f;
     }
 
+    // 보스의 생성 위치와 도약에 같은 장애물 정보를 사용한다.
     public bool TrySpawnBoss(out Enemy boss)
     {
         boss = null;
 
-        if (_bossPrefab == null || _player == null ||
-            _stage == null || _stageController == null)
+        // 생성 준비가 안 됐거나 재시도 대기 중이면 기존 전투를 유지한다.
+        if (_bossPrefab == null || _player == null || _stageScenery == null ||
+            _stage == null || _stageController == null || Time.time < _nextBossAttemptTime ||
+            !_bossPrefab.TryGetComponent(out BoxCollider2D body) ||
+            !_bossPrefab.TryGetComponent(out IEnemyNavigationReceiver _))
         {
             return false;
         }
 
-        Vector3 playerPosition = _player.transform.position;
-        Vector3 localPlayer = _stage.InverseTransformPoint(playerPosition);
-        Vector2 spawnRange = _stageSize * 0.25f;
+        _bossGrid.Rebuild(_stage, _stageSize, body, _enemyParent, _stageScenery.TreeColliders);
+        float minimum = Mathf.Max(_playerSafeDistance, _bossMinDistance);
+        float maximum = Mathf.Max(minimum, _bossMaxDistance);
 
-        Vector3 spawnPosition = _stage.TransformPoint(new Vector3(
-            localPlayer.x < 0f ? spawnRange.x : -spawnRange.x,
-            localPlayer.y < 0f ? spawnRange.y : -spawnRange.y,
-            0f));
-
-        Vector2 offset = spawnPosition - playerPosition;
-        if (offset.sqrMagnitude < _playerSafeDistance * _playerSafeDistance)
+        // 모든 후보가 겹치면 일반 적을 유지하고 매 프레임 탐색하지 않도록 한다.
+        if (!TryGetSpawnPosition(minimum, maximum, out Vector3 spawnPosition, _bossGrid))
         {
+            _nextBossAttemptTime = Time.time + 0.5f;
             return false;
         }
 
@@ -321,6 +353,7 @@ public class EnemySpawner : MonoBehaviour
 
         boss = Instantiate(_bossPrefab, spawnPosition, Quaternion.identity, _enemyParent);
         boss.Initialize(_player, _stageController);
+        boss.GetComponent<IEnemyNavigationReceiver>().SetNavigation(new EnemyPathfinder(_bossGrid));
         _enemies.Add(boss);
         return true;
     }

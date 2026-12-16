@@ -65,7 +65,6 @@ Shader "Mallow/Characters/StageBossCrown"
 
             Varyings Vert(Attributes input)
             {
-                SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
                 Varyings output = CommonUnlitVertex(input);
                 output.color = input.color * _Color * unity_SpriteColor;
