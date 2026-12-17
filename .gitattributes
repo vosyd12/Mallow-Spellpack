@@ -237,3 +237,5 @@ Assets/UI/Lobby/Style/*.png -filter -diff -merge -text
 "문서/기능/모바일UI/기록/2026-12-15-DAMAGE-FEEDBACK.png" -filter -diff -merge -text
 "문서/기능/모바일UI/기록/2026-12-15-DAMAGE-MOBILE.png" -filter -diff -merge -text
 "문서/기능/모바일UI/기록/2026-12-15-DAMAGE-PORTRAIT.png" -filter -diff -merge -text
+
+"Assets/Sprites/Characters/Player/MagePartsAtlas.png" -filter -diff -merge -text

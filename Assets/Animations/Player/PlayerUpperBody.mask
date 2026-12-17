@@ -30,8 +30,6 @@ AvatarMask:
     m_Weight: 1
   - m_Path: Motion/ArmLeft/좌측어깨/좌측팔꿈치/좌측손목/Staff
     m_Weight: 1
-  - m_Path: Motion/ArmLeft/좌측어깨/좌측팔꿈치/좌측손목/Staff/FirePos
-    m_Weight: 1
   - m_Path: Motion/ArmRight
     m_Weight: 1
   - m_Path: Motion/ArmRight/우측어깨
@@ -68,6 +66,66 @@ AvatarMask:
     m_Weight: 0
   - m_Path: Motion/LegRight/우측발목
     m_Weight: 0
+  - m_Path: Motion/MageRig
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Lining
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Robe
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighLeft
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighLeft/CalfLeft
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighLeft/CalfLeft/BootLeft
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighRight
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighRight/CalfRight
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighRight/CalfRight/BootRight
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Cape
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/BackHair
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/BackHair/PigtailLeft
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/BackHair/PigtailRight
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Brows
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Eyes
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Fringe
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Hat
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Hat/HatTip
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/Face/Mouth
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmLeft
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmLeft/ForearmLeft
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmLeft/ForearmLeft/HandLeft
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmLeft/ForearmLeft/HandLeft/Staff
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmLeft/ForearmLeft/HandLeft/Staff/FirePos
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmRight
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmRight/ForearmRight
+    m_Weight: 1
+  - m_Path: Motion/MageRig/Pelvis/Torso/UpperArmRight/ForearmRight/HandRight
+    m_Weight: 1
   - m_Path: Motion/Torso
     m_Weight: 0
   - m_Path: Motion/Torso/Root
