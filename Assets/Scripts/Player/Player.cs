@@ -59,6 +59,8 @@ public class Player : MonoBehaviour
         _stage != null &&
         _stage.CanFight;
 
+    public float HorizontalMoveSpeed => CanAct ? _moveVelocity.x : 0f;
+
     public bool IsMoving =>
         CanAct && _moveVelocity.sqrMagnitude > 0.0001f;
 

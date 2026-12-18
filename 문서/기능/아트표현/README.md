@@ -1,5 +1,25 @@
 # 아트표현
 
+## 2026-12-18 하체 리깅 검토
+
+마법사 A안의 본편 외형과 Idle은 커밋 `8124a64`에 포함됐다. 공통 좌우 반전, 44프레임 Walk, 상체 공격·피격 분리는 작업 폴더에 적용된 미커밋 상태다. 사용자가 Walk를 확인한 결과 두 무릎 파츠가 겹쳐 형태가 흐려지고, 좌향 기준 화면 오른쪽 부츠가 바깥으로 향하는 문제가 남았다. 특정 키 하나로 원인을 좁히지 않고 하체의 기준 자세와 파츠 연결부터 확인한다. [관찰과 재확인 순서](../../../BUG_REPORT.md#마법사-walk의-무릎-윤곽과-부츠-방향)
+
+재개 시에는 [PlayerVisual.prefab](../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig/Pelvis`에서 양쪽 무릎과 부츠의 피벗·가림 순서·기준 방향을 먼저 본다. 그다음 [PlayerWalk.anim](../../../Assets/Animations/Player/PlayerWalk.anim)에서 발 교대를 대조한다. 상체 공격 레이어, 지팡이 발사점, 피격 정지는 하체 보정 후 영향을 다시 확인할 범위다. 현재 파일 지문은 아래 구현 기록과 일치하며 `PlayerVisual.prefab`의 SHA-256 앞 16자리는 `6D408738A6664B49`다.
+
+## 측면 걸음과 상체 반응
+
+2026-12-17 · [PlayerWalk.anim](../../../Assets/Animations/Player/PlayerWalk.anim)의 발 궤적을 새로 잡았다. 지지발은 같은 높이로 뒤로 움직이고 반대 발은 무릎을 굽혀 앞으로 넘어온다. 44프레임을 60fps로 반복하며, 허벅지 회전 범위는 두 다리 각각 약 69.6°와 69.9°다.
+
+[Player.controller](../../../Assets/Animations/Player/Player.controller)는 Base에서 걷기, Attack에서 상체 공격, Reaction에서 상체 피격을 재생한다. [PlayerMotion](../../../Assets/Scripts/Player/PlayerMotion.cs)은 피격 시 `MovementRate`를 0으로 두어 걷기와 진행 중인 공격을 0.08초간 멈췄다가 재개한다. 이미 공격 중이면 지팡이 자세와 발사 이벤트를 보존한다. 기존 발사 시점은 0.30초다.
+
+Unity Editor에서 클립 곡선과 레이어를 저장하고 파일에서 연결을 확인했다. Play Mode는 사용자 확인 범위다. 로비 출전 뒤 좌우 걷기의 발 접지, 이동 중 공격의 걸음 유지, 피격 직후 잠깐 멈췄다가 걷기를 이어가는지 확인하면 된다. 커밋 `8124a64` 위의 미커밋 변경이며 Walk·Attack·Hit·컨트롤러·PlayerMotion의 SHA-256 앞 16자리는 각각 `C74DBB228A26214C`, `780705CFA662DFB0`, `978380085F53A30C`, `7AD1158B08285CA5`, `15B62B4ABE30B2C1`이다.
+
+## 마법사 공통 반전과 Walk
+
+2026-12-17 · [PlayerMotion.UpdateFacing](../../../Assets/Scripts/Player/PlayerMotion.cs)은 수평 이동 속도에 따라 `Motion/MageRig`의 로컬 X 부호를 갱신한다. `FirePos`가 리그 아래에 있어 함께 반전된다. [PlayerWalk.anim](../../../Assets/Animations/Player/PlayerWalk.anim)은 기존 GUID를 유지한 60fps 40프레임 루프이며 팔·다리의 회전 곡선 8개를 사용한다. Attack·피격·사망의 기존 클립은 별도로 다시 연결하지 않았다.
+
+Unity Editor에서 클립을 저장하고 경로와 루프를 확인했다. Play Mode는 사용자가 먼저 확인하기로 했다. 로비 출전 후 좌우 이동과 정지·수직 이동, 발 교대, 양쪽 방향의 지팡이 손과 투사체 발사 위치를 확인하면 된다. 작업 기준은 `8124a64` 위의 미커밋 변경이며 Walk·PlayerMotion·Player의 SHA-256 앞 16자리는 각각 `1C3F40F390E5A30C`, `E32F42F1FA30DADC`, `9655F2F394C9610C`다.
+
 2026-12-17 [Idle 실행 측정](기록/2026-12-17-PLAYER-IDLE.md#unity-실행-측정) · 로비 출전 시 대기 호흡 재생, 세로 2,960px 기준 목 이동 약 5.05px. IngameScene 직접 재생 시 Animator 속도 0을 관찰했다.
 
 2026-12-17 [본편 대기 호흡](기록/2026-12-17-PLAYER-IDLE.md#본편-대기-호흡) · 3초 주기를 유지하고 목의 이동 폭을 원화 기준 12px로 확대했다. 눈 깜박임과 양갈래 독립 동작은 제외했다.
