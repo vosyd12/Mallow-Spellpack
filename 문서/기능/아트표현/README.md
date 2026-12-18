@@ -1,10 +1,26 @@
 # 아트표현
 
+2026-12-18 [나무 가림과 덤불 반응 조정](../../기록/2026-12-18-MEADOW-AND-EXP-VISUAL-TUNING.md)
+
+2026-12-18 [플레이어 외형·모션과 식생 후속 항목](../../기록/2026-12-18-PROJECT-ISSUES.md#플레이어-외형과-식생)
+
+## 2026-12-18 마법사 원화 파츠 정리
+
+본편 마법사의 28개 렌더러와 Idle·Walk·Death의 스프라이트 키를 원화 보정본에 연결했다. 원본 슬라이스·피벗과 걷기 타이밍을 기준으로 작업했다. [보정 범위와 파일](기록/2026-12-18-PLAYER-ART-CLEANUP.md)
+
+## 2026-12-18 왼쪽 다리 통합 리깅
+
+`ThighLeft/WalkLegLeft`가 허벅지부터 발목까지 표시하고, 기존 `CalfLeft/BootLeft`가 부츠를 표시한다. 기본 자세·Idle·사망은 `MageLegLeft.png`를 사용하고, 걷는 동안에는 `PlayerWalk.anim`의 펴짐·굽힘 키로 바뀐다. 걷기 작업의 현재 상태는 [버그 기록](../../../BUG_REPORT.md#마법사-walk의-무릎-윤곽과-부츠-방향)을 따른다. [왼쪽 다리 통합 리깅 기록](기록/2026-12-18-PLAYER-LEFT-LEG-WALK.md)
+
+## 2026-12-18 하체 리깅 보정
+
+`PlayerVisual.prefab`의 `Motion/MageRig/Pelvis`에서 양쪽 다리의 그리기 순서를 다리별로 정리하고 `BootRight`의 `Flip X`를 켰다. 좌향과 우향의 하체 합성 결과를 확인했으며, Unity에서 발 교차 시 무릎·발목 연결과 Idle을 다시 볼 예정이다. [변경 값과 정적 확인](기록/2026-12-18-PLAYER-LOWER-RIG.md)
+
 ## 2026-12-18 하체 리깅 검토
 
 마법사 A안의 본편 외형과 Idle은 커밋 `8124a64`에 포함됐다. 공통 좌우 반전, 44프레임 Walk, 상체 공격·피격 분리는 작업 폴더에 적용된 미커밋 상태다. 사용자가 Walk를 확인한 결과 두 무릎 파츠가 겹쳐 형태가 흐려지고, 좌향 기준 화면 오른쪽 부츠가 바깥으로 향하는 문제가 남았다. 특정 키 하나로 원인을 좁히지 않고 하체의 기준 자세와 파츠 연결부터 확인한다. [관찰과 재확인 순서](../../../BUG_REPORT.md#마법사-walk의-무릎-윤곽과-부츠-방향)
 
-재개 시에는 [PlayerVisual.prefab](../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig/Pelvis`에서 양쪽 무릎과 부츠의 피벗·가림 순서·기준 방향을 먼저 본다. 그다음 [PlayerWalk.anim](../../../Assets/Animations/Player/PlayerWalk.anim)에서 발 교대를 대조한다. 상체 공격 레이어, 지팡이 발사점, 피격 정지는 하체 보정 후 영향을 다시 확인할 범위다. 현재 파일 지문은 아래 구현 기록과 일치하며 `PlayerVisual.prefab`의 SHA-256 앞 16자리는 `6D408738A6664B49`다.
+검토 당시에는 [PlayerVisual.prefab](../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig/Pelvis`에서 양쪽 무릎과 부츠의 피벗·가림 순서·기준 방향을 확인 대상으로 잡았다. 이후 보정값은 위 작업 기록을 따른다. 검토 당시 `PlayerVisual.prefab`의 SHA-256 앞 16자리는 `6D408738A6664B49`였다.
 
 ## 측면 걸음과 상체 반응
 

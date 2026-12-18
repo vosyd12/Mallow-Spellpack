@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // 번개가 이어질 대상을 선택해 피해를 적용하고 연결 순서대로 효과를 재생한다.
 public class LightningChainSkill : SkillBehaviour
@@ -20,7 +21,14 @@ public class LightningChainSkill : SkillBehaviour
     private float _chainRange = 2.5f;
 
     [SerializeField, Min(1)]
-    private int _maxTargets = 3;
+    private int _maxTargetsAtLevel1 = 2;
+
+    [FormerlySerializedAs("_maxTargets")]
+    [SerializeField, Min(1)]
+    private int _maxTargetsAtLevel3 = 3; // 기존 씬의 대상 수 설정을 이어받는다.
+
+    [SerializeField, Min(1)]
+    private int _maxTargetsAtLevel5 = 4;
 
     [SerializeField]
     private SkillData _data = new SkillData
@@ -56,13 +64,16 @@ public class LightningChainSkill : SkillBehaviour
 
         _hitEnemies.Clear();
 
+        // 한 번 발동하는 동안 같은 대상 상한을 사용한다.
+        int maxTargets = GetMaxTargets();
+
         Vector2 origin = player.transform.position;
         float range = _castRange;
         bool playEffects = _arcPrefab != null || _impactPrefab != null;
         // 이미 적중한 대상의 위치를 효과 재생에 사용할 좌표로 보관한다.
         List<(Vector2 From, Vector2 To)> effectLinks = null;
 
-        for (int i = 0; i < _maxTargets; i++)
+        for (int i = 0; i < maxTargets; i++)
         {
             Enemy target = FindNextTarget(enemySpawner.SpawnedEnemies, origin, range);
             if (target == null)
@@ -80,7 +91,7 @@ public class LightningChainSkill : SkillBehaviour
             // 번개 연출을 사용하는 경우 현재 연결 구간을 기록한다.
             if (playEffects)
             {
-                effectLinks ??= new List<(Vector2, Vector2)>(_maxTargets);
+                effectLinks ??= new List<(Vector2, Vector2)>(maxTargets);
                 effectLinks.Add((origin, hitPosition));
             }
 
@@ -105,6 +116,17 @@ public class LightningChainSkill : SkillBehaviour
         }
 
         return _hitEnemies.Count > 0;
+    }
+
+    // 현재 카드 레벨에 해당하는 연쇄 대상 상한을 반환한다.
+    private int GetMaxTargets()
+    {
+        return _data._level switch
+        {
+            >= 5 => _maxTargetsAtLevel5,
+            >= 3 => _maxTargetsAtLevel3,
+            _ => _maxTargetsAtLevel1
+        };
     }
 
     private IEnumerator PlayChainEffects(List<(Vector2 From, Vector2 To)> links)

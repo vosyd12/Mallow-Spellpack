@@ -55,8 +55,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _CutoutMinAlpha: 0
-    - _CutoutOffsetY: 0.03
-    - _CutoutRadius: 0.6
+    - _CutoutOffsetY: 0.35
+    - _CutoutRadius: 1
     - _CutoutSoftness: 0.48
     - _CutoutTransitionSpeed: 8
     - _InverseHeight: 0.66

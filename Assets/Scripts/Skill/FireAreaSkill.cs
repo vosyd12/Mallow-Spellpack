@@ -12,6 +12,9 @@ public class FireAreaSkill : SkillBehaviour
     [SerializeField, Min(0.1f)]
     private float _radius = 1.5f;
 
+    [SerializeField, Min(0f)]
+    private float _radiusPerLevel = 0.15f; // 레벨당 장판 반경 증가량
+
     [SerializeField, Min(0.1f)]
     private float _duration = 3f;
 
@@ -67,6 +70,11 @@ public class FireAreaSkill : SkillBehaviour
             return false;
         }
 
+        // 현재 카드 레벨을 기준으로 새로 생성할 장판의 반경을 정한다.
+        int maxLevel = Mathf.Max(1, _data._maxLevel);
+        int level = Mathf.Clamp(_data._level, 1, maxLevel);
+        float radius = Mathf.Max(0.1f, _radius + (level - 1) * _radiusPerLevel);
+
         FireArea area = Instantiate(
             _areaPrefab,
             target.transform.position,
@@ -76,7 +84,7 @@ public class FireAreaSkill : SkillBehaviour
             player,
             damage,
             _data._element,
-            Mathf.Max(0.1f, _radius),
+            radius,
             Mathf.Max(0.1f, _duration),
             Mathf.Max(0.05f, _damageInterval));
 

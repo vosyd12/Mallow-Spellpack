@@ -109,7 +109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 102, guid: 27a4667011ffbf3dc23a1912d7296f56, type: 3}
       propertyPath: m_Time
-      value: 0.22
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: 102, guid: 27a4667011ffbf3dc23a1912d7296f56, type: 3}
       propertyPath: m_Parameters.widthMultiplier

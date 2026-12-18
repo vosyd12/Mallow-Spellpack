@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 2a15fe7e6f0346c6a40e67eb7ce045ed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Face
+  - first:
+      213: 21300002
+    second: Eyes
+  - first:
+      213: 21300004
+    second: Brows
+  - first:
+      213: 21300006
+    second: Mouth
+  - first:
+      213: 21300008
+    second: Fringe
+  - first:
+      213: 21300010
+    second: BackHair
+  - first:
+      213: 21300012
+    second: PigtailLeft
+  - first:
+      213: 21300014
+    second: PigtailRight
+  - first:
+      213: 21300016
+    second: Hat
+  - first:
+      213: 21300018
+    second: HatTip
+  - first:
+      213: 21300020
+    second: Torso
+  - first:
+      213: 21300022
+    second: Pelvis
+  - first:
+      213: 21300024
+    second: Cape
+  - first:
+      213: 21300026
+    second: Robe
+  - first:
+      213: 21300028
+    second: Lining
+  - first:
+      213: 21300030
+    second: UpperArmLeft
+  - first:
+      213: 21300032
+    second: ForearmLeft
+  - first:
+      213: 21300034
+    second: HandLeft
+  - first:
+      213: 21300036
+    second: UpperArmRight
+  - first:
+      213: 21300038
+    second: ForearmRight
+  - first:
+      213: 21300040
+    second: HandRight
+  - first:
+      213: 21300042
+    second: Staff
+  - first:
+      213: 21300044
+    second: ThighLeft
+  - first:
+      213: 21300046
+    second: CalfLeft
+  - first:
+      213: 21300048
+    second: BootLeft
+  - first:
+      213: 21300050
+    second: ThighRight
+  - first:
+      213: 21300052
+    second: CalfRight
+  - first:
+      213: 21300054
+    second: BootRight
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  streamingMipmaps: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 804
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Face
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 540
+        width: 235
+        height: 189
+      alignment: 9
+      pivot: {x: 0.4085106382978723, y: 0.021164021164021163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0628b011e484bcb94c8bcef94b3cedb
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Eyes
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 289
+        width: 98
+        height: 54
+      alignment: 9
+      pivot: {x: 0.47959183673469385, y: 0.5185185185185186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08fab0b7232430ba49c94907a3e8ab3
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Brows
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 310
+        width: 114
+        height: 32
+      alignment: 9
+      pivot: {x: 0.4824561403508772, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd74c0b9b6f748c884c44c3d23df819a
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mouth
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 331
+        width: 44
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44999999999999996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee41d5251db4fc6bc9c77c772cda008
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fringe
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 596
+        width: 275
+        height: 197
+      alignment: 9
+      pivot: {x: 0.509090909090909, y: 0.9086294416243654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34895d82f6814e3d871e52133cf3c832
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackHair
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 793
+        width: 294
+        height: 231
+      alignment: 9
+      pivot: {x: 0.45918367346938777, y: 0.8831168831168831}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0a50950588a4205a13a38c51587231d
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PigtailLeft
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 319
+        width: 107
+        height: 94
+      alignment: 9
+      pivot: {x: 0.6915887850467289, y: 0.7127659574468085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f446cbd5ef049308e752dd1406dc06e
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PigtailRight
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 438
+        width: 131
+        height: 126
+      alignment: 9
+      pivot: {x: 0.19083969465648856, y: 0.6587301587301587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5f8741cb284a6daaab3c08e716de9d
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hat
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 729
+        width: 456
+        height: 295
+      alignment: 9
+      pivot: {x: 0.4692982456140351, y: 0.5830508474576271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be59653d9b441ddb9e30661148ffe27
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HatTip
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 564
+        width: 134
+        height: 139
+      alignment: 9
+      pivot: {x: 0.417910447761194, y: 0.29496402877697847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e1ffbfefbd46f193a41d7f77ab445a
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torso
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 563
+        width: 213
+        height: 166
+      alignment: 9
+      pivot: {x: 0.4835680751173709, y: 0.19277108433734935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc3765f61e34b6eb925b5b98e14ed3e
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pelvis
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 343
+        width: 242
+        height: 95
+      alignment: 9
+      pivot: {x: 0.49173553719008267, y: 0.6526315789473685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcee3393c8004b01b2ef8735ab48e00a
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cape
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 413
+        width: 259
+        height: 127
+      alignment: 9
+      pivot: {x: 0.46332046332046334, y: 0.7322834645669292}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f6a016ca9a14dad9098c5560352f0a0
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Robe
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 447
+        width: 298
+        height: 149
+      alignment: 9
+      pivot: {x: 0.4966442953020134, y: 0.563758389261745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb4ab2297844768bc79c6bda458c7a9
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lining
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 256
+        width: 288
+        height: 87
+      alignment: 9
+      pivot: {x: 0.4861111111111111, y: 0.7126436781609196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03b8376ece04367ac78572bba9be239
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UpperArmLeft
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 266
+        width: 97
+        height: 85
+      alignment: 9
+      pivot: {x: 0.6804123711340206, y: 0.6470588235294117}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea8d061923e4ca598f14fe458d088e7
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForearmLeft
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 356
+        width: 64
+        height: 90
+      alignment: 9
+      pivot: {x: 0.765625, y: 0.47777777777777775}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39913cb0c9e647ceb9904e4ac244f02d
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandLeft
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 321
+        width: 90
+        height: 92
+      alignment: 9
+      pivot: {x: 0.7555555555555555, y: 0.42391304347826086}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d53c6e7b7844fea98fcffcdf3bce729
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UpperArmRight
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 346
+        width: 110
+        height: 101
+      alignment: 9
+      pivot: {x: 0.2909090909090909, y: 0.6534653465346535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e44e38e822d48e682640aa7898491ae
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForearmRight
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 275
+        width: 65
+        height: 81
+      alignment: 9
+      pivot: {x: 0.4, y: 0.5925925925925926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98e145210574c70a8f00f2f6cb8e0f4
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandRight
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 351
+        width: 100
+        height: 95
+      alignment: 9
+      pivot: {x: 0.21, y: 0.5684210526315789}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e92f089f6c4675868b4a9247760a68
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Staff
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 543
+        width: 99
+        height: 481
+      alignment: 9
+      pivot: {x: 0.5555555555555556, y: 0.5467775467775468}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e78b0e7f7084350aa019a9b3a36a47a
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThighLeft
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 342
+        width: 91
+        height: 105
+      alignment: 9
+      pivot: {x: 0.6263736263736264, y: 0.7428571428571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ede1ed4a1714e3e986272e2d0121cbe
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CalfLeft
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 446
+        width: 110
+        height: 117
+      alignment: 9
+      pivot: {x: 0.5545454545454546, y: 0.8034188034188035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54a649c9adb47158aa9144ed3e2f1ee
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BootLeft
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 703
+        width: 169
+        height: 158
+      alignment: 9
+      pivot: {x: 0.5798816568047337, y: 0.7468354430379747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d397774c5ce945afa2424835863fc23a
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThighRight
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 342
+        width: 90
+        height: 107
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.719626168224299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e523c16efd344a2a45e619320f879e8
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CalfRight
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 449
+        width: 99
+        height: 114
+      alignment: 9
+      pivot: {x: 0.43434343434343436, y: 0.7894736842105263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709bbcd3e657406ba5c98e6f3677ac9b
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BootRight
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 861
+        width: 160
+        height: 163
+      alignment: 9
+      pivot: {x: 0.41875, y: 0.7239263803680982}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b44dce99db43a380134e6ccae6b6d1
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 00a8ed76dd8e47ecb85c63605cb92a15
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Face: 21300000
+      Eyes: 21300002
+      Brows: 21300004
+      Mouth: 21300006
+      Fringe: 21300008
+      BackHair: 21300010
+      PigtailLeft: 21300012
+      PigtailRight: 21300014
+      Hat: 21300016
+      HatTip: 21300018
+      Torso: 21300020
+      Pelvis: 21300022
+      Cape: 21300024
+      Robe: 21300026
+      Lining: 21300028
+      UpperArmLeft: 21300030
+      ForearmLeft: 21300032
+      HandLeft: 21300034
+      UpperArmRight: 21300036
+      ForearmRight: 21300038
+      HandRight: 21300040
+      Staff: 21300042
+      ThighLeft: 21300044
+      CalfLeft: 21300046
+      BootLeft: 21300048
+      ThighRight: 21300050
+      CalfRight: 21300052
+      BootRight: 21300054
+  mipmapLimitGroupName:
+  userData:
+  assetBundleName:
+  assetBundleVariant:

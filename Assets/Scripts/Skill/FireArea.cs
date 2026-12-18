@@ -7,6 +7,9 @@ public class FireArea : MonoBehaviour
     [SerializeField]
     private LayerMask _enemyLayers = ~0;
 
+    [SerializeField, Min(0.1f)]
+    private float _visualReferenceRadius = 1.5f; // 장판 원과 테두리의 제작 기준 반경
+
     private readonly List<Collider2D> _hits =
         new List<Collider2D>(16);
 
@@ -42,6 +45,14 @@ public class FireArea : MonoBehaviour
         _damage = damage;
         _element = element;
         _radius = Mathf.Max(0.1f, radius);
+
+        // 자식 애니메이션의 배율을 보존하면서 장판의 외형을 피해 반경에 맞춘다.
+        float visualScale = _radius / Mathf.Max(0.1f, _visualReferenceRadius);
+        Vector3 scale = transform.localScale;
+        scale.x *= visualScale;
+        scale.y *= visualScale;
+        transform.localScale = scale;
+
         _damageInterval = Mathf.Max(0.05f, damageInterval);
 
         _expireTime =

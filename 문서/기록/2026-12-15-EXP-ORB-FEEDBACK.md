@@ -12,7 +12,7 @@
 
 ## 후속 수정사항
 
-- **EXP-ORB-TRAIL** — [구슬 프리팹](../../Assets/Prefab/Effects/ExperienceOrb.prefab)의 흡수 Trail을 조금 더 길게 남겨 이동 궤적을 알아보기 쉽게 한다.
+- **EXP-ORB-TRAIL** — 2026-12-18 [구슬 프리팹에 흡수 Trail 연장을 반영했다](2026-12-18-MEADOW-AND-EXP-VISUAL-TUNING.md). 재생 확인 대기다.
 - **EXP-BAR-PICKUP** — [PlayerInfo](../../Assets/Scripts/UI/PlayerInfo.cs)의 기존 채움 애니메이션과 증가 구간 강조에 더해, 구슬을 획득한 순간이 EXP 바에서도 드러나도록 한다.
 
-- 레벨별 요구 경험치량 재조정은 별도 밸런스 작업으로 보류했다. 위 두 연출의 변경량과 표현 방식도 미정이다.
+- 레벨별 요구 경험치량 재조정은 별도 밸런스 작업으로 보류했다. EXP 바의 추가 표현 방식은 미정이다.

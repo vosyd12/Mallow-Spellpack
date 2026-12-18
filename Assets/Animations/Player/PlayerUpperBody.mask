@@ -3,16 +3,13 @@
 --- !u!319 &31900000
 AvatarMask:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject:
-    fileID: 0
-  m_PrefabInstance:
-    fileID: 0
-  m_PrefabAsset:
-    fileID: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: PlayerUpperBody
-  m_Mask: 7770675568902916283677847627392155347031050792467103967559608757572348523264314703872
+  m_Mask: 77706755689029162836778476273921553470310507924671039675596087575723485232643147u
   m_Elements:
-  - m_Path: ''
+  - m_Path: 
     m_Weight: 0
   - m_Path: HitEffect
     m_Weight: 0
@@ -22,21 +19,21 @@ AvatarMask:
     m_Weight: 0
   - m_Path: Motion/ArmLeft
     m_Weight: 1
-  - m_Path: Motion/ArmLeft/좌측어깨
+  - m_Path: "Motion/ArmLeft/\uC88C\uCE21\uC5B4\uAE68"
     m_Weight: 1
-  - m_Path: Motion/ArmLeft/좌측어깨/좌측팔꿈치
+  - m_Path: "Motion/ArmLeft/\uC88C\uCE21\uC5B4\uAE68/\uC88C\uCE21\uD314\uAFC8\uCE58"
     m_Weight: 1
-  - m_Path: Motion/ArmLeft/좌측어깨/좌측팔꿈치/좌측손목
+  - m_Path: "Motion/ArmLeft/\uC88C\uCE21\uC5B4\uAE68/\uC88C\uCE21\uD314\uAFC8\uCE58/\uC88C\uCE21\uC190\uBAA9"
     m_Weight: 1
-  - m_Path: Motion/ArmLeft/좌측어깨/좌측팔꿈치/좌측손목/Staff
+  - m_Path: "Motion/ArmLeft/\uC88C\uCE21\uC5B4\uAE68/\uC88C\uCE21\uD314\uAFC8\uCE58/\uC88C\uCE21\uC190\uBAA9/Staff"
     m_Weight: 1
   - m_Path: Motion/ArmRight
     m_Weight: 1
-  - m_Path: Motion/ArmRight/우측어깨
+  - m_Path: "Motion/ArmRight/\uC6B0\uCE21\uC5B4\uAE68"
     m_Weight: 1
-  - m_Path: Motion/ArmRight/우측어깨/우측팔꿈치
+  - m_Path: "Motion/ArmRight/\uC6B0\uCE21\uC5B4\uAE68/\uC6B0\uCE21\uD314\uAFC8\uCE58"
     m_Weight: 1
-  - m_Path: Motion/ArmRight/우측어깨/우측팔꿈치/우측손목
+  - m_Path: "Motion/ArmRight/\uC6B0\uCE21\uC5B4\uAE68/\uC6B0\uCE21\uD314\uAFC8\uCE58/\uC6B0\uCE21\uC190\uBAA9"
     m_Weight: 1
   - m_Path: Motion/Head
     m_Weight: 0
@@ -54,17 +51,17 @@ AvatarMask:
     m_Weight: 0
   - m_Path: Motion/Head/Mouth
     m_Weight: 0
-  - m_Path: Motion/Head/목
+  - m_Path: "Motion/Head/\uBAA9"
     m_Weight: 0
-  - m_Path: Motion/Head/목/머리  중심점
+  - m_Path: "Motion/Head/\uBAA9/\uBA38\uB9AC  \uC911\uC2EC\uC810"
     m_Weight: 0
   - m_Path: Motion/LegLeft
     m_Weight: 0
-  - m_Path: Motion/LegLeft/좌측발목
+  - m_Path: "Motion/LegLeft/\uC88C\uCE21\uBC1C\uBAA9"
     m_Weight: 0
   - m_Path: Motion/LegRight
     m_Weight: 0
-  - m_Path: Motion/LegRight/우측발목
+  - m_Path: "Motion/LegRight/\uC6B0\uCE21\uBC1C\uBAA9"
     m_Weight: 0
   - m_Path: Motion/MageRig
     m_Weight: 0
@@ -130,7 +127,9 @@ AvatarMask:
     m_Weight: 0
   - m_Path: Motion/Torso/Root
     m_Weight: 0
-  - m_Path: Motion/Torso/Root/허리
+  - m_Path: "Motion/Torso/Root/\uD5C8\uB9AC"
     m_Weight: 0
-  - m_Path: Motion/Torso/Root/허리/상체
+  - m_Path: "Motion/Torso/Root/\uD5C8\uB9AC/\uC0C1\uCCB4"
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighLeft/WalkLegLeft
     m_Weight: 0
