@@ -12,11 +12,11 @@ public class WindPulseSkill : SkillBehaviour
     [SerializeField, Min(0.1f)]
     private float _radius = 2f;
 
-    [SerializeField, Min(0f)]
-    private float _radiusPerLevel = 0.2f;
-
     [SerializeField, Min(0.1f)]
     private float _knockbackSpeed = 8f;
+
+    [SerializeField, Min(0f)]
+    private float _knockbackSpeedPerLevel = 2.0f; // 레벨당 넉백 속도 증가량
 
     [SerializeField, Min(0.01f)]
     private float _knockbackDuration = 0.18f;
@@ -47,8 +47,10 @@ public class WindPulseSkill : SkillBehaviour
         }
 
         int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
-        float radius = _radius + (level - 1) * _radiusPerLevel;
+        // 판정과 이펙트는 같은 반경을 쓰고, 레벨은 넉백 속도에만 반영한다.
+        float radius = _radius;
         float radiusSquared = radius * radius;
+        float knockbackSpeed = _knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel;
         Vector2 origin = player.transform.position;
         bool pushedAnyEnemy = false;
 
@@ -74,7 +76,7 @@ public class WindPulseSkill : SkillBehaviour
                 ? offset.normalized
                 : Vector2.right;
 
-            if (motion.TryKnockback(direction, _knockbackSpeed, _knockbackDuration))
+            if (motion.TryKnockback(direction, knockbackSpeed, _knockbackDuration))
             {
                 pushedAnyEnemy = true;
             }

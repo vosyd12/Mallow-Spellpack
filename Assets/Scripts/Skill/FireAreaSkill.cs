@@ -13,7 +13,7 @@ public class FireAreaSkill : SkillBehaviour
     private float _radius = 1.5f;
 
     [SerializeField, Min(0f)]
-    private float _radiusPerLevel = 0.15f; // 레벨당 장판 반경 증가량
+    private float _radiusPerLevel = 0.2f; // 레벨당 장판 반경 증가량
 
     [SerializeField, Min(0.1f)]
     private float _duration = 3f;

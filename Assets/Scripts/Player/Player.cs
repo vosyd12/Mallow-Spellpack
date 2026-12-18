@@ -42,6 +42,7 @@ public class Player : MonoBehaviour
     private Enemy _target;
     private float _targetSearchTimer;
     private float _shieldExpiresAt;
+    private int _shieldRemainingAbsorption;
     private Animator _shieldEffect;
 
     public PlayerState PlayerState => _player;
@@ -189,9 +190,19 @@ public class Player : MonoBehaviour
             return;
         }
 
-        // 유효한 보호막은 이번 피해를 막고 즉시 소모된다.
-        if (Time.time < _shieldExpiresAt)
+        // 타격 직전에 흡수량과 남은 시간이 있으면 보호막이 이 타격을 처리한다.
+        if (_shieldRemainingAbsorption > 0 && Time.time < _shieldExpiresAt)
         {
+            int remainingAfterHit = _shieldRemainingAbsorption - damage;
+
+            // 보호막이 버티면 흡수량만 갱신하고 이번 타격을 끝낸다.
+            if (remainingAfterHit > 0)
+            {
+                _shieldRemainingAbsorption = remainingAfterHit;
+                return;
+            }
+
+            // 보호막을 소진시킨 타격까지 막는다. 다음 타격부터 HP를 차감한다.
             ClearShield();
 
             if (_shieldBlockEffectPrefab != null)
@@ -308,20 +319,22 @@ public class Player : MonoBehaviour
         }
     }
 
-    public bool TryGrantShield(float duration)
+    // 보호막을 부여하거나 현재 레벨의 흡수량과 지속시간으로 갱신한다.
+    public bool TryGrantShield(int absorption, float duration)
     {
-        if (!CanAct ||
-            IsLevelUpCardOpen ||
-            duration <= 0f ||
-            Time.time < _shieldExpiresAt)
+        // 전투 중 유효한 흡수량과 지속시간을 받은 경우에만 보호막을 갱신한다.
+        if (!CanAct || IsLevelUpCardOpen || absorption <= 0 || duration <= 0f)
         {
             return false;
         }
 
+        // 이미 만료된 보호막은 기존 소멸 연출로 넘긴 뒤 새 상태를 적용한다.
         UpdateShieldEffect();
+        _shieldRemainingAbsorption = absorption;
         _shieldExpiresAt = Time.time + duration;
 
-        if (_shieldEffectPrefab != null)
+        // 재발동 시 기존 보호막이 표시 중이면 같은 효과를 계속 사용한다.
+        if (_shieldEffect == null && _shieldEffectPrefab != null)
         {
             _shieldEffect = Instantiate(_shieldEffectPrefab, transform.position, Quaternion.identity);
             _shieldEffect.transform.SetParent(transform, true);
@@ -330,6 +343,7 @@ public class Player : MonoBehaviour
         return true;
     }
 
+    // 유지 시간이 끝난 보호막의 상태를 지우고 기존 소멸 연출을 재생한다.
     private void UpdateShieldEffect()
     {
         if (_shieldExpiresAt <= 0f || Time.time < _shieldExpiresAt)
@@ -338,6 +352,7 @@ public class Player : MonoBehaviour
         }
 
         _shieldExpiresAt = 0f;
+        _shieldRemainingAbsorption = 0;
 
         if (_shieldEffect != null)
         {
@@ -347,9 +362,11 @@ public class Player : MonoBehaviour
         }
     }
 
+    // 파괴·사망·비활성화 시 보호막의 상태와 본체 효과를 즉시 정리한다.
     private void ClearShield()
     {
         _shieldExpiresAt = 0f;
+        _shieldRemainingAbsorption = 0;
 
         if (_shieldEffect != null)
         {

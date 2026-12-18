@@ -1,13 +1,16 @@
 using UnityEngine;
 
-// 스킬 레벨로 보호막 지속 시간을 계산하고 플레이어에게 부여를 요청한다.
+// 스킬 레벨로 보호막의 최대 흡수량을 계산해 플레이어에게 부여한다.
 public class EarthShieldSkill : SkillBehaviour
 {
     [SerializeField, Min(0.1f)]
-    private float _baseDuration = 2f;
+    private float _baseDuration = 2f;  // 모든 레벨에서 쓰는 지속시간(초)
 
-    [SerializeField, Min(0f)]
-    private float _durationPerLevel = 0.5f;
+    [SerializeField, Min(1)]
+    private int _baseAbsorption = 5;    // Lv.1 최대 흡수량
+
+    [SerializeField, Min(0)]
+    private int _absorptionPerLevel = 5; // 레벨당 흡수량 증가
 
     [SerializeField]
     private SkillData _data = new SkillData
@@ -20,6 +23,7 @@ public class EarthShieldSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 현재 레벨의 흡수량과 고정 지속시간으로 보호막을 발동한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled || player == null || _data == null)
@@ -27,11 +31,11 @@ public class EarthShieldSkill : SkillBehaviour
             return false;
         }
 
-        // 강화하면 보호막의 유지 시간만 늘어난다.
+        // 레벨은 흡수량에만 반영하고 지속시간은 Lv.1 값을 사용한다.
         int maxLevel = Mathf.Max(1, _data._maxLevel);
         int level = Mathf.Clamp(_data._level, 1, maxLevel);
-        float duration = _baseDuration + (level - 1) * _durationPerLevel;
+        int absorption = _baseAbsorption + (level - 1) * _absorptionPerLevel;
 
-        return player.TryGrantShield(duration);
+        return player.TryGrantShield(absorption, _baseDuration);
     }
 }

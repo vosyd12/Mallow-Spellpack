@@ -549,16 +549,21 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         return true;
     }
 
+    // 도약에 웅덩이 감속을 적용한 뒤 넉백을 합쳐 한 번 이동한다.
     private void MoveWithKnockback(Vector2 movement)
     {
         float stepTime = Mathf.Min(_knockbackTimeRemaining, Time.fixedDeltaTime);
         _knockbackTimeRemaining -= stepTime;
 
-        // 기존 도약 이동과 넉백을 합쳐 물리 프레임당 한 번 이동한다.
-        Vector2 displacement = movement + _knockbackVelocity * stepTime;
+        // 넉백은 별도 변위이므로 도약에만 감속 배율을 곱한다.
+        Vector2 position = _rd.position;
+        float speedMultiplier = WaterPuddle.GetMovementMultiplier(position);
+        Vector2 displacement = movement * speedMultiplier + _knockbackVelocity * stepTime;
+
+        // 이번 프레임에 적용할 변위가 있을 때만 위치를 갱신한다.
         if (displacement.sqrMagnitude > 0f)
         {
-            _rd.MovePosition(_rd.position + displacement);
+            _rd.MovePosition(position + displacement);
         }
     }
 

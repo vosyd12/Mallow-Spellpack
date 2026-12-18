@@ -105,6 +105,7 @@ public class Enemy : MonoBehaviour
         _pos = (_traceObject.transform.position - _rd.transform.position).normalized;
     }
 
+    // 기본 추적 이동을 사용하는 적의 위치를 물리 프레임마다 갱신한다.
     private void FixedUpdate()
     {
         if (!CanAct)
@@ -118,10 +119,11 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        Vector2 nextPosition = _rd.position + (Vector2)_pos * _enemy.MoveSpeed * Time.fixedDeltaTime;
-
-        // 캐릭터를 향해서 이동
-        _rd.MovePosition(nextPosition);
+        // 현재 위치의 웅덩이 감속을 이번 이동 변위에 한 번 적용한다.
+        Vector2 position = _rd.position;
+        Vector2 movement = (Vector2)_pos * _enemy.MoveSpeed * Time.fixedDeltaTime;
+        float speedMultiplier = WaterPuddle.GetMovementMultiplier(position);
+        _rd.MovePosition(position + movement * speedMultiplier);
     }
 
     // 최종 피해를 적용하고 타격 결과에 맞는 피격 반응을 재생한다.

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // 시전 시 지정된 적을 추적하고, 그 적과 접촉했을 때 피해를 한 번 적용한다.
@@ -14,6 +15,7 @@ public class Bullet : MonoBehaviour
     private float _damage;
     private Player _owner;
     private Element? _element;
+    private Action<Vector2> _onHit;
     private bool _hasHit;
 
     private void Awake()
@@ -21,13 +23,16 @@ public class Bullet : MonoBehaviour
         _rd = GetComponent<Rigidbody2D>();
     }
 
-    // 시전한 플레이어와 원본 피해를 보존해 실제 충돌에서 계산한다.
-    public void Initialize(Enemy target, float damage, Player owner, Element? element = null)
+    // 시전 정보와 적중했을 때 실행할 스킬 동작을 저장한다.
+    public void Initialize(
+        Enemy target, float damage, Player owner,
+        Element? element = null, Action<Vector2> onHit = null)
     {
         _target = target;
         _owner = owner;
         _element = element;
         _damage = damage;
+        _onHit = onHit;
 
         Destroy(gameObject, _lifeTime);
     }
@@ -61,6 +66,7 @@ public class Bullet : MonoBehaviour
 
         // 투사체가 정지하기 전에 충돌 직전의 진행 방향을 보관한다.
         Vector2 hitDirection = _rd.linearVelocity.normalized;
+        Vector2 hitPosition = other.ClosestPoint(_rd.position);
 
         _rd.linearVelocity = Vector2.zero;
 
@@ -84,6 +90,8 @@ public class Bullet : MonoBehaviour
         // 실제 투사체의 진행 방향을 피격 반동에 사용한다.
         enemy.TakeDamage(result, hitDirection);
 
+        // 유효한 피해 처리 뒤에 적중 위치를 시전 스킬에 한 번 전달한다.
+        _onHit?.Invoke(hitPosition);
         Destroy(gameObject);
     }
 }

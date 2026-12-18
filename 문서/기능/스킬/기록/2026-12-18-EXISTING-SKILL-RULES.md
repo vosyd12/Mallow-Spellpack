@@ -41,3 +41,33 @@ Unity 재컴파일 후 MCP로 `IngameScene`의 Player 컴포넌트에 표시되�
 시범값은 `IngameScene`의 Lv.1 반경 1.5, 레벨당 증가량 0.15, `FireArea.prefab`의 제작 기준 반경 1.5다. Lv.1~5의 계산 반경은 1.50·1.65·1.80·1.95·2.10이다. 플레이에서 레벨 강화 후 새 장판의 테두리와 경계에 있는 적의 피해 여부를 사용자가 비교한다.
 
 Unity 재컴파일 후 MCP에서 `IngameScene`의 스킬 설정과 연결된 장판 프리팹의 표시 기준값을 확인하고 위 계산 반경과 대조했다. Play Mode는 실행하지 않았다. 저장 파일의 SHA-256 앞 16자리는 `FireAreaSkill.cs` `BE2F904CC91C132D`, `FireArea.cs` `405CCC74A21F8406`다.
+
+**사용자 플레이 확인 · 2026-12-18** — 사용자가 화염 장판의 변경을 직접 확인했고 통과로 평가했다.
+
+## 바람 장막 넉백 성장 적용
+
+사용자가 코드 구조를 확인하고 적용을 지시했다. [WindPulseSkill.cs](../../../../Assets/Scripts/Skill/WindPulseSkill.cs)의 `TryCast`는 `_radius`를 대상 판정·이펙트·식생 이벤트에 공통으로 전달한다. 레벨당 증가량은 넉백 속도에만 더해 `SlimeMotion.TryKnockback`에 전달한다.
+
+최초 구현에서 Unity MCP와 Inspector 캡처로 `IngameScene` Player의 반경 2, 기본 속도 8, 레벨당 증가량 0.5와 지속시간 0.18초를 확인했다. 최초 저장 파일 SHA-256 앞 16자리는 `6BA04AF46C606B48`이다.
+
+**사용자 플레이 확인 · 2026-12-18** — 사용자가 레벨당 증가량을 0.5에서 2.0으로 조정한 뒤 검증을 완료했다. 현재 `WindPulseSkill.cs`의 `_knockbackSpeedPerLevel`이 2.0이고, `IngameScene`에는 새 필드의 별도 저장값이 없음을 대조했다. 현재 Lv.1~5의 계산 속도는 8·10·12·14·16이다.
+
+## 대지 보호막 흡수량 적용
+
+사용자가 타격 전 보호막 유무, 피해를 뺀 후 흡수량, 파괴 연출을 순서대로 읽을 수 있는 코드 구조를 확인하고 적용을 지시했다. [EarthShieldSkill.cs](../../../../Assets/Scripts/Skill/EarthShieldSkill.cs)의 `TryCast`가 최대 흡수량을 계산하고, [Player.cs](../../../../Assets/Scripts/Player/Player.cs)의 `TryGrantShield`가 현재 흡수량과 지속시간을 갱신한다.
+
+`TakeDamage`에서 타격 직전에 보호막이 남아 있으면 해당 타격을 전부 흡수한다. 흡수량이 0 이하가 된 타격에서 기존 파괴 효과를 재생한다. 시간 만료는 `UpdateShieldEffect`에서 기존 `Expire`를 사용한다. 사망·비활성화 시 남은 흡수량도 정리한다.
+
+Unity 재컴파일 후 MCP와 Inspector 화면에서 지속시간 2초, 기본 흡수량 5, 레벨당 증가량 5를 확인했다. Lv.1~5의 시범 흡수량은 5·10·15·20·25다. 기존 보호막과 파괴 효과 프리팹의 참조를 대조했다. Play Mode는 실행하지 않았다. 플레이 확인 범위는 부분 흡수, 흡수량과 같거나 큰 타격으로 파괴될 때의 HP, 파괴 직후 다음 타격, 재발동, 시간 만료다. SHA-256 앞 16자리는 `EarthShieldSkill.cs` `89399BC5F994B321`, `Player.cs` `0FB8BBF2310DA66F`다.
+
+## 물방울 감속 웅덩이 적용
+
+사용자가 기존 파일 네 곳과 신규 `WaterPuddle` 구조를 검토한 뒤 구현을 승인했다. [WaterBall.cs](../../../../Assets/Scripts/Skill/WaterBall.cs)의 `TryCast`가 발사 시 반경을 정한다. [Bullet.cs](../../../../Assets/Scripts/Bullet.cs)는 유효한 적중에서 기존 피해를 처리한 뒤 적중 지점을 콜백으로 전달한다. 일반 공격은 기존 호출을 사용한다.
+
+[WaterPuddle.cs](../../../../Assets/Scripts/Skill/WaterPuddle.cs)는 활성 웅덩이의 위치와 수명을 관리한다. 현재 위치를 덮는 웅덩이 하나를 찾으면 공통 이동 배율을 반환한다. [Enemy.cs](../../../../Assets/Scripts/Enemy/Enemy.cs)는 기본 추적에, [SlimeMotion.cs](../../../../Assets/Scripts/Enemy/SlimeMotion.cs)는 일반 슬라임과 보스의 도약에 이 배율을 곱한 뒤 기존 넉백을 더한다.
+
+시범값은 이동 배율 0.65, 수명 2초, Lv.1 반경 1.2 월드 단위, 레벨당 반경 증가량 0.2다. Lv.1~5 반경은 1.2·1.4·1.6·1.8·2.0이다. [IngameScene](../../../../Assets/Scenes/IngameScene.unity)의 `World/Characters/Player` 아래 `WaterBall`에서 반경을 조정한다. [WaterPuddle.prefab](../../../../Assets/Prefab/Effects/ElementalSkills/WaterPuddle.prefab)에서 수명과 외형을 조정한다. 프리팹은 기존 지면 마스크와 URP 2D Sprite-Unlit 머터리얼을 사용한다.
+
+Unity 재컴파일 후 MCP에서 저장된 `IngameScene`을 다시 열어 프리팹 참조, 반경, 수명, SpriteRenderer 두 개의 자원 연결과 선택적 투사체 콜백을 확인했다. Unity Console에서 C# 컴파일 오류를 확인하지 못했다. Play Mode는 실행하지 않았다. 일반 적·보스의 범위 진입과 이탈, 겹친 웅덩이 중 먼저 사라지는 경우, 바람 장막과 동시에 적용될 때의 넉백을 플레이에서 확인한다. 기준은 `1d09326` 위의 작업 트리이며 SHA-256 앞 16자리는 `WaterBall.cs` `72EE4AD997A471DC`, `Bullet.cs` `FC4D302560B75CBD`, `WaterPuddle.cs` `CC3F0C71262B4DC9`, `SlimeMotion.cs` `EB7C3EE6B4CD7683`, `Enemy.cs` `38CE84550597AA2C`, `IngameScene.unity` `1DBF08328C88E2D5`, `WaterPuddle.prefab` `70E8F6BD8558E93D`다.
+
+**사용자 플레이 확인 · 2026-12-18** — 사용자가 물방울 스킬이 정상 작동한다고 확인했다. 보스, 웅덩이 겹침, 동시 넉백 등 개별 확인 조건은 보고되지 않았다.

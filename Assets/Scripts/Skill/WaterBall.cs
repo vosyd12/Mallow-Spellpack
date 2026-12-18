@@ -12,6 +12,10 @@ public class WaterBall : SkillBehaviour
     [SerializeField, Min(0f)]
     private float _range = 6f;
 
+    [SerializeField] private WaterPuddle _puddlePrefab;
+    [SerializeField, Min(0f)] private float _basePuddleRadius = 1.2f;    // Lv.1 웅덩이 반경(월드 단위)
+    [SerializeField, Min(0f)] private float _puddleRadiusPerLevel = 0.2f; // 레벨당 반경 증가량(월드 단위)
+
     [SerializeField]
     private SkillData _data = new SkillData
     {
@@ -24,6 +28,7 @@ public class WaterBall : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 가까운 적에게 발사하고 적중하면 발사 시점 레벨의 웅덩이를 만든다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled ||
@@ -66,7 +71,21 @@ public class WaterBall : SkillBehaviour
             _firePos.position,
             Quaternion.identity);
 
-        bullet.Initialize(target, damage, player, _data._element);
+        // 비행 중 레벨이 올라도 이번 투사체의 피해와 웅덩이 크기는 유지한다.
+        int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
+        float puddleRadius = _basePuddleRadius + (level - 1) * _puddleRadiusPerLevel;
+
+        bullet.Initialize(target, damage, player, _data._element, hitPosition =>
+        {
+            // 웅덩이 설정이 비어 있으면 이미 적용된 직접 타격만 유지한다.
+            if (_puddlePrefab == null || puddleRadius <= 0f)
+            {
+                return;
+            }
+
+            WaterPuddle puddle = Instantiate(_puddlePrefab, hitPosition, Quaternion.identity);
+            puddle.Initialize(puddleRadius);
+        });
 
         return true;
     }
