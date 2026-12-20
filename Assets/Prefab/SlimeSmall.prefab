@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 412347659256541258}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.84531254, y: -0.43828127, z: 0}
+  m_LocalPosition: {x: 1.18, y: -0.61, z: 0}
   m_LocalScale: {x: 1.35, y: 1.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingOrder: -4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: d4025f6aae594d6d9e489af7eb125dc0, type: 3}
-  m_Color: {r: 0.08, g: 0.14, b: 0.1, a: 0.13}
+  m_Color: {r: 0.085, g: 0.095, b: 0.17, a: 0.18}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -296,6 +296,7 @@ MonoBehaviour:
   _largeMaxHP: 30
   _bossMaxHP: 40
   _hitReaction: {fileID: 7400000000000000100}
+  _slimeHitMotion: {fileID: 0}
   _enemy:
     HP: 0
     MP: 0
@@ -337,6 +338,10 @@ MonoBehaviour:
   _deathClip: {fileID: 7400000, guid: 86f14f9fb69f4bed968725c0c4cdfc51, type: 2}
   _groundShadow: {fileID: 9200000000000000031}
   _stopDuration: 0.18
+  _hitStopDuration: 0.06
+  _criticalHitStopDuration: 0.09
+  _bossHitStopDuration: 0.07
+  _hitStopInterval: 0.2
 --- !u!114 &3441239441603555928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -726,6 +731,9 @@ MonoBehaviour:
   _visualRoot: {fileID: 8000000000000000002}
   _hitArea: {fileID: 8200000000000001011}
   _hitAmount: 0
+  _criticalHitColor: {r: 2, g: 1.35, b: 0.35, a: 1}
+  _criticalRimWidth: 0.8
+  _criticalCenterStrength: 0.9
   _hitColor: {r: 1, g: 0.4, b: 0.4, a: 1}
   _rimWidth: 0.6
   _centerStrength: 0.12
@@ -1127,7 +1135,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.0015865514, y: -0.39127758, z: 0}
-  m_LocalScale: {x: 0.25589788, y: 0.17260146, z: 1}
+  m_LocalScale: {x: 0.28660563, y: 0.16224538, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9200000000000000042}

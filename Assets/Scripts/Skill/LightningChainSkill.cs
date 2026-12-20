@@ -44,8 +44,10 @@ public class LightningChainSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 현재 레벨에 맞춰 한 번의 시전에서 여러 줄의 연쇄 번개를 발동한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
+        // 행동할 수 없거나 시전에 필요한 참조가 없으면 시전을 보류한다.
         if (!isActiveAndEnabled ||
             player == null ||
             !player.CanAct ||
@@ -57,19 +59,46 @@ public class LightningChainSkill : SkillBehaviour
         }
 
         float damage = _data.GetDamage();
+
+        // 유효한 피해가 있을 때만 연쇄를 시작한다.
         if (damage <= 0)
         {
             return false;
         }
 
+        int maxTargets = GetMaxTargets();
+        int chainCount = GetChainCount();
+        Vector2 castOrigin = player.transform.position;
+        bool castAny = false;
+
+        for (int i = 0; i < chainCount; i++)
+        {
+            // 캐릭터 주변에 첫 대상이 없으면 같은 시전의 나머지 줄도 중단한다.
+            if (!TryCastChain(player, enemySpawner, castOrigin, damage, maxTargets))
+            {
+                break;
+            }
+
+            castAny = true;
+        }
+
+        return castAny;
+    }
+
+    // 캐릭터 위치에서 한 줄을 시작해 피해를 주고 연결 순서대로 연출한다.
+    private bool TryCastChain(
+        Player player,
+        EnemySpawner enemySpawner,
+        Vector2 origin,
+        float damage,
+        int maxTargets)
+    {
+        // 이 줄 안에서만 타격을 중복 방지한다. 다음 줄은 같은 적을 다시 고를 수 있다.
         _hitEnemies.Clear();
 
-        // 한 번 발동하는 동안 같은 대상 상한을 사용한다.
-        int maxTargets = GetMaxTargets();
-
-        Vector2 origin = player.transform.position;
         float range = _castRange;
         bool playEffects = _arcPrefab != null || _impactPrefab != null;
+
         // 이미 적중한 대상의 위치를 효과 재생에 사용할 좌표로 보관한다.
         List<(Vector2 From, Vector2 To)> effectLinks = null;
 
@@ -109,13 +138,24 @@ public class LightningChainSkill : SkillBehaviour
             range = _chainRange;
         }
 
-        // 첫 대상이 없으면 쿨다운을 시작할 필요가 없다.
+        // 타격 좌표가 기록된 줄은 기존 연출 코루틴으로 재생한다.
         if (effectLinks != null)
         {
             StartCoroutine(PlayChainEffects(effectLinks));
         }
 
         return _hitEnemies.Count > 0;
+    }
+
+    // 현재 카드 레벨에 해당하는 시전당 번개 줄 수를 반환한다.
+    private int GetChainCount()
+    {
+        return _data._level switch
+        {
+            >= 5 => 3,
+            >= 3 => 2,
+            _ => 1
+        };
     }
 
     // 현재 카드 레벨에 해당하는 연쇄 대상 상한을 반환한다.

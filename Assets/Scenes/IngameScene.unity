@@ -13739,8 +13739,8 @@ Transform:
   m_GameObject: {fileID: 1458292080}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.11, y: 0.42, z: 0}
+  m_LocalScale: {x: 1.46, y: 0.79, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1788505644}
@@ -13796,7 +13796,7 @@ SpriteRenderer:
   m_SortingOrder: -3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: d4025f6aae594d6d9e489af7eb125dc0, type: 3}
-  m_Color: {r: 0.08, g: 0.14, b: 0.1, a: 0.23}
+  m_Color: {r: 0.09, g: 0.055, b: 0.16, a: 0.52}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -16129,7 +16129,7 @@ Transform:
   m_GameObject: {fileID: 1788505643}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.84531254, y: -0.43828127, z: 0}
+  m_LocalPosition: {x: 1.24, y: -0.66, z: 0}
   m_LocalScale: {x: 1.35, y: 1.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16185,7 +16185,7 @@ SpriteRenderer:
   m_SortingOrder: -4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: d4025f6aae594d6d9e489af7eb125dc0, type: 3}
-  m_Color: {r: 0.08, g: 0.14, b: 0.1, a: 0.13}
+  m_Color: {r: 0.085, g: 0.095, b: 0.17, a: 0.23}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -16480,10 +16480,12 @@ MonoBehaviour:
   _areaPrefab: {fileID: 7334331274725477377, guid: ef03b348bfb3af142b22680345439cf1, type: 3}
   _range: 6
   _radius: 1.5
+  _radiusPerLevel: 0.2
   _duration: 2
   _damageInterval: 0.5
   _data:
     _skillId: FireArea
+    _displayName: 
     _element: 0
     _shape: 1
     _level: 1
@@ -21295,6 +21297,7 @@ MonoBehaviour:
   _puddleRadiusPerLevel: 0.2
   _data:
     _skillId: Waterball
+    _displayName: 
     _element: 1
     _shape: 0
     _level: 1
@@ -21334,12 +21337,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6b80129f74093564d9045055bfe06fe4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PureTrailSkill
-  _markPrefab: {fileID: 1096616848319875334, guid: 814bf893733cab642bc4dd710e291a7c, type: 3}
-  _activeDuration: 3
-  _markSpacing: 0.8
+  m_EditorClassIdentifier: Assembly-CSharp::PureTrapSkill
+  _markPrefab: {fileID: 1096616848319875334, guid: 4de7e843397647e38423d11541431dd6, type: 3}
+  _baseTrapCount: 3
   _data:
     _skillId: PureTrail
+    _displayName: "\uB9C8\uB825\uC758 \uD568\uC815"
     _element: 5
     _shape: 1
     _level: 1
@@ -21347,7 +21350,7 @@ MonoBehaviour:
     _baseDamage: 12
     _damagePerLevel: 0.2
     _coolDown: 7
-    _iconSprite: {fileID: 21300000, guid: ccd0b362fef194c4492648a222d39f5e, type: 3}
+    _iconSprite: {fileID: 21300000, guid: dc45902c201447d794fb481afcc783c1, type: 3}
 --- !u!114 &7861118000000000014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21361,9 +21364,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EarthShieldSkill
   _baseDuration: 2
-  _durationPerLevel: 0.5
+  _baseAbsorption: 5
+  _absorptionPerLevel: 5
   _data:
     _skillId: EarthShield
+    _displayName: 
     _element: 2
     _shape: 4
     _level: 1
@@ -21386,11 +21391,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WindPulseSkill
   _pulsePrefab: {fileID: 8651533789824828289, guid: 6139bf8debc3b5b4498a353071786703, type: 3}
   _radius: 2
-  _radiusPerLevel: 0.2
   _knockbackSpeed: 8
+  _knockbackSpeedPerLevel: 2
   _knockbackDuration: 0.18
+  _secondaryKnockbackRatio: 0.3
+  _secondaryContactGap: 0.15
   _data:
     _skillId: WindPulse
+    _displayName: 
     _element: 3
     _shape: 1
     _level: 1
@@ -21415,9 +21423,12 @@ MonoBehaviour:
   _impactPrefab: {fileID: 5707765637813697257, guid: 80b53c10ca64fb34c8618433ffb10094, type: 3}
   _castRange: 6
   _chainRange: 2.5
-  _maxTargets: 3
+  _maxTargetsAtLevel1: 2
+  _maxTargetsAtLevel3: 3
+  _maxTargetsAtLevel5: 4
   _data:
     _skillId: LightningChain
+    _displayName: 
     _element: 4
     _shape: 2
     _level: 1

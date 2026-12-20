@@ -18,6 +18,7 @@ public class PlayerSkill : MonoBehaviour
     private EnemySpawner _enemySpawner;
 
     private Player _player;
+    private StaffSpark _staffSpark;
     private float _nextAutoCastCheckTime;
 
     private readonly List<SkillBehaviour> _learnedSkills = new();
@@ -29,6 +30,7 @@ public class PlayerSkill : MonoBehaviour
     private void Awake()
     {
         _player = GetComponent<Player>();
+        _staffSpark = GetComponentInChildren<StaffSpark>(true);
     }
 
     private void Update()
@@ -42,13 +44,19 @@ public class PlayerSkill : MonoBehaviour
 
         _nextAutoCastCheckTime = Time.time + AutoCastCheckInterval;
 
+        bool castSucceeded = false;
         foreach (SkillBehaviour skill in _skills)
         {
             if (skill != null)
             {
-                // 획득 여부와 쿨타임은 각 스킬이 확인한다.
-                skill.TryAutoCast(_player, _enemySpawner);
+                // 먼저 성공한 스킬이 있어도 나머지 시전은 모두 검사한다.
+                castSucceeded |= skill.TryAutoCast(_player, _enemySpawner);
             }
+        }
+
+        if (castSucceeded && _staffSpark != null)
+        {
+            _staffSpark.Pulse();
         }
     }
 

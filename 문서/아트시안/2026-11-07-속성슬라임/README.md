@@ -1,8 +1,8 @@
 # 속성 슬라임 18종 시안
 
-후속 작업: 승인한 이미지를 [Prefab Variant 18종에 장착](../../2026-11-07-ELEMENTAL-SLIME-PREFABS.md)했다. 이 폴더는 원본 시안·프롬프트·비교 갤러리를 보존하며, 게임용 사본은 `Assets/Sprites/Characters/Slimes/`에 있다.
+후속 작업: 승인한 이미지를 [Prefab Variant 18종에 장착](../../기록/슬라임과피격.md#d1107-12)했다. 이 폴더는 원본 시안·프롬프트·비교 갤러리를 보존하며, 게임용 사본은 `Assets/Sprites/Characters/Slimes/`에 있다.
 
-현재 Variant는 [몸·얼굴이 분리된 Layers 이미지](../../2026-11-07-ELEMENTAL-SLIME-FACE-MOTION.md)를 사용한다. 이 폴더의 한 장짜리 PNG는 승인 원본으로 보존한다.
+현재 Variant는 [몸·얼굴이 분리된 Layers 이미지](../../기록/슬라임과피격.md#d1107-11)를 사용한다. 이 폴더의 한 장짜리 PNG는 승인 원본으로 보존한다.
 
 2026-11-07. [미리보기 갤러리](PREVIEW.html)에서 전체 비교와 축소 가독성을 확인한다. [프롬프트·파일 지문](PROMPTS.json)을 보존했다. 빌트인 image_gen을 사용했다.
 

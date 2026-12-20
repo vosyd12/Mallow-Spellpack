@@ -1,10 +1,12 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
-// 범위 내 일반 적을 밀어내고 넉백이 적용됐을 때 돌풍 효과를 표시한다.
+// 범위 안의 적을 밀고 바로 뒤에 붙은 범위 밖 일반 적에게 약한 넉백을 전달한다.
 public class WindPulseSkill : SkillBehaviour
 {
     private const float EffectPrefabRadius = 2f;
+    private const float MinimumSecondaryDirectionDot = 0.7f;
 
     [SerializeField]
     private GameObject _pulsePrefab;
@@ -21,6 +23,12 @@ public class WindPulseSkill : SkillBehaviour
     [SerializeField, Min(0.01f)]
     private float _knockbackDuration = 0.18f;
 
+    [SerializeField, Range(0f, 1f)]
+    private float _secondaryKnockbackRatio = 0.3f; // 직접 넉백 대비 속도 비율
+
+    [SerializeField, Min(0f)]
+    private float _secondaryContactGap = 0.15f;    // 몸체 사이 최대 간격(월드 단위)
+
     [SerializeField]
     private SkillData _data = new SkillData
     {
@@ -30,10 +38,13 @@ public class WindPulseSkill : SkillBehaviour
         _coolDown = 6f
     };
 
+    private readonly HashSet<SlimeMotion> _secondaryRecipients = new();
+
     public override SkillData Data => _data;
 
     public event Action<Vector2, float> WindPulseCast;
 
+    // 직접 넉백을 적용하고, 성공한 대상의 바로 뒤에 보조 넉백을 전달한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled ||
@@ -52,9 +63,11 @@ public class WindPulseSkill : SkillBehaviour
         float radiusSquared = radius * radius;
         float knockbackSpeed = _knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel;
         Vector2 origin = player.transform.position;
+        IReadOnlyList<Enemy> enemies = enemySpawner.SpawnedEnemies;
         bool pushedAnyEnemy = false;
+        _secondaryRecipients.Clear();
 
-        foreach (Enemy enemy in enemySpawner.SpawnedEnemies)
+        foreach (Enemy enemy in enemies)
         {
             if (enemy == null ||
                 !enemy.isActiveAndEnabled ||
@@ -76,12 +89,14 @@ public class WindPulseSkill : SkillBehaviour
                 ? offset.normalized
                 : Vector2.right;
 
+            // 실제로 밀려난 적만 바로 뒤의 적에게 보조 넉백을 전달한다.
             if (motion.TryKnockback(direction, knockbackSpeed, _knockbackDuration))
             {
                 pushedAnyEnemy = true;
+                TryPushEnemyBehind(
+                    enemy, enemies, origin, radiusSquared, direction, knockbackSpeed);
             }
         }
-
 
         // 밀어낸 적이 없으면 돌풍 연출과 쿨다운을 시작하지 않는다.
         if (!pushedAnyEnemy)
@@ -104,5 +119,76 @@ public class WindPulseSkill : SkillBehaviour
         WindPulseCast?.Invoke(origin, radius);
 
         return true;
+    }
+
+    // 직접 밀린 적 바로 뒤에 붙은 범위 밖 일반 적 중 가장 가까운 한 명을 민다.
+    private void TryPushEnemyBehind(
+        Enemy source,
+        IReadOnlyList<Enemy> enemies,
+        Vector2 origin,
+        float radiusSquared,
+        Vector2 direction,
+        float knockbackSpeed)
+    {
+        // 간접 넉백이 꺼져 있거나 몸체 간격을 확인할 수 없으면 검색하지 않는다.
+        if (_secondaryKnockbackRatio <= 0f ||
+            !source.TryGetComponent<Collider2D>(out var sourceBody))
+        {
+            return;
+        }
+
+        Vector2 sourcePosition = sourceBody.bounds.center;
+        SlimeMotion nearestMotion = null;
+        float nearestDistanceSquared = float.PositiveInfinity;
+
+        foreach (Enemy candidate in enemies)
+        {
+            // 장막 안의 적은 직접 대상으로 처리하고, 보스는 보조 넉백에서도 제외한다.
+            if (candidate == null ||
+                !candidate.isActiveAndEnabled ||
+                !candidate.CanAct ||
+                candidate.EnemyState.IsBoss ||
+                ((Vector2)candidate.transform.position - origin).sqrMagnitude <= radiusSquared ||
+                !candidate.TryGetComponent<Collider2D>(out var candidateBody))
+            {
+                continue;
+            }
+
+            Vector2 offset = (Vector2)candidateBody.bounds.center - sourcePosition;
+            float distanceSquared = offset.sqrMagnitude;
+
+            // 진행 방향에서 약 45도 밖에 있거나 현재 후보보다 먼 적은 건너뛴다.
+            if (distanceSquared >= nearestDistanceSquared ||
+                Vector2.Dot(direction, offset.normalized) < MinimumSecondaryDirectionDot)
+            {
+                continue;
+            }
+
+            ColliderDistance2D gap = sourceBody.Distance(candidateBody);
+
+            // 몸체가 겹치거나 설정한 간격 안에 있는 적만 후보로 삼는다.
+            if (!gap.isValid || gap.distance > _secondaryContactGap ||
+                !candidate.TryGetComponent<SlimeMotion>(out var candidateMotion))
+            {
+                continue;
+            }
+
+            nearestMotion = candidateMotion;
+            nearestDistanceSquared = distanceSquared;
+        }
+
+        // 다른 앞줄 적에게 이미 밀렸다면 같은 시전에서 다시 밀지 않는다.
+        if (nearestMotion == null || _secondaryRecipients.Contains(nearestMotion))
+        {
+            return;
+        }
+
+        float secondarySpeed = knockbackSpeed * _secondaryKnockbackRatio;
+
+        // 기존 이동 경로에 속도만 줄여 전달한다. 이 넉백에서 추가 전달은 일어나지 않는다.
+        if (nearestMotion.TryKnockback(direction, secondarySpeed, _knockbackDuration))
+        {
+            _secondaryRecipients.Add(nearestMotion);
+        }
     }
 }

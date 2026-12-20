@@ -10,6 +10,7 @@
 | 버그 분석 | [bug-analysis](../../.agents/skills/bug-analysis/SKILL.md) | 사실·가설·수정 위치 분리 |
 | 로컬 문서 동기화 | [documentation-sync](../../.agents/skills/documentation-sync/SKILL.md) | 담당 문서와 진입점 대조 |
 | Unity 점검 | [unity-inspection](../../.agents/skills/unity-inspection/SKILL.md) | 프로젝트와 검증 범위 확인 |
+| 캐릭터 동작 분석·수정 | [animation-review](../../.agents/skills/animation-review/SKILL.md) | 어색한 구간의 원인을 짚고, 고쳤다면 같은 조건에서 다시 봐 줘. |
 | 인계와 재개 | [task-handoff](../../.agents/skills/task-handoff/SKILL.md) | 다음 담당자와 시작 위치 명시 |
 | Git 커밋·GitHub 푸시 | [git-publish](../../.agents/skills/git-publish/SKILL.md) | 승인된 단계까지 수행하고 커밋·원격 SHA·잔여 파일 확인 |
 

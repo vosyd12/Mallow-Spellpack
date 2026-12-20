@@ -183,7 +183,7 @@ public class LevelUpCardPanel : MonoBehaviour
                 ? $"°­È­ ¡¤ Lv. {skill.Data._level + 1}"
                 : "È¹µæ ¡¤ Lv. 1";
 
-            _cardLabels[i].text = $"{skill.Data._skillId}\n{action}";
+            _cardLabels[i].text = $"{skill.Data.DisplayName}\n{action}";
         }
 
         return count > 0;

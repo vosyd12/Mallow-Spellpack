@@ -1,5 +1,29 @@
 # 아트표현
 
+2026-12-21 [마법사 명암과 접지 그림자](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md) · 1차 적용과 검증 기록
+
+## 마법사 보정 파츠 17장
+
+[보정 파츠](플레이어/보정파츠/)는 [IdleLayers.ora](플레이어/IdleLayers.ora)의 편집 레이어 28개를 ComfyUI에서 통합한 512×744 투명 PNG 17장이다. 모자와 얼굴, 양팔과 양다리, 로브와 안감은 각각 묶고 부츠와 지팡이는 분리했다. 원본 레이어의 화면 좌표를 유지했으며 저장된 PNG 17장을 다시 조립했을 때 [IdleAssembly.png](플레이어/IdleAssembly.png)와 투명도를 반영한 픽셀이 일치했다.
+
+기본 자세를 조립할 때는 뒤에서 앞으로 모자 → 뒷머리와 양쪽 머리 묶음 → 골반 → 양다리 → 양부츠 → 몸통 → 오른팔 → 지팡이 → 왼팔 → 로브 → 망토 → 얼굴 → 앞머리 순으로 둔다. 이 순서에서 왼손이 지팡이를 감싼다. Walk의 무릎 굽힘과 발목 보정은 별도로 확인한다.
+
+현재 보정 파츠의 전체 실루엣과 겹침은 [기본 자세 조립 이미지](플레이어/CorrectedPartsAssembly.png)에서 확인한다. 조립 PNG는 투명도와 안쪽 색을 유지한 채 밝은 외곽 픽셀만 별도로 보정했다.
+
+## 본편 외형과 리깅
+
+[PlayerVisual.prefab](../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig`는 밝은 외곽을 보정한 [MageGameplayAtlas](../../../Assets/Sprites/Characters/Player/MageGameplayAtlas.png)를 사용한다. 원본 편집 레이어에 조립본의 외곽 보정을 반영했고, 기존 슬라이스와 피벗을 유지했다. 본편에서는 표정, 팔꿈치, 발목의 독립 움직임을 위해 기존 관절 계층을 사용한다.
+
+부츠의 기본 위치는 `IdleJoints.json`을 따른다. Death에서는 기존 다리 스프라이트를 표시한다. Idle과 Walk는 `05_LegLeft.png`와 `06_LegRight.png`에서 만든 두 스프라이트에 각각 고관절·무릎의 2본 스킨을 사용한다. Walk와 Idle 모두 양쪽 부츠 앞코가 캐릭터가 바라보는 방향을 따른다. 무릎 주변 메시를 세분화하고 본 방향에 맞춰 가중치를 조정했다. Walk는 80프레임 루프에서 40프레임 간격으로 앞발을 바꾸고 골반·다리·부츠·팔의 움직임을 보간한다. 발을 들 때 종아리 각도에 맞춰 부츠 앞코가 내려가도록 회전 키를 조정했다. Walk에서는 양쪽 허벅지의 위치를 조정해 20·60프레임에 발목이 교차한다. 뒤쪽 다리와 부츠는 더 어둡게 표시한다. [Walk 리그와 검증 범위](기록/2026-12-20-PLAYER-WALK-RIG.md)
+
+## 수정 안내
+
+[PlayerVisual](../../../Assets/Prefab/Player/PlayerVisual.prefab)에서 파츠별 SpriteRenderer와 정렬 순서를 확인한다. [PlayerMotion](../../../Assets/Scripts/Player/PlayerMotion.cs)의 UpdateFacing은 좌우 방향, PlayLocomotion은 이동 애니메이션을 담당한다. 한 파츠만 어긋나면 클립의 해당 프레임과 부모 Transform을 먼저 비교한다. 전체 반전을 바꾸면 공격과 피격 자세에도 영향을 준다. [남은 무릎 겹침과 부츠 방향](../../../BUG_REPORT.md)을 참고한다.
+
+마법사의 사망 회전 중심은 `PlayerDeath.anim`의 `Motion` 위치 X/Y 키로 맞춘다. 사용자가 재생 시 몸통 중앙을 중심으로 회전하는 것을 확인했다. [회전 중심과 수정 위치](기록/2026-12-20-PLAYER-DEATH-PIVOT.md)
+
+Idle·Attack·Death는 초당 120개, Hit은 200개 표본으로 동작을 보간한다. 공격 발사와 복귀, 피격 복귀 이벤트는 기존 시간을 유지한다. [클립별 키와 검증 범위](기록/2026-12-20-PLAYER-MOTION.md)
+
 2026-12-18 [나무 가림과 덤불 반응 조정](../../기록/2026-12-18-MEADOW-AND-EXP-VISUAL-TUNING.md)
 
 2026-12-18 [플레이어 외형·모션과 식생 후속 항목](../../기록/2026-12-18-PROJECT-ISSUES.md#플레이어-외형과-식생)
@@ -10,7 +34,7 @@
 
 ## 2026-12-18 왼쪽 다리 통합 리깅
 
-`ThighLeft/WalkLegLeft`가 허벅지부터 발목까지 표시하고, 기존 `CalfLeft/BootLeft`가 부츠를 표시한다. 기본 자세·Idle·사망은 `MageLegLeft.png`를 사용하고, 걷는 동안에는 `PlayerWalk.anim`의 펴짐·굽힘 키로 바뀐다. 걷기 작업의 현재 상태는 [버그 기록](../../../BUG_REPORT.md#마법사-walk의-무릎-윤곽과-부츠-방향)을 따른다. [왼쪽 다리 통합 리깅 기록](기록/2026-12-18-PLAYER-LEFT-LEG-WALK.md)
+당시 `ThighLeft/WalkLegLeft`가 허벅지부터 발목까지 표시했고, 걷는 동안에는 펴짐·굽힘 스프라이트를 전환했다. 현재 Walk는 양쪽에 2본 스킨을 사용한다. [왼쪽 다리 통합 리깅 기록](기록/2026-12-18-PLAYER-LEFT-LEG-WALK.md)
 
 ## 2026-12-18 하체 리깅 보정
 
@@ -66,48 +90,8 @@ Unity Editor에서 클립을 저장하고 경로와 루프를 확인했다. Play
 
 2026-12-14 `MEADOW-VIEW-AND-SCENERY` — [식생 움직임 개선 요청](../../기록/2026-12-14-MEADOW-FOLLOW-UP.md)에 따라 자연풍, 이동 흔적, 돌풍 반동을 적용했다. Windows 에디터에서 확인했으며 모바일 성능과 사용자 체감 평가는 남아 있다. [구현과 비교 이미지](기록/2026-12-14-MEADOW-MOTION.md)
 
-[이전 플레이어 외형·리깅·모션 논의](../../기록/2026-12-10-INGAME-COMBAT-EXPANSION-REVIEW.md#플레이어-외형리깅모션)
+[이전 플레이어 외형·리깅·모션 논의](../../기록/전투와성장.md#d1210-5-1)
 
 ## 이전 프로토타입 기록
 
-갱신일: 2026-10-30. 코드 기준: [대조 가능한 스냅샷](../../기록/2026-10-30-DOCUMENTATION_BEST_PRACTICE_REVIEW.md#코드-기준과-보존-확인). 미커밋 변경을 포함하며 [대조 방법](../../기록/2026-10-30-DOCUMENTATION_FOLLOWUP.md#코드-기준과-대조-방법)을 따른다. 이번 문서 정리에서 새 실행 검증은 하지 않았다.
-
-캐릭터·슬라임·스킬의 시각 표현과 가독성 관련 문서를 관리한다.
-
-## 현재 상태
-
-2D·쿼터뷰·캐주얼 방향과 프로토타입 임시 표현이 있다. 최종 스타일·제작 범위는 미확정이다.
-
-## 규칙과 구현 범위
-
-[현행 기획](../../../GAME_DESIGN.md#화면과-사운드) · [미확정·보류 사항](../../../GAME_DESIGN.md#미확정보류검토-사항) · [관련 마일스톤](../../../MILESTONES.md#이전-체크리스트)
-
-현재 수치·규칙은 기획서에서 확인한다. 이 문서는 기획 전체를 복제하거나 후속 기능의 구현 순서를 확정하지 않는다.
-
-## 코드와 처리 흐름
-
-- PrototypeVisuals (이전 경로 `Assets/Scripts/Prototype/PrototypeVisuals.cs`)
-- SlimeEnemy 시각 표현 (이전 경로 `Assets/Scripts/Prototype/SlimeEnemy.cs`)
-- PlayerAgent 시각 표현 (이전 경로 `Assets/Scripts/Prototype/PlayerAgent.cs`)
-
-PrototypeVisuals.Shape·ElementColor를 각 전투 객체가 사용한다. 현행 도형 표현을 최종 아트 채택이나 모든 원안 기술 권장안의 승인으로 해석하지 않는다.
-
-## 연결 기능
-
-[자동전투](../자동전투/README.md) · [보스](../보스/README.md) · [스킬](../스킬/README.md) · [모바일UI](../모바일UI/README.md)
-
-## 미해결·확인 필요
-
-최종 픽셀/일러스트 스타일·채색·윤곽선·타일·애니메이션·이펙트 강도와 옵션은 기획 하단에서 검토한다. 성능 분석을 실제 기기 측정 결과로 쓰지 않는다.
-
-## 검증과 기록
-
-[프로젝트 검증 상태](../../기록/MILESTONE_VALIDATION.md) · [당시 공통 검증 기록](../../기록/2026-10-29-PROTOTYPE_VALIDATION.md)
-
-개별 기능의 새로운 실행 결과나 조치 기록은 실제 작업이 생길 때 추가한다. 이전 날짜의 결과를 현재 전체 코드의 통과로 표시하지 않는다.
-
-## 후속 후보
-
-[C-014](../../../MILESTONES.md#추가개선-후보) · [C-015](../../../MILESTONES.md#추가개선-후보) · [C-016](../../../MILESTONES.md#추가개선-후보)
-
-후보 등록·폴더 생성은 착수 승인이 아니다. 현재 요청의 범위를 넘어 자동으로 다음 기능을 시작하지 않는다.
+[당시 구조와 검증 범위](기록/프로토타입.md#legacy)

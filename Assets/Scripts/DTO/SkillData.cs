@@ -16,6 +16,7 @@ public class SkillData
     }
 
     public string _skillId;
+    [SerializeField] private string _displayName;
     public Element _element;
     public SkillShape _shape;
 
@@ -35,6 +36,9 @@ public class SkillData
     public float _coolDown;
 
     public Sprite _iconSprite;
+
+    public string DisplayName =>
+        string.IsNullOrWhiteSpace(_displayName) ? _skillId : _displayName;
 
     public float GetDamageMultiplier()
     {

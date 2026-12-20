@@ -1,12 +1,12 @@
 # 양갈래 마법사 플레이어 시안 v1
 
-Walk 실제 클립: [Unity 파츠 프리뷰 GIF](../../플레이어WalkV3/PlayerMageV3_Walk_Unity.gif). 단독 Animation Clip을 제작했으며 현재 게임의 자동 전환은 미연결이다. [제작·검증 기록](../../2026-11-10-PLAYER-WALK-CLIP.md)
+Walk 실제 클립: [Unity 파츠 프리뷰 GIF](../../플레이어WalkV3/PlayerMageV3_Walk_Unity.gif). 단독 Animation Clip을 제작했으며 현재 게임의 자동 전환은 미연결이다. [제작·검증 기록](../../기록/캐릭터모션.md#d1110-11)
 
-Walk 검토: [반복 GIF](WalkPreview/PlayerMage_Walk_Concept.gif). v3를 참조해 생성한 동작 시안이며 게임에는 미적용이다. [프레임 구성·프롬프트·한계](../../2026-11-10-PLAYER-WALK-PREVIEW.md)
+Walk 검토: [반복 GIF](WalkPreview/PlayerMage_Walk_Concept.gif). v3를 참조해 생성한 동작 시안이며 게임에는 미적용이다. [프레임 구성·프롬프트·한계](../../기록/캐릭터모션.md#d1110-12)
 
-확정된 플레이어 표준 원화: [단순화한 v3 PNG](PlayerMageConcept_v3.png). 사용자 승인 완료이며 [v3 파츠·Idle 게임 적용과 MCP 검증](../../2026-11-10-PLAYER-V3-IDLE.md)을 진행했다. [원화 제작 기록](../../2026-11-10-PLAYER-ART-V3.md)
+확정된 플레이어 표준 원화: [단순화한 v3 PNG](PlayerMageConcept_v3.png). 사용자 승인 완료이며 [v3 파츠·Idle 게임 적용과 MCP 검증](../../기록/캐릭터모션.md#d1110-10)을 진행했다. [원화 제작 기록](../../기록/캐릭터모션.md#d1110-5)
 
-후속 작업: [레이어 PSD·파츠 PNG 작업본](PlayerMage_v3_Layered/README.md)을 추가했다. 원본 픽셀을 분리해 조립 외형을 보존했으며 경계 정리·가려진 연결부 보완은 남아 있다. [제작·검사 기록](../../2026-11-10-PLAYER-LAYERED-ASSETS.md)
+후속 작업: [레이어 PSD·파츠 PNG 작업본](PlayerMage_v3_Layered/README.md)을 추가했다. 원본 픽셀을 분리해 조립 외형을 보존했으며 경계 정리·가려진 연결부 보완은 남아 있다. [제작·검사 기록](../../기록/캐릭터모션.md#d1110-8)
 
 후속 요청의 모자 한 치수 축소 v2와 게임 화면 배치 예상도는 [v2 검토 기록](V2-PREVIEW.md)을 따른다. 실제 게임 적용 결과와 구분한다.
 

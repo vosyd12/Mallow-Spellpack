@@ -133,3 +133,7 @@ AvatarMask:
     m_Weight: 0
   - m_Path: Motion/MageRig/Pelvis/ThighLeft/WalkLegLeft
     m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighLeft/WalkSkinLeft
+    m_Weight: 0
+  - m_Path: Motion/MageRig/Pelvis/ThighRight/WalkSkinRight
+    m_Weight: 0
