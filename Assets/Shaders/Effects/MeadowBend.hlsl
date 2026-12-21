@@ -8,6 +8,13 @@ float4 _VegetationTrailMovements[MEADOW_TRAIL_CAPACITY];
 float _VegetationTrailCount;
 float _VegetationTrailDuration;
 
+// GrassInteraction.LandingCapacity와 같은 크기다.
+#define MEADOW_LANDING_CAPACITY 8
+float4 _VegetationLandingData[MEADOW_LANDING_CAPACITY];
+float _VegetationLandingStrengths[MEADOW_LANDING_CAPACITY];
+float _VegetationLandingCount;
+float _VegetationLandingDuration;
+
 // 세로로 통과할 때 잎을 진행 경로 양옆으로 밀어낸다.
 float2 MeadowPush(float2 motion, float dx)
 {
@@ -45,10 +52,38 @@ float2 MeadowRecovery(float2 root, float x, float invRadiusSq)
     return push * best * cos(7.85 * age);
 }
 
+float2 MeadowLandingPush(float2 root)
+{
+    float2 push = 0.0;
+    float duration = max(_VegetationLandingDuration, 0.001);
+    int count = clamp((int)_VegetationLandingCount, 0, MEADOW_LANDING_CAPACITY);
+
+    [loop]
+    for (int i = 0; i < count; ++i)
+    {
+        float4 landing = _VegetationLandingData[i];
+        float elapsed = _Time.y - landing.z;
+        float2 offset = root - landing.xy;
+        float distance = length(offset);
+
+        if (elapsed < 0.0 || elapsed >= duration || distance >= landing.w)
+            continue;
+
+        float proximity = 1.0 - smoothstep(landing.w * 0.28, landing.w, distance);
+        float recovery = 1.0 - smoothstep(0.0, duration, elapsed);
+        float2 outward = offset / max(distance, 0.001);
+        // 바로 밑의 풀도 눌리도록 아래 방향을 더하고 주변 풀은 좌우로 밀어낸다.
+        float2 bend = float2(outward.x, -0.48);
+        push += bend * proximity * recovery * _VegetationLandingStrengths[i];
+    }
+
+    return push;
+}
+
 void MeadowBend_float(float3 Local, float2 PlayerPosition, float2 PlayerMovement,
     float InverseRadiusSquared, float4 PulseData, float InverseHeight, float RootLock,
     float WindStrength, float WindSpeed, float PlayerBend, float PulseBend,
-    float PulseWidth, out float3 Bent)
+    float PulseWidth, float LandingBend, out float3 Bent)
 {
     Bent = Local;
     float h = saturate((Local.y * InverseHeight - RootLock) / max(1.0 - RootLock, 0.01));
@@ -90,7 +125,10 @@ void MeadowBend_float(float3 Local, float2 PlayerPosition, float2 PlayerMovement
         bend += (delta / dist) * float2(1.0, 0.55) * PulseBend * strength;
     }
 
-    // 동시 접촉과 돌풍에도 잎이 과도하게 늘어나지 않도록 제한한다.
+    if (LandingBend > 0.0 && _VegetationLandingCount > 0)
+        bend += LandingBend * MeadowLandingPush(root);
+
+    // 여러 반응이 겹쳐도 잎이 과도하게 늘어나지 않도록 제한한다.
     float weight = h * (0.5 + 0.5 * h);
     Bent.xy += clamp(bend, float2(-0.78, -0.38), float2(0.78, 0.38)) * weight / max(InverseHeight, 0.01);
 }

@@ -24,10 +24,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _CoreHalo: 0.38
     - _DstBlend: 10
     - _Opacity: 1
     - _Shape: 0
     m_Colors:
-    - _Emission: {r: 0.14, g: 1.78, b: 1.21, a: 1}
-    - _Center: {r: 2.15, g: 2.45, b: 2.35, a: 1}
+    - _Emission: {r: 0.2, g: 2.05, b: 1.52, a: 1}
+    - _Center: {r: 1.45, g: 2.4, b: 2.05, a: 1}
   m_BuildTextureStacks: []

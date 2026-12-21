@@ -1,5 +1,13 @@
 # 자동전투
 
+2026-12-21 [크기별 착지 후 대기](기록/2026-12-21-SLIME-LANDING-DELAY.md) · 소·중·대 기본 프리팹의 `SlimeMotion > Post Landing Delay`에서 일반 착지 뒤 대기 시간을 조절한다.
+
+2026-12-21 [슬라임 착지 효과](기록/2026-12-21-SLIME-LANDING-VFX.md#크기별-착지-이펙트) · `LandingDust` 속성 프리팹에서 지면 애니메이션을, 씬의 `LandingDustPool`에서 소·중·대 배율을 조절한다.
+
+2026-12-21 [경험치 구슬 Bloom](기록/2026-12-21-EXPERIENCE-ORB-BLOOM.md) · `ExperienceCore.mat`의 `Emission`과 `Core halo`에서 구슬 본체의 발광 색과 후광 강도를 조절한다.
+
+2026-12-21 [기본 공격 투사체 발광](기록/2026-12-21-BASIC-ATTACK-GLOW.md#경험치-구슬과-기본-공격-구분) · 탄환은 연한 주황색 본체, 짧은 주황색 꼬리와 명중 불꽃으로 표시한다. `BulletBody.mat`와 `BulletGlow.mat`에서 본체와 파티클 발광을 각각 조절한다.
+
 2026-12-21 [전투 시인성과 환경 그림자](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md) · 1차 적용과 검증 기록
 
 ## 수정 안내

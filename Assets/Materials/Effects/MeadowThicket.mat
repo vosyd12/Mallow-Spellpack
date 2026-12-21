@@ -47,6 +47,7 @@ Material:
     - _CutoutSoftness: 0.35
     - _CutoutTransitionSpeed: 8
     - _InverseHeight: 1.34
+    - _LandingBend: 0.45
     - _PlayerBend: 0.085
     - _PulseBend: 0.58
     - _PulseWidth: 0.32

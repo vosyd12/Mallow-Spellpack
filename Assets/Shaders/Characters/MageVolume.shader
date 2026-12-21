@@ -3,8 +3,8 @@ Shader "Mallow/MageVolume"
     Properties
     {
         [PerRendererData] _MainTex("Sprite", 2D) = "white" {}
-        _Shape("Atlas normals XY and shade B", 2D) = "gray" {}
-        _Strength("Volume", Range(0, 1)) = 0.75
+        _Shape("Atlas normals XY", 2D) = "gray" {}
+        _Strength("Volume", Range(0, 1)) = 0.55
         _HitColor("Hit", Color) = (1, 0.4, 0.4, 1)
         _HitAmount("Hit amount", Range(0, 1)) = 0
         _HitCenterStrength("Hit center", Range(0, 1)) = 0.12
@@ -50,18 +50,21 @@ Shader "Mallow/MageVolume"
                 o.tint = v.color * unity_SpriteColor;
                 float3 world = TransformObjectToWorld(v.positionOS);
                 o.hit = 2 * mul(_HitWorldToArea, float4(world, 1)).xy;
-                // 좌우 반전과 본 회전에도 광원 방향은 화면 왼쪽 위에 둔다.
-                o.light = TransformWorldToObjectDir(float3(-0.65, 0.76, 0)).xy * unity_SpriteProps.xy;
+                // 파츠 축을 카메라 기준으로 변환해 좌우 반전과 본 회전을 조명에 반영한다.
+                float3 viewX = TransformWorldToViewDir(TransformObjectToWorldDir(float3(1, 0, 0)));
+                float3 viewY = TransformWorldToViewDir(TransformObjectToWorldDir(float3(0, 1, 0)));
+                const float2 lightDirection = float2(-0.65, 0.76);
+                o.light = float2(dot(viewX.xy, lightDirection), dot(viewY.xy, lightDirection)) * unity_SpriteProps.xy;
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv) * i.tint;
-                half3 shape = SAMPLE_TEXTURE2D(_Shape, sampler_Shape, i.uv).rgb;
-                half light = dot(shape.rg * 2 - 1, i.light);
-                half3 tone = lerp(half3(0.48,0.51,0.72), half3(1.46,1.36,1.18), smoothstep(-0.65,0.65,light));
-                c.rgb *= lerp(1.0h, tone * shape.b, _Strength);
+                half2 shape = SAMPLE_TEXTURE2D(_Shape, sampler_Shape, i.uv).rg;
+                half light = dot(shape * 2 - 1, i.light);
+                half3 tone = lerp(half3(0.76, 0.79, 0.86), half3(1.22, 1.18, 1.11), smoothstep(-0.65, 0.65, light));
+                c.rgb *= lerp(1.0h, tone, _Strength);
                 // HitEffectVisual이 전달한 피격 영역과 섬광 강도를 유지한다.
                 half rim = smoothstep(1 - _HitRimWidth, 1, length(i.hit));
                 half hit = _HitAmount * _HitColor.a * lerp(_HitCenterStrength, 1, rim);

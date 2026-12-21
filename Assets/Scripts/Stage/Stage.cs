@@ -20,8 +20,10 @@ public class Stage : MonoBehaviour
     [SerializeField]
     private StageInfo _stageInfo;
 
-    [SerializeField, Min(1)]
-    private int _killsForBoss = 30;
+    private const int BossLevelInterval = 10;
+
+    [SerializeField, Range(2, 3)]
+    private int _bossKillsPerArea = 2;
 
     [SerializeField]
     private Player _player;
@@ -92,11 +94,8 @@ public class Stage : MonoBehaviour
 
     public bool IsRestarting => _isRestarting;
 
-    private int _killCount;
-
-    private int _stageMaxKill = 100;
-
-    private float _bossProgress;
+    private int _nextBossLevel = BossLevelInterval;
+    private int _bossKillsInArea;
 
     private Enemy _activeBoss;
 
@@ -110,10 +109,7 @@ public class Stage : MonoBehaviour
         !_isRestarting &&
         !_isRunEnding;
 
-    public bool CanSpawnNormalEnemies =>
-        CanContinueStage && 
-        !_isBossIntroPlaying && 
-        _activeBoss == null;
+    public bool CanSpawnNormalEnemies => CanFight;
 
     public bool CanFight =>
         CanContinueStage && 
@@ -145,19 +141,23 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        // 마지막 적 처지로 레벨업과 보스 조건이 겹치면 카드를 먼저 연다.
-        _player.TryLevelUp();
-
-        if(_player.IsLevelUpCardOpen)
+        // 페이지 선택이 끝난 레벨을 게이지에 반영한 뒤 보스 등장을 판단한다.
+        if (_player.IsLevelUpCardOpen)
         {
             return;
         }
 
-        if (_killCount >= _killsForBoss && 
-            CanSpawnNormalEnemies)
+        UpdateBossApproach();
+        if (_activeBoss == null && _player.PlayerState.Level >= _nextBossLevel)
         {
             TryStartBossIntro();
+            if (_activeBoss != null)
+            {
+                return;
+            }
         }
+
+        _player.TryLevelUp();
     }
 
     private void TryStartBossIntro()
@@ -177,7 +177,7 @@ public class Stage : MonoBehaviour
         RefreshStageInfo();
 
         ClearBullets();
-        _stageInfo?.ShowBossIntro(Mathf.CeilToInt(_bossFightDuration));
+        _stageInfo?.ShowBossIntro();
 
         StartCoroutine(BossIntroRoutine(camera, boss.transform.position));
     }
@@ -288,34 +288,26 @@ public class Stage : MonoBehaviour
         _activeBoss = null;
         ResetBossPresentation();
 
-        _killCount = 0;
-        _bossProgress = 0f;
+        _bossKillsInArea = 0;
 
         _stageScenery.Rebuild();
         RefreshStageInfo();
     }
 
-    public void SetBossProgress(float progress)
+    private void UpdateBossApproach()
     {
-        _bossProgress = Mathf.Clamp01(progress);
-
-        RefreshStageInfo();
+        int progressStartLevel = Mathf.Max(Player.StartingRunLevel, _nextBossLevel - BossLevelInterval);
+        int slots = _nextBossLevel - progressStartLevel;
+        int filled = Mathf.Clamp(_player.PlayerState.Level - progressStartLevel, 0, slots);
+        _stageInfo?.SetBossApproach(filled, slots);
     }
 
     private void RefreshStageInfo()
     {
-        if (_stageInfo == null)
-        {
-            return;
-        }
-
-        bool showingBossHealth = _activeBoss != null;
-        float gaugeRatio = showingBossHealth ? _activeBoss.HealthRatio : _bossProgress;
-
-        _stageInfo.SetInfo(_stageNumber, gaugeRatio);
+        bool showingBossHealth = _activeBoss != null && !_isBossIntroPlaying;
+        float healthRatio = showingBossHealth ? _activeBoss.HealthRatio : 0f;
+        _stageInfo?.SetInfo(_stageNumber, healthRatio, showingBossHealth);
     }
-
-
     // 플레이어가 사망하면 현재 회차의 종료를 요청한다.
     public void GameOver()
     {
@@ -477,23 +469,10 @@ public class Stage : MonoBehaviour
         StartCoroutine(RestartRoutine());
     }
 
-    public void BossGauge()
-    {
-        if( _isRestarting || 
-            _killCount >= _killsForBoss)
-        {
-             return;
-        }
-
-        _killCount++;
-        SetBossProgress((float)_killCount / _killsForBoss);
-    }
-
     public void CompleteStage()
     {
         _clearedStages++;
-        _killsForBoss = Mathf.Min(_killsForBoss + 1, _stageMaxKill);
-
+        ClearStageCombatEffects();
         EnterStage(_stageNumber + 1);
     }
 
@@ -523,20 +502,15 @@ public class Stage : MonoBehaviour
 
     private void ResetCurrentStage()
     {
-        // 기존 전투 정리
-        ClearBullets();
-        _enemySpawner.ClearEnemies();
-
-        if (LandingDustPool.Instance != null)
-        {
-            LandingDustPool.Instance.ClearActiveEffects();
-        }
-
-        // 같은 스테이지의 배경·처치 수·보스 게이지 재구성
+        ClearStageCombatEffects();
         EnterStage(_stageNumber);
+    }
 
-        // 성장 데이터는 유지하고 위치·HP·행동 상태 복구
-        _player.Revive(_playerSpawnPoint.position);
+    private void ClearStageCombatEffects()
+    {
+        ClearBullets();
+        _enemySpawner?.ClearEnemies();
+        LandingDustPool.Instance?.ClearActiveEffects();
     }
 
     private void ClearBullets()
@@ -561,8 +535,23 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        ClearBullets();
-        CompleteStage();
+        enemy.HealthChanged -= RefreshStageInfo;
+        _activeBoss = null;
+        ResetBossPresentation();
+
+        // 같은 구역에서 다음 레벨의 보스를 이어서 만난다.
+        _nextBossLevel += BossLevelInterval;
+        _bossKillsInArea++;
+        if (_bossKillsInArea >= _bossKillsPerArea)
+        {
+            CompleteStage();
+        }
+        else
+        {
+            RefreshStageInfo();
+        }
+
+        UpdateBossApproach();
     }
 
     // 실제 보스전 종료 시각을 기준으로 남은 시간과 UI를 갱신한다.
@@ -647,8 +636,6 @@ public class Stage : MonoBehaviour
                     break;
                 }
         }
-
-        BossGauge();
     }
 
     // 몬스터 정보와 현재 클리어 횟수를 구슬 생성기에 전달한다.
@@ -700,6 +687,7 @@ public class Stage : MonoBehaviour
         }
 
         _bossFightEndsAt = Time.time + _bossFightDuration;
+        RefreshStageInfo();
 
         _stageInfo?.StartBossTimer(_bossFightDuration);
         _stageInfo?.TrackBoss(_activeBoss.transform, Camera.main);

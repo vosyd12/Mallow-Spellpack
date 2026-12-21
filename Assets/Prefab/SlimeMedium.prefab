@@ -324,6 +324,7 @@ MonoBehaviour:
   _prepareDuration: 0.18
   _jumpDuration: 0.4
   _landDuration: 0.18
+  _postLandingDelay: 0.1
   _attackDuration: 1
   _attackRange: 1.5
   _attackCooldown: 2.4

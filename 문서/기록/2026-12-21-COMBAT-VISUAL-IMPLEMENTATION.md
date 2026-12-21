@@ -1,6 +1,6 @@
 # 전투 시인성과 지팡이 발광 1차 적용
 
-2026-12-21 · Unity 6000.7.0f1, local `8124a64` 위 작업분. 접지 그림자, 마법사 명암, 자동 스킬 발광을 적용하고 Windows Editor와 Device Simulator에서 확인했어. [착수 계획](2026-12-20-COMBAT-VISUAL-PLAN.md)
+2026-12-21 · Unity 6000.7.0f1, local `8124a64` 위 작업분. 접지 그림자, 마법사 명암, 자동 스킬 발광을 적용하고 Windows Editor와 Device Simulator에서 확인했어. 이 화면 검증은 1차 적용 기준이야. [착수 계획](2026-12-20-COMBAT-VISUAL-PLAN.md) · [좌우 명암과 수정 발광 후속 보정](#좌우-명암과-수정-발광-후속-보정)
 
 ## 접지와 명암
 
@@ -30,3 +30,24 @@
 | MageVolume.shader / StaffSpark.shader | `D20C88DD76944366` / `38D2E833309D4EC3` |
 | MageVolume.mat / StaffSpark.mat / MageShape.asset | `9EB3D17CAA5FCC09` / `60CD6B4B123A37D8` / `CE3BFE53B8DF6A2E` |
 | SlimeSmall.prefab / SlimeMedium.prefab / SlimeLarge.prefab / CameraGroundShadow.prefab | `7E5098A2E90C5007` / `16535C0C8E44F8D3` / `248040B94F130341` / `E3406F0671C06985` |
+
+## 좌우 명암과 수정 발광 후속 보정
+
+2026-12-21 · 사용자가 방향 전환 시 광원이 함께 움직이는 것처럼 보이고 지팡이 발광을 알아보기 어렵다고 했어. 명암을 부드럽게 하고 발광을 더 강하게, 약 1초로 늘려 달라고 요청했어.
+
+- `MageVolume.shader`는 파츠의 축을 카메라 기준으로 변환해 화면 왼쪽 위에서 오는 빛을 계산해. 좌우로 뒤집히는 `MageShape.asset`의 B 채널 음영은 계산에서 빼고, `MageVolume.mat`의 `Volume`을 0.75에서 0.55로 낮췄어.
+- `PlayerVisual`의 `Staff/SkillSpark`에서 `Transform`의 X·Y Scale을 0.073에서 0.135로 올렸어. `StaffSpark`의 `Brightness`는 0.08초에 정점, 0.30초에 0.8, 1.00초에 0이야. `StaffSpark.mat`의 `Emission intensity`는 4로 두고 셰이더의 흰 중심과 십자 광선을 넓혔어. 자동 스킬이 성공하면 기존 `PlayerSkill.Update`에서 발광을 요청해.
+- 프리팹과 `StaffSpark.cs`의 곡선, `IngameScene`의 프리팹 참조와 해당 설정의 오버라이드 여부를 정적으로 확인했어. 발광이 안 보였던 원인은 재현하지 않았고, 이번 변경의 좌우 자세와 실제 전투 화면은 Unity에서 확인 대기야.
+- 적용 파일 지문(SHA-256 앞 16자리)은 `PlayerVisual.prefab` `81CA1107FC34388E`, `StaffSpark.cs` `1F35C15FBF034D8D`, `MageVolume.shader` `A12C0BE9CAC82391`, `MageVolume.mat` `458543FE2C0BC4B2`, `StaffSpark.shader` `19D73FB80635892A`, `StaffSpark.mat` `369E42D0058440CD`야.
+
+## 지팡이 HDR 발광의 강도와 경계 조정
+
+2026-12-21 · 사용자가 화면을 본 뒤 지팡이 발광을 50% 줄이고 가장자리를 부드럽게 해 달라고 요청했어. 50%는 발광 강도에 적용했어.
+
+- `StaffSpark.mat`의 `Emission intensity`를 4에서 2로 낮췄어. `StaffSpark.shader`는 흰 중심과 후광, 십자 광선의 폭과 길이를 각각 부드럽게 감쇠해. HDR 값은 `IngameScene`에 연결된 `IngameBloom.asset`으로 번져. `Staff/SkillSpark`의 `Brightness`는 1초야.
+- 셰이더의 최대 중심 출력이 기존의 절반인 점과 카메라의 HDR·후처리 설정 및 Bloom 프로필 연결을 정적으로 확인했어. 실제 화면에서 보이는 밝기와 가장자리는 확인 대기야.
+- 변경 파일 지문(SHA-256 앞 16자리)은 `StaffSpark.shader` `2D75071794319F9B`, `StaffSpark.mat` `38F3093E9043E204`야.
+
+## 지팡이 발광 0.5초 적용
+
+2026-12-21 · 사용자 요청으로 `Staff/SkillSpark`의 `Brightness` 마지막 키 시간을 1초에서 0.5초로 줄였어. 프리팹과 `StaffSpark.cs`의 기본 곡선이 모두 0.5초에 밝기 0으로 끝나는 것을 확인했어. 실제 화면은 Unity 확인 대기야. 적용 파일 지문(SHA-256 앞 16자리)은 `PlayerVisual.prefab` `9EE4EF6677BDCCA0`, `StaffSpark.cs` `9060B06A7585B488`이야.

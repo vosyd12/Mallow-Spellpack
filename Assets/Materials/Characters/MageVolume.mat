@@ -36,7 +36,7 @@ Material:
     - _HitAmount: 0
     - _HitCenterStrength: 0.12
     - _HitRimWidth: 0.6
-    - _Strength: 0.75
+    - _Strength: 0.55
     m_Colors:
     - _HitColor: {r: 1, g: 0.39999998, b: 0.39999998, a: 1}
   m_BuildTextureStacks: []

@@ -5,6 +5,7 @@ Shader "Mallow/Effects/ExperienceEnergy"
         [Enum(Core,0,Trail,1,Spark,2,Pulse,3)] _Shape ("Shape", Float) = 0
         [HDR] _Emission ("Emission", Color) = (0.15, 1.65, 1.18, 1)
         [HDR] _Center ("Center", Color) = (2.15, 2.45, 2.35, 1)
+        _CoreHalo ("Core halo", Range(0, 0.6)) = 0.24
         _Opacity ("Opacity", Range(0,1)) = 1
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Destination Blend", Float) = 10
     }
@@ -24,7 +25,7 @@ Shader "Mallow/Effects/ExperienceEnergy"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Emission, _Center;
-                float _Shape, _Opacity, _DstBlend;
+                float _Shape, _Opacity, _DstBlend, _CoreHalo;
             CBUFFER_END
 
             struct Varyings
@@ -52,7 +53,8 @@ Shader "Mallow/Effects/ExperienceEnergy"
                 if (_Shape < 0.5)
                 {
                     half body = 1 - smoothstep(0.56, 0.71, r);
-                    half halo = 0.24 * (1 - smoothstep(0.54, 1, r));
+                    // 본체의 원형 후광만 조절하고 가장자리에서 투명하게 끝낸다.
+                    half halo = _CoreHalo * (1 - smoothstep(0.54, 1, r));
                     mask = lerp(halo, 1, body);
                     light = lerp(_Center.rgb, light, smoothstep(0.13, 0.56, r));
                 }

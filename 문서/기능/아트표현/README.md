@@ -1,6 +1,14 @@
 # 아트표현
 
-2026-12-21 [마법사 명암과 접지 그림자](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md) · 1차 적용과 검증 기록
+[픽셀 아트 레퍼런스](레퍼런스/픽셀아트/README.md) · 환경과 전투 화면에 참고할 이미지 두 장을 보관한다.
+
+2026-12-21 [물 슬라임 반사광 시안](기록/2026-12-21-SLIME-WATER-REFLECTION.md) · 중형 물 슬라임 본체의 하이라이트와 반사광은 `SlimeWaterGel.mat`에서 조절한다.
+
+2026-12-21 [슬라임 착지와 맵 반응](기록/2026-12-21-SLIME-GRASS-LANDING.md#눌림-자국과-주변-식생) · `SlimeLandingGroundMark`에서 눌림 자국을, `GrassInteraction`과 식생 머티리얼에서 반응 반경과 휘어짐을 조절한다.
+
+2026-12-21 [마법사 명암·접지 그림자와 지팡이 발광](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md#지팡이-발광-05초-적용) · 화면 왼쪽 위 기준의 명암과 0.5초 발광을 적용했고, 최신 화면 확인은 대기 중이다.
+
+[지팡이 HDR 발광 조정](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md#지팡이-hdr-발광의-강도와-경계-조정) · `StaffSpark.mat`의 `Emission intensity`에서 밝기를 조절한다. 현재 값은 2다.
 
 ## 마법사 보정 파츠 17장
 
@@ -11,6 +19,8 @@
 현재 보정 파츠의 전체 실루엣과 겹침은 [기본 자세 조립 이미지](플레이어/CorrectedPartsAssembly.png)에서 확인한다. 조립 PNG는 투명도와 안쪽 색을 유지한 채 밝은 외곽 픽셀만 별도로 보정했다.
 
 ## 본편 외형과 리깅
+
+[2026-12-21 플레이어 크기 조정](../../기록/2026-12-21-PLAYER-SCALE.md) · `IngameScene`의 `Player` 루트에서 외형, 충돌 판정과 발사 위치의 배율을 함께 조절한다.
 
 [PlayerVisual.prefab](../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig`는 밝은 외곽을 보정한 [MageGameplayAtlas](../../../Assets/Sprites/Characters/Player/MageGameplayAtlas.png)를 사용한다. 원본 편집 레이어에 조립본의 외곽 보정을 반영했고, 기존 슬라이스와 피벗을 유지했다. 본편에서는 표정, 팔꿈치, 발목의 독립 움직임을 위해 기존 관절 계층을 사용한다.
 
@@ -79,6 +89,8 @@ Unity Editor에서 클립을 저장하고 경로와 루프를 확인했다. Play
 2026-12-16 [신규 마법사 A안 확정](플레이어/PlayerDesignA.png) · [모바일 배율 비교](플레이어/MobileScale.png) · [28개 파츠와 선택 근거](기록/2026-12-16-PLAYER-DESIGN.md). 아래 Walk는 기존 임시 캐릭터에 적용한 작업이다.
 
 2026-12-16 [본편 Walk 몸통 교체](기록/2026-12-16-TORSO-WALK.md) · 기존 팔·다리와 손목 연결을 유지하고 걷는 동안만 몸통 3종을 전환한다. Unity 실행 확인은 남았다.
+
+2026-12-21 [인게임 카메라 줌아웃](../../기록/2026-12-21-INGAME-CAMERA-ZOOM.md) · `Main Camera`의 `Orthographic Size`를 10으로 조정했다.
 
 2026-12-15 [초원 확대](../../기록/2026-12-15-MEADOW-EXPANSION.md) 후 [나무 가림 검증](기록/2026-12-15-TREE-MASK.md)을 사용자 평가와 함께 종료했다. [덤불 중앙 접힘](기록/2026-12-15-THICKET-MOTION.md)을 재현했으며 전용 머터리얼은 제안 단계다. 덤불 가림은 보류 중이다.
 

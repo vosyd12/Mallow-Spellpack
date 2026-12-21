@@ -4,6 +4,14 @@ using UnityEngine;
 [RequireComponent(typeof(Player))]
 public class GrassInteraction : MonoBehaviour
 {
+    private const int LandingCapacity = 8; // MeadowBend.hlsl의 착지 배열 크기와 일치한다.
+    private static GrassInteraction _active;
+
+    private static readonly int LandingDataId = Shader.PropertyToID("_VegetationLandingData");
+    private static readonly int LandingStrengthsId = Shader.PropertyToID("_VegetationLandingStrengths");
+    private static readonly int LandingCountId = Shader.PropertyToID("_VegetationLandingCount");
+    private static readonly int LandingDurationId = Shader.PropertyToID("_VegetationLandingDuration");
+
     private static readonly int PlayerPositionId =
         Shader.PropertyToID("_VegetationPlayerPosition");    // 플레이어 월드 위치
 
@@ -53,6 +61,13 @@ public class GrassInteraction : MonoBehaviour
     [SerializeField, Min(0f)]
     private float _trailMinDistance = 0.05f;    // 이동 흔적 최소 기록 거리
 
+    [Header("슬라임 착지 반응")]
+    [SerializeField]
+    private Vector3 _landingRadii = new(0.65f, 0.95f, 1.3f); // 소형·중형·대형의 월드 반경
+
+    [SerializeField, Min(0.01f)]
+    private float _landingDuration = 0.5f; // 풀 복원 시간(초)
+
     private static readonly int PlayerRadiusId =
         Shader.PropertyToID("_VegetationPlayerRadius");
 
@@ -82,6 +97,12 @@ public class GrassInteraction : MonoBehaviour
 
     private int _trailCount;                    // 현재 기록된 이동 흔적 수량
 
+    private readonly Vector4[] _landingData = new Vector4[LandingCapacity];
+    private readonly float[] _landingStrengths = new float[LandingCapacity];
+    private int _landingIndex;
+    private int _landingCount;
+    private float _landingEndsAt;
+
     // 플레이어와 동일한 오브젝트에 있는 스킬을 가져온다.
     private void Awake()
     {
@@ -92,6 +113,7 @@ public class GrassInteraction : MonoBehaviour
     // 식생 반응에 필요한 이벤트를 등록하고 초기 상태를 설정한다.
     private void OnEnable()
     {
+        _active = this;
         _player.Revived += ResetInteraction;
         _player.Died += ResetInteraction;
 
@@ -107,6 +129,11 @@ public class GrassInteraction : MonoBehaviour
     // 이벤트 구독을 해제하고 셰이더에 남은 데이터를 정리한다.
     private void OnDisable()
     {
+        if (_active == this)
+        {
+            _active = null;
+        }
+
         _player.Revived -= ResetInteraction;
         _player.Died -= ResetInteraction;
 
@@ -152,6 +179,47 @@ public class GrassInteraction : MonoBehaviour
         Shader.SetGlobalFloat(CutoutActiveId, 1f);
 
         UpdateWindPulse();
+
+        // 마지막 착지까지 복원되면 셰이더에서 착지 배열 순회를 생략한다.
+        if (_landingCount > 0 && Time.time >= _landingEndsAt)
+        {
+            ResetLandings();
+        }
+    }
+
+    // 일반 이동과 공격 착지 모두 현재 전투의 식생에 전달한다.
+    public static void ReportLanding(Vector2 position, EnemySize size, bool attack)
+    {
+        if (_active == null || _active._player.IsDead)
+        {
+            return;
+        }
+
+        _active.RecordLanding(position, size, attack);
+    }
+
+    private void RecordLanding(Vector2 position, EnemySize size, bool attack)
+    {
+        float radius = size switch
+        {
+            EnemySize.Small => _landingRadii.x,
+            EnemySize.Large => _landingRadii.z,
+            _ => _landingRadii.y
+        };
+
+        float landedAt = Time.time;
+        // XY는 착지 위치, Z는 착지 시각, W는 반응 반경이다.
+        _landingData[_landingIndex] = new Vector4(position.x, position.y, landedAt, Mathf.Max(0.01f, radius));
+        _landingStrengths[_landingIndex] = attack ? 0.68f : 0.48f;
+
+        _landingIndex = (_landingIndex + 1) % LandingCapacity;
+        _landingCount = Mathf.Min(_landingCount + 1, LandingCapacity);
+        _landingEndsAt = landedAt + _landingDuration;
+
+        Shader.SetGlobalVectorArray(LandingDataId, _landingData);
+        Shader.SetGlobalFloatArray(LandingStrengthsId, _landingStrengths);
+        Shader.SetGlobalFloat(LandingCountId, _landingCount);
+        Shader.SetGlobalFloat(LandingDurationId, _landingDuration);
     }
 
     // 실제 이동 거리를 이용해 플레이어의 이동 방향과 강도를 계산한다.
@@ -307,6 +375,16 @@ public class GrassInteraction : MonoBehaviour
         Shader.SetGlobalFloat(CutoutActiveId, 0f);
 
         ResetMovementTrail();
+        ResetLandings();
+    }
+
+    // 사망·부활이나 반응 종료 후 이전 착지가 다시 사용되지 않게 한다.
+    private void ResetLandings()
+    {
+        _landingIndex = 0;
+        _landingCount = 0;
+        _landingEndsAt = 0f;
+        Shader.SetGlobalFloat(LandingCountId, 0f);
     }
 
     // 기록된 이동 흔적을 식생 셰이더에 전달한다.

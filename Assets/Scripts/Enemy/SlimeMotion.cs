@@ -41,6 +41,9 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     [SerializeField, Min(0.01f)]
     private float _landDuration = 0.12f;
 
+    [SerializeField, Min(0f)]
+    private float _postLandingDelay; // 일반 착지 모션이 끝난 뒤 추가 대기(초)
+
     [SerializeField, Min(0.01f)]
     private float _attackDuration = 0.8f;
 
@@ -297,7 +300,11 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
                 break;
 
             case MotionState.Land:
-                ChangeState(MotionState.Prepare);
+                // 착지 클립을 기존 속도로 끝낸 뒤 다음 도약 준비까지 기다린다.
+                if (_stateTime >= _stateDuration + _postLandingDelay)
+                {
+                    ChangeState(MotionState.Prepare);
+                }
                 break;
 
             case MotionState.Attack:
@@ -460,6 +467,8 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
 
     private void SpawnLandingDust(bool attack = false)
     {
+        GrassInteraction.ReportLanding(_rd.position, _enemy.EnemyState.Size, attack);
+
         if (LandingDustPool.Instance == null)
             return;
 
@@ -477,7 +486,8 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
             _rd.position + _dustOffset,
             strength,
             _dustParticleCount * (attack ? _attackDustCountMultiplier : 1),
-            attack ? _attackDustSpread : 1f);
+            attack ? _attackDustSpread : 1f,
+            _enemy.EnemyState.Size);
     }
 
     private void TryHitPlayer()

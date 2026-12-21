@@ -33,7 +33,7 @@ public class EnemySpawner : MonoBehaviour
     private Transform _enemyParent;            // 생성된 적의 부모 오브젝트
 
     [SerializeField, Min(0)]
-    private int _stageSpawnerEnemyCount = 4;   // 일반 적 최대 유지 수량
+    private int _stageSpawnerEnemyCount = 300;   // 일반 적 최대 유지 수량
 
     [SerializeField, Header("생성 위치 검사"), Min(0f)]
     private float _playerSafeDistance = 5f;    // 플레이어 최소 안전거리
@@ -61,11 +61,16 @@ public class EnemySpawner : MonoBehaviour
 
     private readonly EnemyNavigationGrid _bossGrid = new();
     private float _nextBossAttemptTime;
+    private Enemy _spawnedBoss;
 
     private readonly List<Enemy> _enemies =
         new List<Enemy>();                     // 현재 생성된 적 목록
 
     private float _nextSpawnAttemptTime;       // 다음 적 생성 시도 시간
+
+    private const int BossSlotCount = 1;
+    private int TotalEnemyLimit => _stageSpawnerEnemyCount + BossSlotCount;
+    private int NormalEnemyCount => _enemies.Count - (_spawnedBoss != null ? BossSlotCount : 0);
 
     public IReadOnlyList<Enemy> SpawnedEnemies =>
         _enemies;
@@ -84,15 +89,16 @@ public class EnemySpawner : MonoBehaviour
     {
         _enemies.RemoveAll(enemy => enemy == null);
 
-        // 재시작과 보스전 중에는 일반 적을 생성하지 않는다.
+        // 회차가 종료됐거나 보스 등장 연출 중에는 일반 적 생성을 멈춘다.
         if (_stageController == null || 
             !_stageController.CanSpawnNormalEnemies)
         {
             return;
         }
 
-        // 목표 수량보다 초과해서 생산 X
-        if (_enemies.Count >= _stageSpawnerEnemyCount ||
+        // 보스가 있어도 일반 적의 상한은 그대로 계산한다.
+        if (NormalEnemyCount >= _stageSpawnerEnemyCount ||
+            _enemies.Count >= TotalEnemyLimit ||
             Time.time < _nextSpawnAttemptTime)
         {
             return;
@@ -319,6 +325,7 @@ public class EnemySpawner : MonoBehaviour
         }
 
         _enemies.Clear();
+        _spawnedBoss = null;
         _nextSpawnAttemptTime = 0f;
         _nextBossAttemptTime = 0f;
     }
@@ -327,6 +334,13 @@ public class EnemySpawner : MonoBehaviour
     public bool TrySpawnBoss(out Enemy boss)
     {
         boss = null;
+        _enemies.RemoveAll(enemy => enemy == null);
+
+        // 일반 적이 가득 차도 예약된 보스 한 자리는 사용할 수 있다.
+        if (_spawnedBoss != null || _enemies.Count >= TotalEnemyLimit)
+        {
+            return false;
+        }
 
         // 생성 준비가 안 됐거나 재시도 대기 중이면 기존 전투를 유지한다.
         if (_bossPrefab == null || _player == null || _stageScenery == null ||
@@ -348,13 +362,11 @@ public class EnemySpawner : MonoBehaviour
             return false;
         }
 
-        // 보스 생성 위치가 유효하다고 확인한 후에 기존 적을 제거한다.
-        ClearEnemies();
-
         boss = Instantiate(_bossPrefab, spawnPosition, Quaternion.identity, _enemyParent);
         boss.Initialize(_player, _stageController);
         boss.GetComponent<IEnemyNavigationReceiver>().SetNavigation(new EnemyPathfinder(_bossGrid));
         _enemies.Add(boss);
+        _spawnedBoss = boss;
         return true;
     }
 

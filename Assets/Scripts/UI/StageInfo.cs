@@ -14,7 +14,22 @@ public class StageInfo : MonoBehaviour
     [SerializeField]
     private Image _bossFill;
     [SerializeField]
-    private TMP_Text _bossAppearText;
+    private GameObject _bossHealthRoot;
+
+    [Header("보스 등장 진행도")]
+    [SerializeField]
+    private GameObject _bossApproachRoot;
+    [SerializeField]
+    private Graphic _bossApproachCrown;
+    [SerializeField]
+    private Image[] _bossApproachCells;
+    [SerializeField]
+    private Color _emptyApproachColor = new(0.18f, 0.15f, 0.24f);
+    [SerializeField]
+    private Color _filledApproachColor = new(1f, 0.69f, 0.25f);
+
+    private int _shownApproachCount = -1;
+    private int _shownApproachFilled = -1;
 
     [SerializeField]
     private Image _goldImage;
@@ -97,40 +112,66 @@ public class StageInfo : MonoBehaviour
 
     public void SetInfo(
         int stageNumber,
-        float gaugeRatio,
-        bool showingBossHealth = false)
+        float healthRatio,
+        bool showingBossHealth)
     {
         _stageNumberText.text = $"STAGE {stageNumber:00}";
-
-        float ratio = Mathf.Clamp01(gaugeRatio);
-        RoundedBarFill.SetAmount(_bossFill, ratio);
-
-        // 처치 게이지가 가득 찼을 때만 등장 안내를 표시한다.
-        _bossAppearText.gameObject.SetActive(!showingBossHealth && ratio >= 1f);
+        _bossHealthRoot?.SetActive(showingBossHealth);
+        _bossApproachRoot?.SetActive(!showingBossHealth);
+        RoundedBarFill.SetAmount(_bossFill, Mathf.Clamp01(healthRatio));
     }
 
+    // 페이지 선택이 끝난 레벨만 칸에 반영하고 새로 찬 칸은 잠깐 밝게 표시한다.
+    public void SetBossApproach(int filled, int count)
+    {
+        if (_bossApproachCells == null || _bossApproachCells.Length == 0)
+        {
+            return;
+        }
 
-    // 보스 등장 연출 중 초기 제한 시간과 시계를 표시한다.
-    public void ShowBossIntro(int initialSeconds)
+        count = Mathf.Clamp(count, 0, _bossApproachCells.Length);
+        filled = Mathf.Clamp(filled, 0, count);
+        if (_shownApproachCount == count && _shownApproachFilled == filled)
+        {
+            return;
+        }
+
+        bool sameCycle = _shownApproachCount == count && filled > _shownApproachFilled;
+        for (int i = 0; i < _bossApproachCells.Length; i++)
+        {
+            Image cell = _bossApproachCells[i];
+            cell.gameObject.SetActive(i < count);
+            if (i >= count)
+            {
+                continue;
+            }
+
+            Color target = i < filled ? _filledApproachColor : _emptyApproachColor;
+            if (sameCycle && i >= _shownApproachFilled && i < filled)
+            {
+                cell.CrossFadeColor(Color.white, 0f, true, true);
+                cell.CrossFadeColor(target, 0.24f, true, true);
+            }
+            else
+            {
+                cell.CrossFadeColor(target, 0f, true, true);
+            }
+        }
+
+        if (_bossApproachCrown != null)
+        {
+            _bossApproachCrown.CrossFadeAlpha(filled == count ? 1f : 0.78f, 0.18f, true);
+        }
+
+        _shownApproachCount = count;
+        _shownApproachFilled = filled;
+    }
+
+    // 등장 연출 중에는 기존 보스 안내만 표시한다.
+    public void ShowBossIntro()
     {
         _bossAnnouncementRoot.SetActive(true);
-
         ResetWatchVisual();
-
-        // 회중시계 연결 전까지 기존 모래시계 표시를 유지한다.
-        if (_bossTimerAnimator != null)
-        {
-            _bossTimerAnimator.gameObject.SetActive(true);
-            _bossTimerAnimator.enabled = _watchHand == null;
-        }
-
-        // 회중시계가 연결되면 원본 위치에서 표시한다.
-        if (_watchRoot != null)
-        {
-            _watchRoot.gameObject.SetActive(true);
-        }
-
-        SetBossTimerSeconds(initialSeconds);
     }
 
     // 첫 보스전에서 왕관을 만들고 이후 스테이지에서도 재사용한다.
@@ -158,6 +199,17 @@ public class StageInfo : MonoBehaviour
         BossCountdownCancelled?.Invoke();
 
         ResetWatchVisual();
+
+        if (_bossTimerAnimator != null)
+        {
+            _bossTimerAnimator.gameObject.SetActive(true);
+            _bossTimerAnimator.enabled = _watchHand == null;
+        }
+
+        if (_watchRoot != null)
+        {
+            _watchRoot.gameObject.SetActive(true);
+        }
 
         SetBossTimerSeconds(Mathf.CeilToInt(fightDuration));
 

@@ -150,7 +150,7 @@
 | --- | --- | --- | --- | --- |
 | CONFIG-VALIDATION | 검토 | M4 | [자동전투](문서/기능/자동전투/README.md) | [공유 설정과 의존 관계 정리 및 누락 검사](문서/기록/2026-12-15-CONFIG-VALIDATION.md) |
 | DAMAGE-STYLE-ASSET | 검토 | M4 | [모바일 UI](문서/기능/모바일UI/README.md) | [피해 숫자 스타일 ScriptableObject 전환 검토](문서/기능/모바일UI/기록/2026-12-15-DAMAGE-STYLE-FOLLOW-UP.md) |
-| ENEMY-SCENERY | 검토 | M5 | [자동전투](문서/기능/자동전투/README.md) | [일반 적과 보스의 식생 반응](문서/기록/2026-12-15-MAP-BOSS-FOLLOW-UP.md#맵과-이동) |
+| ENEMY-SCENERY | 착지 반응 반영·확인 대기 | M5 | [자동전투](문서/기능/자동전투/README.md) | [슬라임 착지와 풀 반응](문서/기능/아트표현/기록/2026-12-21-SLIME-GRASS-LANDING.md) · [일반 적과 보스의 식생 반응 검토](문서/기록/2026-12-15-MAP-BOSS-FOLLOW-UP.md#맵과-이동) |
 | EXP-ORB-TRAIL | 반영·확인 대기 | M4 | [자동전투](문서/기능/자동전투/README.md) | [경험치 구슬 흡수 Trail 연장](문서/기록/2026-12-18-MEADOW-AND-EXP-VISUAL-TUNING.md) |
 | EXP-BAR-PICKUP | 검토 | M4 | [모바일 UI](문서/기능/모바일UI/README.md) | [구슬 획득 순간 EXP 바 피드백 강화](문서/기록/2026-12-15-EXP-ORB-FEEDBACK.md) |
 | LOBBY-TRANSITION | 제안 | M1 | [로비 성장](문서/기능/영구강화/README.md) | [초원 거점과 복귀·출전 연출](문서/기능/영구강화/기록/구현기록.md#d1208-5-1) |

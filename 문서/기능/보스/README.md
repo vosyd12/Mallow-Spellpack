@@ -1,8 +1,12 @@
 # 보스
 
+[레벨 기반 보스와 왕관 게이지](기록/2026-12-21-BOSS-LEVEL-GAUGE.md#시작-레벨과-세로-게이지) · Lv.0부터 왼쪽 세로 10칸이 차고, 구역별 처치 목표는 `Stage`의 `Boss Kills Per Area`에서 조절한다.
+
+[연속 사냥과 동시 몬스터 상한](기록/2026-12-21-CONTINUOUS-HUNT-LIMIT.md) · 일반 적 300마리와 보스 한 자리를 분리해 센다. 보스 등장 시 일반 적을 유지한다.
+
 ## 수정 안내
 
-[Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `_killsForBoss`가 등장 기준이고 `_bossFightDuration`은 전투 제한 시간(초)이다. 다음 스테이지에서 처치 목표가 늘어나므로 초기값과 증가 상한을 함께 확인한다. [EnemySpawner](../../../Assets/Scripts/Enemy/EnemySpawner.cs)의 TrySpawnBoss는 `_bossMinDistance`와 `_bossMaxDistance` 사이에서 생성 위치를 찾는다.
+[Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `BossLevelInterval`이 등장 레벨의 간격이고 `_bossFightDuration`은 전투 제한 시간(초)이다. [EnemySpawner](../../../Assets/Scripts/Enemy/EnemySpawner.cs)의 `TrySpawnBoss`는 `_bossMinDistance`와 `_bossMaxDistance` 사이에서 생성 위치를 찾는다.
 
 [EnemyPathfinder](../../../Assets/Scripts/Enemy/EnemyPathfinder.cs)는 직선 이동이 막힐 때 격자의 상하좌우를 탐색한다. 목표 쪽 칸과 우회할 칸을 두 큐에 나눠 가까워지는 경로를 먼저 시도하고 부모 인덱스로 경로를 복원한다. SearchLimit을 늘리면 복잡한 장애물을 돌아갈 여지가 늘지만 한 번에 처리할 탐색량도 커진다.
 
@@ -12,8 +16,9 @@
 
 ## 후속 확인
 
-- 2026-12-18 [스테이지별 적 구성과 보스 등장 목표](../../../GAME_DESIGN.md#2026-12-18-스테이지별-적-구성과-보스-등장-목표)는 시범안으로 미적용이다. [보스 구슬 레벨업과 전환 중첩](../../../BUG_REPORT.md#보스-경험치-레벨업과-스테이지-전환-중첩)은 재현을 기다린다.
+- [연속 사냥의 보스 보상·실패 처리](../../../GAME_DESIGN.md#연속-사냥과-보스-규칙-검토)는 결정과 적용이 남았다. [구슬 레벨업과 전환 중첩](../../../BUG_REPORT.md#보스-경험치-레벨업과-스테이지-전환-중첩)은 새 구역 전환에서도 확인한다.
 
 ## 이전 프로토타입 기록
 
 [당시 구조와 검증 범위](기록/프로토타입.md#legacy)
+

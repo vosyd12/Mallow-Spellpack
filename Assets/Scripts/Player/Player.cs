@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 // 로비에서 받은 출전 스탯으로 플레이어의 전투 상태를 관리한다.
 public class Player : MonoBehaviour
 {
+    public const int StartingRunLevel = 0;
     private const int StartingLevelExp = 100;
     private const float ShieldExpireEffectDuration = 0.33f;
     private static readonly int ShieldExpireTrigger = Animator.StringToHash("Expire");
@@ -99,7 +100,7 @@ public class Player : MonoBehaviour
         // 로비에서 계산한 스탯을 적용하고 이번 판의 진행 상태를 시작한다.
         _player = startingState;
         _player.HP = _player.MaxHP;
-        _player.Level = 1;
+        _player.Level = StartingRunLevel;
         _player.Exp = 0;
         _levelExp = StartingLevelExp;
         RunGold = 0;

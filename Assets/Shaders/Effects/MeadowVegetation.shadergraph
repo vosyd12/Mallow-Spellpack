@@ -4,6 +4,9 @@
     "m_ObjectId": "d228c1bb0acd4ec399f474f2d268dabf",
     "m_Properties": [
         {
+            "m_Id": "f5e7b102a82242d19bc2e83280c16d29"
+        },
+        {
             "m_Id": "ffaca363822144d68abec13275f6a0ac"
         },
         {
@@ -66,6 +69,9 @@
         }
     ],
     "m_Nodes": [
+        {
+            "m_Id": "5cf76d26ca5049b5af34ec91721bd14c"
+        },
         {
             "m_Id": "2437c384dfcf4078bc8e52d64b24b85b"
         },
@@ -160,6 +166,20 @@
     "m_GroupDatas": [],
     "m_StickyNoteDatas": [],
     "m_Edges": [
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "5cf76d26ca5049b5af34ec91721bd14c"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "885e15671d2c469dadb9f786d30253ef"
+                },
+                "m_SlotId": 13
+            }
+        },
         {
             "m_OutputSlot": {
                 "m_Node": {
@@ -575,6 +595,9 @@
     "m_ObjectId": "f21caf83e1604c569350cb3c306e3ee0",
     "m_Name": "",
     "m_ChildObjectList": [
+        {
+            "m_Id": "f5e7b102a82242d19bc2e83280c16d29"
+        },
         {
             "m_Id": "ffaca363822144d68abec13275f6a0ac"
         },
@@ -2267,6 +2290,9 @@
             "m_Id": "d4a5b870aa44426bb28f917f6891d8af"
         },
         {
+            "m_Id": "d79ad504e4db4e598b1024f95cc53167"
+        },
+        {
             "m_Id": "f395b6979394435db9f21b6e725fe22e"
         }
     ],
@@ -3351,6 +3377,100 @@
     "m_SlotType": 0,
     "m_Hidden": false,
     "m_ShaderOutputName": "Speed",
+    "m_StageCapability": 3,
+    "m_Value": 0,
+    "m_DefaultValue": 0,
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "f5e7b102a82242d19bc2e83280c16d29",
+    "m_Guid": {
+        "m_GuidSerialized": "16613704-50b8-47f3-be80-a9d3d292e786"
+    },
+    "m_Name": "Landing Bend",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Landing Bend",
+    "m_DefaultReferenceName": "_LandingBend",
+    "m_OverrideReferenceName": "_LandingBend",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 1,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 2,
+    "m_Hidden": false,
+    "m_Value": 0,
+    "m_FloatType": 1,
+    "m_RangeValues": {
+        "x": 0,
+        "y": 1
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "5cf76d26ca5049b5af34ec91721bd14c",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -850,
+            "y": 115,
+            "width": 140,
+            "height": 36
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "f0d6b1a894644608a0be78e7be35c28c"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "f5e7b102a82242d19bc2e83280c16d29"
+    }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "f0d6b1a894644608a0be78e7be35c28c",
+    "m_Id": 0,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0,
+    "m_DefaultValue": 0,
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "d79ad504e4db4e598b1024f95cc53167",
+    "m_Id": 13,
+    "m_DisplayName": "LandingBend",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "LandingBend",
     "m_StageCapability": 3,
     "m_Value": 0,
     "m_DefaultValue": 0,

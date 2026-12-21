@@ -217,6 +217,16 @@ PrefabInstance:
         fileID: 9200000000000000003
         guid: 01b45733af168f64e86011ccbb054fdf
         type: 3
+      propertyPath: m_Materials.Array.data[0]
+      value: ''
+      objectReference:
+        fileID: 2100000
+        guid: 7b2fa2bf770b4cbf8fa64a798bb26497
+        type: 2
+    - target:
+        fileID: 9200000000000000003
+        guid: 01b45733af168f64e86011ccbb054fdf
+        type: 3
       propertyPath: m_Enabled
       value: '1'
       objectReference:

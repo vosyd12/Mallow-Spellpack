@@ -59,6 +59,7 @@ Material:
     - _CutoutRadius: 0
     - _CutoutSoftness: 0.35
     - _InverseHeight: 1.15
+    - _LandingBend: 0.6
     - _PlayerBend: 0.28
     - _PulseBend: 0.38
     - _PulseWidth: 0.35

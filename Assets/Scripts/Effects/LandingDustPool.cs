@@ -20,6 +20,16 @@ public class LandingDustPool : MonoBehaviour
     [SerializeField]
     private LandingDust _attackImpactPrefab;
 
+    [Header("슬라임 크기별 착지 이펙트 배율")]
+    [SerializeField, Min(0.01f)]
+    private float _smallDustScale = 0.65f;
+
+    [SerializeField, Min(0.01f)]
+    private float _mediumDustScale = 1f;
+
+    [SerializeField, Min(0.01f)]
+    private float _largeDustScale = 1.45f;
+
     [SerializeField, Min(0)]
     private int _prewarmCountPerElement = 6;
 
@@ -81,7 +91,11 @@ public class LandingDustPool : MonoBehaviour
 
                 return dust;
             },
-            actionOnRelease: dust => dust.gameObject.SetActive(false),
+            actionOnRelease: dust =>
+            {
+                dust.gameObject.SetActive(false);
+                dust.transform.localScale = prefab.transform.localScale;
+            },
             actionOnDestroy: dust => Destroy(dust.gameObject),
             defaultCapacity: _prewarmCountPerElement,
             maxSize: _maxPoolSizePerElement);
@@ -113,7 +127,8 @@ public class LandingDustPool : MonoBehaviour
         Vector3 position,
         float landingSpeed,
         int particleCount,
-        float spreadMultiplier = 1f)
+        float spreadMultiplier = 1f,
+        EnemySize size = EnemySize.Medium)
     {
         if (!_pools.TryGetValue(element, out ObjectPool<LandingDust> pool))
         {
@@ -124,9 +139,17 @@ public class LandingDustPool : MonoBehaviour
             return;
         }
 
-        LandingDust dust = pool.Get();
+        float sizeMultiplier = size switch
+        {
+            EnemySize.Small => _smallDustScale,
+            EnemySize.Large => _largeDustScale,
+            _ => _mediumDustScale
+        };
 
+        LandingDust dust = pool.Get();
         dust.transform.position = position;
+        // 풀에서 기본 배율로 꺼내고 자식 지면 파티클도 부모 크기를 따르게 한다.
+        dust.transform.localScale *= sizeMultiplier;
         dust.gameObject.SetActive(true);
         dust.Play(landingSpeed, particleCount, spreadMultiplier);
     }

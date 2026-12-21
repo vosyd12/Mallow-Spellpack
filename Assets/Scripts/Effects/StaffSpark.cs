@@ -4,10 +4,10 @@ using UnityEngine;
 public sealed class StaffSpark : MonoBehaviour
 {
     [SerializeField] private AnimationCurve _brightness = new AnimationCurve(
-        new Keyframe(0f, 0.35f),
-        new Keyframe(0.03f, 0.8f),
+        new Keyframe(0f, 0.65f),
         new Keyframe(0.08f, 1f),
-        new Keyframe(0.2f, 0f));
+        new Keyframe(0.30f, 0.8f),
+        new Keyframe(0.5f, 0f));
 
     private SpriteRenderer _spark;
     private float _startTime;
@@ -33,6 +33,7 @@ public sealed class StaffSpark : MonoBehaviour
         _duration = _brightness[_brightness.length - 1].time;
         enabled = true;
         _spark.enabled = true;
+
         UpdateBrightness(0f);
     }
 
@@ -51,7 +52,9 @@ public sealed class StaffSpark : MonoBehaviour
     private void UpdateBrightness(float elapsed)
     {
         Color tint = _spark.color;
+
         float residual = Mathf.Lerp(_startBrightness, 0f, elapsed / _duration);
+
         tint.a = Mathf.Clamp01(Mathf.Max(residual, _brightness.Evaluate(elapsed)));
         _spark.color = tint;
     }
