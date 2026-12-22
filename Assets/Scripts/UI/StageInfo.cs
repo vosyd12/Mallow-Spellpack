@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 스테이지 번호, 보스 게이지, 보스 등장과 남은 시간을 표시한다.
+// 보스 등장과 중앙 카운트다운을 관리하고 연결된 상단 표시만 갱신한다.
 public class StageInfo : MonoBehaviour
 {
     private static readonly int StartCountdownHash =
@@ -15,21 +15,6 @@ public class StageInfo : MonoBehaviour
     private Image _bossFill;
     [SerializeField]
     private GameObject _bossHealthRoot;
-
-    [Header("보스 등장 진행도")]
-    [SerializeField]
-    private GameObject _bossApproachRoot;
-    [SerializeField]
-    private Graphic _bossApproachCrown;
-    [SerializeField]
-    private Image[] _bossApproachCells;
-    [SerializeField]
-    private Color _emptyApproachColor = new(0.18f, 0.15f, 0.24f);
-    [SerializeField]
-    private Color _filledApproachColor = new(1f, 0.69f, 0.25f);
-
-    private int _shownApproachCount = -1;
-    private int _shownApproachFilled = -1;
 
     [SerializeField]
     private Image _goldImage;
@@ -115,56 +100,22 @@ public class StageInfo : MonoBehaviour
         float healthRatio,
         bool showingBossHealth)
     {
-        _stageNumberText.text = $"STAGE {stageNumber:00}";
-        _bossHealthRoot?.SetActive(showingBossHealth);
-        _bossApproachRoot?.SetActive(!showingBossHealth);
-        RoundedBarFill.SetAmount(_bossFill, Mathf.Clamp01(healthRatio));
-    }
-
-    // 페이지 선택이 끝난 레벨만 칸에 반영하고 새로 찬 칸은 잠깐 밝게 표시한다.
-    public void SetBossApproach(int filled, int count)
-    {
-        if (_bossApproachCells == null || _bossApproachCells.Length == 0)
+        // 상단에 레벨과 경험치만 두는 씬에서는 스테이지와 보스 체력 표시를 생략한다.
+        if (_stageNumberText != null)
         {
-            return;
+            _stageNumberText.text = $"STAGE {stageNumber:00}";
         }
 
-        count = Mathf.Clamp(count, 0, _bossApproachCells.Length);
-        filled = Mathf.Clamp(filled, 0, count);
-        if (_shownApproachCount == count && _shownApproachFilled == filled)
+        // Unity 오브젝트의 미할당 상태는 Unity의 null 비교로 확인한다.
+        if (_bossHealthRoot != null)
         {
-            return;
+            _bossHealthRoot.SetActive(showingBossHealth);
         }
 
-        bool sameCycle = _shownApproachCount == count && filled > _shownApproachFilled;
-        for (int i = 0; i < _bossApproachCells.Length; i++)
+        if (_bossFill != null)
         {
-            Image cell = _bossApproachCells[i];
-            cell.gameObject.SetActive(i < count);
-            if (i >= count)
-            {
-                continue;
-            }
-
-            Color target = i < filled ? _filledApproachColor : _emptyApproachColor;
-            if (sameCycle && i >= _shownApproachFilled && i < filled)
-            {
-                cell.CrossFadeColor(Color.white, 0f, true, true);
-                cell.CrossFadeColor(target, 0.24f, true, true);
-            }
-            else
-            {
-                cell.CrossFadeColor(target, 0f, true, true);
-            }
+            RoundedBarFill.SetAmount(_bossFill, Mathf.Clamp01(healthRatio));
         }
-
-        if (_bossApproachCrown != null)
-        {
-            _bossApproachCrown.CrossFadeAlpha(filled == count ? 1f : 0.78f, 0.18f, true);
-        }
-
-        _shownApproachCount = count;
-        _shownApproachFilled = filled;
     }
 
     // 등장 연출 중에는 기존 보스 안내만 표시한다.
@@ -256,7 +207,7 @@ public class StageInfo : MonoBehaviour
         seconds = Mathf.Max(0, seconds);
 
         // 이미 같은 시간이 표시되고 있다면 텍스트를 다시 생성하지 않는다.
-        if (_showBossSeconds == seconds)
+        if (_bossTimerText == null || _showBossSeconds == seconds)
         {
             return;
         }
@@ -337,6 +288,12 @@ public class StageInfo : MonoBehaviour
     // 보스전의 남은 시간에 따라 시계 색상과 발광, 흔들림을 변경한다.
     private void UpdateWatchVisual(float remaining, float duration)
     {
+        // 회중시계가 없어도 호출자는 마지막 5초를 중앙 카운트다운에 전달한다.
+        if (_watchRoot == null && _watchBody == null && _watchGlow == null)
+        {
+            return;
+        }
+
         float elapsed = duration - remaining;
 
         Color bodyColor = _normalColor;

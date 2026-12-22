@@ -13,6 +13,7 @@ public class Bullet : MonoBehaviour
     private Enemy _target;
     private Rigidbody2D _rd;
     private float _damage;
+    private float _flightSpeed;
     private Player _owner;
     private Element? _element;
     private Action<Vector2> _onHit;
@@ -32,6 +33,7 @@ public class Bullet : MonoBehaviour
         _owner = owner;
         _element = element;
         _damage = damage;
+        _flightSpeed = _speed * (1f + owner.PlayerState.ProjectileSpeedBonus);
         _onHit = onHit;
 
         Destroy(gameObject, _lifeTime);
@@ -51,7 +53,7 @@ public class Bullet : MonoBehaviour
 
         Vector2 direction = (Vector2)_target.transform.position - _rd.position;
 
-        _rd.linearVelocity = direction.normalized * _speed;
+        _rd.linearVelocity = direction.normalized * _flightSpeed;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -80,15 +82,8 @@ public class Bullet : MonoBehaviour
                 Quaternion.identity);
         }
 
-        // 충돌한 적의 속성과 보스 여부를 포함해 최종 피해를 계산한다.
-        DamageResult result = PlayerHitDamage.Resolve(
-            _owner,
-            enemy,
-            _damage,
-            _element);
-
         // 실제 투사체의 진행 방향을 피격 반동에 사용한다.
-        enemy.TakeDamage(result, hitDirection);
+        enemy.TakePlayerHit(_owner, _damage, hitDirection, _element);
 
         // 유효한 피해 처리 뒤에 적중 위치를 시전 스킬에 한 번 전달한다.
         _onHit?.Invoke(hitPosition);

@@ -2,6 +2,8 @@
 
 ## 수정 안내
 
+[경험치 성장 카드](../영구강화/기록/2026-12-22-LOBBY-STAT-DATA.md#성장-카드-17종과-픽셀-아이콘)는 `ExperienceOrb.Initialize`에서 흡수 반경을, `Player.GainExperience`에서 획득량을 보정한다. 소수점 이월과 레벨업 시점은 플레이 확인 대기다.
+
 [LevelUpCardPanel](../../../Assets/Scripts/Effects/LevelUpCardPanel.cs)의 PrepareCards가 [PlayerSkill](../../../Assets/Scripts/Effects/PlayerSkill.cs)의 후보를 카드에 연결한다. 등장 조건은 GetCardCandidates와 CanOfferCard에서, 카드별 표시와 입력은 `_cardLabels`·`_cardIcons`·`_cardButtons`에서 수정한다. 세 배열의 인덱스를 맞춘다.
 
 ConfirmSelection에서 선택에 성공해야 확인 연출로 넘어간다. 애니메이션 이벤트 FinishOpening과 FinishConfirmation을 유지한다. 마지막 이벤트로 창을 닫을 때 열기 전 시간 배율이 복구된다.

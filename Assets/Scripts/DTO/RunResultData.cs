@@ -16,8 +16,7 @@ public sealed class RunResultData
     public (int Count, int Score) LargeSlime { get; }
     public (int Count, int Score) Boss { get; }
 
-    // 클리어한 스테이지 수와 획득 점수
-    public (int Count, int Score) ClearedStages { get; }
+    public int ClearedStages { get; }
 
     // 최종 정산 정보
     public int TotalScore { get; }
@@ -44,7 +43,7 @@ public sealed class RunResultData
         (int Count, int Score) mediumSlime,
         (int Count, int Score) largeSlime,
         (int Count, int Score) boss,
-        (int Count, int Score) clearedStages,
+        int clearedStages,
         int totalScore,
         int earnedPoints)
     {

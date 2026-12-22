@@ -4,9 +4,12 @@
 
 ## 수정 안내
 
+[로비 성장 카드 효과](../영구강화/기록/2026-12-22-LOBBY-STAT-DATA.md#성장-카드-17종과-픽셀-아이콘)는 스킬 레벨 계산 후 적용한다. 쿨타임은 `SkillBehaviour.TryAutoCast`에서, 범위와 지속 시간은 각 스킬 시전·생성 시에 보정한다. 장착 후 플레이 확인은 남아 있다.
+
 [PlayerSkill](../../../Assets/Scripts/Effects/PlayerSkill.cs)에서 자동 시전 조건을 확인한 뒤 각 스킬의 TryCast를 본다.
 
 - [마력의 함정](../../../Assets/Scripts/Skill/PureTrapSkill.cs)은 화면 안에 배치하기 위해 무작위 뷰포트 좌표에서 광선을 쏘아 z=0 평면과의 교점을 쓴다. 생성 시도 수는 `_baseTrapCount` + 레벨 − 1이다. 적이 있는 위치도 허용하며 함정 사이 최소 거리는 보장하지 않는다. 기존 식별자 PureTrail은 클래스명과 다르다.
+  대기 마법진의 지름은 2.0 유닛이고, 접촉하면 보라색 문양과 후광이 확대되며 사라진다. 후광의 너비와 밝기는 머티리얼의 `Blur radius`와 `Glow strength`에서 조절한다. [발광·크기 조정 위치와 검증 범위](기록/2026-12-22-PURE-TRAP-GLOW.md)
 - [연쇄 번개](../../../Assets/Scripts/Skill/LightningChainSkill.cs)는 GetChainCount로 발사 수를, `_maxTargetsAtLevel1`·3·5로 한 줄의 타격 상한을 정한다. 첫 탐색은 `_castRange`, 이후는 `_chainRange`를 쓴다. 매 줄마다 적중 집합을 비우므로 다른 줄은 같은 적을 맞힐 수 있다.
 - [바람 장막](../../../Assets/Scripts/Skill/WindPulseSkill.cs)은 앞줄이 막히는 현상을 줄이기 위해 뒤쪽 접촉 후보를 방향 내적과 충돌체 간격으로 거른다. `_radius`는 직접 범위, `_secondaryContactGap`은 전달 허용 간격, `_secondaryKnockbackRatio`는 전달 속도 비율이다. 비율을 0으로 두면 보조 넉백이 꺼진다.
 

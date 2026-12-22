@@ -52,7 +52,8 @@ public abstract class SkillBehaviour : MonoBehaviour
         }
 
         // 성공한 시전의 쿨다운 길이를 슬롯 표시에도 전달한다.
-        CooldownDuration = Mathf.Max(0f, Data._coolDown);
+        float reduction = Mathf.Clamp01(player.PlayerState.CooldownReduction);
+        CooldownDuration = Mathf.Max(0f, Data._coolDown * (1f - reduction));
         _nextCastTime = Time.time + CooldownDuration;
         return true;
     }

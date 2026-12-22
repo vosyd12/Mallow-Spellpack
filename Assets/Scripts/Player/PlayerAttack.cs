@@ -126,7 +126,7 @@ public class PlayerAttack : MonoBehaviour
             Mathf.Max(_baseMinDamage, _baseMaxDamage);
 
         int damage = 
-            UnityEngine.Random.Range(_baseMinDamage, maxDamage + 1);
+            UnityEngine.Random.Range(_baseMinDamage, maxDamage + 1) + _player.PlayerState.AttackPower;
 
         Bullet bullet = Instantiate(
             _bulletPrefab,

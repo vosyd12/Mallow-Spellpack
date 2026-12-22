@@ -59,9 +59,10 @@ public class WindPulseSkill : SkillBehaviour
 
         int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
         // 판정과 이펙트는 같은 반경을 쓰고, 레벨은 넉백 속도에만 반영한다.
-        float radius = _radius;
+        float radius = _radius * (1f + player.PlayerState.AreaBonus);
         float radiusSquared = radius * radius;
-        float knockbackSpeed = _knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel;
+        float knockbackSpeed = (_knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel)
+            * (1f + player.PlayerState.KnockbackBonus);
         Vector2 origin = player.transform.position;
         IReadOnlyList<Enemy> enemies = enemySpawner.SpawnedEnemies;
         bool pushedAnyEnemy = false;

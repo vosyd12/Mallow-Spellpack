@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public const int StartingRunLevel = 0;
-    private const int StartingLevelExp = 100;
+    private const float HealthRegenerationInterval = 5f;
     private const float ShieldExpireEffectDuration = 0.33f;
     private static readonly int ShieldExpireTrigger = Animator.StringToHash("Expire");
 
@@ -31,9 +31,15 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Stage _stage;
 
+    [SerializeField]
+    private int StartingLevelExp = 30;
+
     private PlayerState _player;
     private bool _isInitialized;
-    private int _levelExp = StartingLevelExp;
+    private int _levelExp;
+    private float _healthRegenerationTime;
+    private int _lifeStealRemainder;
+    private int _experienceRemainder; // 이번 판에서 이월할 보너스 경험치(0.01 단위)
 
     private Rigidbody2D _rd;
     private PlayerSkill _playerSkill;
@@ -74,6 +80,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        _levelExp = StartingLevelExp;
         _rd = GetComponent<Rigidbody2D>();
         _playerSkill = GetComponent<PlayerSkill>();
         _moveAction = InputSystem.actions?.FindAction("Player/Move");
@@ -102,6 +109,7 @@ public class Player : MonoBehaviour
         _player.HP = _player.MaxHP;
         _player.Level = StartingRunLevel;
         _player.Exp = 0;
+        _experienceRemainder = 0;
         _levelExp = StartingLevelExp;
         RunGold = 0;
         _isInitialized = true;
@@ -121,6 +129,7 @@ public class Player : MonoBehaviour
             return;
         }
 
+        UpdateHealthRegeneration();
         UpdateTarget();
 
         Vector2 input = _moveAction?.ReadValue<Vector2>() ?? Vector2.zero;
@@ -128,6 +137,65 @@ public class Player : MonoBehaviour
 
         // 대각선 속도를 제한하면서 스틱의 입력 세기를 유지한다.
         _moveVelocity = Vector2.ClampMagnitude(input, 1f) * speed;
+    }
+
+    // 전투에 참여할 수 있는 시간만 누적해 주기적으로 체력을 회복한다.
+    private void UpdateHealthRegeneration()
+    {
+        if (_player.HpRegeneration <= 0)
+        {
+            return;
+        }
+
+        _healthRegenerationTime += Time.deltaTime;
+        if (_healthRegenerationTime < HealthRegenerationInterval)
+        {
+            return;
+        }
+
+        _healthRegenerationTime -= HealthRegenerationInterval;
+        RestoreHealth(_player.HpRegeneration);
+    }
+
+    // 적에게서 실제로 줄어든 HP를 기준으로 흡수하며, 1 HP 미만은 다음 타격에 넘긴다.
+    public void ApplyLifeSteal(int appliedDamage)
+    {
+        if (!_isInitialized || IsDead || appliedDamage <= 0 || _player.HP >= _player.MaxHP)
+        {
+            return;
+        }
+
+        int lifeStealPercent = Mathf.RoundToInt(_player.LifeSteal * 100f);
+        if (lifeStealPercent <= 0)
+        {
+            return;
+        }
+
+        // 흡수율은 1%p 단위이므로 정수로 누적해 부동소수점 오차를 피한다.
+        long recoveryHundredths = (long)appliedDamage * lifeStealPercent + _lifeStealRemainder;
+        _lifeStealRemainder = (int)(recoveryHundredths % 100);
+        int recovery = (int)Math.Min(recoveryHundredths / 100, _player.MaxHP - _player.HP);
+
+        RestoreHealth(recovery);
+    }
+
+    // 보호막과 무관하게 현재 HP의 부족분까지만 회복한다.
+    private void RestoreHealth(int amount)
+    {
+        int restoredHP = Mathf.Min(amount, _player.MaxHP - _player.HP);
+
+        if (restoredHP <= 0)
+        {
+            return;
+        }
+
+        _player.HP += restoredHP;
+        if (_player.HP == _player.MaxHP)
+        {
+            _lifeStealRemainder = 0;
+        }
+
+        _healthBar.SetHealth(_player.HP, _player.MaxHP);
     }
 
     private void FixedUpdate()
@@ -161,6 +229,7 @@ public class Player : MonoBehaviour
         _targetSearchTimer = 0.2f;
     }
 
+    // 구슬을 획득할 때 보너스를 한 번 더하고 1 미만은 다음 구슬로 넘긴다.
     public void GainExperience(int amount)
     {
         if (!_isInitialized || amount <= 0)
@@ -168,13 +237,19 @@ public class Player : MonoBehaviour
             return;
         }
 
-        _player.Exp += amount;
+        int percent = Mathf.RoundToInt(_player.ExperienceGainBonus * 100f);
+        long hundredths = (long)amount * percent + _experienceRemainder;
+
+        _experienceRemainder = (int)(hundredths % 100);
+        _player.Exp += amount + (int)(hundredths / 100);
+
         RefreshPlayerInfo();
     }
 
     public void GainGold(int amount)
     {
-        if (!_isInitialized || amount <= 0)
+        if (!_isInitialized || 
+            amount <= 0)
         {
             return;
         }
@@ -186,7 +261,16 @@ public class Player : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (!CanAct || _player.HP <= 0 || damage <= 0)
+        if (!CanAct || 
+            _player.HP <= 0 || 
+            damage <= 0)
+        {
+            return;
+        }
+
+        if (_player.EvasionChance >= 1f ||
+            (_player.EvasionChance > 0f && 
+            UnityEngine.Random.value < _player.EvasionChance))
         {
             return;
         }
@@ -215,7 +299,8 @@ public class Player : MonoBehaviour
         }
 
         int previousHP = _player.HP;
-        _player.HP = Mathf.Max(0, previousHP - damage);
+        int healthDamage = Mathf.Max(1, damage - _player.Defense);
+        _player.HP = Mathf.Max(0, previousHP - healthDamage);
 
         _healthBar.ShowDamage(
             previousHP,
@@ -264,13 +349,16 @@ public class Player : MonoBehaviour
 
     public void TryLevelUp()
     {
-        if (!CanAct || IsLevelUpCardOpen || _player.Exp < _levelExp)
+        if (!CanAct || 
+            IsLevelUpCardOpen || 
+            _player.Exp < _levelExp)
         {
             return;
         }
 
         // 선택할 카드가 없으면 경험치와 레벨을 보존한다.
-        if (_playerSkill == null || !_playerSkill.HasAvailableUpgrade)
+        if (_playerSkill == null || 
+            !_playerSkill.HasAvailableUpgrade)
         {
             return;
         }
@@ -292,6 +380,8 @@ public class Player : MonoBehaviour
 
         // 부활은 현재 판의 성장 상태를 유지하고 HP와 움직임을 복구한다.
         _player.HP = _player.MaxHP;
+        _healthRegenerationTime = 0f;
+        _lifeStealRemainder = 0;
         _moveVelocity = Vector2.zero;
         _target = null;
         _targetSearchTimer = 0f;
@@ -347,7 +437,8 @@ public class Player : MonoBehaviour
     // 유지 시간이 끝난 보호막의 상태를 지우고 기존 소멸 연출을 재생한다.
     private void UpdateShieldEffect()
     {
-        if (_shieldExpiresAt <= 0f || Time.time < _shieldExpiresAt)
+        if (_shieldExpiresAt <= 0f || 
+            Time.time < _shieldExpiresAt)
         {
             return;
         }

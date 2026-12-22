@@ -2,13 +2,19 @@
 
 ## 수정 안내
 
+[하단 스킬 레벨](기록/2026-12-22-LEVEL-EXP-HUD.md#스킬-슬롯-레벨)은 `SkillDisplay` 아래 각 슬롯의 `LevelText`에서 기본 글자색을 흰색으로 지정한다. 최대 레벨 색은 `SkillSlotUI._maxLevelColor`, 검정 외곽선은 `LiberationSans SDF - Skill Level.mat`에서 조절한다. 색 변경 후 실제 화면 확인은 남아 있다.
+
+[인게임 글자 스타일](기록/2026-12-22-LEVEL-EXP-HUD.md#인게임-글자-스타일)은 `IngameScene`의 TextMeshProUGUI에서 조정한다. 로비와 머터리얼을 공유한다. 저장값을 확인했고 실제 화면 확인은 남아 있다.
+
+[상단 레벨과 경험치 바](기록/2026-12-22-LEVEL-EXP-HUD.md)는 `TopHUDArea`의 `PlayerInfoArea`와 `ProgressBars`에서 조정한다. [보스 체력바 미할당 처리](기록/2026-12-22-LEVEL-EXP-HUD.md#보스-체력바-미할당-처리) 후 실행과 화면은 확인 대기다.
+
 [SafeAreaLayout](../../../Assets/Scripts/UI/SafeAreaLayout.cs)의 ApplySafeArea가 화면 안전 영역을 반영한다. 기기별 잘림은 부모 RectTransform부터 확인하고, 개별 표시 위치는 하위 앵커와 오프셋에서 조절한다. 보스 남은 시간은 [StageInfo](../../../Assets/Scripts/UI/StageInfo.cs)의 UpdateBossTimer로 전달된다. 제한 시간 자체는 [보스 설정](../보스/README.md)에서 수정한다.
 
 2026-12-18 [가상 조이스틱과 인게임 포인트 표시 후속 항목](../../기록/2026-12-18-PROJECT-ISSUES.md#조작과-전투-hud)
 
 2026-12-16 [보스 방향 표시](../보스/기록/2026-12-16-BOSS-NAVIGATION.md) · 보스가 화면 밖에 있을 때 SafeArea에 80×80 왕관을 표시한다. 실제 기기 확인은 남았다.
 
-2026-12-16 [보스전 HUD와 정산 검증](기록/2026-12-16-BOSS-HUD.md) · StageInfo가 회중시계와 중앙 숫자에 시간을 전달한다. 종료 연출이 끝나면 정산창을 표시한다. 하단 중앙에 정사각형 스킬 슬롯 5개를 배치했다. [확대 후 저장값 대조](../../기록/2026-12-16-WORKFLOW-CHECK.md#슬롯-확인)까지 마쳤고 확대 후 화면은 별도 확인이 필요하다.
+2026-12-16 [보스전 HUD와 정산 검증](기록/2026-12-16-BOSS-HUD.md) · 당시에는 StageInfo가 회중시계와 중앙 숫자에 시간을 전달했다. 종료 연출이 끝나면 정산창을 표시한다. 하단 중앙에 정사각형 스킬 슬롯 5개를 배치했다. [확대 후 저장값 대조](../../기록/2026-12-16-WORKFLOW-CHECK.md#슬롯-확인)까지 마쳤고 확대 후 화면은 별도 확인이 필요하다.
 
 2026-12-15 [모바일 피해 숫자 가독성 및 연타 배치](기록/2026-12-15-DAMAGE-FEEDBACK.md#모바일-가독성-보강)를 적용했다.
 
@@ -22,18 +28,18 @@
 
 전투 HUD는 `Screen Space - Overlay`와 `SafeAreaLayout`을 사용한다. 스탯 창의 HP 툴팁은 창 내부의 앵커를 기준으로 배치한다. 현재 스케일러와 지난 Free Aspect·시뮬레이터 확인 범위는 인수인계에 기록했다. [HUD와 Safe Area](../../기록/전투와성장.md#d1129-1-1)
 
-플레이어와 적의 머리 위 체력바는 실제 피격에 잠시 표시된다. 상단 보스 게이지와 EXP 바는 동일한 둥근 외형을 사용한다. 피해 숫자는 실제 HP 차감을 보여주며, 보호막 차단 때는 표시하지 않는다. 타이틀 진입을 포함한 Play Mode의 기본 출력과 540×960 화면을 확인했다. [전투 HUD 작업 기록](기록/구현기록.md#d1203-1)
+플레이어와 적의 머리 위 체력바는 실제 피격에 잠시 표시된다. 상단의 경험치 바는 둥근 외형을 사용한다. 피해 숫자는 실제 HP 차감을 보여주며, 보호막 차단 때는 표시하지 않는다. 이전 배치에서 타이틀 진입을 포함한 Play Mode의 기본 출력과 540×960 화면을 확인했다. [전투 HUD 작업 기록](기록/구현기록.md#d1203-1)
 
 전투 일시정지 중 피해 숫자의 표시 시간도 멈추기로 했다. 현재 코드는 실시간을 사용해 정지 중에도 숫자가 사라질 수 있다. [기획과 현재 코드](기록/구현기록.md#d1208-2)
 
 - 머리 위 표시의 진입점은 플레이어와 적이 공통으로 호출하는 `ShowDamage()`다. 공용 프리팹은 플레이어와 기본 슬라임 3종이 사용하며 속성·보스 프리팹에 상속된다. [HealthBar.cs](../../../Assets/Scripts/UI/HealthBar.cs) · [HealthBar.prefab](../../../Assets/Prefab/UI/HealthBar.prefab) · [DamageNumberDisplay.cs](../../../Assets/Scripts/Damage/DamageNumberDisplay.cs)
-- 상단 보스·EXP 바는 인게임 씬의 채움 이미지를 사용한다. `StageInfo`가 보스 진행도·체력, `PlayerInfo`가 경험치를 전달한다. [IngameScene.unity](../../../Assets/Scenes/IngameScene.unity) · [StageInfo.cs](../../../Assets/Scripts/UI/StageInfo.cs) · [PlayerInfo.cs](../../../Assets/Scripts/UI/PlayerInfo.cs)
+- `PlayerInfo`는 상단의 Lv와 경험치 채움을 갱신하고 `StageInfo`는 중앙 보스 안내와 마지막 5초 카운트다운을 관리한다. [IngameScene.unity](../../../Assets/Scenes/IngameScene.unity) · [StageInfo.cs](../../../Assets/Scripts/UI/StageInfo.cs) · [PlayerInfo.cs](../../../Assets/Scripts/UI/PlayerInfo.cs)
 
 타이틀과 인게임에서 공용 설정창을 사용한다. 사망 정산 패널은 별도 Canvas의 Safe Area 안에 표시된다. [타이틀과 앱 복귀](../../기록/화면과입력.md#d1129-12) · [정산 팝업 연결](../보상전리품/기록/구현기록.md#d1129-1)
 
 ## 후속 확인
 
-- 2026-12-18 개선 대기 범위는 [EXP·보스 게이지 패널과 스킬창 토글](../../../GAME_DESIGN.md#2026-12-18-인게임-hud-가독성), [카드 선택 상세 표시](../../../GAME_DESIGN.md#2026-11-22-레벨업-카드-연출)다.
+- 개선 대기 범위는 [스킬창 토글](../../../GAME_DESIGN.md#2026-12-18-인게임-hud-가독성), [카드 선택 상세 표시](../../../GAME_DESIGN.md#2026-11-22-레벨업-카드-연출)다.
 
 ## 이전 프로토타입 기록
 

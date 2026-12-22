@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: earth-damage
-    DisplayName: Earth Damage
-    Icon: {fileID: 21300000, guid: 3db3b5e6f5e040c29f8c065bbd604d76, type: 3}
+    DisplayName: "\uB545 \uC18D\uC131 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: 8a9193b3bc184e9c93c124302331319c, type: 3}
     Effect: 3
     Element: 2
     BonusPerLevel: 0.01

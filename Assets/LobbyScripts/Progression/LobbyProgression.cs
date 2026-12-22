@@ -14,7 +14,8 @@ public class LobbyProgression : MonoBehaviour
     [Serializable]
     private class SaveData
     {
-        public int[] StatLevels = new int[5];
+        public int StatVersion;
+        public int[] StatLevels = new int[StatCount];
         public List<OwnedLobbyCard> OwnedCards = new();
         public string[] EquippedIds = new string[3];
     }
@@ -29,6 +30,8 @@ public class LobbyProgression : MonoBehaviour
     private const int DrawCost = 5;
     private const int MaxCardLevel = 10;
     private const int DrawCount = 3;
+    private const int StatCount = 7;
+    private const int CurrentStatVersion = 1;
     private const string SaveKey = "Lobby.Progression";
     private const string LegacyHPKey = "Lobby.MaxHPUpgradeCount";
 
@@ -48,7 +51,7 @@ public class LobbyProgression : MonoBehaviour
     private List<LobbyCardDefinition> _cardDefinitions = new();
 
     private SaveData _save;
-    private readonly int[] _draftLevels = new int[5];
+    private readonly int[] _draftLevels = new int[StatCount];
     private readonly string[] _equippedCardIds = new string[3];
     private LobbyCardInfo[] _candidates;
 
@@ -79,12 +82,34 @@ public class LobbyProgression : MonoBehaviour
 
         if (_save == null)
         {
-            _save = new SaveData();
+            _save = new SaveData { StatVersion = CurrentStatVersion };
             // 기존 체력 강화만 있던 저장에서도 사용한 포인트와 강화 횟수를 보존한다.
             _save.StatLevels[(int)PlayerStat.MaxHP] = PlayerPrefs.GetInt(LegacyHPKey);
         }
 
+        bool needsStatMigration = _save.StatVersion == 0;
+        if (needsStatMigration)
+        {
+            // 기존 저장에서 최대 체력과 이동속도만 같은 칸으로 옮긴다.
+            int[] previousLevels = _save.StatLevels;
+            _save.StatLevels = new int[StatCount];
+            if (previousLevels != null)
+            {
+                Array.Copy(previousLevels, _save.StatLevels, Math.Min(previousLevels.Length, 2));
+            }
+
+            _save.StatVersion = CurrentStatVersion;
+        }
+
+        Array.Resize(ref _save.StatLevels, StatCount);
+        _save.OwnedCards ??= new List<OwnedLobbyCard>();
+        Array.Resize(ref _save.EquippedIds, _equippedCardIds.Length);
         Array.Copy(_save.EquippedIds, _equippedCardIds, _equippedCardIds.Length);
+
+        if (needsStatMigration)
+        {
+            Persist();
+        }
     }
 
     // 강화 창에서는 카드 효과를 뺀 직접 강화 수치와 임시 변경만 미리 보여준다.
@@ -92,34 +117,56 @@ public class LobbyProgression : MonoBehaviour
     {
         MaxHP = _baseMaxHP + GetLevel(PlayerStat.MaxHP) * 10,
 
-        MoveSpeed = _baseMoveSpeed * (1f + GetLevel(PlayerStat.MoveSpeed) * 0.05f),
+        MoveSpeed = _baseMoveSpeed + GetLevel(PlayerStat.MoveSpeed) * 0.1f,
+        AttackPower = GetLevel(PlayerStat.AttackPower),
+        Defense = GetLevel(PlayerStat.Defense),
+        HpRegeneration = GetLevel(PlayerStat.HpRegeneration),
+        EvasionChance = Mathf.Clamp01(GetLevel(PlayerStat.EvasionChance) * 0.01f),
+        LifeSteal = GetLevel(PlayerStat.LifeSteal) * 0.01f,
+        CriticalChance = _baseCriticalChance,
+        CriticalMultiplier = _baseCriticalMultiplier
+    };
 
-        SkillDamageBonus = GetLevel(PlayerStat.SkillDamage) * 0.05f,
-
-        CriticalChance = Mathf.Clamp01(_baseCriticalChance + GetLevel(PlayerStat.CriticalChance) * 0.01f),
-
-        CriticalMultiplier = _baseCriticalMultiplier + GetLevel(PlayerStat.CriticalDamage) * 0.05f
+    // 기존 씬의 폐지 행 번호 2~4는 강화 저장 칸으로 사용하지 않는다.
+    private static int GetStatIndex(PlayerStat stat) => ((int)stat) switch
+    {
+        0 or 1 => (int)stat,
+        >= (int)PlayerStat.AttackPower and <= (int)PlayerStat.LifeSteal => (int)stat - 3,
+        _ => -1
     };
 
     // 미리보기에는 저장된 횟수와 이번 창에서 올린 횟수를 합산한다.
-    private int GetLevel(PlayerStat stat) => _save.StatLevels[(int)stat] + _draftLevels[(int)stat];
+    private int GetLevel(PlayerStat stat)
+    {
+        int index = GetStatIndex(stat);
+        return index >= 0 ? _save.StatLevels[index] + _draftLevels[index] : 0;
+    }
+
+    public bool CanUpgradeStat(PlayerStat stat) =>
+        !IsChoosingCard && GetStatIndex(stat) >= 0 && AvailablePoints >= UpgradeCost;
 
     // 마이너스 버튼은 아직 저장하지 않은 증가분만 낮출 수 있다.
-    public bool CanLowerStat(PlayerStat stat) => _draftLevels[(int)stat] > 0;
+    public bool CanLowerStat(PlayerStat stat)
+    {
+        int index = GetStatIndex(stat);
+        return !IsChoosingCard && index >= 0 && _draftLevels[index] > 0;
+    }
 
     // 포인트를 차감하기 전에 현재 창의 임시 강화량을 조정한다.
     public void ChangeDraft(PlayerStat stat, int direction)
     {
-        if (IsChoosingCard || 
-            (direction == 1 && AvailablePoints < UpgradeCost) ||
-            (direction == -1 && 
-            !CanLowerStat(stat)) || 
-            (direction != 1 && direction != -1))
+        bool canChange = direction switch
+        {
+            1 => CanUpgradeStat(stat),
+            -1 => CanLowerStat(stat),
+            _ => false
+        };
+        if (!canChange)
         {
             return;
         }
 
-        _draftLevels[(int)stat] += direction;
+        _draftLevels[GetStatIndex(stat)] += direction;
         PendingCost += direction * UpgradeCost;
 
         Changed?.Invoke();
@@ -189,6 +236,30 @@ public class LobbyProgression : MonoBehaviour
 
             case LobbyCardEffect.ElementDamage:
                 stats.ElementDamage.AddBonus(card.Element, bonus);
+                break;
+            case LobbyCardEffect.CooldownReduction:
+                stats.CooldownReduction += bonus;
+                break;
+            case LobbyCardEffect.AreaOfEffect:
+                stats.AreaBonus += bonus;
+                break;
+            case LobbyCardEffect.EffectDuration:
+                stats.DurationBonus += bonus;
+                break;
+            case LobbyCardEffect.ProjectileSpeed:
+                stats.ProjectileSpeedBonus += bonus;
+                break;
+            case LobbyCardEffect.PickupRadius:
+                stats.PickupRadiusBonus += bonus;
+                break;
+            case LobbyCardEffect.ExperienceGain:
+                stats.ExperienceGainBonus += bonus;
+                break;
+            case LobbyCardEffect.KnockbackPower:
+                stats.KnockbackBonus += bonus;
+                break;
+            case LobbyCardEffect.ScoreMultiplier:
+                stats.ScoreBonus += bonus;
                 break;
         }
     }

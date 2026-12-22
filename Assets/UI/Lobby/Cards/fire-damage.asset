@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: fire-damage
-    DisplayName: Fire Damage
-    Icon: {fileID: 21300000, guid: ece14b4510f94b01ba19e454c49bf649, type: 3}
+    DisplayName: "\uBD88 \uC18D\uC131 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: e133c82c7cb643c9a3db15a29af41a9c, type: 3}
     Effect: 3
     Element: 0
     BonusPerLevel: 0.01

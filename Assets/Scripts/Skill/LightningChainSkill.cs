@@ -96,6 +96,8 @@ public class LightningChainSkill : SkillBehaviour
         // 이 줄 안에서만 타격을 중복 방지한다. 다음 줄은 같은 적을 다시 고를 수 있다.
         _hitEnemies.Clear();
 
+        // 첫 시전 사거리는 유지하고 피격 지점에서 다음 적을 찾는 반경만 늘린다.
+        float chainRange = _chainRange * (1f + player.PlayerState.AreaBonus);
         float range = _castRange;
         bool playEffects = _arcPrefab != null || _impactPrefab != null;
 
@@ -125,17 +127,11 @@ public class LightningChainSkill : SkillBehaviour
             }
 
             // 연쇄 대상마다 치명타와 상성 배율을 독립적으로 판정한다.
-            DamageResult result = PlayerHitDamage.Resolve(
-                player,
-                target,
-                damage,
-                _data._element);
-
-            target.TakeDamage(result, hitDirection);
+            target.TakePlayerHit(player, damage, hitDirection, _data._element);
 
             // 다음 연쇄 공격의 시작 위치와 탐색 범위를 갱신한다.
             origin = hitPosition;
-            range = _chainRange;
+            range = chainRange;
         }
 
         // 타격 좌표가 기록된 줄은 기존 연출 코루틴으로 재생한다.

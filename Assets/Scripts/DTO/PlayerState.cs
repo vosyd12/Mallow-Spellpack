@@ -8,6 +8,11 @@ public struct PlayerState
     public int HP;
     public int MaxHP;
     public float MoveSpeed;
+    public int AttackPower;
+    public int Defense;
+    public int HpRegeneration; // 전투 시간 5초당 회복 HP
+    public float EvasionChance;
+    public float LifeSteal;
 
     // 보너스는 0.05f가 +5%다.
     public float SkillDamageBonus;
@@ -16,6 +21,16 @@ public struct PlayerState
     // 확률 0.06f는 6%, 배율 1.50f는 피해 150%다.
     public float CriticalChance;
     public float CriticalMultiplier;
+
+    // 장착 카드의 비율 보너스는 0.10f가 10%다.
+    public float CooldownReduction;
+    public float AreaBonus;
+    public float DurationBonus;
+    public float ProjectileSpeedBonus;
+    public float PickupRadiusBonus;
+    public float ExperienceGainBonus;
+    public float KnockbackBonus;
+    public float ScoreBonus;
 }
 
 public struct ElementDamageBonuses
@@ -60,11 +75,14 @@ public struct ElementDamageBonuses
 // 로비에서 직접 강화할 항목을 지정한다.
 public enum PlayerStat
 {
-    MaxHP,
-    MoveSpeed,
-    SkillDamage,
-    CriticalChance,
-    CriticalDamage
+    MaxHP = 0,
+    MoveSpeed = 1,
+    // 기존 씬의 폐지 행이 새 강화로 연결되지 않도록 2~4는 비워 둔다.
+    AttackPower = 5,
+    Defense = 6,
+    HpRegeneration = 7,
+    EvasionChance = 8,
+    LifeSteal = 9
 }
 
 // 현재 Player.Job이 사용하는 직업 타입이다.

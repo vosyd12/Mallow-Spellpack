@@ -126,8 +126,23 @@ public class Enemy : MonoBehaviour
         _rd.MovePosition(position + movement * speedMultiplier);
     }
 
-    // 최종 피해를 적용하고 타격 결과에 맞는 피격 반응을 재생한다.
-    public void TakeDamage(
+    // 모든 플레이어 타격은 피해 계산부터 실제 피해량에 따른 생명력 흡수까지 함께 처리한다.
+    public void TakePlayerHit(
+        Player attacker,
+        float baseDamage,
+        Vector2 hitDirection,
+        Element? element = null)
+    {
+        DamageResult result = PlayerHitDamage.Resolve(attacker, this, baseDamage, element);
+        int appliedDamage = TakeDamage(result, hitDirection);
+        if (attacker != null && appliedDamage > 0)
+        {
+            attacker.ApplyLifeSteal(appliedDamage);
+        }
+    }
+
+    // 최종 피해와 피격 반응을 적용하고 실제로 차감된 HP를 반환한다.
+    private int TakeDamage(
         DamageResult result,
         Vector2 hitDirection)
     {
@@ -136,7 +151,7 @@ public class Enemy : MonoBehaviour
             _enemy.HP <= 0 ||
             result.Damage <= 0)
         {
-            return;
+            return 0;
         }
 
         int previousHP = _enemy.HP;
@@ -144,6 +159,7 @@ public class Enemy : MonoBehaviour
         _enemy.HP = Mathf.Max(
             0,
             previousHP - result.Damage);
+        int appliedDamage = previousHP - _enemy.HP;
 
         // 실제 HP 감소량과 타격 판정 정보를 체력바에 전달한다.
         _healthBar.ShowDamage(
@@ -162,7 +178,7 @@ public class Enemy : MonoBehaviour
         if (_enemy.HP <= 0)
         {
             Die();
-            return;
+            return appliedDamage;
         }
 
         // 기존 슬라임 이동 및 공격 상태를 유지하며 HitStop을 적용한다.
@@ -178,6 +194,8 @@ public class Enemy : MonoBehaviour
                 hitDirection,
                 _enemy.IsBoss);
         }
+
+        return appliedDamage;
     }
 
     // 적의 사망을 처리하고 처치 보상과 경험치 구슬 생성을 요청한다.

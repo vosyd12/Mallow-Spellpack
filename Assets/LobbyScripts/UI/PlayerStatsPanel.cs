@@ -66,7 +66,7 @@ public class PlayerStatsPanel : MonoBehaviour
 
         if (_saveButtonText != null)
         {
-            _saveButtonText.text = pendingCost > 0 ? $"SAVE · {pendingCost} POINTS" : "SAVE";
+            _saveButtonText.text = pendingCost > 0 ? $"저장 · {pendingCost}포인트" : "저장";
         }
 
         if (pendingCost == 0)
@@ -77,10 +77,10 @@ public class PlayerStatsPanel : MonoBehaviour
         PlayerState stats = _progression.PreviewStats;
         int cost = _progression.StatUpgradeCost;
 
-        _pointsText.text = $"{_progression.PointBalance} points available";
+        _pointsText.text = $"보유 포인트 {_progression.PointBalance}";
 
         _costText.text = 
-            $"{cost} points per upgrade\nTotal cost: {_progression.PendingCost}";
+            $"강화 1회 {cost}포인트\n총 비용 {_progression.PendingCost}포인트";
 
         _saveButton.interactable = 
             _progression.PendingCost > 0 && 
@@ -91,7 +91,7 @@ public class PlayerStatsPanel : MonoBehaviour
         foreach (StatRow row in _rows)
         {
             row.ValueText.text = GetValueText(row.Stat, stats);
-            row.UpgradeButton.interactable = _progression.AvailablePoints >= cost;
+            row.UpgradeButton.interactable = _progression.CanUpgradeStat(row.Stat);
             row.LowerButton.interactable = _progression.CanLowerStat(row.Stat);
         }
     }
@@ -103,9 +103,11 @@ public class PlayerStatsPanel : MonoBehaviour
         {
             PlayerStat.MaxHP => stats.MaxHP.ToString(),
             PlayerStat.MoveSpeed => $"{stats.MoveSpeed:0.##}",
-            PlayerStat.SkillDamage => $"{stats.SkillDamageBonus:+0.##%;-0.##%;0%}",
-            PlayerStat.CriticalChance => $"{stats.CriticalChance:0.##%}",
-            PlayerStat.CriticalDamage => $"{stats.CriticalMultiplier:0.##%}",
+            PlayerStat.AttackPower => stats.AttackPower.ToString(),
+            PlayerStat.Defense => stats.Defense.ToString(),
+            PlayerStat.HpRegeneration => stats.HpRegeneration.ToString(),
+            PlayerStat.EvasionChance => $"{stats.EvasionChance:0.##%}",
+            PlayerStat.LifeSteal => $"{stats.LifeSteal:0.##%}",
             _ => "-"
         };
     }
@@ -167,14 +169,13 @@ public class PlayerStatsPanel : MonoBehaviour
             PlayerStat.MoveSpeed => 
             (after.MoveSpeed - before.MoveSpeed).ToString(signedNumber),
 
-            PlayerStat.SkillDamage => 
-            $"{(after.SkillDamageBonus - before.SkillDamageBonus) * 100f:+0.##;-0.##;0}%p",
-
-            PlayerStat.CriticalChance => 
-            $"{(after.CriticalChance - before.CriticalChance) * 100f:+0.##;-0.##;0}%p",
-
-            PlayerStat.CriticalDamage => 
-            $"{(after.CriticalMultiplier - before.CriticalMultiplier) * 100f:+0.##;-0.##;0}%p",
+            PlayerStat.AttackPower => (after.AttackPower - before.AttackPower).ToString(signedNumber),
+            PlayerStat.Defense => (after.Defense - before.Defense).ToString(signedNumber),
+            PlayerStat.HpRegeneration => (after.HpRegeneration - before.HpRegeneration).ToString(signedNumber),
+            PlayerStat.EvasionChance =>
+                $"{(after.EvasionChance - before.EvasionChance) * 100f:+0.##;-0.##;0}%p",
+            PlayerStat.LifeSteal =>
+                $"{(after.LifeSteal - before.LifeSteal) * 100f:+0.##;-0.##;0}%p",
             _ => "-"
         };
     }

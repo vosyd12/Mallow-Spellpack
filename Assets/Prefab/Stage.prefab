@@ -63489,11 +63489,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   _bossFightDuration: 30
   _runResultPanel: {fileID: 0}
-  _smallSlimePoints: 0
-  _mediumSlimePoints: 0
-  _largeSlimePoints: 0
-  _bossPoints: 0
-  _stageClearPoints: 0
+  _smallSlimePoints: 1
+  _mediumSlimePoints: 3
+  _largeSlimePoints: 5
+  _bossPoints: 10
 --- !u!114 &7994714344565436809
 MonoBehaviour:
   m_ObjectHideFlags: 0

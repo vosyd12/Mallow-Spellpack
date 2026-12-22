@@ -2,9 +2,11 @@
 
 ## 수정 안내
 
-[Stage](../../../Assets/Scripts/Stage/Stage.cs)의 ShowRunResult에서 처치·클리어 점수를 집계하고 PermanentUpgradePoints.Add로 포인트를 지급한다. Stage의 `_smallSlimePoints`·`_mediumSlimePoints`·`_largeSlimePoints`·`_bossPoints`·`_stageClearPoints`를 바꾸면 정산과 로비 잔액에 영향을 준다.
+[Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `ShowRunResult`에서 처치 점수에 장착 카드 보너스를 한 번 적용하고 `PermanentUpgradePoints.Add`로 포인트를 지급한다. 소형·중형·대형과 보스의 점수는 `Stage`의 `_smallSlimePoints`·`_mediumSlimePoints`·`_largeSlimePoints`·`_bossPoints`에서 조절한다.
 
 [RunResultPanel](../../../Assets/Scripts/UI/RunResultPanel.cs)의 Show는 표시를 담당한다. 줄 간격 시간은 `_rowInterval`, 숫자 증가 시간은 `_countDuration`에서 조절한다. 창을 다시 열 때 보상이 중복되지 않도록 지급 처리는 Stage에 둔다.
+
+[12월 22일 정산 규칙](../../../GAME_DESIGN.md#2026-11-29-사망-정산과-로비-복귀)에 따라 정산창 합계 아래에 카드로 추가된 점수를 표시한다.
 
 2026-12-16 [정산 검증](../모바일UI/기록/2026-12-16-BOSS-HUD.md)에서 시간 초과 정산 후 로비 복귀와 보상 중복 방지를 확인했다. [포인트 사용과 저장](../영구강화/README.md)
 

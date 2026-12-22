@@ -7,16 +7,10 @@ using UnityEngine.UI;
 public class PlayerInfo : MonoBehaviour
 {
     [SerializeField]
-    private TMP_Text _nameText;
-
-    [SerializeField]
     private TMP_Text _levelText;
 
     [SerializeField]
     private Image _expFill;
-
-    [SerializeField]
-    private TMP_Text _expText;
 
     [SerializeField]
     private Button _levelUpButton;
@@ -57,7 +51,6 @@ public class PlayerInfo : MonoBehaviour
         int levelExp)
     {
         _levelText.text = $"Lv. {level}";
-        _expText.text = $"{exp} / {levelExp}";
 
         float ratio = levelExp > 0
             ? Mathf.Clamp01((float)exp / levelExp)

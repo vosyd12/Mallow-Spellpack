@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: wind-damage
-    DisplayName: Wind Damage
-    Icon: {fileID: 21300000, guid: e27beff92356404fb96dd8e04d2026df, type: 3}
+    DisplayName: "\uBC14\uB78C \uC18D\uC131 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: 40b5c907e65e49bea081362d496629fa, type: 3}
     Effect: 3
     Element: 3
     BonusPerLevel: 0.01

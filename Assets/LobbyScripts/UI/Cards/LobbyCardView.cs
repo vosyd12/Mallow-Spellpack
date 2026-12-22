@@ -23,7 +23,7 @@ public class LobbyCardView : MonoBehaviour
 
         _icon.sprite = info.Icon;
         _nameText.text = info.DisplayName;
-        _levelText.text = $"Lv. {level}\n+{info.BonusPerLevel * level:0.##%}";
+        _levelText.text = $"{level}레벨\n{info.FormatBonus(level)}";
 
         // 드롭을 받는 슬롯은 이 ID로 어떤 카드인지 확인한다.
         _dragItem.Bind(info.Id);

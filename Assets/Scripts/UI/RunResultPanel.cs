@@ -18,8 +18,6 @@ public class RunResultPanel : MonoBehaviour
     [SerializeField]
     private TMP_Text _bossText;
     [SerializeField]
-    private TMP_Text _clearedStagesText;
-    [SerializeField]
     private TMP_Text _totalScoreText;
     [SerializeField]
     private TMP_Text _earnedPointsText;
@@ -101,7 +99,7 @@ public class RunResultPanel : MonoBehaviour
         (int Count, int Score) medium,
         (int Count, int Score) large,
         (int Count, int Score) boss,
-        (int Count, int Score) stages,
+        int bonusScore,
         int totalScore,
         int earnedPoints)
     {
@@ -122,7 +120,6 @@ public class RunResultPanel : MonoBehaviour
         _mediumSlimeText.text = FormatResult(medium);
         _largeSlimeText.text = FormatResult(large);
         _bossText.text = FormatResult(boss);
-        _clearedStagesText.text = FormatResult(stages);
 
         // 종료 원인과 추가 정산 정보를 연결된 항목에 표시한다.
         if (_resultTitleText != null)
@@ -163,7 +160,7 @@ public class RunResultPanel : MonoBehaviour
                 : "-";
         }
 
-        StartCoroutine(PlayResultRoutine(totalScore, earnedPoints));
+        StartCoroutine(PlayResultRoutine(totalScore, earnedPoints, bonusScore));
     }
 
     // 결과창과 버튼을 애니메이션 시작 전 상태로 초기화한다.
@@ -210,13 +207,14 @@ public class RunResultPanel : MonoBehaviour
     // 결과창 이동, 정산 항목과 버튼 등장을 순서대로 재생한다.
     private IEnumerator PlayResultRoutine(
         int totalScore,
-        int earnedPoints)
+        int earnedPoints,
+        int bonusScore)
     {
         yield return SlideInRoutine();
 
         yield return ShowRowsAndCountRoutine(
             totalScore,
-            earnedPoints);
+            earnedPoints, bonusScore);
 
         yield return PunchScoreRoutine();
 
@@ -259,7 +257,8 @@ public class RunResultPanel : MonoBehaviour
     // 정산 항목을 순차 표시하면서 점수와 획득 포인트를 증가시킨다.
     private IEnumerator ShowRowsAndCountRoutine(
         int totalScore,
-        int earnedPoints)
+        int earnedPoints,
+        int bonusScore)
     {
         int rowCount = _resultRows?.Length ?? 0;
 
@@ -323,6 +322,10 @@ public class RunResultPanel : MonoBehaviour
 
         // 부동소수점 오차와 관계없이 최종 정산값을 표시한다.
         _totalScoreText.text = $"{totalScore:N0}점";
+        if (bonusScore > 0)
+        {
+            _totalScoreText.text += $"\n<size=55%>+{bonusScore:N0}\uC810</size>";
+        }
         _earnedPointsText.text = $"+{earnedPoints:N0} 포인트";
     }
 

@@ -137,7 +137,7 @@ public class LobbyCardDrawPanel : MonoBehaviour
             _candidateVisuals[i].alpha = 1f;
             _slots[i].Icon.sprite = candidates[i].Icon;
             _slots[i].Label.text = 
-                $"{candidates[i].DisplayName}\n+{candidates[i].BonusPerLevel:0.##%}";
+                $"{candidates[i].DisplayName}\n{candidates[i].FormatBonus(1)}";
         }
 
         _cardRoot.SetActive(true);
@@ -212,10 +212,10 @@ public class LobbyCardDrawPanel : MonoBehaviour
             Mathf.Max(0, cost - _progression.AvailablePoints);
 
         _costText.text = 
-            $"{cost} points";
+            $"{cost}포인트";
 
         _shortageText.text = 
-            shortage > 0 ? $"Need {shortage} more points" : "";
+            shortage > 0 ? $"{shortage}포인트 부족" : "";
 
         _drawButton.interactable = 
             _state == DrawState.Ready && 

@@ -23,7 +23,7 @@ public class EarthShieldSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
-    // 현재 레벨의 흡수량과 고정 지속시간으로 보호막을 발동한다.
+    // 현재 레벨의 흡수량과 장착 카드로 보정한 지속시간으로 보호막을 발동한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled || player == null || _data == null)
@@ -36,6 +36,7 @@ public class EarthShieldSkill : SkillBehaviour
         int level = Mathf.Clamp(_data._level, 1, maxLevel);
         int absorption = _baseAbsorption + (level - 1) * _absorptionPerLevel;
 
-        return player.TryGrantShield(absorption, _baseDuration);
+        float duration = _baseDuration * (1f + player.PlayerState.DurationBonus);
+        return player.TryGrantShield(absorption, duration);
     }
 }

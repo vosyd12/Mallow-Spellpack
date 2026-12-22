@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: lightning-damage
-    DisplayName: Lightning Damage
-    Icon: {fileID: 21300000, guid: cbd7cc21a05b406c9d6ad290107668f7, type: 3}
+    DisplayName: "\uBC88\uAC1C \uC18D\uC131 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: 4a638c9dfbf6427dab3a1e4b620ad89e, type: 3}
     Effect: 3
     Element: 4
     BonusPerLevel: 0.01

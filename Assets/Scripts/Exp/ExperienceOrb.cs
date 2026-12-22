@@ -62,6 +62,7 @@ public class ExperienceOrb : MonoBehaviour
     private Vector3 _attractionStartPosition;
     private Vector3 _curveOffset;
 
+    private float _attractionRadiusSquared;
     private float _attractionDistance;
     private float _attractionTravelled;
 
@@ -104,6 +105,9 @@ public class ExperienceOrb : MonoBehaviour
 
         _player = player;
         _experience = experience;
+        // 풀에서 재사용할 때마다 원래 반경에 이번 판의 장착 보너스를 적용한다.
+        float radius = _attractionRadius * (1f + player.PlayerState.PickupRadiusBonus);
+        _attractionRadiusSquared = radius * radius;
         _lifetime = lifetime;
         _releaseCallback = releaseCallback;
 
@@ -226,12 +230,7 @@ public class ExperienceOrb : MonoBehaviour
         Vector2 difference =
             _player.transform.position - transform.position;
 
-        // sqrMagnitude를 사용하는 이유
-        // 단순히 범위 안에 있는지를 판단할때는 실제 거리값을 구할 필요가 없다.
-        // 그래서 해당 제곱근 연산을 생략할 필요가 있다.
-        // 따라서 Collider2D, Rigidbody2D도 필요가 없다.
-        return difference.sqrMagnitude <=
-               _attractionRadius * _attractionRadius;
+        return difference.sqrMagnitude <= _attractionRadiusSquared;
     }
 
     // 현재 위치를 기준으로 흡수 이동과 곡선 방향을 초기화한다.

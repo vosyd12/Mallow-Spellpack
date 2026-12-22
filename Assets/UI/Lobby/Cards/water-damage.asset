@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: water-damage
-    DisplayName: Water Damage
-    Icon: {fileID: 21300000, guid: a559e440f86e48aab459d28c77161c93, type: 3}
+    DisplayName: "\uBB3C \uC18D\uC131 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: 2e6be955bb51484789544b0f573ce928, type: 3}
     Effect: 3
     Element: 1
     BonusPerLevel: 0.01

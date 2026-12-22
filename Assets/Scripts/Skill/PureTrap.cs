@@ -17,6 +17,7 @@ public class PureTrap : MonoBehaviour
 
     private Player _owner;
     private float _expiresAt;
+    private float _blastScale;
     private float _damage;
     private Element _element;
 
@@ -26,7 +27,9 @@ public class PureTrap : MonoBehaviour
         _owner = owner;
         _damage = damage;
         _element = element;
-        _expiresAt = Time.time + _lifetime;
+        // 함정을 밟는 조건은 유지하고 폭발 판정과 연출을 함께 키운다.
+        _blastScale = 1f + owner.PlayerState.AreaBonus;
+        _expiresAt = Time.time + _lifetime * (1f + owner.PlayerState.DurationBonus);
     }
 
     // 발동할 때 접촉 반경 안에서 가장 가까운 적 한 명을 찾는다.
@@ -88,7 +91,7 @@ public class PureTrap : MonoBehaviour
         ApplyHit(directTarget, center, _damage);
 
         _hits.Clear();
-        Physics2D.OverlapCircle(center, _blastRadius, CreateEnemyFilter(), _hits);
+        Physics2D.OverlapCircle(center, _blastRadius * _blastScale, CreateEnemyFilter(), _hits);
         float splashDamage = _damage * 0.5f;
 
         foreach (Collider2D hit in _hits)
@@ -110,6 +113,7 @@ public class PureTrap : MonoBehaviour
         {
             GameObject impact = Instantiate(
                 _impactPrefab, transform.position, Quaternion.identity);
+            impact.transform.localScale *= _blastScale;
             Destroy(impact, _impactLifetime);
         }
 
@@ -128,8 +132,6 @@ public class PureTrap : MonoBehaviour
     private void ApplyHit(Enemy enemy, Vector2 center, float baseDamage)
     {
         Vector2 direction = ((Vector2)enemy.transform.position - center).normalized;
-        DamageResult result = PlayerHitDamage.Resolve(
-            _owner, enemy, baseDamage, _element);
-        enemy.TakeDamage(result, direction);
+        enemy.TakePlayerHit(_owner, baseDamage, direction, _element);
     }
 }

@@ -12,7 +12,7 @@
 
 2026-12-21 [마법사 명암·접지 그림자와 지팡이 발광](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md#지팡이-발광-05초-적용) · 화면 왼쪽 위 기준의 명암과 0.5초 발광을 적용했고, 최신 화면 확인은 대기 중이다.
 
-[지팡이 HDR 발광 조정](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md#지팡이-hdr-발광의-강도와-경계-조정) · `StaffSpark.mat`의 `Emission intensity`에서 밝기를 조절한다. 현재 값은 2다.
+[현재 지팡이 발광 설정](기록/2026-12-22-FOREST-MAGE-PIXEL-WALK.md#지팡이-발광-크기와-밝기) · `FirePos/SkillSpark`의 Scale X·Y는 0.3이며 `StaffSpark.mat`의 `Emission intensity`는 3이다. 발광의 밝기 변화는 `StaffSpark` 컴포넌트의 `Brightness`에서 조절한다.
 
 ## 마법사 보정 파츠 17장
 

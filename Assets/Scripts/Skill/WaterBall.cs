@@ -73,7 +73,9 @@ public class WaterBall : SkillBehaviour
 
         // 비행 중 레벨이 올라도 이번 투사체의 피해와 웅덩이 크기는 유지한다.
         int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
-        float puddleRadius = _basePuddleRadius + (level - 1) * _puddleRadiusPerLevel;
+        float puddleRadius = (_basePuddleRadius + (level - 1) * _puddleRadiusPerLevel)
+            * (1f + player.PlayerState.AreaBonus);
+        float durationMultiplier = 1f + player.PlayerState.DurationBonus;
 
         bullet.Initialize(target, damage, player, _data._element, hitPosition =>
         {
@@ -84,7 +86,7 @@ public class WaterBall : SkillBehaviour
             }
 
             WaterPuddle puddle = Instantiate(_puddlePrefab, hitPosition, Quaternion.identity);
-            puddle.Initialize(puddleRadius);
+            puddle.Initialize(puddleRadius, durationMultiplier);
         });
 
         return true;

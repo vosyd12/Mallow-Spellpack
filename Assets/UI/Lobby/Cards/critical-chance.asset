@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: critical-chance
-    DisplayName: Crit Chance
-    Icon: {fileID: 21300000, guid: e8327c9e529d469f8ed4853cc7a4308e, type: 3}
+    DisplayName: "\uCE58\uBA85\uD0C0 \uD655\uB960"
+    Icon: {fileID: 21300000, guid: f92b33011fef480281ff7bd60664959f, type: 3}
     Effect: 1
     Element: 5
     BonusPerLevel: 0.01

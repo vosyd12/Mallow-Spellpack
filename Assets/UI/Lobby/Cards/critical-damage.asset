@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: critical-damage
-    DisplayName: Crit Damage
-    Icon: {fileID: 21300000, guid: 9bf421f248bd419b8629d09a8808746a, type: 3}
+    DisplayName: "\uCE58\uBA85\uD0C0 \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: e2693700aec54b7c8ba9a075fa752d1f, type: 3}
     Effect: 2
     Element: 5
     BonusPerLevel: 0.01

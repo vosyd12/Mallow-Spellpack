@@ -131,13 +131,7 @@ public class FireArea : MonoBehaviour
                 (enemy.transform.position - transform.position).normalized;
 
             // 범위 안의 적마다 치명타와 속성 상성을 독립적으로 계산한다.
-            DamageResult result = PlayerHitDamage.Resolve(
-                _owner,
-                enemy,
-                _damage,
-                _element);
-
-            enemy.TakeDamage(result, hitDirection);
+            enemy.TakePlayerHit(_owner, _damage, hitDirection, _element);
         }
     }
 }

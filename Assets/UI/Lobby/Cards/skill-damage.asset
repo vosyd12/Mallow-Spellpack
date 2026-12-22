@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LobbyCardDefinition
   _info:
     Id: skill-damage
-    DisplayName: Skill Damage
-    Icon: {fileID: 21300000, guid: 77118430c9ee42a0800a808a28329da2, type: 3}
+    DisplayName: "\uC2A4\uD0AC \uD53C\uD574"
+    Icon: {fileID: 21300000, guid: 5aa3c731b81c4f36833a22de4f1ae03b, type: 3}
     Effect: 0
     Element: 5
     BonusPerLevel: 0.01

@@ -71,8 +71,6 @@ public class Stage : MonoBehaviour
     private int _largeSlimePoints;
     [SerializeField, Min(0)] 
     private int _bossPoints;
-    [SerializeField, Min(0)] 
-    private int _stageClearPoints;
 
     private int _smallKills;
     private int _mediumKills;
@@ -147,7 +145,6 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        UpdateBossApproach();
         if (_activeBoss == null && _player.PlayerState.Level >= _nextBossLevel)
         {
             TryStartBossIntro();
@@ -294,14 +291,6 @@ public class Stage : MonoBehaviour
         RefreshStageInfo();
     }
 
-    private void UpdateBossApproach()
-    {
-        int progressStartLevel = Mathf.Max(Player.StartingRunLevel, _nextBossLevel - BossLevelInterval);
-        int slots = _nextBossLevel - progressStartLevel;
-        int filled = Mathf.Clamp(_player.PlayerState.Level - progressStartLevel, 0, slots);
-        _stageInfo?.SetBossApproach(filled, slots);
-    }
-
     private void RefreshStageInfo()
     {
         bool showingBossHealth = _activeBoss != null && !_isBossIntroPlaying;
@@ -392,15 +381,10 @@ public class Stage : MonoBehaviour
             Count: _bossKills,
             Score: _bossKills * _bossPoints);
 
-        var stages = (
-            Count: _clearedStages,
-            Score: _clearedStages * _stageClearPoints);
-
-        int totalScore = small.Score
-            + medium.Score
-            + large.Score
-            + boss.Score
-            + stages.Score;
+        int baseScore = small.Score + medium.Score + large.Score + boss.Score;
+        int bonusPercent = Mathf.Clamp(Mathf.RoundToInt(_player.PlayerState.ScoreBonus * 100f), 0, 100);
+        int bonusScore = (int)((long)baseScore * bonusPercent / 100);
+        int totalScore = baseScore + bonusScore;
 
         // 기존 정산 공식에 따라 영구 강화 포인트를 한 번만 지급한다.
         int earnedPoints = Mathf.Max(1, totalScore / 100);
@@ -442,7 +426,7 @@ public class Stage : MonoBehaviour
             medium,
             large,
             boss,
-            stages,
+            bonusScore,
             totalScore,
             earnedPoints);
     }
@@ -550,8 +534,6 @@ public class Stage : MonoBehaviour
         {
             RefreshStageInfo();
         }
-
-        UpdateBossApproach();
     }
 
     // 실제 보스전 종료 시각을 기준으로 남은 시간과 UI를 갱신한다.

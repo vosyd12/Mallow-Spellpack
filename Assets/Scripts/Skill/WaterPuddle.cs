@@ -20,7 +20,7 @@ public class WaterPuddle : MonoBehaviour
     private float _expiresAt;
 
     // 발사 시 확정한 반경을 감속 범위와 프리팹 외형에 함께 적용한다.
-    public void Initialize(float radius)
+    public void Initialize(float radius, float durationMultiplier)
     {
         _center = transform.position;
         _radiusSquared = radius * radius;
@@ -31,8 +31,9 @@ public class WaterPuddle : MonoBehaviour
         scale.y *= visualScale;
         transform.localScale = scale;
 
-        _expiresAt = Time.time + _lifetime;
-        Destroy(gameObject, _lifetime);
+        float duration = _lifetime * durationMultiplier;
+        _expiresAt = Time.time + duration;
+        Destroy(gameObject, duration);
     }
 
     // 활성화된 웅덩이를 공통 범위 조회에 등록한다.
