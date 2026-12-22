@@ -8,6 +8,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8000000000000000003, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
+      propertyPath: m_Controller
+      value: ''
+      objectReference: {fileID: 22100000, guid: e9c28e91b2044397ada92af1c74b27f7, type: 2}
+    - target: {fileID: 7830095524066795709, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
+      propertyPath: _deathClip
+      value: ''
+      objectReference: {fileID: 7400000, guid: ce558e62aeb64315936f6c24a822e9cf, type: 2}
+    - target: {fileID: 9000000000000000103, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
+      propertyPath: m_Sprite
+      value: ''
+      objectReference: {fileID: 21300000, guid: 3a5fc541a37843e386863445e92811b1, type: 3}
+    - target: {fileID: 9000000000000000113, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
+      propertyPath: m_Sprite
+      value: ''
+      objectReference: {fileID: 21300000, guid: 2f270784ef014fbdbcb7d3e0b1ddee8b, type: 3}
     - target: {fileID: 37974889488971880, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9
@@ -47,11 +63,11 @@ PrefabInstance:
     - target: {fileID: 9200000000000000003, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 7c35529e26c14f18b721cc6c6c9b5ced, type: 3}
+      objectReference: {fileID: 21300000, guid: 1bfad3e548d14717bbe4f83ea9864d64, type: 3}
     - target: {fileID: 9200000000000000003, guid: 63fcc1cf8f5cdae4dbf2c19dae3fe987, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 00437f4b5822bf64b9651b18eedba810, type: 2}
+      objectReference: {fileID: 2100000, guid: 131912b0e10c4d688a55e7bc7de00bcd, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

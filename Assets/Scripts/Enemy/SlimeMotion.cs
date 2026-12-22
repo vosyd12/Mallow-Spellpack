@@ -97,8 +97,6 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     private float _hitStopInterval = 0.2f;          // 연속 피격 정지 제한 시간(초)
 
     private const float AttackLandingHold = 0.05f;
-    private const float AttackStartDelayMin = 0.04f;
-    private const float AttackStartDelayMax = 0.22f;
 
     private float _nextHitStopTime;
 
@@ -115,7 +113,6 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     private Vector2 _jumpDirection;
     private float _jumpSpeed;
     private float _attackCooldownRemaining;
-    private float? _attackStartTime;
     private float _attackRecoveryRemaining;
     private bool _attackLanded;
 
@@ -163,7 +160,9 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         _stopRemaining = 0f;
         _nextHitStopTime = 0f;
         ChangeState(MotionState.Idle);
-        _attackCooldownRemaining = Random.Range(0f, _attackCooldown);
+        _attackCooldownRemaining = _enemy.EnemyState.IsBoss
+            ? Random.Range(0f, _attackCooldown)
+            : 0f;
     }
 
     private void OnDisable()
@@ -179,6 +178,39 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         {
             _rd.linearVelocity = Vector2.zero;
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        TryContactDamage(collision);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        TryContactDamage(collision);
+    }
+
+    // 일반 슬라임은 플레이어와 접촉했을 때만 피해를 주고 기존 개체별 쿨다운을 사용한다.
+    private void TryContactDamage(Collision2D collision)
+    {
+        if (!isActiveAndEnabled || !_enemy.CanAct ||
+            _enemy.EnemyState.IsBoss || _attackCooldownRemaining > 0f)
+        {
+            return;
+        }
+
+        Transform target = _enemy.Target;
+        GameObject other = collision.rigidbody != null
+            ? collision.rigidbody.gameObject
+            : collision.gameObject;
+        if (target == null || other != target.gameObject ||
+            !target.TryGetComponent<Player>(out var player) || !player.CanAct)
+        {
+            return;
+        }
+
+        _attackCooldownRemaining = _attackCooldown;
+        player.TakeDamage(_enemy.EnemyState.Attack);
     }
 
     private void FixedUpdate()
@@ -278,20 +310,8 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         switch (_state)
         {
             case MotionState.Prepare:
-                Vector2 offset = (Vector2)_enemy.Target.position - _rd.position;
-                bool attack = _attackCooldownRemaining <= 0f &&
-                    offset.sqrMagnitude <= _attackRange * _attackRange &&
-                    CanReachAttackRange();
-                if (attack && !_enemy.EnemyState.IsBoss)
-                {
-                    _attackStartTime ??= _stateTime +
-                        Random.Range(AttackStartDelayMin, AttackStartDelayMax);
-                    if (_stateTime < _attackStartTime.Value)
-                    {
-                        break;
-                    }
-                }
-                BeginJump(attack);
+                // 왕관 보스만 별도 공격 도약을 사용한다.
+                BeginJump(_enemy.EnemyState.IsBoss && CanBeginBossAttack());
                 break;
 
             case MotionState.Jump:
@@ -386,16 +406,21 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
             _enemy.Target != null && _stopRemaining <= 0f && Time.timeScale > 0f;
     }
 
-    // 나무 앞에서 착지해도 피해 반경이 닿는 경우에만 공격을 준비한다.
-    private bool CanReachAttackRange()
+    // 보스는 쿨다운이 끝나고 장애물 앞 착지 위치에서도 피해 반경이 닿을 때 공격한다.
+    private bool CanBeginBossAttack()
     {
-        // 우회를 사용하지 않는 슬라임은 기존 거리와 재사용 대기시간만 검사한다.
+        Vector2 target = _enemy.Target.position;
+        if (_attackCooldownRemaining > 0f ||
+            (target - _rd.position).sqrMagnitude > _attackRange * _attackRange)
+        {
+            return false;
+        }
+
         if (_navigation == null)
         {
             return true;
         }
 
-        Vector2 target = _enemy.Target.position;
         Vector2 landing = _navigation.LimitTravel(_rd.position, target);
         return (target - landing).sqrMagnitude <= _attackHitRange * _attackHitRange;
     }
@@ -447,8 +472,6 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     {
         _state = state;
         _stateTime = 0f;
-        _attackStartTime = null;
-
         float duration = state switch
         {
             MotionState.Prepare => _prepareDuration,

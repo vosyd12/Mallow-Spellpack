@@ -1,0 +1,1805 @@
+fileFormatVersion: 2
+guid: 4edde360a06041238ad5052d92325409
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Small_Pure_body
+  - first:
+      213: 21300002
+    second: Small_Pure_eyes
+  - first:
+      213: 21300004
+    second: Small_Pure_mouth
+  - first:
+      213: 21300006
+    second: Small_Fire_body
+  - first:
+      213: 21300008
+    second: Small_Fire_eyes
+  - first:
+      213: 21300010
+    second: Small_Fire_mouth
+  - first:
+      213: 21300012
+    second: Small_Water_body
+  - first:
+      213: 21300014
+    second: Small_Water_eyes
+  - first:
+      213: 21300016
+    second: Small_Water_mouth
+  - first:
+      213: 21300018
+    second: Small_Earth_body
+  - first:
+      213: 21300020
+    second: Small_Earth_eyes
+  - first:
+      213: 21300022
+    second: Small_Earth_mouth
+  - first:
+      213: 21300024
+    second: Small_Wind_body
+  - first:
+      213: 21300026
+    second: Small_Wind_eyes
+  - first:
+      213: 21300028
+    second: Small_Wind_mouth
+  - first:
+      213: 21300030
+    second: Small_Lightning_body
+  - first:
+      213: 21300032
+    second: Small_Lightning_eyes
+  - first:
+      213: 21300034
+    second: Small_Lightning_mouth
+  - first:
+      213: 21300036
+    second: Medium_Pure_body
+  - first:
+      213: 21300038
+    second: Medium_Pure_eyes
+  - first:
+      213: 21300040
+    second: Medium_Pure_mouth
+  - first:
+      213: 21300042
+    second: Medium_Fire_body
+  - first:
+      213: 21300044
+    second: Medium_Fire_eyes
+  - first:
+      213: 21300046
+    second: Medium_Fire_mouth
+  - first:
+      213: 21300048
+    second: Medium_Water_body
+  - first:
+      213: 21300050
+    second: Medium_Water_eyes
+  - first:
+      213: 21300052
+    second: Medium_Water_mouth
+  - first:
+      213: 21300054
+    second: Medium_Earth_body
+  - first:
+      213: 21300056
+    second: Medium_Earth_eyes
+  - first:
+      213: 21300058
+    second: Medium_Earth_mouth
+  - first:
+      213: 21300060
+    second: Medium_Wind_body
+  - first:
+      213: 21300062
+    second: Medium_Wind_eyes
+  - first:
+      213: 21300064
+    second: Medium_Wind_mouth
+  - first:
+      213: 21300066
+    second: Medium_Lightning_body
+  - first:
+      213: 21300068
+    second: Medium_Lightning_eyes
+  - first:
+      213: 21300070
+    second: Medium_Lightning_mouth
+  - first:
+      213: 21300072
+    second: Large_Pure_body
+  - first:
+      213: 21300074
+    second: Large_Pure_eyes
+  - first:
+      213: 21300076
+    second: Large_Pure_mouth
+  - first:
+      213: 21300078
+    second: Large_Fire_body
+  - first:
+      213: 21300080
+    second: Large_Fire_eyes
+  - first:
+      213: 21300082
+    second: Large_Fire_mouth
+  - first:
+      213: 21300084
+    second: Large_Water_body
+  - first:
+      213: 21300086
+    second: Large_Water_eyes
+  - first:
+      213: 21300088
+    second: Large_Water_mouth
+  - first:
+      213: 21300090
+    second: Large_Earth_body
+  - first:
+      213: 21300092
+    second: Large_Earth_eyes
+  - first:
+      213: 21300094
+    second: Large_Earth_mouth
+  - first:
+      213: 21300096
+    second: Large_Wind_body
+  - first:
+      213: 21300098
+    second: Large_Wind_eyes
+  - first:
+      213: 21300100
+    second: Large_Wind_mouth
+  - first:
+      213: 21300102
+    second: Large_Lightning_body
+  - first:
+      213: 21300104
+    second: Large_Lightning_eyes
+  - first:
+      213: 21300106
+    second: Large_Lightning_mouth
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  streamingMipmaps: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot:
+    x: 0.5
+    y: 0.5
+  spritePixelsToUnits: 128
+  spriteBorder:
+    x: 0
+    y: 0
+    z: 0
+    w: 0
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Small_Pure_body
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 908
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06205e7471134d7c8f1e9e9f70309c2d
+      internalID: 21300000
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Pure_eyes
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 970
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.48186528497409326
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de928875083346d1bac7e238e4bf8257
+      internalID: 21300002
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Pure_mouth
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 1005
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8c87958d63456e8e183fcdd26a9b21
+      internalID: 21300004
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Fire_body
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 908
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf78c9e9a8a4746b479220cb65a97d6
+      internalID: 21300006
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Fire_eyes
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 970
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.47668393782383417
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0afc776c5f4a138cedac7e84397fce
+      internalID: 21300008
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Fire_mouth
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1005
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96bd5a7ad49241e38897a20f66313c1f
+      internalID: 21300010
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Water_body
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 908
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ce29ee95c84cb5a08116078eae62d6
+      internalID: 21300012
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Water_eyes
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 970
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.48186528497409326
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d7e537a4ad4d45b98a00eff722e727
+      internalID: 21300014
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Water_mouth
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 1005
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0616aadbf5e5429da3e5e7fed71b0849
+      internalID: 21300016
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Earth_body
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 908
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b458fa50724d539c26c83746111c5a
+      internalID: 21300018
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Earth_eyes
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 970
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.48186528497409326
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60d00665c2c4f4da53fa17a0f75a55f
+      internalID: 21300020
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Earth_mouth
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 889
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f05eb81037d4938ae5c130b832f8ff5
+      internalID: 21300022
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Wind_body
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 792
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65a082c4b054ca1a13ef4468cbc6160
+      internalID: 21300024
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Wind_eyes
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 854
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.47668393782383417
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d27ed965b24891acad011125568645
+      internalID: 21300026
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Wind_mouth
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 889
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7733060c65af48a88845ba267c6e16bb
+      internalID: 21300028
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Lightning_body
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 792
+        width: 152
+        height: 112
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1d9661ee5745afa68cf06f581411e0
+      internalID: 21300030
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Lightning_eyes
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 854
+        width: 193
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.48186528497409326
+        y: 0.7
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5336e583eab4537bb68171cc6daa58d
+      internalID: 21300032
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Small_Lightning_mouth
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 889
+        width: 33
+        height: 15
+      alignment: 9
+      pivot:
+        x: 0.48484848484848486
+        y: 0.6
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558874e1dc0b4624a3d1280efe263fb3
+      internalID: 21300034
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Pure_body
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 760
+        width: 176
+        height: 144
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f096742bb1c5478bb91b9a0156b372ff
+      internalID: 21300036
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Pure_eyes
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 866
+        width: 134
+        height: 38
+      alignment: 9
+      pivot:
+        x: 0.5149253731343284
+        y: 0.15789473684210525
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47e22d2818a4384b81bf941eaf2211a
+      internalID: 21300038
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Pure_mouth
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 882
+        width: 86
+        height: 22
+      alignment: 9
+      pivot:
+        x: 0.4883720930232558
+        y: 0.6818181818181818
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0f0c78bc054e679dd1476caa6c8946
+      internalID: 21300040
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Fire_body
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 760
+        width: 176
+        height: 144
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: effcc20eea664e90b720bfb337a4781c
+      internalID: 21300042
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Fire_eyes
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 718
+        width: 134
+        height: 38
+      alignment: 9
+      pivot:
+        x: 0.5149253731343284
+        y: 0.15789473684210525
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492846a0d7094acebfde53b2dddfacfe
+      internalID: 21300044
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Fire_mouth
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 734
+        width: 86
+        height: 22
+      alignment: 9
+      pivot:
+        x: 0.47674418604651164
+        y: 0.6818181818181818
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0fa6ec065a4f84b59c6c378de39b7b
+      internalID: 21300046
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Water_body
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 594
+        width: 198
+        height: 162
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6884c23d53846ff8edbeea35eb6331e
+      internalID: 21300048
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Water_eyes
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 706
+        width: 166
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.06
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05975c6bd9ad4f58839c7df9cedd5714
+      internalID: 21300050
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Water_mouth
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 732
+        width: 96
+        height: 24
+      alignment: 9
+      pivot:
+        x: 0.4791666666666667
+        y: 0.375
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e38492bf6ae417792393754e37ee1de
+      internalID: 21300052
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Earth_body
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 594
+        width: 198
+        height: 162
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605fff052c0c43c7aae07f7f737e9c8c
+      internalID: 21300054
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Earth_eyes
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 706
+        width: 166
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.06
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5fc3e2cda34d1ea9b104485a843522
+      internalID: 21300056
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Earth_mouth
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 732
+        width: 96
+        height: 24
+      alignment: 9
+      pivot:
+        x: 0.4791666666666667
+        y: 0.375
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d71d2287cf04b7aaa2d283bbbba6710
+      internalID: 21300058
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Wind_body
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 594
+        width: 198
+        height: 162
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6c5c3735de457e8c5128d3236b1362
+      internalID: 21300060
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Wind_eyes
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 539
+        width: 166
+        height: 51
+      alignment: 9
+      pivot:
+        x: 0.5060240963855421
+        y: 0.058823529411764705
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deac0af2ada748bc89ad890340aca144
+      internalID: 21300062
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Wind_mouth
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 566
+        width: 96
+        height: 24
+      alignment: 9
+      pivot:
+        x: 0.4791666666666667
+        y: 0.375
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8501d7c30624423bae829f0f2da308ee
+      internalID: 21300064
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Lightning_body
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 428
+        width: 198
+        height: 162
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae4095e77be4765837c173308ce1bd1
+      internalID: 21300066
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Lightning_eyes
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 540
+        width: 166
+        height: 50
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0.06
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba90dd0086b84cfa968af17efe7af557
+      internalID: 21300068
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Medium_Lightning_mouth
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 568
+        width: 86
+        height: 22
+      alignment: 9
+      pivot:
+        x: 0.5232558139534884
+        y: 0.4090909090909091
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afc2bf9da704f5691151b72b36292aa
+      internalID: 21300070
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Pure_body
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 470
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a890c761425a4f719dd54fbbaa3518a5
+      internalID: 21300072
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Pure_eyes
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 545
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.45454545454545453
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c994cb123189442eaa70a7733d0772c4
+      internalID: 21300074
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Pure_mouth
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 542
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786e98b29ec044a5839fe41a4b41ba8c
+      internalID: 21300076
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Fire_body
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 470
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3735a439aec41cabcdafb97f3fbc7bf
+      internalID: 21300078
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Fire_eyes
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 545
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.44696969696969696
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c530a4de6d4a4b8ca8236013f9fb2c1d
+      internalID: 21300080
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Fire_mouth
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 376
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cfce83a8fe437c8d0e9614bfd944d8
+      internalID: 21300082
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Water_body
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 304
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cd03148cc54cac82567d007d5fc290
+      internalID: 21300084
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Water_eyes
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 379
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.45454545454545453
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b155f9288d124f55acbc78254cb2f749
+      internalID: 21300086
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Water_mouth
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 376
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7be071b6a82423188554b50d54d4c93
+      internalID: 21300088
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Earth_body
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 304
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3918ba8258f4427db8e8d15327882533
+      internalID: 21300090
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Earth_eyes
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 379
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.45454545454545453
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63560ff4a77343ef9318331f2b9b774d
+      internalID: 21300092
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Earth_mouth
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 376
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123be3e6dc404929a8cbbe6220936485
+      internalID: 21300094
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Wind_body
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 304
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 073f22a2dd474476a2f8fb97866c6b8b
+      internalID: 21300096
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Wind_eyes
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 379
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.45454545454545453
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428fed9f31284c5892049a4379191048
+      internalID: 21300098
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Wind_mouth
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 376
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401a1b7205254c69b49c9f547b1ee97a
+      internalID: 21300100
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Lightning_body
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 180
+        width: 168
+        height: 120
+      alignment: 9
+      pivot:
+        x: 0.5
+        y: 0
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178f7bb90d864ff18b112be3c356588a
+      internalID: 21300102
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Lightning_eyes
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 255
+        width: 132
+        height: 45
+      alignment: 9
+      pivot:
+        x: 0.45454545454545453
+        y: 0.9333333333333333
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc2b206a1704f32a16dc8dc6a216dd1
+      internalID: 21300104
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Large_Lightning_mouth
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 252
+        width: 139
+        height: 48
+      alignment: 9
+      pivot:
+        x: 0.4568345323741007
+        y: 0.5833333333333334
+      border:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      customData: null
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e0c19dbf67494dbd89a374efb086b8
+      internalID: 21300106
+      vertices: []
+      indices: null
+      edges: []
+      weights: []
+    outline: []
+    customData: null
+    physicsShape: []
+    bones: []
+    spriteID: 3ac8954f647845f4bf763eda19f1a6bc
+    internalID: 0
+    vertices: []
+    indices: null
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Small_Pure_body: 21300000
+      Small_Pure_eyes: 21300002
+      Small_Pure_mouth: 21300004
+      Small_Fire_body: 21300006
+      Small_Fire_eyes: 21300008
+      Small_Fire_mouth: 21300010
+      Small_Water_body: 21300012
+      Small_Water_eyes: 21300014
+      Small_Water_mouth: 21300016
+      Small_Earth_body: 21300018
+      Small_Earth_eyes: 21300020
+      Small_Earth_mouth: 21300022
+      Small_Wind_body: 21300024
+      Small_Wind_eyes: 21300026
+      Small_Wind_mouth: 21300028
+      Small_Lightning_body: 21300030
+      Small_Lightning_eyes: 21300032
+      Small_Lightning_mouth: 21300034
+      Medium_Pure_body: 21300036
+      Medium_Pure_eyes: 21300038
+      Medium_Pure_mouth: 21300040
+      Medium_Fire_body: 21300042
+      Medium_Fire_eyes: 21300044
+      Medium_Fire_mouth: 21300046
+      Medium_Water_body: 21300048
+      Medium_Water_eyes: 21300050
+      Medium_Water_mouth: 21300052
+      Medium_Earth_body: 21300054
+      Medium_Earth_eyes: 21300056
+      Medium_Earth_mouth: 21300058
+      Medium_Wind_body: 21300060
+      Medium_Wind_eyes: 21300062
+      Medium_Wind_mouth: 21300064
+      Medium_Lightning_body: 21300066
+      Medium_Lightning_eyes: 21300068
+      Medium_Lightning_mouth: 21300070
+      Large_Pure_body: 21300072
+      Large_Pure_eyes: 21300074
+      Large_Pure_mouth: 21300076
+      Large_Fire_body: 21300078
+      Large_Fire_eyes: 21300080
+      Large_Fire_mouth: 21300082
+      Large_Water_body: 21300084
+      Large_Water_eyes: 21300086
+      Large_Water_mouth: 21300088
+      Large_Earth_body: 21300090
+      Large_Earth_eyes: 21300092
+      Large_Earth_mouth: 21300094
+      Large_Wind_body: 21300096
+      Large_Wind_eyes: 21300098
+      Large_Wind_mouth: 21300100
+      Large_Lightning_body: 21300102
+      Large_Lightning_eyes: 21300104
+      Large_Lightning_mouth: 21300106
+  mipmapLimitGroupName: null
+  userData: null
+  assetBundleName: null
+  assetBundleVariant: null

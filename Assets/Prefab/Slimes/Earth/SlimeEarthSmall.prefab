@@ -10,6 +10,26 @@ PrefabInstance:
       fileID: 0
     m_Modifications:
     - target:
+        fileID: 8000000000000000003
+        guid: 0336723cce8141b40a60e0d5aff51336
+        type: 3
+      propertyPath: m_Controller
+      value: ''
+      objectReference:
+        fileID: 9100000
+        guid: 118a2fc831834dcaa4fc70d93d7a8e92
+        type: 2
+    - target:
+        fileID: -4993196219718046879
+        guid: 0336723cce8141b40a60e0d5aff51336
+        type: 3
+      propertyPath: _deathClip
+      value: ''
+      objectReference:
+        fileID: 7400000
+        guid: 535f782863c449699d0b5ea19bfb3cac
+        type: 2
+    - target:
         fileID: 37974889488971880
         guid: 0336723cce8141b40a60e0d5aff51336
         type: 3
@@ -210,8 +230,8 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: ''
       objectReference:
-        fileID: 21300006
-        guid: f303f9da5e1d4231aa22f7ac880d5537
+        fileID: 21300018
+        guid: 4edde360a06041238ad5052d92325409
         type: 3
     - target:
         fileID: 9200000000000000003
@@ -316,8 +336,8 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: ''
       objectReference:
-        fileID: 21300012
-        guid: f303f9da5e1d4231aa22f7ac880d5537
+        fileID: 21300020
+        guid: 4edde360a06041238ad5052d92325409
         type: 3
     - target:
         fileID: 9000000000000000103
@@ -422,8 +442,8 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: ''
       objectReference:
-        fileID: 21300014
-        guid: f303f9da5e1d4231aa22f7ac880d5537
+        fileID: 21300022
+        guid: 4edde360a06041238ad5052d92325409
         type: 3
     - target:
         fileID: 9000000000000000113
