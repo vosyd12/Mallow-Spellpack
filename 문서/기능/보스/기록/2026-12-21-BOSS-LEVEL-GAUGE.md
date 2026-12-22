@@ -23,3 +23,9 @@
 이후 왕관을 90×90으로 키우고 세로 바 높이를 1360으로 올렸다. 각 칸의 높이는 약 99.51, 중심 간격은 132.68이고 왕관은 바 위의 기존 간격을 따라 이동했다. 씬 저장값을 확인했다. `IngameScene.unity`의 SHA-256 앞 16자리는 `07C8C16D60E14625`다.
 
 왕관을 100×100으로 키우고 세로 바 높이를 1450으로 올렸다. 10칸의 높이와 중심 간격은 각각 약 106.10과 141.46으로 비례 조정했다. 씬 저장값을 확인했다. IngameScene.unity의 SHA-256 앞 16자리는 2E178EECDE785C0F다.
+
+## 세로 화면 해상도 대응
+
+- Fold2의 펼친 세로 화면에서는 고정 높이의 게이지가 하단 화면 밖으로 넘어가 상단 6칸만 표시됐다. `SafeArea/BossApproachGauge`에 `BossApproachGaugeLayout`을 추가해 세로 화면의 안전 영역과 레벨 패널 하단을 기준으로 왕관·바·10칸을 같은 비율로 줄인다. 스킬 바와 가로 범위가 겹치면 옆이나 위에 들어가는 배율을 계산한다. 가로 화면에서는 씬에 저장된 배치를 사용한다.
+- `BossApproachGaugeLayout`의 `Edge Gap`은 안전 영역 여백 16, `Hud Gap`은 레벨 패널과 스킬 바의 간격 12다. 기존 `SafeAreaLayout`과 HUD Canvas Scaler는 유지했다. [Unity 화면 크기와 앵커 지침](https://learn.unity.com/tutorial/manage-screen-size-and-anchors)
+- Unity Device Simulator의 Fold2 펼친 세로 화면 1768×2208과 접은 세로 화면 960×2658에서 왕관과 10칸이 모두 보이고 레벨 패널·스킬 바와 겹치지 않는 것을 확인했다. 편집 모드에서 배치를 확인했으며 실제 플레이·실기 검증은 진행하지 않았다.
