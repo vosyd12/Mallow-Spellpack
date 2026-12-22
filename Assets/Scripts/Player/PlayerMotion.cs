@@ -20,6 +20,11 @@ public class PlayerMotion : MonoBehaviour
     [SerializeField] private Player _player;
     [SerializeField] private PlayerAttack _playerAttack;
     [SerializeField] private Animator _animator;
+    [SerializeField] private Transform _forestFacingRoot;
+    [SerializeField] private SpriteRenderer _forestArm;
+    [SerializeField] private Sprite _forestLeftArm;
+    [SerializeField] private Sprite _forestRightArm;
+    private bool _forestFacesRight = true;
     [SerializeField] private GameObject _groundShadow;
 
     private SpriteRenderer[] _renderers;
@@ -85,7 +90,9 @@ public class PlayerMotion : MonoBehaviour
         }
 
         // 애니메이션이 사용하는 Motion과 별도로 리그의 좌우 방향을 관리한다.
-        _facingRoot = _animator.transform.Find("Motion/MageRig");
+        _facingRoot = _forestFacingRoot != null
+            ? _forestFacingRoot
+            : _animator.transform.Find("Motion/MageRig");
         if (_facingRoot != null)
         {
             _facingScaleX = Mathf.Abs(_facingRoot.localScale.x);
@@ -230,12 +237,35 @@ public class PlayerMotion : MonoBehaviour
         }
 
         // 원본 리그는 왼쪽을 보므로 우측으로 움직일 때 리그와 FirePos를 함께 반전한다.
+        if (_forestFacingRoot != null)
+        {
+            ApplyForestFacing(speedX > 0f);
+            return;
+        }
+
         Vector3 scale = _facingRoot.localScale;
         float facingX = speedX > 0f ? -_facingScaleX : _facingScaleX;
         if (scale.x != facingX)
         {
             scale.x = facingX;
             _facingRoot.localScale = scale;
+        }
+    }
+
+    private void ApplyForestFacing(bool facesRight)
+    {
+        _forestFacesRight = facesRight;
+        Vector3 scale = _forestFacingRoot.localScale;
+        scale.x = facesRight ? _facingScaleX : -_facingScaleX;
+        if (_forestFacingRoot.localScale != scale)
+        {
+            _forestFacingRoot.localScale = scale;
+        }
+
+        if (_forestArm != null)
+        {
+            _forestArm.sprite = facesRight ? _forestRightArm : _forestLeftArm;
+            _forestArm.flipX = !facesRight;
         }
     }
 
@@ -397,6 +427,11 @@ public class PlayerMotion : MonoBehaviour
         {
             _renderers[i].sprite = _originalSprites[i];
             _renderers[i].color = _originalColors[i];
+        }
+
+        if (_forestFacingRoot != null)
+        {
+            ApplyForestFacing(_forestFacesRight);
         }
 
         if (_groundShadow != null)
