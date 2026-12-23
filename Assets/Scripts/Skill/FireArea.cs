@@ -33,7 +33,7 @@ public class FireArea : MonoBehaviour
         Element element,
         float radius,
         float duration,
-        float damageInterval)
+        float damageInterval, int level = 1)
     {
         if (owner == null || !owner.CanAct || damage <= 0)
         {
@@ -59,6 +59,7 @@ public class FireArea : MonoBehaviour
             Time.time + Mathf.Max(0.1f, duration);
 
         _nextDamageTime = Time.time;
+        SkillVfx.Current?.Flame(transform, _radius, duration, level);
 
         _filter = new ContactFilter2D
         {
@@ -95,6 +96,7 @@ public class FireArea : MonoBehaviour
         _nextDamageTime =
             Time.time + _damageInterval;
 
+        SkillVfx.Current?.Heat(transform.position, _radius);
         ApplyDamage();
     }
 

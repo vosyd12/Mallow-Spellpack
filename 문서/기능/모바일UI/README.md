@@ -2,6 +2,18 @@
 
 ## 수정 안내
 
+[타이틀 조명](기록/2026-12-22-TITLE-SCENE.md#타이틀-조명)의 전체 색감은 `TitleBloom.asset`, 개별 발광은 `Assets/UI/Title/Lighting/`의 머터리얼과 Animation Clip에서 조정한다.
+
+타이틀 PLAY 전용 [3초 전환](../영구강화/기록/2026-12-22-LAUNCH-TRANSITION.md#페이지-효과)은 `TitleScene/PagePlay`의 `TitleMenu`가 관리한다. 로비 단독 실행에는 진입 효과가 없다.
+
+[장착 카드와 페이지 전환](../영구강화/기록/2026-12-22-LAUNCH-TRANSITION.md)의 장착 슬롯은 카드 목록 패널에서, 전환 속도는 `Assets/UI/Spellbook/`의 Animation Clip과 Timeline에서 조정한다.
+
+[로비와 전투 HUD](기록/2026-12-22-SPELLBOOK-UI.md)의 공통 프레임은 `Assets/UI/Spellbook/`에서, 배치는 각 씬의 RectTransform에서 수정한다.
+
+[타이틀 연출 6종](기록/2026-12-22-TITLE-SCENE.md#타이틀-연출-6종)의 광택과 바람은 `Assets/UI/Title/`의 Shimmer 머터리얼에서, 마법 궤적과 착지는 `TitleIdle.anim`에서 조정한다.
+
+[타이틀 화면](기록/2026-12-22-TITLE-SCENE.md)은 `TitleScene`의 `TitleCanvas/PortraitLayout`에서 배치를 조정한다. Idle과 버튼 클릭 효과는 `Assets/UI/Title/`의 Animation Clip과 Timeline에서 수정한다.
+
 [하단 스킬 레벨](기록/2026-12-22-LEVEL-EXP-HUD.md#스킬-슬롯-레벨)은 `SkillDisplay` 아래 각 슬롯의 `LevelText`에서 기본 글자색을 흰색으로 지정한다. 최대 레벨 색은 `SkillSlotUI._maxLevelColor`, 검정 외곽선은 `LiberationSans SDF - Skill Level.mat`에서 조절한다. 색 변경 후 실제 화면 확인은 남아 있다.
 
 [인게임 글자 스타일](기록/2026-12-22-LEVEL-EXP-HUD.md#인게임-글자-스타일)은 `IngameScene`의 TextMeshProUGUI에서 조정한다. 로비와 머터리얼을 공유한다. 저장값을 확인했고 실제 화면 확인은 남아 있다.

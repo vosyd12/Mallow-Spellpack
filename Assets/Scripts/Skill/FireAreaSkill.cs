@@ -86,7 +86,7 @@ public class FireAreaSkill : SkillBehaviour
             _data._element,
             radius * (1f + player.PlayerState.AreaBonus),
             Mathf.Max(0.1f, _duration * (1f + player.PlayerState.DurationBonus)),
-            Mathf.Max(0.05f, _damageInterval));
+            Mathf.Max(0.05f, _damageInterval), level);
 
         return true;
     }

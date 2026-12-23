@@ -37,6 +37,8 @@ public class EarthShieldSkill : SkillBehaviour
         int absorption = _baseAbsorption + (level - 1) * _absorptionPerLevel;
 
         float duration = _baseDuration * (1f + player.PlayerState.DurationBonus);
-        return player.TryGrantShield(absorption, duration);
+        if (!player.TryGrantShield(absorption, duration)) return false;
+        SkillVfx.Current?.ShieldRank(player.transform.position, level);
+        return true;
     }
 }

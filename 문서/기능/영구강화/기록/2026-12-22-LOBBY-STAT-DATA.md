@@ -111,6 +111,14 @@ Unity MCP 연결이 없어 씬 파일에 반영했다. Unity 컴파일, 실제 �
 
 Unity MCP가 연결되지 않아 저장 파일을 수정했다. 75개 텍스트의 스타일과 머터리얼·아틀라스 참조를 확인했다. Noto Sans KR 글자 폭에 굵기와 자간을 더한 예상 폭은 카드 뽑기 156/212, 경험치 흡수 범위 154/186이다. 적용 후 Unity 창의 내용이 캡처되지 않아 실제 선명도·줄바꿈과 모바일 기기 표시는 미확인이다. 로컬 SHA-256 앞 16자리는 `LobbyScene.unity` 9070D7ABDA9CD656, `LobbyOwnedCard.prefab` EE0768B540A55281, Lobby Body 9C106B64319EC349, Button C7C79DFC67DB1898, Heading 5188348CBB7DCD37, Title 7B0C404703E7B30F, Spend 5F8AACE055DAB42A다.
 
+### 로비 외곽선과 그림자
+
+폰트 크기와 문구를 유지하고 `Assets/UI/Lobby/Style`의 Body·Button·Heading·Spend, `Assets/UI/Spellbook/LobbyHeading.mat`, `LobbyScene` 내장 Points를 조정했다. Body는 `LobbyOwnedCard.prefab`도 공유한다.
+
+- Outline Width는 0.14~0.19에서 0.4로, Underlay Softness는 0.3에서 0.65로 변경했다. Outline Softness는 0.02, 그림자 불투명도는 80%, 오프셋은 (0.12, −0.55)다.
+- 밝은 외곽선이 한글 획을 덮어 Face Dilate를 Body·Heading 0.48, LobbyHeading 0.36, 나머지 0.42로 보정했다. Underlay Dilate는 Body·Heading 0.05, 나머지 0.25다.
+- 540×960과 360×800 에디터 카메라에서 능력치 패널, 360×800에서 카드 목록·뽑기를 확인했다. 임시 숫자를 사용했으며 실제 플레이와 비활성 버튼은 미확인이다. LobbyScene SHA-256 앞 12자는 `CB03722E718C`다.
+
 ### 글자 강조와 하단 메뉴 확대
 
 2026-12-22 사용자가 로비 글자를 더 강조하고 하단 메뉴 세 개를 키워 달라고 요청했다. 에이전트가 `LobbyScene > LobbyPanel > Menu`의 능력치·카드 목록·카드 뽑기 RectTransform을 212×106에서 272×136으로 키웠다. 중심 좌표는 왼쪽부터 (−310, 106), (0, 106), (310, 106)이다. 글자 크기는 36에서 46으로 높였다. 출전 버튼의 위치와 크기는 유지했다.

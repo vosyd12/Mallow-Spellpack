@@ -55,7 +55,7 @@ public class PureTrapSkill : SkillBehaviour
 
             PureTrap trap = Instantiate(
                 _markPrefab, position, Quaternion.identity);
-            trap.Initialize(player, damage, _data._element);
+            trap.Initialize(player, damage, _data._element, level);
             spawnedAny = true;
         }
 

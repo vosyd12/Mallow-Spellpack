@@ -22,7 +22,7 @@ public class PureTrap : MonoBehaviour
     private Element _element;
 
     // 시전 시점의 피해와 속성을 받아 함정의 만료 시간을 설정한다.
-    public void Initialize(Player owner, float damage, Element element)
+    public void Initialize(Player owner, float damage, Element element, int level = 1)
     {
         _owner = owner;
         _damage = damage;
@@ -30,6 +30,7 @@ public class PureTrap : MonoBehaviour
         // 함정을 밟는 조건은 유지하고 폭발 판정과 연출을 함께 키운다.
         _blastScale = 1f + owner.PlayerState.AreaBonus;
         _expiresAt = Time.time + _lifetime * (1f + owner.PlayerState.DurationBonus);
+        SkillVfx.Current?.Trap(transform, _radius, _expiresAt - Time.time, level);
     }
 
     // 발동할 때 접촉 반경 안에서 가장 가까운 적 한 명을 찾는다.
@@ -87,6 +88,7 @@ public class PureTrap : MonoBehaviour
 
         // 제거가 완료되기 전에 폭발이 다시 실행되지 않도록 판정을 끈다.
         enabled = false;
+        SkillVfx.Current?.Detonate(center, _blastRadius * _blastScale);
         _damagedEnemies.Add(directTarget);
         ApplyHit(directTarget, center, _damage);
 

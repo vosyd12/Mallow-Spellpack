@@ -37,6 +37,20 @@ public class WaterPuddle : MonoBehaviour
     }
 
     // 활성화된 웅덩이를 공통 범위 조회에 등록한다.
+    // 각 적의 피해 검사와 분리해 웅덩이마다 한 번만 번쩍인다.
+    public static void ShowConduction(Vector2 center, float radius)
+    {
+        foreach (WaterPuddle puddle in ActivePuddles)
+        {
+            float r = Mathf.Sqrt(puddle._radiusSquared);
+            if (Time.time < puddle._expiresAt &&
+                (center - puddle._center).sqrMagnitude <= (radius + r) * (radius + r))
+            {
+                SkillVfx.Current?.Conduct(puddle._center, r);
+            }
+        }
+    }
+
     private void OnEnable()
     {
         ActivePuddles.Add(this);
@@ -69,5 +83,26 @@ public class WaterPuddle : MonoBehaviour
         }
 
         return 1f;
+    }
+
+    // 낙뢰 범위가 닿은 웅덩이 안의 적만 추가 타격 후보가 된다.
+    public static bool Conducts(Vector2 center, float radius, Vector2 target)
+    {
+        foreach (WaterPuddle puddle in ActivePuddles)
+        {
+            if (Time.time >= puddle._expiresAt ||
+                (target - puddle._center).sqrMagnitude > puddle._radiusSquared)
+            {
+                continue;
+            }
+
+            float reach = radius + Mathf.Sqrt(puddle._radiusSquared);
+            if ((center - puddle._center).sqrMagnitude <= reach * reach)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -2,7 +2,11 @@
 
 ## 수정 안내
 
-[로비 글자와 하단 메뉴](기록/2026-12-22-LOBBY-STAT-DATA.md#글자-강조와-하단-메뉴-확대)는 `LobbyScene`과 `LobbyOwnedCard.prefab`의 TextMeshProUGUI에서 굵기와 자간을, `Assets/UI/Lobby/Style`의 로비 전용 머터리얼에서 외곽선과 그림자를 조정한다. Galaxy S9 시뮬레이터에서 메인 메뉴를 확인했고 팝업은 화면 확인 대기다.
+[장착 카드와 출전 전환](기록/2026-12-22-LAUNCH-TRANSITION.md)은 카드 목록의 `LobbyCardSlot`과 `LobbyRunLauncher`에서 처리한다. 저장 성공 후 `PageDepart`를 재생한다.
+
+[로비 팝업과 출전 버튼](../모바일UI/기록/2026-12-22-SPELLBOOK-UI.md)은 `LobbyScene`에서, 보유 카드 행은 `LobbyOwnedCard.prefab`에서 수정한다. 세 팝업 모두 Play Mode에서 확인했다.
+
+[로비 외곽선과 그림자](기록/2026-12-22-LOBBY-STAT-DATA.md#로비-외곽선과-그림자)는 로비 전용 TMP 머터리얼에서 조정한다. 상단 제목은 `LobbyHeading.mat`, 포인트 숫자는 씬 내장 Points를 사용한다.
 
 [LobbyProgression](../../../Assets/LobbyScripts/Progression/LobbyProgression.cs)의 ChangeDraft로 임시 수치를 바꾸고 SaveUpgrades 또는 SaveForRun에서 확정한다. 직접 강화 비용은 UpgradeCost, 뽑기 비용은 DrawCost, 후보 수는 DrawCount다. 후보 수를 늘리면 HasDrawPool이 요구하는 카드 수도 늘어난다. 포인트 차감과 저장을 함께 확인한다.
 

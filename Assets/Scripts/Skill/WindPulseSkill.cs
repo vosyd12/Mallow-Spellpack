@@ -117,6 +117,7 @@ public class WindPulseSkill : SkillBehaviour
         }
 
         // 돌풍에 반응하는 외부 연출에 발동 정보를 전달한다.
+        SkillVfx.Current?.Gust(origin, radius, level);
         WindPulseCast?.Invoke(origin, radius);
 
         return true;
@@ -189,6 +190,7 @@ public class WindPulseSkill : SkillBehaviour
         // 기존 이동 경로에 속도만 줄여 전달한다. 이 넉백에서 추가 전달은 일어나지 않는다.
         if (nearestMotion.TryKnockback(direction, secondarySpeed, _knockbackDuration))
         {
+            SkillVfx.Current?.Impact(nearestMotion.transform.position, Element.Wind);
             _secondaryRecipients.Add(nearestMotion);
         }
     }

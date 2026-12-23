@@ -279,6 +279,7 @@ public class Player : MonoBehaviour
         if (_shieldRemainingAbsorption > 0 && Time.time < _shieldExpiresAt)
         {
             int remainingAfterHit = _shieldRemainingAbsorption - damage;
+            SkillVfx.Current?.Block(transform.position, remainingAfterHit);
 
             // 보호막이 버티면 흡수량만 갱신하고 이번 타격을 끝낸다.
             if (remainingAfterHit > 0)
@@ -422,6 +423,7 @@ public class Player : MonoBehaviour
         // 이미 만료된 보호막은 기존 소멸 연출로 넘긴 뒤 새 상태를 적용한다.
         UpdateShieldEffect();
         _shieldRemainingAbsorption = absorption;
+        SkillVfx.Current?.Shield(transform, duration, absorption);
         _shieldExpiresAt = Time.time + duration;
 
         // 재발동 시 기존 보호막이 표시 중이면 같은 효과를 계속 사용한다.
@@ -443,6 +445,7 @@ public class Player : MonoBehaviour
             return;
         }
 
+        SkillVfx.Current?.EndShield();
         _shieldExpiresAt = 0f;
         _shieldRemainingAbsorption = 0;
 
@@ -457,6 +460,7 @@ public class Player : MonoBehaviour
     // 파괴·사망·비활성화 시 보호막의 상태와 본체 효과를 즉시 정리한다.
     private void ClearShield()
     {
+        SkillVfx.Current?.EndShield();
         _shieldExpiresAt = 0f;
         _shieldRemainingAbsorption = 0;
 

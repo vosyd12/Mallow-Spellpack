@@ -1,19 +1,58 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
-// 타이틀의 PLAY 버튼 입력을 인게임 씬 전환으로 연결한다.
+[RequireComponent(typeof(PlayableDirector))]
 public class TitleMenu : MonoBehaviour
 {
-    private AsyncOperation _sceneLoad;
+    private const string LobbySceneName = "LobbyScene";
+    private const double CoverEnd = 1.5;  // PagePlay에서 화면을 완전히 덮는 시점(초)
+    private const double RevealStart = 2; // 로비 화면을 드러내기 시작하는 시점(초)
+    private bool _isLoading;
 
+    // PLAY 버튼이 PagePlay를 시작한 뒤 PlayConfirm의 신호가 한 번 호출한다.
     public void Play()
     {
-        // 씬 로드가 시작된 후의 연속 터치는 무시한다.
-        if(_sceneLoad != null)
+        if (_isLoading)
         {
             return;
         }
 
-        _sceneLoad = SceneManager.LoadSceneAsync("LobbyScene");
+        _isLoading = true;
+        StartCoroutine(OpenLobby());
+    }
+
+    // 타이틀의 전환 화면만 씬 경계에서 유지하고 로비를 드러낸 뒤 제거한다.
+    private IEnumerator OpenLobby()
+    {
+        PlayableDirector director = GetComponent<PlayableDirector>();
+        while (director.state == PlayState.Playing && director.time < CoverEnd)
+        {
+            yield return null;
+        }
+
+        director.Pause();
+        double coveredAt = Time.realtimeSinceStartupAsDouble;
+        DontDestroyOnLoad(gameObject);
+
+        try
+        {
+            yield return SceneManager.LoadSceneAsync(LobbySceneName, LoadSceneMode.Single);
+            if (SceneManager.GetActiveScene().name != LobbySceneName)
+            {
+                yield break;
+            }
+
+            // 로딩을 0.5초 유지 구간에 포함하고 느린 기기에서도 마지막 1초는 보장한다.
+            double elapsed = Time.realtimeSinceStartupAsDouble - coveredAt;
+            director.time = System.Math.Min(CoverEnd + elapsed, RevealStart);
+            director.Resume();
+            yield return new WaitForSecondsRealtime((float)(director.duration - director.time));
+        }
+        finally
+        {
+            Destroy(gameObject);
+        }
     }
 }

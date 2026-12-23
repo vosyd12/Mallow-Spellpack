@@ -72,6 +72,9 @@ public class EnemySpawner : MonoBehaviour
     private int TotalEnemyLimit => _stageSpawnerEnemyCount + BossSlotCount;
     private int NormalEnemyCount => _enemies.Count - (_spawnedBoss != null ? BossSlotCount : 0);
 
+    // ? ?? ??? ? ?? ??? ???? ?? ??? ????.
+    public int CombatVersion { get; private set; }
+
     public IReadOnlyList<Enemy> SpawnedEnemies =>
         _enemies;
 
@@ -313,6 +316,7 @@ public class EnemySpawner : MonoBehaviour
     // 적 정리 함수
     public void ClearEnemies()
     {
+        CombatVersion++;
         foreach(Enemy enemy in _enemies)
         {
             if(enemy == null)

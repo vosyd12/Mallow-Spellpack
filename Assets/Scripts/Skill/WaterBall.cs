@@ -77,9 +77,11 @@ public class WaterBall : SkillBehaviour
             * (1f + player.PlayerState.AreaBonus);
         float durationMultiplier = 1f + player.PlayerState.DurationBonus;
 
+        SkillVfx.Current?.WaterShot(bullet.transform, level);
         bullet.Initialize(target, damage, player, _data._element, hitPosition =>
         {
             // 웅덩이 설정이 비어 있으면 이미 적용된 직접 타격만 유지한다.
+            SkillVfx.Current?.Splash(hitPosition, puddleRadius);
             if (_puddlePrefab == null || puddleRadius <= 0f)
             {
                 return;

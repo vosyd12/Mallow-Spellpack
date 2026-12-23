@@ -175,6 +175,7 @@ public class LightningChainSkill : SkillBehaviour
             }
 
             var (from, to) = links[i];
+            SkillVfx.Current?.Chain(from, to, _data._level);
             Vector2 direction = to - from;
             if (_arcPrefab != null && direction.sqrMagnitude > 0.0001f)
             {
