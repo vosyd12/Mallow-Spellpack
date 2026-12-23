@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // 물방울이 적중한 위치에서 웅덩이의 범위와 수명을 관리한다.
-public class WaterPuddle : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class WaterPuddle : MonoBehaviour
 {
     private const float MovementMultiplier = 0.65f; // 모든 웅덩이의 공통 이동 배율
 
@@ -33,6 +35,7 @@ public class WaterPuddle : MonoBehaviour
 
         float duration = _lifetime * durationMultiplier;
         _expiresAt = Time.time + duration;
+
         Destroy(gameObject, duration);
     }
 
@@ -43,6 +46,7 @@ public class WaterPuddle : MonoBehaviour
         foreach (WaterPuddle puddle in ActivePuddles)
         {
             float r = Mathf.Sqrt(puddle._radiusSquared);
+
             if (Time.time < puddle._expiresAt &&
                 (center - puddle._center).sqrMagnitude <= (radius + r) * (radius + r))
             {
@@ -97,6 +101,7 @@ public class WaterPuddle : MonoBehaviour
             }
 
             float reach = radius + Mathf.Sqrt(puddle._radiusSquared);
+
             if ((center - puddle._center).sqrMagnitude <= reach * reach)
             {
                 return true;

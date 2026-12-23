@@ -34,6 +34,10 @@ public class LobbyProgression : MonoBehaviour
     private const int CurrentStatVersion = 1;
     private const string SaveKey = "Lobby.Progression";
     private const string LegacyHPKey = "Lobby.MaxHPUpgradeCount";
+    private const string VerificationKey = "Lobby.VerificationPoints.V1"; // 같은 저장 데이터의 중복 지급을 막는 키
+
+    [SerializeField, Min(0), Tooltip("검증 빌드에서 한 번 보장할 잔액입니다. 배포 전에는 0으로 설정합니다.")]
+    private int _verificationPoints; // 0이면 지급하지 않고 양수이면 부족한 포인트만 채운다.
 
     [SerializeField] 
     private int _baseMaxHP = 100;
@@ -74,6 +78,9 @@ public class LobbyProgression : MonoBehaviour
     private bool IsSlotIndex(int index) => 
         index >= 0 && index < _equippedCardIds.Length;
 
+    public bool CanUpgradeStat(PlayerStat stat) =>
+    !IsChoosingCard && GetStatIndex(stat) >= 0 && AvailablePoints >= UpgradeCost;
+
     // 로비 진입 시 저장된 성장 정보를 불러온다.
     private void Awake()
     {
@@ -112,6 +119,29 @@ public class LobbyProgression : MonoBehaviour
         }
     }
 
+    // 모든 로비 UI가 잔액 변경을 구독한 뒤 빌드에서만 검증용 포인트를 한 번 지급한다.
+    private void Start()
+    {
+        // 로비 재진입이나 앱 재시작으로 이미 사용한 포인트가 다시 채워지지 않게 한다.
+        if (Application.isEditor || _verificationPoints <= 0 || PlayerPrefs.HasKey(VerificationKey))
+        {
+            return;
+        }
+
+        // 기존 잔액이 충분해도 첫 방문으로 기록하고 잔액과 강화 내역은 보존한다.
+        PlayerPrefs.SetInt(VerificationKey, 1);
+        int missing = _verificationPoints - PointBalance; // 목표 잔액까지 부족한 포인트 수
+        if (missing <= 0)
+        {
+            PlayerPrefs.Save();
+            return;
+        }
+
+        // Add에서 잔액과 지급 기록을 함께 저장한 후 표시와 구매 가능 상태를 갱신한다.
+        PermanentUpgradePoints.Add(missing);
+        Changed?.Invoke();
+    }
+
     // 강화 창에서는 카드 효과를 뺀 직접 강화 수치와 임시 변경만 미리 보여준다.
     public PlayerState PreviewStats => new PlayerState
     {
@@ -119,10 +149,16 @@ public class LobbyProgression : MonoBehaviour
 
         MoveSpeed = _baseMoveSpeed + GetLevel(PlayerStat.MoveSpeed) * 0.1f,
         AttackPower = GetLevel(PlayerStat.AttackPower),
+
         Defense = GetLevel(PlayerStat.Defense),
-        HpRegeneration = GetLevel(PlayerStat.HpRegeneration),
-        EvasionChance = Mathf.Clamp01(GetLevel(PlayerStat.EvasionChance) * 0.01f),
-        LifeSteal = GetLevel(PlayerStat.LifeSteal) * 0.01f,
+        HpRegeneration = 
+            GetLevel(PlayerStat.HpRegeneration),
+
+        EvasionChance = 
+            Mathf.Clamp01(GetLevel(PlayerStat.EvasionChance) * 0.01f),
+        LifeSteal = 
+            GetLevel(PlayerStat.LifeSteal) * 0.01f,
+
         CriticalChance = _baseCriticalChance,
         CriticalMultiplier = _baseCriticalMultiplier
     };
@@ -141,9 +177,6 @@ public class LobbyProgression : MonoBehaviour
         int index = GetStatIndex(stat);
         return index >= 0 ? _save.StatLevels[index] + _draftLevels[index] : 0;
     }
-
-    public bool CanUpgradeStat(PlayerStat stat) =>
-        !IsChoosingCard && GetStatIndex(stat) >= 0 && AvailablePoints >= UpgradeCost;
 
     // 마이너스 버튼은 아직 저장하지 않은 증가분만 낮출 수 있다.
     public bool CanLowerStat(PlayerStat stat)

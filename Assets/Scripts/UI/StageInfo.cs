@@ -122,6 +122,7 @@ public class StageInfo : MonoBehaviour
     public void ShowBossIntro()
     {
         _bossAnnouncementRoot.SetActive(true);
+
         ResetWatchVisual();
     }
 
@@ -191,7 +192,8 @@ public class StageInfo : MonoBehaviour
         }
 
         // 애니메이션이 실제 제한 시간 동안 재생되도록 속도를 계산한다.
-        float animationSpeed = _bossCountdownClip.length / fightDuration;
+        float animationSpeed = 
+            _bossCountdownClip.length / fightDuration;
 
         _bossTimerAnimator.updateMode = AnimatorUpdateMode.Normal;
         _bossTimerAnimator.speed = animationSpeed;

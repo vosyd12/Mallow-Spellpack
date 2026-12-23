@@ -4,7 +4,9 @@ using UnityEngine;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(TextMeshPro))]
-public class DamageNumberVisual : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class DamageNumberVisual : MonoBehaviour
 {
     [Header("피해 숫자 구성 요소")]
     [SerializeField]
@@ -13,7 +15,7 @@ public class DamageNumberVisual : MonoBehaviour
     [SerializeField]
     private SpriteRenderer _iconRenderer;
 
-    private static readonly System.Random _random = new();
+    private static System.Random _random = new(); // 피해 숫자를 분산하는 난수 생성기는 플레이마다 새로 만든다.
 
     private TextMeshPro _damageLabel;
     private DamageNumberStyle _style;

@@ -44,6 +44,12 @@ public class LightningChainSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "번개가 가까운 적에게 연쇄로 튑니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"{GetChainCount(level)}줄 x 최대 {GetMaxTargets(level)}명";
+
     // 현재 레벨에 맞춰 한 번의 시전에서 여러 줄의 연쇄 번개를 발동한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -66,8 +72,10 @@ public class LightningChainSkill : SkillBehaviour
             return false;
         }
 
-        int maxTargets = GetMaxTargets();
-        int chainCount = GetChainCount();
+        // 번개 한 줄의 대상 상한
+        int maxTargets = GetMaxTargets(_data._level);
+        // 이번 시전의 번개 줄 수
+        int chainCount = GetChainCount(_data._level);
         Vector2 castOrigin = player.transform.position;
         bool castAny = false;
 
@@ -143,10 +151,10 @@ public class LightningChainSkill : SkillBehaviour
         return _hitEnemies.Count > 0;
     }
 
-    // 현재 카드 레벨에 해당하는 시전당 번개 줄 수를 반환한다.
-    private int GetChainCount()
+    // level에 해당하는 시전당 번개 줄 수를 반환한다.
+    private int GetChainCount(int level)
     {
-        return _data._level switch
+        return level switch
         {
             >= 5 => 3,
             >= 3 => 2,
@@ -154,10 +162,10 @@ public class LightningChainSkill : SkillBehaviour
         };
     }
 
-    // 현재 카드 레벨에 해당하는 연쇄 대상 상한을 반환한다.
-    private int GetMaxTargets()
+    // level에 해당하는 연쇄 대상 상한을 반환한다.
+    private int GetMaxTargets(int level)
     {
-        return _data._level switch
+        return level switch
         {
             >= 5 => _maxTargetsAtLevel5,
             >= 3 => _maxTargetsAtLevel3,

@@ -2,7 +2,9 @@ using UnityEngine;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Player))]
-public class GrassInteraction : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class GrassInteraction : MonoBehaviour
 {
     private const int LandingCapacity = 8; // MeadowBend.hlsl의 착지 배열 크기와 일치한다.
     private static GrassInteraction _active;

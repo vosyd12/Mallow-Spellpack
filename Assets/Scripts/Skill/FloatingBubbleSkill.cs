@@ -18,6 +18,15 @@ public class FloatingBubbleSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "사방으로 퍼진 방울이 닿으면 터집니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"방울 {GetCount(level)}개";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 발사할 방울 수를 계산한다.
+    private int GetCount(int level) => level == 5 ? 12 : 2 * level + 1;
+
     // 크기가 다른 방울을 여러 방향으로 생성한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -29,7 +38,8 @@ public class FloatingBubbleSkill : SkillBehaviour
 
         int level = Mathf.Clamp(Data._level, 1, 5);
         var cast = new SkillCast(player, enemySpawner, Data, _trace);
-        int count = level == 5 ? 12 : 2 * level + 1;
+        // 이번에 내보낼 방울 수
+        int count = GetCount(level);
         float start = Random.Range(0f, 360f);
         for (int i = 0; i < count; i++)
         {

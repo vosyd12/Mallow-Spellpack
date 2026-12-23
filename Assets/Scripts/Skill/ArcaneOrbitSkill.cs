@@ -18,6 +18,12 @@ public class ArcaneOrbitSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "마력 위성이 주위를 돌며 적을 공격합니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"위성 {level}개";
+
     // 플레이어 주변에 레벨당 한 개의 위성을 배치한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {

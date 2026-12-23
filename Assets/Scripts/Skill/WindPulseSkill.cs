@@ -42,6 +42,15 @@ public class WindPulseSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "주변의 적을 바깥으로 밀어냅니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"넉백 속도 {GetPushSpeed(level):0.##}";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 넉백 기본 속도(월드 단위/초)를 계산한다.
+    private float GetPushSpeed(int level) => (_knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel);
+
     public event Action<Vector2, float> WindPulseCast;
 
     // 직접 넉백을 적용하고, 성공한 대상의 바로 뒤에 보조 넉백을 전달한다.
@@ -61,7 +70,8 @@ public class WindPulseSkill : SkillBehaviour
         // 판정과 이펙트는 같은 반경을 쓰고, 레벨은 넉백 속도에만 반영한다.
         float radius = _radius * (1f + player.PlayerState.AreaBonus);
         float radiusSquared = radius * radius;
-        float knockbackSpeed = (_knockbackSpeed + (level - 1) * _knockbackSpeedPerLevel)
+        // 넉백 보너스를 반영한 밀어내기 속도
+        float knockbackSpeed = GetPushSpeed(level)
             * (1f + player.PlayerState.KnockbackBonus);
         Vector2 origin = player.transform.position;
         IReadOnlyList<Enemy> enemies = enemySpawner.SpawnedEnemies;

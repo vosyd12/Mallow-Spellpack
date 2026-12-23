@@ -7,7 +7,7 @@ Shader "Mallow/SkillRadiance"
         [PerRendererData] _Detail ("Style, value, start, level", Vector) = (0,0,0,0)
         _Color ("Tint", Color) = (1,1,1,1)
         _Gain ("HDR", Range(0,6)) = 1.5
-        [Enum(Art,0,Halo,1,Ion,2,Cloud,3,Mote,4,Fracture,5)] _Mode ("Layer", Float) = 0
+        [Enum(Art,0,Halo,1,Ion,2,StormShade,3,Mote,4,Fracture,5)] _Mode ("Layer", Float) = 0
         [Enum(UnityEngine.Rendering.BlendMode)] _Dst ("Destination", Float) = 10
     }
     SubShader
@@ -42,8 +42,20 @@ Shader "Mallow/SkillRadiance"
             }
             half4 frag(SkillVertex i) : SV_Target
             {
+                // 전장 음영은 텍스처나 플레이어 주변 효과 마스크 없이 화면에 고르게 적용한다.
+                if (_Mode == 3) return i.color;
+
                 float2 uv = i.texcoord;
                 float kind = _Detail.x;
+                // 낙뢰와 전도 범위는 원 안을 옅게 채우고 가장자리만 선명하게 남긴다.
+                if (kind == 10)
+                {
+                    float radius = length(uv * 2 - 1);
+                    float aa = clamp(fwidth(radius), .004, .04);
+                    float edge = smoothstep(.935 - aa, .935 + aa, radius);
+                    float coverage = 1 - smoothstep(1 - aa, 1, radius);
+                    return half4(i.color.rgb, i.color.a * coverage * lerp(.23, .95, edge));
+                }
                 float age = max(0,_Time.y-_Detail.z);
                 float clock = _Time.y * 6;
                 if (kind == 2)
@@ -107,16 +119,13 @@ Shader "Mallow/SkillRadiance"
                         c.rgb += step(4.5,_Detail.w)*.18*(1-step(.1,edge));
                     }
                     c.rgb *= 1 + _Gain * smoothstep(.36,1,max(c.r,max(c.g,c.b)));
+                    // 줄기마다 전달된 배율을 사용해 공유 재질의 다른 스킬은 그대로 둔다.
+                    if (kind == 2) c.rgb *= _Detail.w;
                 }
                 else if (_Mode < 1.5)
                     c = half4(_Gain.xxx, pow(saturate(1-r),2.5));
                 else if (_Mode < 2.5)
                     c = half4(_Gain.xxx,saturate((c.b-c.r)*3.5)*(1-smoothstep(.48,1,r)));
-                else if (_Mode < 3.5)
-                {
-                    half3 sky = tex2D(_MainTex,float2(uv.x,.56+.43*uv.y)).rgb;
-                    c = half4(sky*_Gain*half3(.32,.38,.61)+half3(.012,.01,.065),smoothstep(0,.55,uv.y));
-                }
                 else if (_Mode < 4.5)
                     c = half4(_Gain.xxx,saturate((1-abs(p.x)-abs(p.y))*3));
                 else

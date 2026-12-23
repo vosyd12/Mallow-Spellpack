@@ -19,15 +19,18 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _CoreHalo: 0.24
     - _DstBlend: 1
     - _Opacity: 0.94
     - _Shape: 2
     m_Colors:
-    - _Emission: {r: 0.14, g: 1.78, b: 1.21, a: 1}
     - _Center: {r: 2.15, g: 2.45, b: 2.35, a: 1}
+    - _Emission: {r: 0.14, g: 1.78, b: 1.21, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -145,9 +145,11 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        if (_activeBoss == null && _player.PlayerState.Level >= _nextBossLevel)
+        if (_activeBoss == null && 
+            _player.PlayerState.Level >= _nextBossLevel)
         {
             TryStartBossIntro();
+
             if (_activeBoss != null)
             {
                 return;
@@ -197,6 +199,7 @@ public class Stage : MonoBehaviour
         try
         {
             float elapsed = 0f;
+
             while (elapsed < _bossIntroDuration && 
                 CanContinueStage)
             {
@@ -231,6 +234,7 @@ public class Stage : MonoBehaviour
                 }
 
                 yield return null;
+
                 elapsed += Time.unscaledDeltaTime;
             }
         }
@@ -430,7 +434,6 @@ public class Stage : MonoBehaviour
             totalScore,
             earnedPoints);
     }
-
 
     private void BeginStageRestart()
     {

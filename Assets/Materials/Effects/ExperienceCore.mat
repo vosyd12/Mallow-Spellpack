@@ -19,6 +19,7 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
@@ -29,6 +30,7 @@ Material:
     - _Opacity: 1
     - _Shape: 0
     m_Colors:
-    - _Emission: {r: 0.2, g: 2.05, b: 1.52, a: 1}
     - _Center: {r: 1.45, g: 2.4, b: 2.05, a: 1}
+    - _Emission: {r: 0.2, g: 2.05, b: 1.52, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

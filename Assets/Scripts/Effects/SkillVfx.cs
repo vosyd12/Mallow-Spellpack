@@ -3,14 +3,20 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 // 전투 판정과 분리된 씬 전용 효과. 지속 시간은 전투 시간에 맞춘다.
-public sealed class SkillVfx : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public sealed partial class SkillVfx : MonoBehaviour
 {
     public static SkillVfx Current { get; private set; }
     private static readonly int Hero = Shader.PropertyToID("_SkillHero");
     [SerializeField] private Transform _player;
 
     [SerializeField] private Sprite[] _art;
-    [SerializeField] private Material _body, _halo, _ion, _cloud, _fracture;
+    [SerializeField] private Material _body, _halo, _ion, _fracture; // 본체, 후광, 전기 발광, 균열용 공유 재질
+    [SerializeField] private SpriteRenderer _stormShade; // 카메라를 따라가며 HUD 아래 전장만 어둡게 하는 면
+    [SerializeField, Range(0f, 0.4f)] private float _stormOpacity = 0.3f; // 시전 중 최대 음영 불투명도
+    [SerializeField, Range(1f, 1.8f)] private float _stormGlow = 1.3f; // 낙뢰 줄기와 착탄 발광 배율
+    private float _stormEnd; // 전투 시간 기준으로 음영이 사라질 시각(초)
     [SerializeField] private ParticleSystem _sparks;
     [SerializeField] private Light2D[] _lights;
     [SerializeField, Range(32, 240)] private int _capacity = 128;
@@ -29,7 +35,7 @@ public sealed class SkillVfx : MonoBehaviour
     private int _lightIndex;
     private Layer _shield, _cracks;
     private float _absorption;
-    private Camera _sky;
+    private Camera _sky; // 낙뢰 시작 높이와 음영 범위를 결정할 전투 카메라
     private enum Priority { Decoration, Glow, Hit, Essential }
     private readonly Dictionary<string, float> _until = new();
     private MaterialPropertyBlock _properties;
@@ -98,8 +104,16 @@ public sealed class SkillVfx : MonoBehaviour
 
     private void OnEnable() => Current = this;
 
+    // 장면 전환이나 연출 중단 시 카메라에 남을 수 있는 음영도 함께 해제한다.
     private void OnDisable()
     {
+        _stormEnd = 0f;
+        _sky = null;
+        if (_stormShade != null)
+        {
+            _stormShade.enabled = false;
+        }
+
         if (Current == this) Current = null;
         Shader.SetGlobalVector(Hero, Vector4.zero);
         Shader.SetGlobalFloat(Dimming, 0f);
@@ -166,7 +180,8 @@ public sealed class SkillVfx : MonoBehaviour
         // 연속 낙뢰에서 길게 늘인 줄기와 원형 감전 무늬가 섞이지 않도록 순서를 분리한다.
         sr.sortingOrder = key == "stroke" ? 27 : order;
         sr.sprite = _sprites[key];
-        if (key == "stroke") Style(sr, 2, ++_boltIndex * 13.71f);
+        // 줄기에는 value를 발광 배율로 전달한다. 연쇄 번개는 기본 배율을 유지한다.
+        if (key == "stroke") Style(sr, 2, ++_boltIndex * 13.71f, Mathf.Max(1f, value));
         else if (key == "water" && style == 0) Style(sr, 4);
         else if (style != 0) Style(sr, style, value);
         else sr.SetPropertyBlock(null);
@@ -179,9 +194,11 @@ public sealed class SkillVfx : MonoBehaviour
         return layer;
     }
 
+    // 전투 시간에 맞춰 화면 음영과 개별 효과의 밝기, 위치, 수명을 갱신한다.
     private void LateUpdate()
     {
         UpdateBrightness();
+        UpdateStormShade();
         // 여러 타격이 겹쳐도 마법사 주변만 투명해지도록 셰이더에 위치를 전달한다.
         if (_player)
         {
@@ -220,13 +237,6 @@ public sealed class SkillVfx : MonoBehaviour
                 layer.NextDrop = age + .04f;
                 Draw("splash", sr.transform.position, .34f, .18f, .7f, .38f, order: 14);
             }
-            if (sr.sharedMaterial == _cloud && _sky)
-            {
-                float h = _sky.orthographicSize;
-                Vector2 center = _sky.transform.position;
-                sr.transform.position = center + Vector2.up * (.76f*h);
-                layer.Size = new Vector2(2.05f*h*_sky.aspect,.49f*h);
-            }
             if (layer.Frames != null)
                 sr.sprite = layer.Frames[layer.Frames == _burst ? (int)(t*8) : (int)(age*15)%8];
             float fade = 1f - t;
@@ -258,10 +268,12 @@ public sealed class SkillVfx : MonoBehaviour
         }
     }
 
-    private void Flash(Vector2 pos, Color color, float size, int count)
+    // pos는 착탄점, color는 색상, size는 월드 크기, count는 불꽃 수, glow는 후광과 전기 발광 배율이다.
+    private void Flash(Vector2 pos, Color color, float size, int count, float glow = 1f)
     {
-        Draw("dust",pos,size*1.55f,.27f,.55f,.32f,order:13,material:_halo,tint:color);
-        Draw("IonBurst",pos,size,.21f,.52f,.52f,spin:50f,material:_ion,tint:color);
+        // 낙뢰의 순간 발광만 키우고 다른 스킬과 공유하는 조명은 기존 밝기를 유지한다.
+        Draw("dust",pos,size*1.55f,.27f,.55f * glow,.32f,order:13,material:_halo,tint:color);
+        Draw("IonBurst",pos,size,.21f,.52f * glow,.52f,spin:50f,material:_ion,tint:color);
         Sparks(pos,color,count);
         if (_lights.Length == 0) return;
         int i = _lightIndex++ % _lights.Length;
@@ -317,30 +329,68 @@ public sealed class SkillVfx : MonoBehaviour
                 Flash(pos,Water,diameter,12+level*2);
                 break;
             case "LightningStorm":
+                // length는 착탄점부터 화면 상단까지 줄기가 이어질 월드 길이다.
                 float length = _sky ? Mathf.Max(1f,_sky.transform.position.y + _sky.orthographicSize - pos.y) : 10f;
-                Draw("stroke",pos+Vector2.up*length*.5f,5f,.23f,height:length,priority:Priority.Essential);
-                Draw("electric",pos,diameter,.48f,.48f,.7f,spin:140,priority:Priority.Hit);
-                Branch(pos+Vector2.up*length*.5f, Vector2.down*Mathf.Min(3f,length*.42f));
-                Accent(pos,radius,Volt,level);
-                Flash(pos,Volt,diameter,12+level);
+                Draw("stroke",pos+Vector2.up*length*.5f,5f,.23f,height:length,priority:Priority.Essential,value:_stormGlow);
+                // 번개 줄기와 착탄 섬광만 남기고 타격 범위 안의 선과 회전 무늬는 생략한다.
+                DrawStormCircle(pos, radius, .42f, new Color(.15f, .58f, 1f));
+                Flash(pos,Volt,diameter,12+level,_stormGlow);
                 break;
         }
     }
 
-    public void Warning(Vector2 position, float radius)
+    // position과 radius는 착탄 중심과 월드 반경, seconds는 타격까지 남은 예고 시간(초)이다.
+    public void Warning(Vector2 position, float radius, float seconds)
     {
-        Draw("magic",position,2.1f*radius,.15f,.8f,-.35f,order:4,tint:Volt,priority:Priority.Essential);
-        Draw("dust",position,radius,.15f,.69f,-.8f,material:_halo,tint:Volt);
-        if (_sky)
-            Draw("IonBurst",new Vector2(position.x,_sky.transform.position.y+_sky.orthographicSize*.87f),
-                3.6f,.17f,.58f,order:33,material:_ion,tint:Volt);
+        DrawStormCircle(position, radius, seconds, new Color(1f, .09f, .08f));
     }
 
+    // center와 radius는 판정 중심과 월드 반경, seconds는 유지 시간(초), tint는 표시 색상이다.
+    private void DrawStormCircle(Vector2 center, float radius, float seconds, Color tint)
+    {
+        // 사각 메시만 재사용하고 반경이 실제 피해 범위와 일치하도록 크기를 고정한다.
+        Vector2 size = _sprites["dust"].bounds.size; // 배율 적용 전 메시의 가로·세로 길이
+        Draw("dust", center, radius * 2f / size.x, seconds, order: 4,
+            tint: tint, height: radius * 2f / size.y, priority: Priority.Essential, style: 10);
+    }
+
+    // camera는 낙뢰를 시전한 전투 카메라다. 중복 시전 시 한 장의 음영만 연장한다.
     public void Storm(Camera camera)
     {
         _sky = camera;
-        Active("LightningStorm",3.2f);
-        Draw("StormCloud",camera.transform.position,1f,3.2f,.87f,order:32,material:_cloud,priority:Priority.Hit);
+        _stormEnd = Time.time + LightningStormSkill.Duration;
+        Active("LightningStorm", LightningStormSkill.Duration);
+    }
+
+    // 시전 시작과 끝에만 밝기를 바꾸고 레벨업 일시정지 중에는 현재 밝기를 유지한다.
+    private void UpdateStormShade()
+    {
+        if (_stormShade == null || _stormEnd <= 0f)
+        {
+            return;
+        }
+
+        // remaining은 음영이 끝날 때까지 남은 전투 시간(초)이다.
+        float remaining = _stormEnd - Time.time;
+        if (_sky == null || remaining <= 0f)
+        {
+            _stormShade.enabled = false;
+            _stormEnd = 0f;
+            return;
+        }
+
+        // height는 카메라의 월드 높이, size는 원본 스프라이트의 월드 크기다.
+        float height = 2f * _sky.orthographicSize;
+        Vector2 size = _stormShade.sprite.bounds.size;
+        _stormShade.transform.localScale = new Vector3(height * _sky.aspect / size.x, height / size.y, 1f);
+
+        // 첫 타격은 즉시 시작하므로 약한 음영에서 0.16초간 진해지고 마지막 0.32초에 걷힌다.
+        float elapsed = LightningStormSkill.Duration - remaining; // 시전 이후 경과 시간(초)
+        Color tint = _stormShade.color; // 씬에 지정한 색상에 시간별 불투명도만 적용한다.
+        tint.a = _stormOpacity * Mathf.SmoothStep(0.55f, 1f, elapsed / 0.16f)
+            * Mathf.SmoothStep(0f, 1f, remaining / 0.32f);
+        _stormShade.color = tint;
+        _stormShade.enabled = true;
     }
 
     private void Branch(Vector2 start, Vector2 direction)
@@ -374,9 +424,10 @@ public sealed class SkillVfx : MonoBehaviour
 
     public void ShieldRank(Vector2 pos, int level) => Accent(pos,.91f,Gold,level);
 
+    // pos는 전도된 웅덩이 중심, radius는 웅덩이의 실제 월드 반경이다.
     public void Conduct(Vector2 pos, float radius)
     {
-        Draw("electric",pos,radius*2.4f,.4f,.87f,.16f,spin:170,priority:Priority.Hit);
+        DrawStormCircle(pos, radius, .4f, new Color(.18f, .78f, 1f));
         Sparks(pos,Volt,12);
     }
 
@@ -522,9 +573,11 @@ public sealed class SkillVfx : MonoBehaviour
                 Sparks(pos,Wind,3,1.7f);
                 break;
             case "RollingBoulder":
-                Style(body,3,age,level);
-                Draw("dust",pos+Vector2.down*width*.39f,width*.9f,.1f,.8f,order:2,tint:Color.black,height:width*.23f);
-                Draw("dust",pos,width,.31f,.34f,.48f,order:4,height:.46f*width);
+                // 기존 바위 표면의 명암을 복원하고 회전하는 본체에 적용한다.
+                Style(body, 3, age, level);
+                // width는 바위의 실제 월드 너비다. 고정 그림자 뒤에 흙먼지만 남긴다.
+                width = body.sprite.bounds.size.x * body.transform.lossyScale.x;
+                Draw("dust",pos+Vector2.down*width*.36f,width,.31f,.34f,.48f,order:-3,height:.32f*width);
                 if (age < .06f) Scatter(pos,.82f,true);
                 Sparks(pos+Vector2.down*width*.34f,Gold,2,1.6f);
                 break;

@@ -6,7 +6,9 @@ using UnityEngine.Pool;
 // 피해 숫자의 생성, 스타일 선택과 오브젝트 풀을 관리한다.
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(100)]
-public class DamageNumberDisplay : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class DamageNumberDisplay : MonoBehaviour
 {
     private static DamageNumberDisplay _activeDisplay;
 

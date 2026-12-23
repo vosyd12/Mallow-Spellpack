@@ -75,6 +75,28 @@ public class EnemySpawner : MonoBehaviour
     // ? ?? ??? ? ?? ??? ???? ?? ??? ????.
     public int CombatVersion { get; private set; }
 
+    // collider가 이번 스테이지에서 이동을 막는 나무 줄기인지 확인한다.
+    public bool IsTreeTrunk(Collider2D collider)
+    {
+        // 트리거는 배치할 때 나무 충돌 목록에서 제외된다.
+        if (collider.isTrigger || _stageScenery == null)
+        {
+            return false;
+        }
+
+        // trunks는 외곽과 내부 나무가 공유하는 목록이고 i는 비교할 줄기 번호다.
+        IReadOnlyList<Collider2D> trunks = _stageScenery.TreeColliders;
+        for (int i = 0; i < trunks.Count; i++)
+        {
+            if (trunks[i] == collider)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public IReadOnlyList<Enemy> SpawnedEnemies =>
         _enemies;
 

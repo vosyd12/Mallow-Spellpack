@@ -3,6 +3,8 @@ using UnityEngine;
 // 낙뢰 자동 시전
 public class LightningStormSkill : SkillBehaviour
 {
+    internal const float Duration = 3f; // 타격 분배와 전장 음영에 공통으로 사용하는 시전 시간(초)
+    private const float WarningTime = 0.16f; // 붉은 범위를 보여준 뒤 피해가 발생하기까지의 시간(초)
     [SerializeField] private LineRenderer _trace;
     [SerializeField, Min(0.1f)] private float _radius = 1.3f; // 낙뢰 반경(월드 단위)
 
@@ -17,6 +19,18 @@ public class LightningStormSkill : SkillBehaviour
     };
 
     public override SkillData Data => _data;
+
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => $"전장 곳곳에 {Duration:0.#}초 동안 벼락이 칩니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"낙뢰 {GetGroups(level)}회 x {GetStrikes(level)}개";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 낙뢰 발동 횟수를 계산한다.
+    private int GetGroups(int level) => level == 1 ? 3 : level <= 3 ? 5 : 6;
+
+    // 시전과 미리보기에 공통으로 사용할 level별 한 번에 내리는 벼락 수를 계산한다.
+    private int GetStrikes(int level) => level < 3 ? 1 : level < 5 ? 2 : 3;
 
     // 3초 동안 시야 안의 무작위 위치에 낙뢰를 떨어뜨린다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
@@ -39,18 +53,22 @@ public class LightningStormSkill : SkillBehaviour
         return true;
     }
 
-    // 누적 대기 오차 없이 3초 동안 3·5·10·12·18회의 낙뢰를 분배한다.
+    // cast는 시전 정보, camera는 타격 지점의 화면 범위, level은 낙뢰 횟수를 정할 스킬 레벨이다.
     private System.Collections.IEnumerator Storm(SkillCast cast, Camera camera, int level)
     {
-        int groups = level == 1 ? 3 : level <= 3 ? 5 : 6;
-        int strikes = level < 3 ? 1 : level < 5 ? 2 : 3;
-        float elapsed = 0f;
-        float radius = _radius * cast.Area;
-        var ground = new Plane(Vector3.forward, Vector3.zero);
-        var targets = new Vector2[strikes];
+        // 3초 동안의 낙뢰 발동 횟수
+        int groups = GetGroups(level);
+        // 한 번에 내릴 벼락 수
+        int strikes = GetStrikes(level);
+        float elapsed = 0f; // 카드 선택 시간을 제외한 시전 경과 시간(초)
+        float radius = _radius * cast.Area; // 예고와 타격에 공유하는 월드 반경
+        var ground = new Plane(Vector3.forward, Vector3.zero); // 화면 좌표를 전장에 투영할 평면
+        var targets = new Vector2[strikes]; // 한 번에 예고한 위치를 타격까지 유지한다.
+        // group은 이번 시전의 타격 순번이다. 첫 타격만 예고 시간을 확보하고 이후 시각은 유지한다.
         for (int group = 0; group < groups; group++)
         {
-            while (cast.Active && (cast.Owner.IsLevelUpCardOpen || elapsed < group * 3f / groups - .14f))
+            float strikeAt = Mathf.Max(WarningTime, group * Duration / groups); // 시전 시작 기준 타격 시각(초)
+            while (cast.Active && (cast.Owner.IsLevelUpCardOpen || elapsed < strikeAt - WarningTime))
             {
                 yield return null;
                 if (cast.Active && !cast.Owner.IsLevelUpCardOpen)
@@ -59,7 +77,8 @@ public class LightningStormSkill : SkillBehaviour
                 }
             }
 
-            int count = 0;
+            int count = 0; // 지면 위치가 확정된 낙뢰 수
+            // i는 이번에 동시에 떨어질 벼락의 후보 번호다.
             for (int i = 0; i < strikes; i++)
             {
                 if (!cast.Active || camera == null)
@@ -67,17 +86,18 @@ public class LightningStormSkill : SkillBehaviour
                     yield break;
                 }
 
+                // ray는 무작위 화면 지점에서 쏜 광선, distance는 지면까지의 거리다.
                 Ray ray = camera.ViewportPointToRay(new Vector3(Random.value, Random.value, 0f));
                 if (ground.Raycast(ray, out float distance))
                 {
-                    Vector2 center = ray.GetPoint(distance);
+                    Vector2 center = ray.GetPoint(distance); // 카메라가 이동해도 고정할 착탄 중심
                     targets[count++] = center;
-                    if (group > 0) SkillVfx.Current?.Warning(center, radius);
+                    SkillVfx.Current?.Warning(center, radius, WarningTime);
                 }
             }
 
-            // 첫 낙뢰는 즉시 발동하고, 이후에는 기존 타격 시각 직전에 위치만 미리 알린다.
-            while (cast.Active && (cast.Owner.IsLevelUpCardOpen || elapsed < group * 3f / groups))
+            // 예고한 위치를 바꾸지 않고 타격 시각까지 기다린다.
+            while (cast.Active && (cast.Owner.IsLevelUpCardOpen || elapsed < strikeAt))
             {
                 yield return null;
                 if (cast.Active && !cast.Owner.IsLevelUpCardOpen)
@@ -86,6 +106,7 @@ public class LightningStormSkill : SkillBehaviour
                 }
             }
 
+            // i는 예고를 마친 착탄점의 배열 인덱스다.
             for (int i = 0; i < count; i++)
             {
                 if (!cast.Active || camera == null)

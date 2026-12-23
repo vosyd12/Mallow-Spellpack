@@ -22,6 +22,22 @@ public class SkillSlotUI : MonoBehaviour
     [SerializeField]
     private Color _maxLevelColor = new Color32(255, 215, 64, 255);
 
+    private bool _receiving; // 카드 아이콘이 도착할 때까지 기존 아이콘과 레벨 표시를 유지한다.
+    public RectTransform IconTarget => _icon.rectTransform; // 카드에서 날아오는 그림의 최종 위치와 크기
+
+    // skill이 이 슬롯에 실제 배정됐는지 확인한다.
+    public bool Shows(SkillBehaviour skill) => _playerSkill.GetLearnedSkill(_slotIndex) == skill;
+
+    // receiving이 false가 되면 도착하거나 중단된 프레임에 확정된 레벨을 바로 표시한다.
+    public void SetReceiving(bool receiving)
+    {
+        _receiving = receiving;
+        if (!receiving)
+        {
+            RefreshState();
+        }
+    }
+
     private Color _levelColor;
     private int _lastSeconds = -1;
     private int _lastLevel = -1;
@@ -42,9 +58,13 @@ public class SkillSlotUI : MonoBehaviour
         RefreshState();
     }
 
+    // 이동 중인 아이콘이 슬롯에 먼저 나타나지 않도록 갱신을 잠시 미룬다.
     private void Update()
     {
-        RefreshState();
+        if (!_receiving)
+        {
+            RefreshState();
+        }
     }
 
     private void RefreshState()
@@ -56,6 +76,7 @@ public class SkillSlotUI : MonoBehaviour
         SkillData data = skill != null ? skill.Data : null;
         RefreshLevel(data);
         Sprite icon = data != null ? data._iconSprite : null;
+
         float remaining = skill != null ? skill.CooldownRemaining : 0f;
         float duration = skill != null ? skill.CooldownDuration : 0f;
         bool isCoolingDown = remaining > 0f && duration > 0f;
@@ -72,6 +93,7 @@ public class SkillSlotUI : MonoBehaviour
             _cooldownOverlay.fillAmount = isCoolingDown
                 ? Mathf.Clamp01(remaining / duration)
                 : 0f;
+
             _cooldownOverlay.gameObject.SetActive(isCoolingDown);
         }
 
@@ -81,6 +103,7 @@ public class SkillSlotUI : MonoBehaviour
             _cooldownText.gameObject.SetActive(isCoolingDown);
 
             int seconds = Mathf.CeilToInt(remaining);
+
             if (isCoolingDown && seconds != _lastSeconds)
             {
                 _lastSeconds = seconds;
@@ -93,17 +116,21 @@ public class SkillSlotUI : MonoBehaviour
     private void RefreshLevel(SkillData data)
     {
         int level = data != null ? data._level : 0;
-        if (_levelText == null || level == _lastLevel)
+
+        if (_levelText == null || 
+            level == _lastLevel)
         {
             return;
         }
 
         _lastLevel = level;
         _levelText.gameObject.SetActive(level > 0);
+
         if (level > 0)
         {
             _levelText.SetText("Lv{0}", level);
-            _levelText.color = data.CanLevelUp ? _levelColor : _maxLevelColor;
+            _levelText.color = 
+                data.CanLevelUp ? _levelColor : _maxLevelColor;
         }
     }
 }

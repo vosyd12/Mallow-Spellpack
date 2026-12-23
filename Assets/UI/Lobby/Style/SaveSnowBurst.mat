@@ -30,7 +30,9 @@ Material:
     m_Ints: []
     m_Floats: []
     m_Colors:
-    - _CoreColor: {r: 0.065, g: 0.42, b: 1.4, a: 1}
-    - _HaloColor: {r: 0.038, g: 0.125, b: 0.55, a: 1.24}
+    - _CoreColor: {r: 0.82, g: 1.45, b: 2, a: 1.2}
+    - _HaloColor: {r: 0.08, g: 0.48, b: 1, a: 1.45}
+    - _RingColor: {r: 0.22, g: 0.85, b: 1, a: 0.8}
+    - _SparkColor: {r: 1.8, g: 1.1, b: 0.32, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

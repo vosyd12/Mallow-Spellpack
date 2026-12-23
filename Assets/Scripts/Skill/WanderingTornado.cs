@@ -4,14 +4,17 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class WanderingTornado : SkillActor
 {
-    [SerializeField, Min(0.1f)] private float _reach = 5f; // 최종 확산 반경
+    [SerializeField, Min(0.1f)] 
+    private float _reach = 6f; // 최종 확산 반경
+
     private float _start;
     private float _turns;
 
     // 시전 시점의 위치와 시작 각도를 유지한다.
     public void Launch(SkillCast cast, float angle, float turns)
     {
-        Begin(cast, 0.55f * cast.Area, 3f * cast.Duration);
+        Begin(cast, 0.6f * cast.Area, 3f * cast.Duration);
+
         _start = angle;
         _turns = turns;
     }
@@ -21,7 +24,11 @@ public class WanderingTornado : SkillActor
     {
         float progress = Mathf.Clamp01(time / Lifetime);
         float angle = _start + progress * _turns * 2f * Mathf.PI;
-        return Origin + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (_reach * Cast.Area * progress);
+
+        return Origin + new Vector2(
+                        Mathf.Cos(angle), 
+                        Mathf.Sin(angle)) * 
+                        (_reach * Cast.Area * progress);
     }
 
     // 같은 회오리가 겹쳐 있는 동안 적별 재타격 간격을 적용한다.

@@ -20,6 +20,15 @@ public class PureTrapSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "적이 닿으면 발동하는 함정을 놓습니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"함정 {GetTrapCount(level)}개";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 설치할 함정 수를 계산한다.
+    private int GetTrapCount(int level) => _baseTrapCount + level - 1;
+
     // 기본 소환 수에 Lv.1 이후 오른 레벨만큼 함정을 추가한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -41,7 +50,8 @@ public class PureTrapSkill : SkillBehaviour
 
         int maxLevel = Mathf.Clamp(_data._maxLevel, 1, 5);
         int level = Mathf.Clamp(_data._level, 1, maxLevel);
-        int trapCount = _baseTrapCount + level - 1;
+        // 이번 시전에 생성할 함정 수
+        int trapCount = GetTrapCount(level);
         Plane groundPlane = new Plane(Vector3.forward, Vector3.zero);
         bool spawnedAny = false;
 

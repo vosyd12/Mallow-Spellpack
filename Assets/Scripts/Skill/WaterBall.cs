@@ -28,6 +28,15 @@ public class WaterBall : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "물방울이 터진 곳에 웅덩이를 만듭니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"웅덩이 반경 {GetRadius(level):0.##}";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 웅덩이의 기본 반경(월드 단위)를 계산한다.
+    private float GetRadius(int level) => (_basePuddleRadius + (level - 1) * _puddleRadiusPerLevel);
+
     // 가까운 적에게 발사하고 적중하면 발사 시점 레벨의 웅덩이를 만든다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -73,7 +82,8 @@ public class WaterBall : SkillBehaviour
 
         // 비행 중 레벨이 올라도 이번 투사체의 피해와 웅덩이 크기는 유지한다.
         int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
-        float puddleRadius = (_basePuddleRadius + (level - 1) * _puddleRadiusPerLevel)
+        // 범위 보너스까지 반영한 웅덩이 반경
+        float puddleRadius = GetRadius(level)
             * (1f + player.PlayerState.AreaBonus);
         float durationMultiplier = 1f + player.PlayerState.DurationBonus;
 

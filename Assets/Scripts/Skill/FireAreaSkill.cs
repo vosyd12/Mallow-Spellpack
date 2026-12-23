@@ -33,6 +33,15 @@ public class FireAreaSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "적의 발밑에 화염을 남깁니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"장판 반경 {GetRadius(level):0.##}";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 장판의 기본 반경(월드 단위)를 계산한다.
+    private float GetRadius(int level) => Mathf.Max(0.1f, _radius + (level - 1) * _radiusPerLevel);
+
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled ||
@@ -73,7 +82,8 @@ public class FireAreaSkill : SkillBehaviour
         // 현재 카드 레벨을 기준으로 새로 생성할 장판의 반경을 정한다.
         int maxLevel = Mathf.Max(1, _data._maxLevel);
         int level = Mathf.Clamp(_data._level, 1, maxLevel);
-        float radius = Mathf.Max(0.1f, _radius + (level - 1) * _radiusPerLevel);
+        // 장판의 기본 반경(월드 단위)
+        float radius = GetRadius(level);
 
         FireArea area = Instantiate(
             _areaPrefab,

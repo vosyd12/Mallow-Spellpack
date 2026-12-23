@@ -7,6 +7,25 @@ public abstract class SkillBehaviour : MonoBehaviour
 
     public abstract SkillData Data { get; }
 
+    // 카드 뒷면에 표시할 동작 설명과 level별 고유 효과를 각 스킬에서 제공한다.
+    public virtual string CardDescription => Data.DisplayName;
+    protected virtual string CardEffect(int level) => string.Empty;
+
+    // level은 비교할 레벨이다. 피해가 없는 보조 스킬에는 고유 효과만 표시한다.
+    public string DescribeLevel(int level)
+    {
+        string effect = CardEffect(level); // 수량, 범위 등 기본 피해 외에 달라지는 값
+        float damage = Data.GetDamageAtLevel(level); // 상성과 보너스 적용 전 피해
+        if (damage <= 0f)
+        {
+            return effect;
+        }
+
+        return string.IsNullOrEmpty(effect)
+            ? $"기본 피해 {damage:0.##}"
+            : $"기본 피해 {damage:0.##}   {effect}";
+    }
+
     public bool IsLearned { get; private set; }
     public float CooldownDuration { get; private set; }
     public float CooldownRemaining => Mathf.Max(0f, _nextCastTime - Time.time);

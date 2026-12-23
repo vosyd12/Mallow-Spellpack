@@ -18,6 +18,9 @@ public class SpreadingEmberSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "불씨로 적을 처치하면 연쇄 폭발합니다.";
+
     // 최초 공격 대상을 탐색하고 불씨를 발사한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {

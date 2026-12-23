@@ -5,7 +5,9 @@ using UnityEngine;
 using UnityEngine.Pool;
 
 // 속성별 착지 효과를 재사용하고 스테이지 초기화 시 재생 중인 효과를 정리한다.
-public class LandingDustPool : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class LandingDustPool : MonoBehaviour
 {
     [Serializable]
     private class ElementDust

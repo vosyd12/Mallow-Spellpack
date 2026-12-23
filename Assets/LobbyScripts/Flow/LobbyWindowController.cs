@@ -39,6 +39,10 @@ public class LobbyWindowController : MonoBehaviour
     private float _dimProgress;
     public bool IsDrawLocked { get; private set; }
 
+    // 창이 열리는 동안과 카드 뽑기 중에는 메뉴 전환과 출전을 모두 막는다.
+    public bool IsMenuLocked =>
+        IsDrawLocked || (_selectedIndex >= 0 && _windows[_selectedIndex].Progress < 1f);
+
     // 로비 진입 시 모든 창을 숨긴다.
     private void Awake()
     {
@@ -48,41 +52,44 @@ public class LobbyWindowController : MonoBehaviour
         }
     }
 
-    // 마지막으로 누른 메뉴만 열림 목표가 되며, 진행 중 위치에서 곧바로 방향을 바꾼다.
+    // 하단 메뉴에서 선택한 창을 열고 애니메이션이 끝날 때까지 추가 선택을 막는다.
+    // index는 메뉴 버튼에 연결된 창의 배열 인덱스다.
     public void SelectWindow(int index)
     {
-        if (IsDrawLocked || 
-            index < 0 || 
-            index >= _windows.Length || 
+        // 같은 프레임에 다른 버튼이 호출돼도 먼저 선택한 창을 유지한다.
+        if (IsMenuLocked ||
+            index < 0 ||
+            index >= _windows.Length ||
             index == _selectedIndex)
         {
             return;
         }
 
+        // 선택 즉시 메뉴와 이전 창을 잠가 다음 Update 전의 입력도 차단한다.
         _selectedIndex = index;
+        UpdateInput();
 
+        // 창 뒤의 배경은 메뉴 전환이 끝나도 입력을 받지 않는다.
         if (_backgroundInput != null)
         {
             _backgroundInput.interactable = false;
             _backgroundInput.blocksRaycasts = false;
         }
 
-        Window selected = _windows[index];
+        Window selected = _windows[index]; // 닫히는 창보다 앞에 표시할 새 창
         selected.Panel.SetAsLastSibling();
 
-        // 다음 프레임 이전에도 배경이나 닫히는 창이 입력을 받지 않게 한다.
-        UpdateInput();
+        // 활성화 직후 마지막 자세가 보이지 않도록 시작 위치와 크기를 먼저 적용한다.
         ApplyFrame(selected);
 
         selected.Panel.gameObject.SetActive(true);
     }
 
     // 뽑기 시작부터 보상 연출이 끝날 때까지 메뉴와 창 조작을 잠근다.
+    // locked가 false여도 창이 열리는 중이면 메뉴 잠금은 유지한다.
     public void SetDrawLocked(bool locked)
     {
         IsDrawLocked = locked;
-        _menuInput.interactable = !locked;
-
         UpdateInput();
     }
 
@@ -136,17 +143,19 @@ public class LobbyWindowController : MonoBehaviour
         window.Panel.anchoredPosition = Vector2.Lerp(origin, Vector2.zero, blend);
     }
 
-    // 완전히 열린 활성 창만 클릭과 드롭을 받는다.
+    // 창 열림 진행률과 카드 뽑기 상태에 맞춰 메뉴와 창의 입력을 함께 갱신한다.
     private void UpdateInput()
     {
+        // 버튼 반동에 필요한 포인터 입력만 받고 실제 클릭은 잠근다.
+        bool menuEnabled = !IsMenuLocked; // 하단 메뉴와 출전 버튼의 공통 입력 허용 여부
+        _menuInput.interactable = menuEnabled;
+        _menuInput.blocksRaycasts = true;
+
+        // i로 각 창을 순회하며 선택된 창만 열림 완료 후 클릭과 드롭을 받게 한다.
         for (int i = 0; i < _windows.Length; i++)
         {
-            Window window = _windows[i];
-            bool acceptsInput = 
-                i == _selectedIndex && 
-                window.Progress == 1f && 
-                !IsDrawLocked;
-
+            Window window = _windows[i]; // 입력 상태를 갱신할 창
+            bool acceptsInput = menuEnabled && i == _selectedIndex; // 닫히는 창의 입력은 계속 차단한다.
 
             window.Input.interactable = acceptsInput;
             window.Input.blocksRaycasts = acceptsInput;

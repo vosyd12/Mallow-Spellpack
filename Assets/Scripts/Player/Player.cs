@@ -23,6 +23,9 @@ public class Player : MonoBehaviour
     private HitReaction _hitReaction;
 
     [SerializeField]
+    private bool _vibrateOnDamage = true; // HP가 줄었을 때 모바일 기기 진동을 사용할지 결정한다.
+
+    [SerializeField]
     private HealthBar _healthBar;
 
     [SerializeField]
@@ -148,33 +151,43 @@ public class Player : MonoBehaviour
         }
 
         _healthRegenerationTime += Time.deltaTime;
+
         if (_healthRegenerationTime < HealthRegenerationInterval)
         {
             return;
         }
 
         _healthRegenerationTime -= HealthRegenerationInterval;
+
         RestoreHealth(_player.HpRegeneration);
     }
 
     // 적에게서 실제로 줄어든 HP를 기준으로 흡수하며, 1 HP 미만은 다음 타격에 넘긴다.
     public void ApplyLifeSteal(int appliedDamage)
     {
-        if (!_isInitialized || IsDead || appliedDamage <= 0 || _player.HP >= _player.MaxHP)
+        if (!_isInitialized || 
+            IsDead || appliedDamage <= 0 || 
+            _player.HP >= _player.MaxHP)
         {
             return;
         }
 
         int lifeStealPercent = Mathf.RoundToInt(_player.LifeSteal * 100f);
+
         if (lifeStealPercent <= 0)
         {
             return;
         }
 
         // 흡수율은 1%p 단위이므로 정수로 누적해 부동소수점 오차를 피한다.
-        long recoveryHundredths = (long)appliedDamage * lifeStealPercent + _lifeStealRemainder;
-        _lifeStealRemainder = (int)(recoveryHundredths % 100);
-        int recovery = (int)Math.Min(recoveryHundredths / 100, _player.MaxHP - _player.HP);
+        int recoveryHundredths = 
+            appliedDamage * lifeStealPercent + _lifeStealRemainder;
+
+        _lifeStealRemainder = 
+            recoveryHundredths % 100;
+
+        int recovery = 
+            Math.Min(recoveryHundredths / 100, _player.MaxHP - _player.HP);
 
         RestoreHealth(recovery);
     }
@@ -182,7 +195,8 @@ public class Player : MonoBehaviour
     // 보호막과 무관하게 현재 HP의 부족분까지만 회복한다.
     private void RestoreHealth(int amount)
     {
-        int restoredHP = Mathf.Min(amount, _player.MaxHP - _player.HP);
+        int restoredHP = 
+            Mathf.Min(amount, _player.MaxHP - _player.HP);
 
         if (restoredHP <= 0)
         {
@@ -190,6 +204,7 @@ public class Player : MonoBehaviour
         }
 
         _player.HP += restoredHP;
+
         if (_player.HP == _player.MaxHP)
         {
             _lifeStealRemainder = 0;
@@ -206,6 +221,7 @@ public class Player : MonoBehaviour
         }
 
         Vector2 nextPosition = _rd.position + _moveVelocity * Time.fixedDeltaTime;
+
         _rd.MovePosition(nextPosition);
     }
 
@@ -238,10 +254,10 @@ public class Player : MonoBehaviour
         }
 
         int percent = Mathf.RoundToInt(_player.ExperienceGainBonus * 100f);
-        long hundredths = (long)amount * percent + _experienceRemainder;
+        int hundredths = amount * percent + _experienceRemainder;
 
-        _experienceRemainder = (int)(hundredths % 100);
-        _player.Exp += amount + (int)(hundredths / 100);
+        _experienceRemainder = hundredths % 100;
+        _player.Exp += amount + hundredths / 100;
 
         RefreshPlayerInfo();
     }
@@ -259,8 +275,11 @@ public class Player : MonoBehaviour
         ProgressionChanged?.Invoke();
     }
 
+    // 일반 적과 보스의 타격을 판정하고 실제 HP 손실에 맞춰 피격 반응을 재생한다.
+    // damage는 회피·보호막·방어력을 적용하기 전의 공격 피해량이다.
     public void TakeDamage(int damage)
     {
+        // 전투 불가 상태나 유효하지 않은 타격은 보호막과 HP를 소모하지 않는다.
         if (!CanAct || 
             _player.HP <= 0 || 
             damage <= 0)
@@ -268,6 +287,7 @@ public class Player : MonoBehaviour
             return;
         }
 
+        // 회피한 공격은 보호막 판정과 피격 반응을 모두 건너뛴다.
         if (_player.EvasionChance >= 1f ||
             (_player.EvasionChance > 0f && 
             UnityEngine.Random.value < _player.EvasionChance))
@@ -278,7 +298,7 @@ public class Player : MonoBehaviour
         // 타격 직전에 흡수량과 남은 시간이 있으면 보호막이 이 타격을 처리한다.
         if (_shieldRemainingAbsorption > 0 && Time.time < _shieldExpiresAt)
         {
-            int remainingAfterHit = _shieldRemainingAbsorption - damage;
+            int remainingAfterHit = _shieldRemainingAbsorption - damage; // 이번 타격 후 보호막 유지 여부를 결정할 잔여 흡수량
             SkillVfx.Current?.Block(transform.position, remainingAfterHit);
 
             // 보호막이 버티면 흡수량만 갱신하고 이번 타격을 끝낸다.
@@ -299,9 +319,18 @@ public class Player : MonoBehaviour
             return;
         }
 
-        int previousHP = _player.HP;
-        int healthDamage = Mathf.Max(1, damage - _player.Defense);
+        // 방어력을 적용해도 최소 1의 피해를 주고, 남은 HP까지만 차감한다.
+        int previousHP = _player.HP; // 체력바에 실제 손실량을 표시하기 위한 피격 직전 HP
+        int healthDamage = Mathf.Max(1, damage - _player.Defense); // 방어력을 적용한 후 HP에서 차감할 피해량
         _player.HP = Mathf.Max(0, previousHP - healthDamage);
+
+        // 피격 설정과 실제 체력 감소는 공통으로 확인하고 진동 장치는 모바일 빌드에서만 호출한다.
+        if (_vibrateOnDamage && _player.HP < previousHP)
+        {
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+            Handheld.Vibrate();
+#endif
+        }
 
         _healthBar.ShowDamage(
             previousHP,

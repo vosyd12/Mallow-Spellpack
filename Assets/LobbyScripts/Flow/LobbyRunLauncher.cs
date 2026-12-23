@@ -30,7 +30,8 @@ public class LobbyRunLauncher : MonoBehaviour
             return;
         }
 
-        if (_isLaunching || _windowController.IsDrawLocked)
+        // 창이 열리거나 카드를 뽑는 중에는 저장과 출전 연출을 시작하지 않는다.
+        if (_isLaunching || _windowController.IsMenuLocked)
         {
             return;
         }

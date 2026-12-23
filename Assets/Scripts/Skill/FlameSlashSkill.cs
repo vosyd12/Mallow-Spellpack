@@ -20,6 +20,15 @@ public class FlameSlashSkill : SkillBehaviour
 
     public override SkillData Data => _data;
 
+    // 카드 뒷면에 표시할 스킬의 동작 원리
+    public override string CardDescription => "전방을 부채꼴로 베어 적을 밀어냅니다.";
+
+    // level에 해당하는 기본 효과를 카드의 비교 문구로 반환한다.
+    protected override string CardEffect(int level) => $"참격 {GetAngle(level):0.#}도";
+
+    // 시전과 미리보기에 공통으로 사용할 level별 부채꼴 각도(도)를 계산한다.
+    private float GetAngle(int level) => Mathf.Min(180f, _angle + 20f * (level - 1));
+
     // 가까운 적 방향으로 전방 부채꼴 범위를 한 번 공격한다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
@@ -40,7 +49,8 @@ public class FlameSlashSkill : SkillBehaviour
 
         var cast = new SkillCast(player, enemySpawner, Data, _trace);
         Vector2 forward = SkillCast.Direction(origin, target.transform.position);
-        float angle = Mathf.Min(180f, _angle + 20f * (level - 1));
+        // 피해 판정에 사용할 부채꼴 각도(도)
+        float angle = GetAngle(level);
         float limit = Mathf.Cos(angle * 0.5f * Mathf.Deg2Rad);
         cast.Arc(origin, range, Vector2.SignedAngle(Vector2.right, forward), angle, new Color(1f, 0.32f, 0.06f));
 

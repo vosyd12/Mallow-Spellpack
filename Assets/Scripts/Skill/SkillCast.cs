@@ -38,14 +38,19 @@ public sealed class SkillCast
     // 대상 탐색 전에 아직 전투 중인지 검사한다.
     public static bool Ready(Player player, EnemySpawner spawner, SkillData data)
     {
-        return player != null && player.CanAct && !player.IsLevelUpCardOpen &&
-            spawner != null && data != null && data.GetDamage() > 0f;
+        return player != null && 
+            player.CanAct && 
+            !player.IsLevelUpCardOpen &&
+            spawner != null && 
+            data != null && 
+            data.GetDamage() > 0f;
     }
 
     // 중심이 겹쳐도 발사 방향이 0이 되지 않게 한다.
     public static Vector2 Direction(Vector2 from, Vector2 to)
     {
         Vector2 delta = to - from;
+
         return delta.sqrMagnitude > 0.000001f ? delta.normalized : Vector2.right;
     }
 
@@ -58,14 +63,21 @@ public sealed class SkillCast
         }
 
         SkillVfx.Current?.Impact(enemy.transform.position, _element);
-        if (Id == "ArcaneOrbit") SkillVfx.Current?.OrbitHit(enemy.transform.position);
+
+        if (Id == "ArcaneOrbit") 
+        {
+            SkillVfx.Current?.OrbitHit(enemy.transform.position);
+        }
+
         enemy.TakePlayerHit(Owner, _damage, direction, _element);
+
         if (enemy.IsDead)
         {
             return true;
         }
 
-        if (push > 0f && !enemy.EnemyState.IsBoss &&
+        if (push > 0f && 
+            !enemy.EnemyState.IsBoss &&
             enemy.TryGetComponent<SlimeMotion>(out var motion))
         {
             motion.TryKnockback(direction, push * (1f + Owner.PlayerState.KnockbackBonus), 0.16f);
@@ -78,18 +90,24 @@ public sealed class SkillCast
     public void Blast(Vector2 center, float radius, Color color, Queue<Vector2> kills = null, int depth = 0)
     {
         Arc(center, radius, 0f, 360f, color, depth);
+
         foreach (Enemy enemy in Spawner.SpawnedEnemies)
         {
-            if (enemy == null || !enemy.CanAct)
+            if (enemy == null || 
+                !enemy.CanAct)
             {
                 continue;
             }
 
             Vector2 position = enemy.transform.position;
+
             if ((position - center).sqrMagnitude <= radius * radius &&
                 Hit(enemy, Direction(center, position)))
             {
-                if (kills != null) SkillVfx.Current?.Transfer(center, position);
+                if (kills != null) 
+                { 
+                    SkillVfx.Current?.Transfer(center, position); 
+                }
                 kills?.Enqueue(position);
             }
         }
@@ -110,11 +128,15 @@ public sealed class SkillCast
         }
 
         LineRenderer line = Object.Instantiate(_trace, center, Quaternion.identity);
+
         line.startColor = line.endColor = color;
         line.positionCount = 33;
+
         for (int i = 0; i <= 32; i++)
         {
-            float radians = (heading + angle * (i / 32f - 0.5f)) * Mathf.Deg2Rad;
+            float radians = 
+                (heading + angle * (i / 32f - 0.5f)) * Mathf.Deg2Rad;
+
             line.SetPosition(i, new Vector3(Mathf.Cos(radians), Mathf.Sin(radians)) * radius);
         }
 

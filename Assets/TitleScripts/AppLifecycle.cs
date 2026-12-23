@@ -2,7 +2,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // 씬 전환 이후에도 백그라운드 진입과 복귀를 감지한다.
-public class AppLifecycle : MonoBehaviour
+// 도메인 재로드를 꺼도 이전 플레이의 정적 상태가 다음 실행에 남지 않도록 초기화한다.
+[Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+public partial class AppLifecycle : MonoBehaviour
 {
     [SerializeField, Min(0f)]
     private float _resumeGraceSeconds = 30f;
