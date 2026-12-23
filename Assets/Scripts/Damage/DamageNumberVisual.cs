@@ -228,7 +228,8 @@ public partial class DamageNumberVisual : MonoBehaviour
             return;
         }
 
-        _elapsedTime += Time.unscaledDeltaTime;
+        // 전투가 일시정지되면 피해 숫자의 이동과 남은 표시 시간도 함께 멈춘다.
+        _elapsedTime += Time.deltaTime;
 
         float duration =
             Mathf.Max(0.01f, _style.DisplayDuration);

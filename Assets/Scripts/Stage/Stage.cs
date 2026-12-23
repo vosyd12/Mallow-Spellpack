@@ -107,7 +107,7 @@ public class Stage : MonoBehaviour
         !_isRestarting &&
         !_isRunEnding;
 
-    public bool CanSpawnNormalEnemies => CanFight;
+    public bool CanSpawnNormalEnemies => CanFight && Time.timeScale > 0f; // 정지 중 새 적 생성을 막는다.
 
     public bool CanFight =>
         CanContinueStage && 
@@ -122,10 +122,11 @@ public class Stage : MonoBehaviour
         EnterStage(_stageNumber);
     }
 
+    // 전투 프레임 끝에서 종료 조건, 보스전과 레벨업을 차례로 처리한다.
     private void LateUpdate()
     {
-        // 회차 종료가 확정되면 추가 전투 처리를 중단한다.
-        if (_isRunEnding)
+        // 일시정지 중 보스 등장과 레벨업이 설정창 위에 겹치지 않도록 진행을 멈춘다.
+        if (_isRunEnding || Time.timeScale <= 0f)
         {
             return;
         }
@@ -387,7 +388,9 @@ public class Stage : MonoBehaviour
 
         int baseScore = small.Score + medium.Score + large.Score + boss.Score;
         int bonusPercent = Mathf.Clamp(Mathf.RoundToInt(_player.PlayerState.ScoreBonus * 100f), 0, 100);
-        int bonusScore = (int)((long)baseScore * bonusPercent / 100);
+        // 장착 카드의 증가율은 처치 점수에만 적용하고 레벨업 카드의 고정 점수를 한 번 더한다.
+        int killBonus = (int)((long)baseScore * bonusPercent / 100); // 처치 점수에서 계산한 추가 점수
+        int bonusScore = killBonus + _player.LevelUpScore; // 정산창에 표시할 추가 점수 합계
         int totalScore = baseScore + bonusScore;
 
         // 기존 정산 공식에 따라 영구 강화 포인트를 한 번만 지급한다.

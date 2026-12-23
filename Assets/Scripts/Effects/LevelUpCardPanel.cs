@@ -37,7 +37,9 @@ public class LevelUpCardPanel : MonoBehaviour
 
     [SerializeField]
     private Image[] _cardIcons = new Image[3];
-    private readonly List<SkillBehaviour> _cardChoices = new();
+    [SerializeField] private Sprite _pointIcon; // 스킬 후보가 부족한 칸에 표시할 전투 점수 그림
+    private const int ScoreReward = 100; // 카드 한 장을 확정할 때 이번 판에 더하는 고정 점수
+    private readonly List<SkillBehaviour> _cardChoices = new(); // 앞쪽 칸에 배정한 실제 스킬만 보관한다.
 
     [SerializeField] private Button _preview; // 위쪽에 펼쳐지는 뒷면과 두 번째 선택 버튼
     [SerializeField] private Image _previewIcon; // 뒷면 스킬 그림과 이동 시작점
@@ -120,7 +122,7 @@ public class LevelUpCardPanel : MonoBehaviour
     public void ConfirmSelection(int cardIndex)
     {
         // 등장, 이동, 확정 중의 입력은 버튼 반동만 허용한다.
-        if (_state != PanelState.Choosing || cardIndex < 0 || cardIndex >= _cardChoices.Count)
+        if (_state != PanelState.Choosing || cardIndex < 0 || cardIndex >= _cardButtons.Length)
         {
             return;
         }
@@ -136,9 +138,10 @@ public class LevelUpCardPanel : MonoBehaviour
             return;
         }
 
-        // 실제로 획득한 순서에서 목적지를 찾으므로 강화는 원래 슬롯에 도착한다.
-        SkillBehaviour skill = _cardChoices[cardIndex]; // 두 번째 선택으로 확정할 후보
-        if (!_playerSkill.TryChooseSkill(skill))
+        // 스킬 후보 뒤에 남은 모든 칸은 점수 카드다. 실제 스킬만 습득 여부와 슬롯을 검사한다.
+        bool isScoreCard = cardIndex >= _cardChoices.Count; // 선택한 칸의 보상 종류
+        SkillBehaviour skill = isScoreCard ? null : _cardChoices[cardIndex]; // 스킬일 때만 슬롯으로 보낼 대상
+        if (!isScoreCard && !_playerSkill.TryChooseSkill(skill))
         {
             return;
         }
@@ -149,6 +152,15 @@ public class LevelUpCardPanel : MonoBehaviour
         SetCardButtonsInteractable(false);
         _animator.SetInteger(SelectedCard, cardIndex);
         _animator.SetTrigger(ConfirmTrigger);
+
+        // 확정 상태가 중복 입력을 막은 뒤 이번 판에 한 번만 더한다. 슬롯 이동 없이 확인 클립만 기다린다.
+        if (isScoreCard)
+        {
+            _player.AddLevelUpScore(ScoreReward);
+            _preview.gameObject.SetActive(false);
+            _arrived = true;
+            return;
+        }
 
         // i는 검사할 HUD 슬롯 번호다. 각 슬롯이 자신의 배정 정보를 확인한다.
         for (int i = 0; i < _slots.Length; i++)
@@ -173,7 +185,18 @@ public class LevelUpCardPanel : MonoBehaviour
     // 스킬을 실제로 올리지 않고 현재 수치와 적용 예정 수치를 비교한다.
     private void ShowDetails()
     {
-        SkillBehaviour skill = _cardChoices[_selected]; // 현재 뒷면에 표시할 후보
+        // 미리보기에서는 보상을 지급하지 않고 기존의 두 번째 선택으로만 확정한다.
+        if (_selected >= _cardChoices.Count)
+        {
+            _previewTitle.text = "전투 점수";
+            _previewIcon.sprite = _pointIcon;
+            _previewIcon.enabled = _pointIcon != null;
+            _comparison.text = $"이번 판의 최종 점수에 더해집니다.\n\n<color=#89FFD0>전투 점수 +{ScoreReward}점</color>";
+            _hint.text = "다시 눌러 획득";
+            return;
+        }
+
+        SkillBehaviour skill = _cardChoices[_selected]; // 현재 뒷면에 표시할 스킬
         int next = skill.IsLearned ? skill.Data._level + 1 : 1; // 확정 후 레벨
         string current = skill.IsLearned
             ? $"현재 Lv.{next - 1}   {skill.DescribeLevel(next - 1)}"
@@ -338,58 +361,52 @@ public class LevelUpCardPanel : MonoBehaviour
         _cardRoot.SetActive(false);
     }
 
+    // interactable은 점수 카드를 포함한 전체 후보의 입력 허용 여부다.
     private void SetCardButtonsInteractable(bool interactable)
     {
-        for (int i = 0; i < _cardButtons.Length; i++)
+        foreach (Button button in _cardButtons) // button은 현재 입력 상태를 적용할 후보 버튼이다.
         {
-            _cardButtons[i].interactable = interactable && i < _cardChoices.Count;
+            button.interactable = interactable;
         }
     }
 
+    // 스킬을 먼저 뽑고 나머지 칸을 점수 카드로 채운다. 표시할 버튼이 있으면 창을 연다.
     private bool PrepareCards()
     {
         _playerSkill.GetCardCandidates(_cardChoices);
 
-        int count = Mathf.Min(_cardChoices.Count, _cardButtons.Length);
+        int count = Mathf.Min(_cardChoices.Count, _cardButtons.Length); // 이번에 표시할 실제 스킬 수
 
-        // 이번 레벨업에 표시할 카드를 중복 없이 뽑는다.
+        // i번째부터 남은 후보 중 randomIndex를 뽑아 앞쪽에 중복 없이 배치한다.
         for (int i = 0; i < count; i++)
         {
             int randomIndex = Random.Range(i, _cardChoices.Count);
             (_cardChoices[i], _cardChoices[randomIndex]) =
                 (_cardChoices[randomIndex], _cardChoices[i]);
         }
-
-        // 실제 표시할 장수만 남겨 클릭 인덱스가 카드 목록과 일치하게 한다.
         _cardChoices.RemoveRange(count, _cardChoices.Count - count);
 
+        // i는 앞면 번호다. 실제 스킬 수가 0이어도 모든 버튼을 사용할 수 있다.
         for (int i = 0; i < _cardButtons.Length; i++)
         {
-            bool hasChoice = i < count;
-            _cardButtons[i].gameObject.SetActive(hasChoice);
+            _cardButtons[i].gameObject.SetActive(true);
+            SkillBehaviour skill = i < count ? _cardChoices[i] : null; // 남은 칸은 점수 카드
+            Image icon = _cardIcons[i]; // 현재 카드의 앞면 아이콘
+            icon.sprite = skill != null ? skill.Data._iconSprite : _pointIcon;
+            icon.enabled = icon.sprite != null;
 
-            SkillBehaviour skill = hasChoice ? _cardChoices[i] : null;
-
-            // 카드가 열리기 전에 슬롯마다 뽑힌 스킬의 이미지를 넣는다.
-            if (i < _cardIcons.Length && _cardIcons[i] != null)
+            if (skill == null)
             {
-                Image icon = _cardIcons[i];
-                icon.sprite = skill != null ? skill.Data._iconSprite : null;
-                icon.enabled = icon.sprite != null;
-            }
-
-            if (skill == null || i >= _cardLabels.Length || _cardLabels[i] == null)
-            {
+                _cardLabels[i].text = $"전투 점수\n+{ScoreReward}점";
                 continue;
             }
 
-            string action = skill.IsLearned
+            string action = skill.IsLearned // 현재 스킬의 획득 또는 강화 안내
                 ? $"강화 · Lv. {skill.Data._level + 1}"
                 : "획득 · Lv. 1";
-
             _cardLabels[i].text = $"{skill.Data.DisplayName}\n{action}";
         }
 
-        return count > 0;
+        return _cardButtons.Length > 0;
     }
 }

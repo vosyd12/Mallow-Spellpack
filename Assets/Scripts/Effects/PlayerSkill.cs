@@ -23,19 +23,17 @@ public class PlayerSkill : MonoBehaviour
 
     private readonly List<SkillBehaviour> _learnedSkills = new();
 
-    // Player.TryLevelUp()이 사용한다. 첫 획득이 가능한 카드도 포함한다.
-    public bool HasAvailableUpgrade =>
-        Array.Exists(_skills, CanOfferCard);
-
     private void Awake()
     {
         _player = GetComponent<Player>();
         _staffSpark = GetComponentInChildren<StaffSpark>(true);
     }
 
+    // 전투 중 자동 시전 검사 시점에 사용할 수 있는 스킬을 찾는다.
     private void Update()
     {
-        if (!_player.CanAct ||
+        // 설정창을 연 상태에서 준비된 스킬이 새로 발동하지 않게 한다.
+        if (Time.timeScale <= 0f || !_player.CanAct ||
             _player.IsLevelUpCardOpen ||
             Time.time < _nextAutoCastCheckTime)
         {

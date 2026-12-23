@@ -17,6 +17,10 @@
 
 [왕관 보스 도트 외형과 사망 표정](기록/2026-12-21-BOSS-PIXEL-SPRITES.md) · `StageBossSlime`이 보라색 도트 몸체와 둥근 눈을 사용한다. 사망 시 같은 도트 스타일의 감긴 눈과 입을 표시한다.
 
+## 플레이 피드백
+
+- **예상 밖 클리어 제보** — 연속 사냥 중 게임이 클리어됐다는 보고가 있다. `Stage.cs`에서 확인한 종료 사유는 사망과 보스전 시간 초과다. 발생 레벨과 구역, 보스 처치 여부, 표시 문구를 기록하고 다음 구역으로 이어졌는지 실제 정산 화면이 열렸는지 확인한다. 아직 재현하지 못했다.
+
 ## 수정 안내
 
 [Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `BossLevelInterval`이 등장 레벨의 간격이고 `_bossFightDuration`은 전투 제한 시간(초)이다. [EnemySpawner](../../../Assets/Scripts/Enemy/EnemySpawner.cs)의 `TrySpawnBoss`는 `_bossMinDistance`와 `_bossMaxDistance` 사이에서 생성 위치를 찾는다.

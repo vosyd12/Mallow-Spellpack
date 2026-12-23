@@ -3,10 +3,11 @@
 ## 구현 현황
 
 - [x] 키보드·가상 조이스틱 이동과 기본 공격 자동 발사, 적 추적·도약과 일반 슬라임의 접촉 피해를 연결했다.
+- [x] 일반 공격 적중에 [전용 Local Volume](../../../Assets/Settings/ImpactVolumes/BasicAttackHit.asset)을 연결했다. 물방울은 스킬 전용 효과를 유지한다. 실제 밝기는 확인 대기다.
 - [x] [EnemySpawner](../../../Assets/Scripts/Enemy/EnemySpawner.cs)는 일반 슬라임 6속성 × 3크기를 사용한다. 화면 밖 생성 위치를 찾고 일반 적 상한과 [보스 자리](../보스/README.md)를 별도로 계산한다.
 - [x] [플레이어 타격](../../../Assets/Scripts/Enemy/Enemy.cs)은 공격 보정 후 실제 HP 손실을 기준으로 생명력을 흡수한다. 방어·회피·재생과 보호막은 [Player](../../../Assets/Scripts/Player/Player.cs)에서 처리한다.
 - [x] 피격 정지, 체력바·피해 숫자, [경험치 구슬](../레벨업/README.md), 슬라임 착지와 식생 반응을 연결했다.
-- [x] Android·iOS에서 플레이어 HP가 줄면 기기가 진동한다. 사망 타격도 포함하며 회피·보호막 차단은 제외한다. `Player`의 `Vibrate On Damage`로 켜고 끈다. 실기기 진동은 확인 대기다.
+- [x] Android·iOS에서 HP가 줄면 [모바일 피격 진동](모바일-피격-진동.md)을 요청한다. 사망 타격도 포함하며 회피·보호막 차단은 제외한다. 최초 값은 `Player`의 `Vibrate On Damage`를 따른다. [인게임 설정창](../모바일UI/README.md#구현-현황)에서 선택하면 `PlayerPrefs`의 `Mallow.Settings.VibrateOnDamage`에 저장한다. 실기기 진동과 재실행 후 복원은 확인 대기다.
 - [ ] 자동 공격의 표적 선택과 적의 거리 유지·도약 전환을 다듬는다.
 - [ ] 광역·단일 공격 피해, 플레이어·적·보스 전투 수치와 HitStop 조정이 남았다.
 
@@ -21,6 +22,10 @@
 2026-12-21 [기본 공격 투사체 발광](기록/2026-12-21-BASIC-ATTACK-GLOW.md#경험치-구슬과-기본-공격-구분) · 탄환은 연한 주황색 본체, 짧은 주황색 꼬리와 명중 불꽃으로 표시한다. `BulletBody.mat`와 `BulletGlow.mat`에서 본체와 파티클 발광을 각각 조절한다.
 
 2026-12-21 [전투 시인성과 환경 그림자](../../기록/2026-12-21-COMBAT-VISUAL-IMPLEMENTATION.md) · 1차 적용과 검증 기록
+
+## 플레이 피드백
+
+- **성장 제안** — 기본 공격 자체를 강화할 수 있는 선택지를 추가하자는 의견이다. 강화 방식과 수치는 미정이다.
 
 ## 수정 안내
 

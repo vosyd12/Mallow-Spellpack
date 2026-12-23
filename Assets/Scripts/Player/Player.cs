@@ -25,6 +25,9 @@ public class Player : MonoBehaviour
     [SerializeField]
     private bool _vibrateOnDamage = true; // HP가 줄었을 때 모바일 기기 진동을 사용할지 결정한다.
 
+    private const string VibrationKey = "Mallow.Settings.VibrateOnDamage"; // 기기에 저장하는 진동 선택값의 키다.
+    public bool VibrateOnDamage => _vibrateOnDamage; // 설정창이 열릴 때 표시할 현재 값이다.
+
     [SerializeField]
     private HealthBar _healthBar;
 
@@ -60,6 +63,7 @@ public class Player : MonoBehaviour
     public Enemy Target => _target;
     public int MaxHP => _player.MaxHP;
     public int RunGold { get; private set; }
+    public int LevelUpScore { get; private set; } // 이번 판에 확정한 점수 카드의 합계로 구역 이동 시 유지한다.
 
     public bool IsDead { get; private set; }
     public bool IsLevelUpCardOpen { get; private set; }
@@ -81,8 +85,11 @@ public class Player : MonoBehaviour
     public event Action Damaged;
     public event Action Died;
 
+    // 저장된 진동 설정과 전투에 필요한 컴포넌트 및 이동 입력을 준비한다.
     private void Awake()
     {
+        // 최초 실행에는 Inspector 값을 사용하고 이후에는 사용자가 고른 값을 복구한다.
+        _vibrateOnDamage = PlayerPrefs.GetInt(VibrationKey, _vibrateOnDamage ? 1 : 0) != 0;
         _levelExp = StartingLevelExp;
         _rd = GetComponent<Rigidbody2D>();
         _playerSkill = GetComponent<PlayerSkill>();
@@ -92,6 +99,14 @@ public class Player : MonoBehaviour
         {
             Debug.LogError("프로젝트 입력 에셋의 Player/Move를 확인하세요.", this);
         }
+    }
+
+    // useVibration은 실제 HP 손실 시 진동을 허용할지 결정하는 설정창 선택값이다.
+    public void SetVibrateOnDamage(bool useVibration)
+    {
+        _vibrateOnDamage = useVibration;
+        PlayerPrefs.SetInt(VibrationKey, useVibration ? 1 : 0);
+        PlayerPrefs.Save();
     }
 
     public void InitializeRun(PlayerState startingState)
@@ -115,6 +130,7 @@ public class Player : MonoBehaviour
         _experienceRemainder = 0;
         _levelExp = StartingLevelExp;
         RunGold = 0;
+        LevelUpScore = 0;
         _isInitialized = true;
 
         _healthBar.SetHealth(_player.HP, _player.MaxHP);
@@ -122,11 +138,13 @@ public class Player : MonoBehaviour
         ProgressionChanged?.Invoke();
     }
 
+    // 행동 가능한 전투 프레임에서만 회복, 대상 탐색과 이동 입력을 갱신한다.
     private void Update()
     {
         UpdateShieldEffect();
 
-        if (!CanAct || IsLevelUpCardOpen)
+        // 설정창이 열려 있는 동안 키보드 이동과 자동 공격 대상 갱신도 멈춘다.
+        if (!CanAct || IsLevelUpCardOpen || Time.timeScale <= 0f)
         {
             _moveVelocity = Vector2.zero;
             return;
@@ -377,6 +395,14 @@ public class Player : MonoBehaviour
         _playerInfo.SetInfo(_player.Level, _player.Exp, _levelExp);
     }
 
+    // amount는 확정한 카드의 고정 점수다. 영구 강화 포인트 환산은 회차 종료 시 처리한다.
+    public void AddLevelUpScore(int amount)
+    {
+        if (IsLevelUpCardOpen && amount > 0)
+            LevelUpScore += amount;
+    }
+
+    // 스킬을 모두 강화한 뒤에도 경험치를 소비하고 점수 카드를 선택할 수 있게 한다.
     public void TryLevelUp()
     {
         if (!CanAct || 
@@ -386,9 +412,8 @@ public class Player : MonoBehaviour
             return;
         }
 
-        // 선택할 카드가 없으면 경험치와 레벨을 보존한다.
-        if (_playerSkill == null || 
-            !_playerSkill.HasAvailableUpgrade)
+        // 카드 후보를 공급할 컴포넌트 자체가 누락된 경우만 진행을 막는다.
+        if (_playerSkill == null)
         {
             return;
         }

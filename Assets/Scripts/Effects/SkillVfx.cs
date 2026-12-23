@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 // 전투 판정과 분리된 씬 전용 효과. 지속 시간은 전투 시간에 맞춘다.
@@ -19,6 +20,67 @@ public sealed partial class SkillVfx : MonoBehaviour
     private float _stormEnd; // 전투 시간 기준으로 음영이 사라질 시각(초)
     [SerializeField] private ParticleSystem _sparks;
     [SerializeField] private Light2D[] _lights;
+    [Header("Impact Local Volumes")]
+    [SerializeField, Range(0f, 1f)] private float _flashWeight = .32f; // 조명 한 개가 후처리에 기여하는 최대 비율이다.
+    [SerializeField] private VolumeProfile _slashProfile; // 화염 참격 중앙 불꽃
+    [SerializeField] private VolumeProfile _emberProfile; // 번지는 불씨의 연쇄 폭발
+    [SerializeField] private VolumeProfile _bubbleProfile; // 비눗방울 파열
+    [SerializeField] private VolumeProfile _stormProfile; // 낙뢰 착탄
+    [SerializeField] private VolumeProfile _heatProfile; // 화염 장판의 열기 파동
+    [SerializeField] private VolumeProfile _trapProfile; // 마력의 함정 폭발
+    [SerializeField] private VolumeProfile _splashProfile; // 물방울 적중
+    [SerializeField] private VolumeProfile _shieldProfile; // 보호막 생성
+    [SerializeField] private VolumeProfile _breakProfile; // 보호막 파괴
+    private Volume[] _flashVolumes; // 조명과 같은 순서로 보관해 동시 타격도 각각 감쇠한다.
+    [Header("일반 공격과 경험치 구슬")]
+    [SerializeField] private LocalPulse _attackPulse; // 일반 탄환의 적중 위치에서만 재생한다.
+    [SerializeField] private LocalPulse _pickupPulse; // 실제 경험치 획득 연출과 동시에 재생한다.
+
+    // 자주 겹치는 두 효과는 스킬 조명을 밀어내지 않도록 각각 전용 볼륨 하나를 재사용한다.
+    [System.Serializable]
+    private sealed class LocalPulse
+    {
+        [SerializeField] private Volume _volume; // 씬에 배치한 프로필과 영역을 사용하는 로컬 볼륨
+        [SerializeField, Range(0f, 1f)] private float _peak; // 시작 순간에 적용할 최대 비중
+        [SerializeField, Min(.01f)] private float _duration; // 전투 시간을 기준으로 감쇠하는 초
+        private float _end; // 마지막 재생이 끝나는 게임 시각
+
+        // position은 가장 최근에 이펙트가 발생한 전장 좌표다.
+        public void Play(Vector2 position)
+        {
+            _volume.transform.position = position;
+            _end = Time.time + _duration;
+            _volume.weight = _peak;
+        }
+
+        // 연속 발생 시 비중을 누적하지 않고 마지막 발생 시각부터 다시 감쇠한다.
+        public void Tick()
+        {
+            if (_end <= 0f)
+                return;
+
+            float remaining = Mathf.Clamp01((_end - Time.time) / _duration); // 남은 수명의 비율
+            _volume.weight = _peak * remaining * remaining;
+            if (remaining <= 0f)
+                _end = 0f;
+        }
+
+        // 씬 이탈이나 연출 중단 시에는 남은 시간을 취소한다.
+        public void Stop()
+        {
+            _end = 0f;
+            if (_volume)
+                _volume.weight = 0f;
+        }
+    }
+
+    // position은 스킬 탄환을 제외한 일반 공격의 충돌 지점이다.
+    public void BasicHit(Vector2 position) => _attackPulse.Play(position);
+
+    // position은 흡수가 완료된 구슬의 마지막 위치다.
+    public void CollectOrb(Vector2 position) => _pickupPulse.Play(position);
+
+    [Header("Effect Pool")]
     [SerializeField, Range(32, 240)] private int _capacity = 128;
     [SerializeField, Range(0f, 1f)] private float _density = 1f;
 
@@ -88,6 +150,7 @@ public sealed partial class SkillVfx : MonoBehaviour
         public Vector2 Size, Origin, Drift;
     }
 
+    // 스프라이트와 타격 조명의 로컬 볼륨을 한 번씩 찾아 재사용한다.
     private void Awake()
     {
         _properties = new MaterialPropertyBlock();
@@ -100,6 +163,21 @@ public sealed partial class SkillVfx : MonoBehaviour
             _funnel[i] = _sprites["tornado" + i];
         }
         _lightEnds = new float[_lights.Length];
+
+        // 같은 오브젝트의 3D 트리거와 볼륨이 조명의 위치와 크기를 그대로 따른다.
+        _flashVolumes = new Volume[_lights.Length];
+        for (int i = 0; i < _lights.Length; i++) // i는 공유 조명의 슬롯 번호다.
+        {
+            if (!_lights[i].TryGetComponent(out Volume volume) || volume.isGlobal ||
+                !_lights[i].TryGetComponent<BoxCollider>(out _))
+            {
+                Debug.LogError("Impact Light의 Local Volume과 BoxCollider를 확인하세요.", _lights[i]);
+                continue;
+            }
+
+            _flashVolumes[i] = volume;
+            volume.weight = 0f;
+        }
     }
 
     private void OnEnable() => Current = this;
@@ -107,6 +185,8 @@ public sealed partial class SkillVfx : MonoBehaviour
     // 장면 전환이나 연출 중단 시 카메라에 남을 수 있는 음영도 함께 해제한다.
     private void OnDisable()
     {
+        _attackPulse.Stop();
+        _pickupPulse.Stop();
         _stormEnd = 0f;
         _sky = null;
         if (_stormShade != null)
@@ -123,6 +203,9 @@ public sealed partial class SkillVfx : MonoBehaviour
             if (layer.Image) layer.Image.enabled = false;
         foreach (Light2D lamp in _lights)
             if (lamp) lamp.enabled = false;
+        // 조명과 별개로 렌더러에 등록된 볼륨도 즉시 정지한다.
+        foreach (Volume volume in _flashVolumes) // volume은 비활성화할 조명 슬롯의 후처리다.
+            if (volume) volume.weight = 0f;
         if (_sparks) _sparks.Clear();
     }
 
@@ -197,6 +280,9 @@ public sealed partial class SkillVfx : MonoBehaviour
     // 전투 시간에 맞춰 화면 음영과 개별 효과의 밝기, 위치, 수명을 갱신한다.
     private void LateUpdate()
     {
+        // 전투가 멈추면 두 볼륨도 현재 밝기를 유지한다.
+        _attackPulse.Tick();
+        _pickupPulse.Tick();
         UpdateBrightness();
         UpdateStormShade();
         // 여러 타격이 겹쳐도 마법사 주변만 투명해지도록 셰이더에 위치를 전달한다.
@@ -208,8 +294,12 @@ public sealed partial class SkillVfx : MonoBehaviour
         for (int i = 0; i < _lights.Length; i++)
         {
             if (!_lights[i].enabled) continue;
+            // t는 섬광의 남은 수명 비율이다. fade는 중첩 보정까지 반영한 밝기다.
             float t = Mathf.Clamp01((_lightEnds[i] - Time.time) / .22f);
-            _lights[i].intensity = .72f * t * t * _brightness;
+            float fade = t * t * _brightness;
+            _lights[i].intensity = .72f * fade;
+            if (_flashVolumes[i])
+                _flashVolumes[i].weight = _flashWeight * fade;
             if (t <= 0f) _lights[i].enabled = false;
         }
 
@@ -269,15 +359,22 @@ public sealed partial class SkillVfx : MonoBehaviour
     }
 
     // pos는 착탄점, color는 색상, size는 월드 크기, count는 불꽃 수, glow는 후광과 전기 발광 배율이다.
-    private void Flash(Vector2 pos, Color color, float size, int count, float glow = 1f)
+    // profile은 이번 섬광에만 사용할 후처리 설정이다. 효과가 바뀌면 같은 슬롯에 다시 지정한다.
+    private void Flash(Vector2 pos, Color color, float size, int count, VolumeProfile profile, float glow = 1f)
     {
         // 낙뢰의 순간 발광만 키우고 다른 스킬과 공유하는 조명은 기존 밝기를 유지한다.
         Draw("dust",pos,size*1.55f,.27f,.55f * glow,.32f,order:13,material:_halo,tint:color);
         Draw("IonBurst",pos,size,.21f,.52f * glow,.52f,spin:50f,material:_ion,tint:color);
         Sparks(pos,color,count);
         if (_lights.Length == 0) return;
-        int i = _lightIndex++ % _lights.Length;
-        Light2D lamp = _lights[i];
+        // 가장 오래된 슬롯부터 재사용하고 프로필 원본의 값은 변경하지 않는다.
+        int i = _lightIndex++ % _lights.Length; // 이번 섬광이 사용할 슬롯 번호
+        Light2D lamp = _lights[i]; // 착탄 위치에 표시할 조명
+        if (_flashVolumes[i])
+        {
+            _flashVolumes[i].sharedProfile = profile;
+            _flashVolumes[i].weight = _flashWeight * _brightness;
+        }
         lamp.transform.position = pos;
         lamp.color = color;
         lamp.transform.localScale = Vector3.one * Mathf.Clamp(size * .43f, .6f, 1.6f);
@@ -311,7 +408,7 @@ public sealed partial class SkillVfx : MonoBehaviour
                     float a = (heading + angle*i/8) * Mathf.Deg2Rad;
                     Vector2 edge = pos + new Vector2(Mathf.Cos(a),Mathf.Sin(a))*radius*.94f;
                     if (i == 4) Accent(edge,.95f,Fire,level);
-                    if (i == 0) Flash(edge,Fire,2f,8+level);
+                    if (i == 0) Flash(edge,Fire,2f,8+level,_slashProfile);
                     else Sparks(edge,Gold,2+level,1.8f);
                 }
                 break;
@@ -319,14 +416,14 @@ public sealed partial class SkillVfx : MonoBehaviour
                 Draw("burst0",pos,diameter,.43f,frames:_burst,priority:Priority.Hit);
                 Accent(pos,radius,Fire,level);
                 Draw("firepulse",pos,diameter,.33f,.9f,.82f);
-                Flash(pos,Fire,diameter*(.7f+.1f*Mathf.Min(chain,4)),12+level*2);
+                Flash(pos,Fire,diameter*(.7f+.1f*Mathf.Min(chain,4)),12+level*2,_emberProfile);
                 break;
             case "FloatingBubble":
                 Draw("bubble",pos,radius,.12f,.8f,.63f,style:4,priority:Priority.Hit);
                 Draw("pop",pos,diameter*1.24f,.36f,1,.72f,spin:80,priority:Priority.Hit);
                 Accent(pos,radius,Water,level);
                 Draw("wind",pos,diameter,.24f,.86f,.6f);
-                Flash(pos,Water,diameter,12+level*2);
+                Flash(pos,Water,diameter,12+level*2,_bubbleProfile);
                 break;
             case "LightningStorm":
                 // length는 착탄점부터 화면 상단까지 줄기가 이어질 월드 길이다.
@@ -334,7 +431,7 @@ public sealed partial class SkillVfx : MonoBehaviour
                 Draw("stroke",pos+Vector2.up*length*.5f,5f,.23f,height:length,priority:Priority.Essential,value:_stormGlow);
                 // 번개 줄기와 착탄 섬광만 남기고 타격 범위 안의 선과 회전 무늬는 생략한다.
                 DrawStormCircle(pos, radius, .42f, new Color(.15f, .58f, 1f));
-                Flash(pos,Volt,diameter,12+level,_stormGlow);
+                Flash(pos,Volt,diameter,12+level,_stormProfile,_stormGlow);
                 break;
         }
     }
@@ -448,7 +545,7 @@ public sealed partial class SkillVfx : MonoBehaviour
     public void Heat(Vector2 pos, float radius)
     {
         Draw("firepulse",pos,radius*2.14f,.32f,.9f,.44f,priority:Priority.Hit);
-        Flash(pos,Fire,radius*1.6f,9);
+        Flash(pos,Fire,radius*1.6f,9,_heatProfile);
         for (int i=-1; i<=1; i++)
             Draw("ember",pos+new Vector2(i*radius*.48f,.22f),1.3f,.36f,.74f,.26f,90+i*9);
     }
@@ -466,7 +563,7 @@ public sealed partial class SkillVfx : MonoBehaviour
     {
         Draw("magic",pos,radius*2.2f,.36f,1,.86f,priority:Priority.Hit);
         Draw("dust",pos+Vector2.up*radius,radius,.34f,.9f,.4f,material:_halo,tint:Magic,height:radius*3.4f);
-        Flash(pos,Magic,2*radius,24);
+        Flash(pos,Magic,2*radius,24,_trapProfile);
     }
 
     // 돌조각과 나뭇잎은 짧은 포물선을 그리며 감속한다. 원본 스프라이트를 재사용한다.
@@ -505,7 +602,7 @@ public sealed partial class SkillVfx : MonoBehaviour
     {
         Draw("splash",pos,2.5f*radius,.35f,1,.78f,spin:45,priority:Priority.Hit);
         Draw("puddle",pos,2.14f*radius,.65f,.55f,.67f,order:2);
-        Flash(pos,Water,1.6f*radius,16);
+        Flash(pos,Water,1.6f*radius,16,_splashProfile);
     }
 
     public void Shield(Transform owner, float life, int absorption)
@@ -515,7 +612,7 @@ public sealed partial class SkillVfx : MonoBehaviour
         _absorption = absorption;
         _shield = Draw("shield",owner.position,1.9f,life,.18f,order:14,anchor:owner);
         _cracks = Draw("dust",owner.position,1.83f,life,0,spin:12,material:_fracture,tint:Gold,anchor:owner);
-        Flash(owner.position,Gold,1.8f,15);
+        Flash(owner.position,Gold,1.8f,15,_shieldProfile);
     }
 
     public void Block(Vector2 pos, int remaining)
@@ -529,7 +626,7 @@ public sealed partial class SkillVfx : MonoBehaviour
         if (remaining <= 0)
         {
             Scatter(pos,1.74f,true);
-            Flash(pos,Gold,2.6f,32);
+            Flash(pos,Gold,2.6f,32,_breakProfile);
         }
         else Sparks(pos,Gold,8);
     }

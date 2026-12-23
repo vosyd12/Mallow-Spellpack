@@ -220,7 +220,7 @@ public class ExperienceOrbSpawner : MonoBehaviour
         return false;
     }
 
-    // 구슬을 활성 목록에서 제거하고 획득 여부에 따라 반환 시점을 결정한다.
+    // orb는 활성 목록에서 제거할 구슬이다. 획득 여부에 따라 반환 시점을 결정한다.
     private void ReleaseOrb(ExperienceOrb orb)
     {
         // 이미 반환된 구슬은 중복 처리하지 않는다.
@@ -239,6 +239,8 @@ public class ExperienceOrbSpawner : MonoBehaviour
             // 동시에 여러 구슬을 획득해도 발광 효과가 과도하게 겹치지 않도록 한다.
             if (playPickupEffects)
             {
+                    // 기존 획득 연출의 간격을 공유해 한꺼번에 흡수해도 화면 밝기가 누적되지 않는다.
+                    SkillVfx.Current?.CollectOrb(orb.transform.position);
                 _nextPickupEffectTime =
                     Time.time + _pickupEffectInterval;
             }

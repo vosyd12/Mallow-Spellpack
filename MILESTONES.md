@@ -48,12 +48,16 @@
 | LOBBY-UI-INTERACTIONS | 검토 | [포인트·카드 아이콘, 획득 결과, 창 닫기와 슬롯 맞교환 피드백](문서/기능/영구강화/기록/구현기록.md#d1209-8-2) |
 | INGAME-COMBAT-EXPANSION | 검토 | [적 성장·피해 표시](문서/기록/전투와성장.md#d1210-5) · [슬라임 공격·발사점 HDR·기본 공격](문서/기록/2026-12-18-PROJECT-ISSUES.md#전투-연출) |
 | PLAYER-DEPTH | 제안 | [마법사의 그림자와 셰이더 명암](문서/기록/2026-12-18-PROJECT-ISSUES.md#플레이어-외형과-식생) |
-| INGAME-CONTROL-HUD | 검토 | [조이스틱 개선과 전투 중 포인트 표시](문서/기록/2026-12-18-PROJECT-ISSUES.md#조작과-전투-hud) |
+| INGAME-CONTROL-HUD | 검토 | [조이스틱 확대 후 실기기 확인·뒤로가기·일시정지·설정](문서/기능/모바일UI/README.md#플레이-피드백) · [전투 중 포인트 표시](문서/기록/2026-12-18-PROJECT-ISSUES.md#조작과-전투-hud) |
+| CARD-INPUT | 검토 | [성장 카드 클릭 장착·해제와 드래그 판정](문서/기능/영구강화/README.md#플레이-피드백) |
+| RUN-PROGRESSION | 검토 | [클리어 제보 확인](문서/기능/보스/README.md#플레이-피드백) · [Lv.25 이후 콘텐츠와 선택 시간](문서/기능/레벨업/README.md#플레이-피드백) |
+| COMBAT-GROWTH | 제안 | [기본 공격 강화](문서/기능/자동전투/README.md#플레이-피드백) · [스킬 교체·합성·생명력 흡수 분리](문서/기능/스킬/README.md#플레이-피드백) |
+| PLAYER-SKIN | 제안 | [외계인 스킨](문서/기능/아트표현/README.md#플레이-피드백) 또는 [장비 시스템](문서/기능/장비배낭/README.md#플레이-피드백) |
 | PLAYER-3D | 보류 | [플레이어만 3D로 제작하는 안 · 지정 PC 한정](GAME_DESIGN.md#플레이어와-모션) |
 | INGAME-POST-PROCESSING | 검토 | [기존 Bloom, 색 보정과 비네트 비교안](문서/기록/2026-12-11-MEADOW-LAYOUT-AND-POST-PROCESSING.md#후처리-비교안) |
 | MEADOW-SPRITE-RENDERERS | 보류 | [1차 빌드 후 식생 그림자 통합 효과 측정](문서/기능/아트표현/기록/2026-12-14-MEADOW-BALANCE.md#spriterenderer-개선-후보) |
 | MEADOW-EXPANSION | 검토 | [화면 비율별 모서리 생성과 나무 우회 이동](문서/기능/아트표현/기록/2026-12-14-MEADOW-BALANCE.md#변경-전-실행-결과) |
-| AUDIO-PRODUCTION | 검토 | [씬 배분·재생 방식·신규 스킬·경험치·UI 효과음](문서/기능/사운드/README.md#제작과-unity-적용-검토) |
+| AUDIO-PRODUCTION | 검토 | [소리 미출력 제보](문서/기능/사운드/README.md#플레이-피드백) · [씬 배분·재생 방식·신규 스킬·경험치·UI 효과음](문서/기능/사운드/README.md#제작과-unity-적용-검토) |
 | AUDIO-HIT | 보류 | [플레이어·슬라임 피격음](GAME_DESIGN.md#2026-12-10-사운드-제작-방향) |
 | WIND-RANGE-CARD | 제안 | [바람 장막 범위 증가 패시브 카드](GAME_DESIGN.md#경험치와-스킬) |
 | SKILL-PROGRESSION | 보류 | [5스테이지 검증 후 정식 스킬 트리·환생·별도 던전 검토](GAME_DESIGN.md#장기-성장과-콘텐츠) |

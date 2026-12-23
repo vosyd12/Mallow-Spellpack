@@ -14,6 +14,8 @@ public class HealthBar : MonoBehaviour
     [SerializeField]
     private GameObject _visualRoot;
 
+    [SerializeField] private bool _alwaysVisible; // 플레이어만 생존 중 체력바를 유지하고 적은 기존 피격 표시를 사용한다.
+
     [SerializeField]
     private float _damageDelay = 0.2f;
 
@@ -28,6 +30,7 @@ public class HealthBar : MonoBehaviour
         Hide();
     }
 
+    // 피해 잔상은 공통으로 갱신하고 임시 표시 모드에만 숨김 시간을 적용한다.
     private void Update()
     {
         if (!_visualRoot.activeSelf)
@@ -51,6 +54,12 @@ public class HealthBar : MonoBehaviour
             return;
         }
 
+        // 상시 표시 중에는 잔상이 사라져도 체력바를 유지한다.
+        if (_alwaysVisible)
+        {
+            return;
+        }
+
         _holdTimer -= Time.deltaTime;
         if (_holdTimer <= 0f)
         {
@@ -58,10 +67,16 @@ public class HealthBar : MonoBehaviour
         }
     }
 
-    // 생성·부활·최대 체력 변경 시 현재 표시 상태에서 체력값을 맞춘다.
+    // currentHP는 현재 체력, maxHP는 최대 체력이다. 초기화, 부활, 회복 때 두 막대를 맞춘다.
     public void SetHealth(int currentHP, int maxHP)
     {
-        float ratio = GetHealthRatio(currentHP, maxHP);
+        // 살아 있는 플레이어는 피격 전에도 회복량을 확인할 수 있게 한다.
+        if (_alwaysVisible)
+        {
+            _visualRoot.SetActive(currentHP > 0);
+        }
+
+        float ratio = GetHealthRatio(currentHP, maxHP); // 현재 체력 비율
 
         RoundedBarFill.SetAmount(_fill, ratio);
         RoundedBarFill.SetAmount(_damageFill, ratio);

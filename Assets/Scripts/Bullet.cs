@@ -56,6 +56,7 @@ public class Bullet : MonoBehaviour
         _rd.linearVelocity = direction.normalized * _flightSpeed;
     }
 
+    // other가 지정한 대상이면 타격 연출, 피해 판정과 스킬 후속 동작을 한 번 실행한다.
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_hasHit || _target == null) return;
@@ -81,6 +82,10 @@ public class Bullet : MonoBehaviour
                 transform.position, 
                 Quaternion.identity);
         }
+
+        // 같은 탄환을 사용하는 물방울은 자체 적중 볼륨이 있으므로 일반 공격만 보정한다.
+        if (!_element.HasValue && _damage > 0)
+            SkillVfx.Current?.BasicHit(hitPosition);
 
         // 실제 투사체의 진행 방향을 피격 반동에 사용한다.
         enemy.TakePlayerHit(_owner, _damage, hitDirection, _element);
