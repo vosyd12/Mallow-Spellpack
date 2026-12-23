@@ -1,5 +1,17 @@
 # 모바일 UI
 
+## 구현 현황
+
+- [x] [타이틀](../../../Assets/Scenes/TitleScene.unity)에 숲 배경·캐릭터·페이지·조명과 PLAY 연출을 연결했다. [TitleMenu](../../../Assets/TitleScripts/TitleMenu.cs)가 로비 전환을 담당한다. 로비 직접 실행과 전투 복귀에는 타이틀 전환이 없다.
+- [x] 세로 화면에 플레이어 중심 카메라, 안전 영역, 터치 위치에 나타나는 조이스틱, 레벨업 카드와 하단 스킬 슬롯 5개를 배치했다.
+- [x] 상단에는 Lv와 경험치 바를 둔다. 기존 보스 등장 게이지·상단 체력바·회중시계를 제거하고 보스 위치와 마지막 5초 카운트다운은 유지했다.
+- [x] 슬롯에는 쿨다운과 레벨을 표시한다. [SkillSlotUI](../../../Assets/Scripts/UI/SkillSlotUI.cs)는 최대 레벨을 금색으로 구분한다.
+- [x] 피격 시 머리 위 체력바와 실제 HP 피해 숫자를 표시한다. [MallowRoundDigits.asset](../../../Assets/UI/TopHUD/DamageFeedback/MallowRoundDigits.asset)의 첫 적용은 사용자가 확인했다. 둥근 획과 숫자 간격, 외곽선 및 표시 크기를 조정한 버전은 플레이 확인 대기 중이다.
+- [ ] 골드 HUD와 전투 강화는 일부만 남아 있다. [IngameScene](../../../Assets/Scenes/IngameScene.unity)의 `StatsWindow`는 비활성이고 `StageInfo._goldText`와 `_goldImage`는 미할당이다. [골드 지급](../보상전리품/README.md#구현-현황)과 화면 갱신을 구분한다.
+- [ ] 스킬창 토글, 구역 번호 중앙 표시, 머리 위 체력바 등장·퇴장 보정과 피해 숫자의 일시정지 연동이 남았다.
+
+**확인 대기** — [보스 체력바 미할당 처리](문제해결/보스-체력바-미할당-참조-검사.md)의 예외 재발 여부. 카드 선택 화면의 상세 표시는 [레벨업](../레벨업/README.md)에서 관리한다.
+
 ## 수정 안내
 
 [타이틀 조명](기록/2026-12-22-TITLE-SCENE.md#타이틀-조명)의 전체 색감은 `TitleBloom.asset`, 개별 발광은 `Assets/UI/Title/Lighting/`의 머터리얼과 Animation Clip에서 조정한다.
@@ -51,7 +63,7 @@
 
 ## 후속 확인
 
-- 개선 대기 범위는 [스킬창 토글](../../../GAME_DESIGN.md#2026-12-18-인게임-hud-가독성), [카드 선택 상세 표시](../../../GAME_DESIGN.md#2026-11-22-레벨업-카드-연출)다.
+[스킬창 토글](../../../GAME_DESIGN.md#2026-12-18-인게임-hud-가독성) · [카드 선택 상세 표시](../레벨업/README.md#구현-현황)
 
 ## 이전 프로토타입 기록
 

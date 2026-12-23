@@ -1,6 +1,6 @@
 # 2026-12-22 마력의 함정 발광과 접촉 연출
 
-사용자 요청에 따라 최신 접촉 연출까지 [마일스톤](../../../../MILESTONES.md#스킬-확장과-속성-상성)에 구현 완료로 표시했다.
+사용자 요청에 따라 최신 접촉 연출까지 [마일스톤](../README.md#구현-현황)에 구현 완료로 표시했다.
 
 사용자 요청으로 대기 마법진의 스프라이트 지름을 약 1.13에서 2.0 유닛으로 키웠다. [PureTrap.prefab](../../../../Assets/Prefab/Effects/ElementalSkills/PureTrap.prefab)에서 Transform Scale X·Y를 `1.770833`으로 지정했다. `PureTrap.png`의 원본 폭 192px과 PPU 170을 기준으로 계산했다.
 

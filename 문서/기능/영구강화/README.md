@@ -1,10 +1,21 @@
 # 영구 강화
 
+## 구현 현황
+
+- [x] 창을 여는 동안 [LobbyWindowController](../../../Assets/LobbyScripts/Flow/LobbyWindowController.cs)가 메뉴 전환·출전·창 내부 조작을 막는다. 하단 메뉴는 눌림 연출만 재생한다. 창이 완전히 열리고 뽑기 잠금이 풀리면 선택할 수 있다. 잠금 중 버튼 반응은 플레이 확인 대기 중이다.
+- [x] [LobbyScene](../../../Assets/Scenes/LobbyScene.unity)에 체력·이동속도·공격력·방어력·체력 회복·회피·생명력 흡수 7종의 아이콘, 현재 수치와 임시 변경 버튼을 배치했다.
+- [x] [LobbyProgression](../../../Assets/LobbyScripts/Progression/LobbyProgression.cs)이 강화 저장과 이전 저장값 이관을 처리한다. 미리보기에서는 직접 강화만 계산한다.
+- [x] 강화 저장 성공 시 입자와 빛의 고리, 별빛을 표시한다. 상단 포인트 아이콘의 후광 밝기는 [PointTokenLight.mat](../../../Assets/UI/Lobby/Style/PointTokenLight.mat)의 Intensity에서 조절한다.
+- [x] 성장 카드 17종의 뽑기와 중복 성장(최대 Lv.10), 목록에서 최대 3장 장착·교체를 연결했다. 경험치 흡수 범위와 점수 획득량 카드도 포함한다.
+- [x] 출전 시 저장한 능력치와 장착 보너스를 합쳐 [LobbyRunLauncher](../../../Assets/LobbyScripts/Flow/LobbyRunLauncher.cs)가 전투 플레이어에 전달한다. 사망 정산 후 남은 포인트에 보상이 더해진다.
+
+**확인 대기** — [출전 적용 누락 보고](문제해결/로비-능력치와-장착-카드-적용-누락-조사.md)는 직접 강화만, 카드만, 둘 다 적용한 조건을 구분해 재현해야 한다. 저장·전달 코드가 연결된 사실과 개별 조합의 실제 결과는 구분한다.
+
 ## 수정 안내
 
 [장착 카드와 출전 전환](기록/2026-12-22-LAUNCH-TRANSITION.md)은 카드 목록의 `LobbyCardSlot`과 `LobbyRunLauncher`에서 처리한다. 저장 성공 후 `PageDepart`를 재생한다.
 
-[로비 팝업과 출전 버튼](../모바일UI/기록/2026-12-22-SPELLBOOK-UI.md)은 `LobbyScene`에서, 보유 카드 행은 `LobbyOwnedCard.prefab`에서 수정한다. 세 팝업 모두 Play Mode에서 확인했다.
+[로비 팝업과 출전 버튼](../모바일UI/기록/2026-12-22-SPELLBOOK-UI.md)은 `LobbyScene`에서, 보유 카드 행은 `LobbyOwnedCard.prefab`에서 수정한다. 세 팝업의 글자 확대와 중앙 정렬, 저장 효과와 포인트 후광은 Play Mode 확인 대기 중이다.
 
 [로비 외곽선과 그림자](기록/2026-12-22-LOBBY-STAT-DATA.md#로비-외곽선과-그림자)는 로비 전용 TMP 머터리얼에서 조정한다. 상단 제목은 `LobbyHeading.mat`, 포인트 숫자는 씬 내장 Points를 사용한다.
 

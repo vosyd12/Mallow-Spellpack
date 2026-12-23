@@ -75,7 +75,7 @@ Notion 재인증이 필요해 원안과의 일치는 미확인이다. [Lucide](h
 
 PowerShell로 그림마다 외곽을 찾아 연결된 바깥 배경만 제거하고 `Assets/UI/Lobby/PixelIcons`에 저장했다. 능력치 7행의 Image 색상을 파란색에서 흰색으로 바꿔 원색을 유지했다. 기존 PNG는 보존했다. 개별 PNG를 배경 위에 모아 잘림을 확인하고, 저장 파일에서 24개 아이콘의 고유 참조와 카드 17종의 ID·효과·수치를 대조했다.
 
-Unity MCP 연결이 없어 씬 파일에 반영했다. Unity 컴파일, 실제 화면과 장착 후 전투는 미확인이다. 기존 [출전 적용 누락](../../../../BUG_REPORT.md#로비-스탯과-장착-카드의-출전-적용-누락)은 별도 확인 대상이다. 로컬 파일 SHA-256 앞 16자리는 `LobbyScene.unity` D18710312068308D, `LobbyCardDefinition.cs` 67305EF4C769F312, `SkillBehaviour.cs` D6CA27D4B4515F7E, `Player.cs` 09AC77B7A8114974, `ExperienceOrb.cs` 4610F69DA78018D2다.
+Unity MCP 연결이 없어 씬 파일에 반영했다. Unity 컴파일, 실제 화면과 장착 후 전투는 미확인이다. 기존 [출전 적용 누락](../문제해결/로비-능력치와-장착-카드-적용-누락-조사.md)은 별도 확인 대상이다. 로컬 파일 SHA-256 앞 16자리는 `LobbyScene.unity` D18710312068308D, `LobbyCardDefinition.cs` 67305EF4C769F312, `SkillBehaviour.cs` D6CA27D4B4515F7E, `Player.cs` 09AC77B7A8114974, `ExperienceOrb.cs` 4610F69DA78018D2다.
 
 ## 카드 뽑기 상단 마법사 제거
 

@@ -1,6 +1,6 @@
 # 2026-12-15 미구현 작업과 플레이어 제작 환경
 
-확정 기획이 검토 후보에만 연결되어 남은 작업을 찾기 어려웠다. [추가 기능](../../MILESTONES.md#추가-기능)에 동작별로 나누고, [제안·검토·보류](../../MILESTONES.md#추가개선-후보)는 따로 두었다. 기존 M1~M5의 구현 판정과 개발 순서는 바꾸지 않았다.
+확정 기획이 검토 후보에만 연결되어 남은 작업을 찾기 어려웠다. [추가 기능](이전-마일스톤.md#추가-기능)에 동작별로 나누고, [제안·검토·보류](../../MILESTONES.md#추가개선-후보)는 따로 두었다. 기존 M1~M5의 구현 판정과 개발 순서는 바꾸지 않았다.
 
 ## 플레이어 3D 작업 환경
 
@@ -17,7 +17,7 @@
 | 경험치 | [Enemy](../../Assets/Scripts/Enemy/Enemy.cs)가 처치 시 [Player.GainExperience](../../Assets/Scripts/Player/Player.cs)를 직접 호출 | 지급 시점을 수집 성공으로 옮기고 만료·일시정지·EXP 바·이월을 연결한다. [흡수 반경과 전환 시 처리](2026-12-11-EXPERIENCE-PICKUP.md)는 미정이다. |
 | 기존 스킬 | [화염 장판](../../Assets/Scripts/Skill/FireAreaSkill.cs)의 반경, [연쇄 번개](../../Assets/Scripts/Skill/LightningChainSkill.cs)의 대상 수, 흔적 (당시 경로 `Assets/Scripts/Skill/PureTrailMark.cs`)의 수명은 개별 설정값이다. [바람 돌풍](../../Assets/Scripts/Skill/WindPulseSkill.cs)은 반경이 성장한다. | 레벨별 변경과 물웅덩이를 연결한다. 돌풍 반경 증가를 바람 장막의 최종 성장안으로 간주하지 않는다. |
 | 보호막 | [EarthShieldSkill](../../Assets/Scripts/Skill/EarthShieldSkill.cs)은 지속 시간이 늘고 Player는 유효 시간 내 한 번 피격되면 보호막을 제거한다. | 레벨별 흡수량과 마지막 타격의 초과 피해 차단을 연결한다. |
-| 신규 스킬 | 기존 [카드 후보·획득 경로](../../Assets/Scripts/Effects/PlayerSkill.cs)와 개별 스킬을 구분한다. | [신규 6종과 전도 효과](../../MILESTONES.md#스킬-확장과-속성-상성)를 연결한다. 화염 참격의 공격 형태·성장과 슬롯 포화 시 후보 구성은 미정이다. |
+| 신규 스킬 | 기존 [카드 후보·획득 경로](../../Assets/Scripts/Effects/PlayerSkill.cs)와 개별 스킬을 구분한다. | [신규 6종과 전도 효과](../기능/스킬/README.md#구현-현황)를 연결한다. 화염 참격의 공격 형태·성장과 슬롯 포화 시 후보 구성은 미정이다. |
 | 상성 | [PlayerHitDamage.Resolve](../../Assets/Scripts/Player/PlayerHitDamage.cs)는 공격 측 보너스·치명타를 반영하고 반올림한다. 피격 적의 속성을 입력받지 않는다. | 공격 측 속성 보너스와 대상별 상성을 구분하고 최종값을 절삭한다. |
 
 ## 확인 범위

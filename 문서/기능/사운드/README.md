@@ -1,6 +1,13 @@
 # 사운드
 
-2026-12-15 [BGM 3곡과 기본 공격·기존 6종 효과음](../../../MILESTONES.md#사운드)은 제작 대상이다. [추가 후보](../../../MILESTONES.md#추가개선-후보)에서 재생 방식과 추가 효과음(`AUDIO-PRODUCTION`)은 검토, 플레이어·슬라임 피격음(`AUDIO-HIT`)은 보류로 구분한다.
+## 구현 현황
+
+- [ ] 타이틀·로비, 일반 전투, 보스전용 BGM 3곡의 제작과 씬별 재생 연결이 남아 있다. 배분은 검토안이다.
+- [ ] 기본 공격 및 기존 스킬 6종의 효과음을 제작하고 동작에 연결한다.
+
+세 게임 씬에서 `AudioListener`를 확인했다. `Assets`의 WAV·MP3·OGG 파일과 게임 씬·프리팹의 `AudioSource`는 찾지 못했다. 신규 스킬·경험치·UI 효과음은 [후보](../../../MILESTONES.md#추가개선-후보)이며 피격음은 보류 중이다.
+
+[추가 후보](../../../MILESTONES.md#추가개선-후보)에서 재생 방식과 추가 효과음은 `AUDIO-PRODUCTION`, 피격음은 `AUDIO-HIT`로 찾는다.
 
 2026-12-11 갱신. 음색과 제작 범위는 [사운드 제작 방향](../../../GAME_DESIGN.md#2026-12-10-사운드-제작-방향)을 따른다. 정적 확인에서 `IngameScene`의 `AudioListener`를 찾았다. `Assets`의 음원 파일과 씬·프리팹의 `AudioSource`는 조사 범위에서 확인되지 않았다. 음원 제작·청취·Unity 적용과 실기기 검증은 대기 중이다. [인게임 씬](../../../Assets/Scenes/IngameScene.unity) · [Notion 원문](https://app.notion.com/p/AI-432a9adf06de819dac10c7324bb9b0ac)
 

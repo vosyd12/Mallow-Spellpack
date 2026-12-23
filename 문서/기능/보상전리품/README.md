@@ -1,5 +1,15 @@
 # 보상전리품
 
+## 구현 현황
+
+- [x] 사망 또는 보스전 시간 초과 시 종료 원인을 표시하고 처치 점수를 정산한다. [Stage.prefab](../../../Assets/Prefab/Stage.prefab)에서 소형·중형·대형·보스 점수는 각각 1·3·5·10점이다.
+- [x] [ShowRunResult](../../../Assets/Scripts/Stage/Stage.cs)는 처치 점수 합계에 카드 보너스를 한 번만 적용한다. 스테이지 클리어 점수는 더하지 않는다. 최종 100점당 영구 강화 포인트 1개, 최소 1개를 지급한다.
+- [x] 정산창에서 추가 점수와 합계를 보여주고 확인하면 로비로 복귀한다. 포인트는 [영구 강화](../영구강화/README.md)에 누적한다.
+- [x] 전투 골드는 일반 적 10, 보스 100을 `Player.RunGold`에 더한다. 경험치와 영구 포인트는 별도로 처리한다.
+- [ ] [골드 표시와 사용](../모바일UI/README.md#구현-현황)은 지급 코드와 별개다. 현행 전투에서 골드를 차감하는 강화 경로는 확인되지 않았다.
+
+[보스 전용 보상](../보스/README.md#구현-현황)은 현재 처치 점수와 구분한다.
+
 ## 수정 안내
 
 [Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `ShowRunResult`에서 처치 점수에 장착 카드 보너스를 한 번 적용하고 `PermanentUpgradePoints.Add`로 포인트를 지급한다. 소형·중형·대형과 보스의 점수는 `Stage`의 `_smallSlimePoints`·`_mediumSlimePoints`·`_largeSlimePoints`·`_bossPoints`에서 조절한다.

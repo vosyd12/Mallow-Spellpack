@@ -16,7 +16,7 @@ Unity 6000.7.0f1에서 0.1프레임 간격으로 검사했다. 무릎 최대 로
 
 ## 이전 44프레임 작업
 
-2026-12-20 · 사용자는 걷기 중 다리 교차를 자연스럽게 보이게 하고 양쪽 부츠 앞코가 진행 방향을 향하게 해 달라고 요청했다. [기존 관찰](../../../../BUG_REPORT.md#마법사-walk의-무릎-윤곽과-부츠-방향)
+2026-12-20 · 사용자는 걷기 중 다리 교차를 자연스럽게 보이게 하고 양쪽 부츠 앞코가 진행 방향을 향하게 해 달라고 요청했다. [기존 관찰](../문제해결/마법사-걷기-무릎-겹침과-보폭-보정.md)
 
 `05_LegLeft.png`와 `06_LegRight.png`의 투명 여백을 잘라 `MageWalkSkinnedLegLeft.png`와 `MageWalkSkinnedLegRight.png`를 만들었다. 각 스프라이트에 고관절과 무릎의 2본 메시를 적용했다. [PlayerVisual.prefab](../../../../Assets/Prefab/Player/PlayerVisual.prefab)의 `Motion/MageRig/Pelvis` 아래 `ThighLeft/WalkSkinLeft`, `ThighRight/WalkSkinRight`에서 기존 허벅지·종아리 Transform을 참조한다. 스프라이트 원본은 보존했다.
 
