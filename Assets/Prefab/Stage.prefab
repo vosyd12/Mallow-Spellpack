@@ -63679,7 +63679,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _bossFightDuration: 30
   _runResultPanel: {fileID: 0}
   _smallSlimePoints: 1
   _mediumSlimePoints: 3

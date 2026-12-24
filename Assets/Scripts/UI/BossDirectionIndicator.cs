@@ -39,7 +39,7 @@ public sealed class BossDirectionIndicator : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-    // 사망과 시간 초과, 스테이지 전환에서 이전 대상을 해제한다.
+    // 사망과 스테이지 전환에서 이전 대상을 해제한다.
     public void Hide()
     {
         _target = null;

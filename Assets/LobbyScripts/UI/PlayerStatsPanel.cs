@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class PlayerStatsPanel : MonoBehaviour
 {
+    [SerializeField] private MenuVolumePulse _menuPulse; // 성공 시 재생할 로비 카메라의 로컬 볼륨
+
     [Serializable]
     private class StatRow
     {
@@ -187,6 +189,9 @@ public class PlayerStatsPanel : MonoBehaviour
         {
             return;
         }
+
+        // 저장 또는 획득이 확정된 경우에만 화면에 빛을 더한다.
+        _menuPulse.Play();
 
         if (_savedFeedback != null)
         {

@@ -930,7 +930,6 @@ MonoBehaviour:
   _animator: {fileID: 3440477401058657534}
   _titleText: {fileID: 2050706029609062569}
   _gameOverTitle: GAME OVER
-  _timeUpTitle: TIME UP
   _maxWaitDuration: 5
 --- !u!95 &3440477401058657534
 Animator:

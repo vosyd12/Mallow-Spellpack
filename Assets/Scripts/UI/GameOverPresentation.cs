@@ -19,9 +19,6 @@ public class GameOverPresentation : MonoBehaviour
     [SerializeField]
     private string _gameOverTitle = "GAME OVER";
 
-    [SerializeField]
-    private string _timeUpTitle = "TIME UP";
-
     [Header("연출 예외 처리")]
     [SerializeField, Min(1f)]
     private float _maxWaitDuration = 5f;    // 연출 완료 신호 최대 대기 시간
@@ -71,8 +68,8 @@ public class GameOverPresentation : MonoBehaviour
         ResetPresentation();
     }
 
-    // 종료 원인에 맞는 연출을 재생하고 결과창 표시 신호를 기다린다.
-    public IEnumerator Play(RunEndReason reason)
+    // 사망 연출을 재생하고 정산창 표시 신호를 기다린다.
+    public IEnumerator Play()
     {
         // 초기화되지 않았거나 이미 연출 중이면 중복 재생하지 않는다.
         if (!_isReady || _isPlaying)
@@ -85,8 +82,8 @@ public class GameOverPresentation : MonoBehaviour
 
         _presentationRoot.SetActive(true);
 
-        // 종료 원인에 따라 표시할 문구를 결정한다.
-        _titleText.text = GetTitle(reason);
+        // 사망 연출에는 Inspector의 게임 종료 문구를 사용한다.
+        _titleText.text = _gameOverTitle;
 
         // Animator에 필요한 상태가 없으면 정산 처리가 멈추지 않도록 종료한다.
         if (!_animator.isActiveAndEnabled ||
@@ -126,17 +123,6 @@ public class GameOverPresentation : MonoBehaviour
         }
 
         _isPlaying = false;
-    }
-
-    // 회차 종료 원인에 대응하는 제목을 반환한다.
-    private string GetTitle(RunEndReason reason)
-    {
-        return reason switch
-        {
-            RunEndReason.PlayerDeath => _gameOverTitle,
-            RunEndReason.BossTimeOut => _timeUpTitle,
-            _ => _gameOverTitle
-        };
     }
 
     // Animation Event에서 결과창을 표시할 시점에 호출한다.

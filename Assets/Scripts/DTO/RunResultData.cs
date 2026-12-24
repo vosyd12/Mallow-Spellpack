@@ -2,11 +2,9 @@
 public sealed class RunResultData
 {
     // 회차 종료 정보
-    public RunEndReason EndReason { get; }
     public int ReachedStage { get; }
     public float SurvivalTime { get; }
     public int ReachedLevel { get; }
-    public float? BossHealthRatio { get; }
 
     // 몬스터 종류별 처치 수와 획득 점수
     // 명명된 값 튜플
@@ -29,16 +27,11 @@ public sealed class RunResultData
         LargeSlime.Count +
         Boss.Count;
 
-    // 보스 잔여 체력을 표시할 수 있는지 확인한다.
-    public bool HasBossHealth => BossHealthRatio.HasValue;
-
     // 회차 종료 시 확정된 데이터를 전달받아 정산 정보를 생성한다.
     public RunResultData(
-        RunEndReason endReason,
         int reachedStage,
         float survivalTime,
         int reachedLevel,
-        float? bossHealthRatio,
         (int Count, int Score) smallSlime,
         (int Count, int Score) mediumSlime,
         (int Count, int Score) largeSlime,
@@ -48,11 +41,9 @@ public sealed class RunResultData
         int earnedPoints)
     {
         // 회차 종료 시점의 진행 상태를 저장한다.
-        EndReason = endReason;
         ReachedStage = reachedStage;
         SurvivalTime = survivalTime;
         ReachedLevel = reachedLevel;
-        BossHealthRatio = bossHealthRatio;
 
         // 몬스터 처치와 스테이지 클리어 결과를 저장한다.
         SmallSlime = smallSlime;

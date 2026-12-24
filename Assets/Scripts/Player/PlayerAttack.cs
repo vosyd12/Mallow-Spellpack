@@ -15,7 +15,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] 
     private Transform _firePos;
 
-    // 기존 기본 마법탄 피해 범위에는 초기 INT 보너스 5가 포함돼 있었다.
+    // 강화 전 기본 공격의 최소·최대 피해다. 공격력 보정은 PlayerHitDamage에서 계산한다.
     [SerializeField, Min(1)] 
     private int _baseMinDamage = 10;
     [SerializeField, Min(1)] 
@@ -122,13 +122,11 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-        int maxDamage = 
-            Mathf.Max(_baseMinDamage, _baseMaxDamage);
+        // 발사한 탄환에 저장할 기본 피해를 계산하고 적중 때까지 유지한다.
+        int damage = PlayerHitDamage.RollBasicAttack(
+            _baseMinDamage, _baseMaxDamage, _player.PlayerState.AttackPower);
 
-        int damage = 
-            UnityEngine.Random.Range(_baseMinDamage, maxDamage + 1) + _player.PlayerState.AttackPower;
-
-        Bullet bullet = Instantiate(
+        Bullet bullet = Instantiate( // 발사 위치에서 생성해 목표와 피해를 전달할 탄환
             _bulletPrefab,
             _firePos.position,
             Quaternion.identity);

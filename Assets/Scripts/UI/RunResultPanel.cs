@@ -16,8 +16,6 @@ public class RunResultPanel : MonoBehaviour
     [SerializeField]
     private TMP_Text _largeSlimeText;
     [SerializeField]
-    private TMP_Text _bossText;
-    [SerializeField]
     private TMP_Text _totalScoreText;
     [SerializeField]
     private TMP_Text _earnedPointsText;
@@ -31,8 +29,6 @@ public class RunResultPanel : MonoBehaviour
     private TMP_Text _totalKillsText;
     [SerializeField]
     private TMP_Text _reachedLevelText;
-    [SerializeField]
-    private TMP_Text _bossHealthText;
 
     [Header("결과창 연출")]
     [SerializeField]
@@ -89,12 +85,13 @@ public class RunResultPanel : MonoBehaviour
     }
 
     // 회차 종료 데이터를 표시하고 결과창 애니메이션을 시작한다.
+    // reachedStage, survivalTime, reachedLevel은 도달 구역, 생존 초, 최종 레벨이다.
+    // small, medium, large, boss는 크기별·보스별 처치 수와 점수다.
+    // bonusScore, totalScore, earnedPoints는 추가 점수, 최종 점수, 지급 포인트다.
     public void Show(
-        RunEndReason reason,
         int reachedStage,
         float survivalTime,
         int reachedLevel,
-        float? bossHealthRatio,
         (int Count, int Score) small,
         (int Count, int Score) medium,
         (int Count, int Score) large,
@@ -119,20 +116,16 @@ public class RunResultPanel : MonoBehaviour
         _smallSlimeText.text = FormatResult(small);
         _mediumSlimeText.text = FormatResult(medium);
         _largeSlimeText.text = FormatResult(large);
-        _bossText.text = FormatResult(boss);
 
-        // 종료 원인과 추가 정산 정보를 연결된 항목에 표시한다.
+        // 종료 제목이 연결된 경우 사망 문구를 표시한다.
         if (_resultTitleText != null)
         {
-            _resultTitleText.text =
-                reason == RunEndReason.BossTimeOut
-                    ? "TIME UP"
-                    : "GAME OVER";
+            _resultTitleText.text = "GAME OVER";
         }
 
         if (_survivalTimeText != null)
         {
-            int seconds = Mathf.FloorToInt(survivalTime);
+            int seconds = Mathf.FloorToInt(survivalTime); // 분과 초로 나눠 표시할 생존 시간
 
             _survivalTimeText.text =
                 $"{seconds / 60:00}:{seconds % 60:00}";
@@ -140,7 +133,7 @@ public class RunResultPanel : MonoBehaviour
 
         if (_totalKillsText != null)
         {
-            int totalKills = small.Count
+            int totalKills = small.Count // 보스 HP 표시와 무관하게 모든 처치를 합산한다.
                 + medium.Count
                 + large.Count
                 + boss.Count;
@@ -151,13 +144,6 @@ public class RunResultPanel : MonoBehaviour
         if (_reachedLevelText != null)
         {
             _reachedLevelText.text = $"Lv. {reachedLevel}";
-        }
-
-        if (_bossHealthText != null)
-        {
-            _bossHealthText.text = bossHealthRatio.HasValue
-                ? $"{bossHealthRatio.Value * 100f:0.#}%"
-                : "-";
         }
 
         StartCoroutine(PlayResultRoutine(totalScore, earnedPoints, bonusScore));
