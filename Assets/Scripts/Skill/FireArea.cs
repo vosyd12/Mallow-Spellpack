@@ -118,12 +118,8 @@ public class FireArea : MonoBehaviour
                 continue;
             }
 
-            Enemy enemy = hit.GetComponentInParent<Enemy>();
-
-            if (enemy == null ||
-                !enemy.isActiveAndEnabled ||
-                !enemy.CanAct ||
-                !_damagedEnemies.Add(enemy))
+            // 이번 피해 주기에 같은 적의 충돌체가 여럿 잡혀도 enemy는 한 번만 타격한다.
+            if (!SkillCast.TryGetEnemy(hit, out Enemy enemy) || !_damagedEnemies.Add(enemy))
             {
                 continue;
             }

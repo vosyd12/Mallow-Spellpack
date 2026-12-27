@@ -39,22 +39,28 @@ public partial class WaterPuddle : MonoBehaviour
         Destroy(gameObject, duration);
     }
 
-    // 활성화된 웅덩이를 공통 범위 조회에 등록한다.
-    // 각 적의 피해 검사와 분리해 웅덩이마다 한 번만 번쩍인다.
+    // 낙뢰 중심 center와 반경 radius가 웅덩이에 닿는지 검사하고 연출용 월드 반경을 돌려준다.
+    private bool OverlapsStrike(Vector2 center, float radius, out float puddleRadius)
+    {
+        puddleRadius = Mathf.Sqrt(_radiusSquared);
+        float reach = radius + puddleRadius; // 두 원이 닿을 수 있는 최대 중심 거리
+        return (center - _center).sqrMagnitude <= reach * reach;
+    }
+
+    // 낙뢰 중심 center와 월드 반경 radius에 닿은 유효한 웅덩이만 한 번씩 표시한다.
     public static void ShowConduction(Vector2 center, float radius)
     {
         foreach (WaterPuddle puddle in ActivePuddles)
         {
-            float r = Mathf.Sqrt(puddle._radiusSquared);
-
-            if (Time.time < puddle._expiresAt &&
-                (center - puddle._center).sqrMagnitude <= (radius + r) * (radius + r))
+            // 만료된 웅덩이는 제외하고 실제로 겹친 반경 r만 연출에 전달한다.
+            if (Time.time < puddle._expiresAt && puddle.OverlapsStrike(center, radius, out float r))
             {
                 SkillVfx.Current?.Conduct(puddle._center, r);
             }
         }
     }
 
+    // 활성화된 웅덩이를 공통 범위 조회에 등록한다.
     private void OnEnable()
     {
         ActivePuddles.Add(this);
@@ -100,9 +106,8 @@ public partial class WaterPuddle : MonoBehaviour
                 continue;
             }
 
-            float reach = radius + Mathf.Sqrt(puddle._radiusSquared);
-
-            if ((center - puddle._center).sqrMagnitude <= reach * reach)
+            // target을 포함하는 웅덩이가 낙뢰에 닿으면 전도된다.
+            if (puddle.OverlapsStrike(center, radius, out _))
             {
                 return true;
             }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // 카드 ID 전달과 별개로, 드래그 입력과 화면을 따라가는 미리보기를 처리한다.
 [RequireComponent(typeof(LobbtyCardDragItem))]
 public class LobbyCardDragHandle : MonoBehaviour, IInitializePotentialDragHandler,
-    IBeginDragHandler, IDragHandler, IEndDragHandler
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [SerializeField] 
     private Image _icon;
@@ -30,6 +30,26 @@ public class LobbyCardDragHandle : MonoBehaviour, IInitializePotentialDragHandle
     // 장착이나 이동이 확정되면 미리보기를 즉시 정리한다.
     public void CompleteDrop() => ClearPreview();
 
+    // eventData가 드래그로 소비되지 않은 탭이면 목록에서는 장착하고 슬롯에서는 해제한다.
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // 드래그가 끝난 위치에서 추가 장착이나 해제가 일어나지 않게 한다.
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
+        {
+            return;
+        }
+
+        string cardId = GetComponent<LobbtyCardDragItem>().CardId; // 현재 표시 중인 카드 ID
+        if (TryGetComponent<LobbyCardSlot>(out var slot)) // 장착된 카드를 누른 칸
+        {
+            slot.Unequip(cardId);
+            return;
+        }
+
+        // 보유 목록에 속한 카드만 빈칸을 자동으로 선택한다.
+        GetComponentInParent<LobbyCardCollectionPanel>()?.EquipFirstEmpty(cardId);
+    }
+
     // 세로 움직임이면 목록을 스크롤할 수 있도록 ScrollRect 입력을 준비한다.
     public void OnInitializePotentialDrag(PointerEventData eventData)
     {
@@ -43,14 +63,15 @@ public class LobbyCardDragHandle : MonoBehaviour, IInitializePotentialDragHandle
         }
     }
 
-    // 세로 드래그는 목록을 스크롤하고, 카드 드래그는 전체 카드 미리보기를 띄운다.
+    // eventData의 최초 이동 방향으로 스크롤과 장착 드래그 중 하나만 시작한다.
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Vector2 motion = 
-            eventData.position - eventData.pressPosition;
+        eventData.eligibleForClick = false;
+        Vector2 motion = eventData.position - eventData.pressPosition; // 누른 지점부터 이동한 화면 거리
 
-        // 목록에서 세로로 움직이면 카드 대신 스크롤을 잡는다.
-        if (_scroll != null && 
+        // 목록 전체가 보이면 아래로 곧장 끌어도 슬롯에 놓을 수 있다.
+        if (_scroll != null && _scroll.vertical && _scroll.content != null &&
+            _scroll.viewport != null && _scroll.content.rect.height > _scroll.viewport.rect.height &&
             Mathf.Abs(motion.y) > Mathf.Abs(motion.x))
         {
             _scroll.OnBeginDrag(eventData);

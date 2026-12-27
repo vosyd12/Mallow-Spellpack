@@ -48,8 +48,7 @@ public class PureTrapSkill : SkillBehaviour
             return false;
         }
 
-        int maxLevel = Mathf.Clamp(_data._maxLevel, 1, 5);
-        int level = Mathf.Clamp(_data._level, 1, maxLevel);
+        int level = Mathf.Min(_data.Level, 5); // 함정은 설정 상한과 5 중 낮은 단계까지 적용한다.
         // 이번 시전에 생성할 함정 수
         int trapCount = GetTrapCount(level);
         Plane groundPlane = new Plane(Vector3.forward, Vector3.zero);

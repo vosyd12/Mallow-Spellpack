@@ -105,23 +105,11 @@ public partial class LandingDustPool : MonoBehaviour
         return pool;
     }
 
+    // 속성별 먼지와 공격 착지 효과의 pool에 보관 한도까지만 미리 준비한다.
     private void Prewarm(ObjectPool<LandingDust> pool)
     {
-        int count = Mathf.Min(
-            _prewarmCountPerElement,
-            _maxPoolSizePerElement);
-
-        LandingDust[] prepared = new LandingDust[count];
-
-        for (int i = 0; i < prepared.Length; i++)
-        {
-            prepared[i] = pool.Get();
-        }
-
-        for (int i = 0; i < prepared.Length; i++)
-        {
-            pool.Release(prepared[i]);
-        }
+        int count = Mathf.Min(_prewarmCountPerElement, _maxPoolSizePerElement); // 풀별 초기 수량
+        PoolSetup.Prewarm(pool, count);
     }
 
     public void Play(

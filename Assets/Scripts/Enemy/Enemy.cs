@@ -57,11 +57,6 @@ public class Enemy : MonoBehaviour
 
     public event Action Died;
 
-    public float HealthRatio =>
-    _maxHP > 0 ? (float)_enemy.HP / _maxHP : 0f;
-
-    public event Action HealthChanged;
-
     private void Awake()
     {
         // 보스는 대형 외형을 사용해도 별도의 체력 기준을 적용한다.
@@ -86,8 +81,15 @@ public class Enemy : MonoBehaviour
         _healthBar.SetHealth(_enemy.HP, _maxHP);
     }
 
+    // 기본 추적 이동을 쓰는 개체만 다음 물리 갱신의 이동 방향을 계산한다.
     private void Update()
     {
+        // 도약을 담당하는 SlimeMotion은 자체 경로를 사용한다.
+        if (!_useDefaultMovement)
+        {
+            return;
+        }
+
         if(!CanAct)
         {
             _pos = Vector3.zero;
@@ -106,8 +108,10 @@ public class Enemy : MonoBehaviour
     }
 
     // 기본 추적 이동을 사용하는 적의 위치를 물리 프레임마다 갱신한다.
+    // 전투가 멈추면 속도를 지우고, 도약 중에는 이동을 SlimeMotion에 맡긴다.
     private void FixedUpdate()
     {
+        // 기본 이동을 쓰지 않아도 일시정지 시 이전 물리 속도를 남기지 않는다.
         if (!CanAct)
         {
             _rd.linearVelocity = Vector2.zero;
@@ -171,9 +175,6 @@ public class Enemy : MonoBehaviour
         // 치명타 여부에 따라 피격 발광 효과를 재생한다.
         _hitReaction.Play(result.IsCritical);
 
-        // 보스 게이지 등 외부 UI에 체력 변경을 알린다.
-        HealthChanged?.Invoke();
-
         // 사망 시 피격 반동보다 기존 사망 모션을 우선한다.
         if (_enemy.HP <= 0)
         {
@@ -198,10 +199,10 @@ public class Enemy : MonoBehaviour
         return appliedDamage;
     }
 
-    // 적의 사망을 처리하고 처치 보상과 경험치 구슬 생성을 요청한다.
+    // 적의 사망을 처리하고 스테이지에 처치 집계와 경험치 구슬 생성을 요청한다.
     private void Die()
     {
-        // 이미 사망한 적은 보상과 처치 수를 중복 처리하지 않는다.
+        // 이미 사망한 적은 처치 수와 경험치 구슬을 중복 처리하지 않는다.
         if (IsDead)
         {
             return;
@@ -209,13 +210,7 @@ public class Enemy : MonoBehaviour
 
         IsDead = true;
 
-        // 골드는 기존과 동일하게 몬스터 처치 시 즉시 지급한다.
-        if (_traceObject != null &&
-            _traceObject.TryGetComponent<Player>(out var player))
-        {
-            player.GainGold(_enemy.IsBoss ? 100 : 10);
-        }
-
+        // 사망 연출 중 위치가 바뀌지 않도록 이동과 물리 반응을 멈춘다.
         _pos = Vector3.zero;
         _rd.linearVelocity = Vector2.zero;
         _rd.simulated = false;

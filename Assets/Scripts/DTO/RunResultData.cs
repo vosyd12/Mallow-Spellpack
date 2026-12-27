@@ -14,7 +14,8 @@ public sealed class RunResultData
     public (int Count, int Score) LargeSlime { get; }
     public (int Count, int Score) Boss { get; }
 
-    public int ClearedStages { get; }
+    public int ClearedStages { get; } // 완료한 구역 수로 점수에 합산하지 않는다.
+    public int BonusScore { get; } // 처치 보너스와 레벨업 카드 점수를 합한 표시값
 
     // 최종 정산 정보
     public int TotalScore { get; }
@@ -28,6 +29,10 @@ public sealed class RunResultData
         Boss.Count;
 
     // 회차 종료 시 확정된 데이터를 전달받아 정산 정보를 생성한다.
+    // reachedStage, survivalTime(초), reachedLevel은 종료 시 도달 구역, 생존 시간, 레벨이다.
+    // smallSlime, mediumSlime, largeSlime, boss는 각 종류의 처치 수와 점수다.
+    // clearedStages는 완료 구역 수, totalScore와 earnedPoints는 최종 점수와 지급 포인트다.
+    // bonusScore는 totalScore에 이미 포함된 추가 점수다.
     public RunResultData(
         int reachedStage,
         float survivalTime,
@@ -38,7 +43,8 @@ public sealed class RunResultData
         (int Count, int Score) boss,
         int clearedStages,
         int totalScore,
-        int earnedPoints)
+        int earnedPoints,
+        int bonusScore = 0)
     {
         // 회차 종료 시점의 진행 상태를 저장한다.
         ReachedStage = reachedStage;
@@ -53,6 +59,7 @@ public sealed class RunResultData
         ClearedStages = clearedStages;
 
         // 기존 정산 공식으로 확정된 점수와 보상을 저장한다.
+        BonusScore = bonusScore;
         TotalScore = totalScore;
         EarnedPoints = earnedPoints;
     }

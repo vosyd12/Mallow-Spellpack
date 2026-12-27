@@ -84,21 +84,8 @@ public class RunResultPanel : MonoBehaviour
         _scoreOriginScale = _totalScoreText.rectTransform.localScale;
     }
 
-    // 회차 종료 데이터를 표시하고 결과창 애니메이션을 시작한다.
-    // reachedStage, survivalTime, reachedLevel은 도달 구역, 생존 초, 최종 레벨이다.
-    // small, medium, large, boss는 크기별·보스별 처치 수와 점수다.
-    // bonusScore, totalScore, earnedPoints는 추가 점수, 최종 점수, 지급 포인트다.
-    public void Show(
-        int reachedStage,
-        float survivalTime,
-        int reachedLevel,
-        (int Count, int Score) small,
-        (int Count, int Score) medium,
-        (int Count, int Score) large,
-        (int Count, int Score) boss,
-        int bonusScore,
-        int totalScore,
-        int earnedPoints)
+    // Stage에서 정산을 마친 result를 표시하고 결과창 애니메이션을 시작한다.
+    public void Show(RunResultData result)
     {
         // 정산창이 이미 표시 중이면 중복 재생을 방지한다.
         if (_isShowing)
@@ -112,10 +99,10 @@ public class RunResultPanel : MonoBehaviour
         PreparePresentation();
 
         // 기존 정산 항목과 배점 정보를 유지한다.
-        _reachedStageText.text = $"Stage {reachedStage}";
-        _smallSlimeText.text = FormatResult(small);
-        _mediumSlimeText.text = FormatResult(medium);
-        _largeSlimeText.text = FormatResult(large);
+        _reachedStageText.text = $"Stage {result.ReachedStage}";
+        _smallSlimeText.text = FormatResult(result.SmallSlime);
+        _mediumSlimeText.text = FormatResult(result.MediumSlime);
+        _largeSlimeText.text = FormatResult(result.LargeSlime);
 
         // 종료 제목이 연결된 경우 사망 문구를 표시한다.
         if (_resultTitleText != null)
@@ -125,7 +112,7 @@ public class RunResultPanel : MonoBehaviour
 
         if (_survivalTimeText != null)
         {
-            int seconds = Mathf.FloorToInt(survivalTime); // 분과 초로 나눠 표시할 생존 시간
+            int seconds = Mathf.FloorToInt(result.SurvivalTime); // 분과 초로 나눠 표시할 생존 시간
 
             _survivalTimeText.text =
                 $"{seconds / 60:00}:{seconds % 60:00}";
@@ -133,20 +120,16 @@ public class RunResultPanel : MonoBehaviour
 
         if (_totalKillsText != null)
         {
-            int totalKills = small.Count // 보스 HP 표시와 무관하게 모든 처치를 합산한다.
-                + medium.Count
-                + large.Count
-                + boss.Count;
-
-            _totalKillsText.text = $"{totalKills:N0}";
+            // 보스까지 포함한 처치 수는 결과 데이터에서 합산한다.
+            _totalKillsText.text = $"{result.TotalKills:N0}";
         }
 
         if (_reachedLevelText != null)
         {
-            _reachedLevelText.text = $"Lv. {reachedLevel}";
+            _reachedLevelText.text = $"Lv. {result.ReachedLevel}";
         }
 
-        StartCoroutine(PlayResultRoutine(totalScore, earnedPoints, bonusScore));
+        StartCoroutine(PlayResultRoutine(result));
     }
 
     // 결과창과 버튼을 애니메이션 시작 전 상태로 초기화한다.
@@ -190,17 +173,12 @@ public class RunResultPanel : MonoBehaviour
         }
     }
 
-    // 결과창 이동, 정산 항목과 버튼 등장을 순서대로 재생한다.
-    private IEnumerator PlayResultRoutine(
-        int totalScore,
-        int earnedPoints,
-        int bonusScore)
+    // 확정된 정산값 result를 사용해 창 이동, 항목과 버튼 등장을 순서대로 재생한다.
+    private IEnumerator PlayResultRoutine(RunResultData result)
     {
         yield return SlideInRoutine();
 
-        yield return ShowRowsAndCountRoutine(
-            totalScore,
-            earnedPoints, bonusScore);
+        yield return ShowRowsAndCountRoutine(result);
 
         yield return PunchScoreRoutine();
 
@@ -240,11 +218,8 @@ public class RunResultPanel : MonoBehaviour
         _window.anchoredPosition = _windowOriginPosition;
     }
 
-    // 정산 항목을 순차 표시하면서 점수와 획득 포인트를 증가시킨다.
-    private IEnumerator ShowRowsAndCountRoutine(
-        int totalScore,
-        int earnedPoints,
-        int bonusScore)
+    // 항목을 순서대로 보여주며 점수와 지급 포인트를 result의 최종값까지 올린다.
+    private IEnumerator ShowRowsAndCountRoutine(RunResultData result)
     {
         int rowCount = _resultRows?.Length ?? 0;
 
@@ -287,8 +262,8 @@ public class RunResultPanel : MonoBehaviour
                 1f,
                 progress);
 
-            int score = Mathf.RoundToInt(totalScore * weight);
-            int points = Mathf.RoundToInt(earnedPoints * weight);
+            int score = Mathf.RoundToInt(result.TotalScore * weight); // 이번 프레임에 표시할 점수
+            int points = Mathf.RoundToInt(result.EarnedPoints * weight); // 이번 프레임에 표시할 포인트
 
             // 표시되는 값이 달라질 때만 텍스트를 갱신한다.
             if (previousScore != score)
@@ -307,12 +282,12 @@ public class RunResultPanel : MonoBehaviour
         }
 
         // 부동소수점 오차와 관계없이 최종 정산값을 표시한다.
-        _totalScoreText.text = $"{totalScore:N0}점";
-        if (bonusScore > 0)
+        _totalScoreText.text = $"{result.TotalScore:N0}점";
+        if (result.BonusScore > 0)
         {
-            _totalScoreText.text += $"\n<size=55%>+{bonusScore:N0}\uC810</size>";
+            _totalScoreText.text += $"\n<size=55%>+{result.BonusScore:N0}\uC810</size>";
         }
-        _earnedPointsText.text = $"+{earnedPoints:N0} 포인트";
+        _earnedPointsText.text = $"+{result.EarnedPoints:N0} 포인트";
     }
 
     // 최종 점수에 도달하면 점수 텍스트를 확대했다가 복구한다.

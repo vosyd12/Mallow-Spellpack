@@ -37,6 +37,7 @@ public class HitReaction : MonoBehaviour
         _isReady = true;
     }
 
+    // 첫 피격 전에는 값이 항상 0인 Idle 클립의 평가를 생략한다.
     private void OnEnable()
     {
         if (!_isReady)
@@ -44,13 +45,13 @@ public class HitReaction : MonoBehaviour
             return;
         }
 
-        _effectAnimator.enabled = true;
-        _effectAnimator.Play(IdleState, 0, 0f);
+        _effectAnimator.enabled = false;
 
         _effectVisual.ResetEffect();
     }
 
     // 타격 종류에 맞는 피격 효과를 처음부터 재생한다.
+    // isCritical은 치명타 전용 연출을 요청할 때만 참이다.
     public void Play(bool isCritical = false)
     {
         // 피격 효과가 준비되지 않았거나 비활성 상태라면 재생하지 않는다.
@@ -59,9 +60,11 @@ public class HitReaction : MonoBehaviour
             return;
         }
 
+        // 비활성 상태에서는 Animator가 초기화되지 않아 상태를 조회할 수 없다.
+        _effectAnimator.enabled = true;
         _effectVisual.SetCritical(isCritical);
 
-        int state = isCritical
+        int state = isCritical // 이번 피격에 사용할 상태 해시
             ? CriticalHitState
             : HitState;
 
@@ -85,6 +88,7 @@ public class HitReaction : MonoBehaviour
         }
     }
 
+    // 부활 시 남은 발광을 지우고 다음 피격까지 효과 재생을 중단한다.
     public void ResetEffect()
     {
         if (!_isReady)
@@ -92,8 +96,13 @@ public class HitReaction : MonoBehaviour
             return;
         }
 
-        _effectAnimator.Play(IdleState, 0, 0f);
-        _effectAnimator.Update(0f);
+        // 이미 대기 중이면 비활성 Animator를 다시 구동할 필요가 없다.
+        if (_effectAnimator.enabled)
+        {
+            _effectAnimator.Play(IdleState, 0, 0f);
+            _effectAnimator.Update(0f);
+            _effectAnimator.enabled = false;
+        }
         _effectVisual.ResetEffect();
     }
 }

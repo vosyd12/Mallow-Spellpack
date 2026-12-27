@@ -125,7 +125,7 @@ public partial class DamageNumberDisplay : MonoBehaviour
         }
 
         ReleaseAllNumbers();
-        ReleaseAllParticles();
+        ReleaseParticles(releaseAll: true);
     }
 
     // 관리자가 제거될 때 보관 중인 풀 오브젝트를 정리한다.
@@ -142,21 +142,10 @@ public partial class DamageNumberDisplay : MonoBehaviour
         _particlePools.Clear();
     }
 
-    // 재생이 종료된 파티클을 확인하고 해당 풀로 반환한다.
+    // 매 프레임 자식까지 재생이 끝난 파티클만 회수한다.
     private void Update()
     {
-        for (int i = _activeParticles.Count - 1; i >= 0; i--)
-        {
-            ActiveParticle particle = _activeParticles[i];
-
-            // 자식 파티클까지 재생이 끝난 경우에만 회수한다.
-            if (!particle.Instance.IsAlive(true))
-            {
-                particle.Pool.Release(particle.Instance);
-
-                _activeParticles.RemoveAt(i);
-            }
-        }
+        ReleaseParticles(releaseAll: false);
     }
 
     // 피해 숫자 오브젝트 풀을 생성하고 초기 개수를 확보한다.
@@ -569,20 +558,25 @@ public partial class DamageNumberDisplay : MonoBehaviour
         }
     }
 
-    // 현재 재생 중인 추가 파티클을 모두 반환한다.
-    private void ReleaseAllParticles()
+    // releaseAll이 참이면 비활성화 중이므로 재생 중인 파티클도 원래 풀에 돌려준다.
+    private void ReleaseParticles(bool releaseAll)
     {
+        // i는 중간 항목을 제거해도 다음 대상을 건너뛰지 않도록 뒤에서부터 읽는 위치다.
         for (int i = _activeParticles.Count - 1; i >= 0; i--)
         {
-            ActiveParticle particle = _activeParticles[i];
+            ActiveParticle particle = _activeParticles[i]; // 인스턴스와 생성한 풀의 쌍
+            if (!releaseAll && particle.Instance != null && particle.Instance.IsAlive(true))
+            {
+                continue;
+            }
 
-            // 씬 종료 중 이미 제거된 파티클은 반환하지 않는다.
+            // 씬 종료 중 이미 파괴된 인스턴스는 목록에서만 정리한다.
             if (particle.Instance != null)
             {
                 particle.Pool.Release(particle.Instance);
             }
-        }
 
-        _activeParticles.Clear();
+            _activeParticles.RemoveAt(i);
+        }
     }
 }

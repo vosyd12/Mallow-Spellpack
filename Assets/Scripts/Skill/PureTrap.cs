@@ -44,10 +44,8 @@ public class PureTrap : MonoBehaviour
 
         foreach (Collider2D hit in _hits)
         {
-            Enemy enemy = hit.GetComponentInParent<Enemy>();
-
-            // 피해를 받을 수 있는 적을 직접 타격 후보로 삼는다.
-            if (enemy == null || !enemy.isActiveAndEnabled || !enemy.CanAct)
+            // 타격 가능한 enemy 중 가장 가까운 적을 직접 타격 후보로 삼는다.
+            if (!SkillCast.TryGetEnemy(hit, out Enemy enemy))
             {
                 continue;
             }
@@ -98,11 +96,8 @@ public class PureTrap : MonoBehaviour
 
         foreach (Collider2D hit in _hits)
         {
-            Enemy enemy = hit.GetComponentInParent<Enemy>();
-
-            // 직접 맞은 적과 이미 폭발 피해를 받은 적은 다시 처리하지 않는다.
-            if (enemy == null || !enemy.isActiveAndEnabled || !enemy.CanAct ||
-                !_damagedEnemies.Add(enemy))
+            // 직접 맞은 적과 이미 폭발 피해를 받은 enemy는 다시 처리하지 않는다.
+            if (!SkillCast.TryGetEnemy(hit, out Enemy enemy) || !_damagedEnemies.Add(enemy))
             {
                 continue;
             }

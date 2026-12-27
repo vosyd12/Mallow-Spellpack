@@ -1,57 +1,15 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
-// 보스 등장 안내와 화면 밖 왕관, 연결된 상단 표시를 관리한다.
+// 전투 HUD에 보스 등장 안내와 화면 밖 방향만 표시한다.
 public class StageInfo : MonoBehaviour
 {
     [SerializeField]
-    private TMP_Text _stageNumberText;
-    [SerializeField]
-    private Image _bossFill;
-    [SerializeField]
-    private GameObject _bossHealthRoot;
-
-    [SerializeField]
-    private Image _goldImage;
-
-    [SerializeField]
-    private TMP_Text _goldText;
-
-    [SerializeField] 
-    private GameObject _bossAnnouncementRoot;
-    [SerializeField] 
-    private Animator _bossTimerAnimator;
-    [SerializeField] 
-    private TMP_Text _bossTimerText;
+    private GameObject _bossAnnouncementRoot; // 보스 등장 연출 중에만 표시할 안내
 
     [SerializeField, Header("화면 밖 보스"), Min(1f)]
     private float _bossCrownSize = 80f;     // 왕관 한 변의 UI 크기
 
     private BossDirectionIndicator _bossDirection;
-
-    public void SetInfo(
-        int stageNumber,
-        float healthRatio,
-        bool showingBossHealth)
-    {
-        // 상단에 레벨과 경험치만 두는 씬에서는 스테이지와 보스 체력 표시를 생략한다.
-        if (_stageNumberText != null)
-        {
-            _stageNumberText.text = $"STAGE {stageNumber:00}";
-        }
-
-        // Unity 오브젝트의 미할당 상태는 Unity의 null 비교로 확인한다.
-        if (_bossHealthRoot != null)
-        {
-            _bossHealthRoot.SetActive(showingBossHealth);
-        }
-
-        if (_bossFill != null)
-        {
-            RoundedBarFill.SetAmount(_bossFill, Mathf.Clamp01(healthRatio));
-        }
-    }
 
     // 등장 연출 중에는 기존 보스 안내만 표시한다.
     public void ShowBossIntro()

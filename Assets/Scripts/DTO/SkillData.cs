@@ -40,6 +40,12 @@ public class SkillData
     public string DisplayName =>
         string.IsNullOrWhiteSpace(_displayName) ? _skillId : _displayName;
 
+    // Inspector의 최대 레벨을 따르는 스킬의 현재 효과 레벨이다.
+    public int Level => Mathf.Clamp(_level, 1, Mathf.Max(1, _maxLevel));
+
+    // 5단계 고정 효과는 Inspector의 성장 상한과 별도로 1~5만 사용한다.
+    public int LevelCappedAtFive => Mathf.Clamp(_level, 1, 5);
+
     // 현재 레벨의 배율은 기존 전투 계산에서 사용한다.
     public float GetDamageMultiplier() => GetDamageMultiplier(_level);
 

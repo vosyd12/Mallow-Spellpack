@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// 일반 전투, 카드 선택, 보스전과 스테이지 재시작의 진행 순서를 관리한다.
+// 일반 전투, 카드 선택, 보스전과 구역 전환의 진행 순서를 관리한다.
 public class Stage : MonoBehaviour
 {
     [SerializeField]
@@ -24,18 +24,11 @@ public class Stage : MonoBehaviour
     [SerializeField]
     private ScreenTransition _screenTransition;
 
-    [SerializeField, Min(0f)]
-    private float _blackHoldDuration = 0.5f;
-
     [SerializeField]
     private EnemySpawner _enemySpawner;
 
     [SerializeField]
     private ExperienceOrbSpawner _experienceOrbSpawner;
-
-    [SerializeField]
-    private Transform _playerSpawnPoint;
-
 
     [SerializeField, Min(0.1f)]
     private float _bossIntroDuration = 2f;
@@ -69,18 +62,15 @@ public class Stage : MonoBehaviour
     private int _clearedStages;
     private bool _isRunEnding;
 
-    private bool _isRestarting;
-
     private float _runStartedAt;             // 현재 회차 시작 시각
     private float _runSurvivalTime;          // 종료 시점의 생존 시간
     private int _reachedLevel;               // 종료 시점의 플레이어 레벨
-
-    public bool IsRestarting => _isRestarting;
 
     private int _nextBossLevel = BossLevelInterval;
     private int _bossKillsInArea;
 
     private Enemy _activeBoss;
+    private bool _bossDeathPending; // 사망 등록부터 연출 완료까지 추가 보스 소환을 막는다.
 
     public int StageNumber => _stageNumber;
 
@@ -89,7 +79,6 @@ public class Stage : MonoBehaviour
     private bool CanContinueStage =>
         _player != null &&
         !_player.IsDead &&
-        !_isRestarting &&
         !_isRunEnding;
 
     public bool CanSpawnNormalEnemies => CanFight && Time.timeScale > 0f; // 정지 중 새 적 생성을 막는다.
@@ -97,6 +86,7 @@ public class Stage : MonoBehaviour
     public bool CanFight =>
         CanContinueStage && 
         !_isBossIntroPlaying &&
+        !_bossDeathPending &&
         (_activeBoss == null || 
         !_activeBoss.IsDead);
 
@@ -118,7 +108,7 @@ public class Stage : MonoBehaviour
 
         GameOver();
 
-        // 사망이나 구역 재시작 중에는 새 보스와 카드 선택을 시작하지 않는다.
+        // 회차 종료나 일시정지 중에는 새 보스와 카드 선택을 시작하지 않는다.
         if (!CanFight)
         {
             return;
@@ -156,9 +146,6 @@ public class Stage : MonoBehaviour
 
         _activeBoss = boss;
         _isBossIntroPlaying = true;
-        // 보스가 활성 상태인 동안 체력 변경을 기존 게이지에 반영한다.
-        boss.HealthChanged += RefreshStageInfo;
-        RefreshStageInfo();
 
         ClearBullets();
         _stageInfo?.ShowBossIntro();
@@ -265,27 +252,16 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        if (_activeBoss != null)
-        {
-            _activeBoss.HealthChanged -= RefreshStageInfo;
-        }
-
         _stageNumber = stageNumber;
         _activeBoss = null;
+        _bossDeathPending = false;
         ResetBossPresentation();
 
         _bossKillsInArea = 0;
 
         _stageScenery.Rebuild();
-        RefreshStageInfo();
     }
 
-    private void RefreshStageInfo()
-    {
-        bool showingBossHealth = _activeBoss != null && !_isBossIntroPlaying;
-        float healthRatio = showingBossHealth ? _activeBoss.HealthRatio : 0f;
-        _stageInfo?.SetInfo(_stageNumber, healthRatio, showingBossHealth);
-    }
     // 플레이어가 사망하면 현재 회차의 종료를 요청한다.
     public void GameOver()
     {
@@ -303,9 +279,8 @@ public class Stage : MonoBehaviour
     // 회차 종료를 확정하고 정산에 필요한 데이터를 저장한다.
     private void EndRun()
     {
-        // 종료 또는 재시작이 진행 중이면 중복 정산을 방지한다.
-        if (_isRunEnding || 
-            _isRestarting)
+        // 이미 종료가 확정된 회차를 중복 정산하지 않는다.
+        if (_isRunEnding)
         {
             return;
         }
@@ -379,7 +354,8 @@ public class Stage : MonoBehaviour
             yield return _screenTransition.Cover();
         }
 
-        _runResultPanel.Show(
+        // 종료 연출 후 result에 표시값을 묶어 전달한다. 포인트는 위에서 이미 지급했다.
+        var result = new RunResultData(
             _stageNumber,
             _runSurvivalTime,
             _reachedLevel,
@@ -387,69 +363,22 @@ public class Stage : MonoBehaviour
             medium,
             large,
             boss,
-            bonusScore,
+            _clearedStages,
             totalScore,
-            earnedPoints);
+            earnedPoints,
+            bonusScore);
+        _runResultPanel.Show(result);
     }
 
-    private void BeginStageRestart()
-    {
-        if(_isRestarting)
-        {
-            return;
-        }
-
-        if (_screenTransition == null ||
-            _enemySpawner == null ||
-            _playerSpawnPoint == null)
-        {
-            Debug.LogError("스테이지 재시작에 필요한 참조를 확인하세요.", this);
-            return;
-        }
-
-        // 화면 전환을 시작하기 전에 전투와 중복 재시작을 막는다.
-        _isRestarting = true;
-        ResetBossPresentation();
-        StartCoroutine(RestartRoutine());
-    }
-
-    public void CompleteStage()
+    // 구역의 마지막 보스 처리가 확정된 뒤에만 다음 맵을 연다.
+    private void CompleteStage()
     {
         _clearedStages++;
         ClearStageCombatEffects();
         EnterStage(_stageNumber + 1);
     }
 
-    // 화면을 가린 뒤 전투 상태를 초기화하고 화면을 복구한다.
-    private IEnumerator RestartRoutine()
-    {
-        yield return _screenTransition.Cover();
-
-        if (!_screenTransition.Succeeded)
-        {
-            yield break;
-        }
-
-        ResetCurrentStage();
-
-        yield return new WaitForSecondsRealtime(_blackHoldDuration);
-
-        yield return _screenTransition.Reveal();
-
-        if (!_screenTransition.Succeeded)
-        {
-            yield break;
-        }
-
-        _isRestarting = false;
-    }
-
-    private void ResetCurrentStage()
-    {
-        ClearStageCombatEffects();
-        EnterStage(_stageNumber);
-    }
-
+    // 새 구역에 이전 적과 탄환, 착지 효과가 남지 않게 한다.
     private void ClearStageCombatEffects()
     {
         ClearBullets();
@@ -457,18 +386,16 @@ public class Stage : MonoBehaviour
         LandingDustPool.Instance?.ClearActiveEffects();
     }
 
+    // 보스 등장과 구역 전환에서 비행 중인 탄환만 각 발사자에게 반환한다.
     private void ClearBullets()
     {
-        Bullet[] bullets =
-            FindObjectsByType<Bullet>(FindObjectsInactive.Include);
-
-        foreach (Bullet bullet in bullets)
+        foreach (Bullet bullet in FindObjectsByType<Bullet>(FindObjectsInactive.Exclude)) // 씬의 활성 탄환
         {
-            bullet.gameObject.SetActive(false);
-            Destroy(bullet.gameObject);
+            bullet.Release();
         }
     }
 
+    // 사망 연출을 마친 enemy가 현재 보스인 경우에만 처치를 확정한다.
     public void OnBossDeathMotionFinished(Enemy enemy)
     {
         if (!CanContinueStage || 
@@ -479,8 +406,39 @@ public class Stage : MonoBehaviour
             return;
         }
 
-        enemy.HealthChanged -= RefreshStageInfo;
+        FinishBossKill();
+    }
+
+    // 연출 도중 보스가 사라지거나 통지가 누락돼도 처치 한 건을 복구한다.
+    // boss는 사망 당시 참조로, 파괴 후에도 다른 보스와 구분할 때 사용한다.
+    private IEnumerator RecoverBossKill(Enemy boss)
+    {
+        // 정상 사망 코루틴이 먼저 완료하도록 같은 클립 길이와 한 프레임을 기다린다.
+        if (boss.TryGetComponent<SlimeMotion>(out var motion) && motion.isActiveAndEnabled)
+        {
+            yield return new WaitForSeconds(motion.DeathDuration);
+        }
+        yield return null;
+
+        // 정상 완료, 구역 교체, 회차 종료 뒤에는 중복 진행하지 않는다.
+        if (!ReferenceEquals(_activeBoss, boss) || !CanContinueStage)
+        {
+            yield break;
+        }
+
+        // 통지 없이 남은 사망 개체가 보스 자리를 계속 차지하지 않게 한다.
+        if (boss != null)
+        {
+            Destroy(boss.gameObject);
+        }
+        FinishBossKill();
+    }
+
+    // 두 완료 경로 모두 참조를 먼저 비워 중복 처치를 막는다.
+    private void FinishBossKill()
+    {
         _activeBoss = null;
+        _bossDeathPending = false;
         ResetBossPresentation();
 
         // 같은 구역에서 다음 레벨의 보스를 이어서 만난다.
@@ -489,10 +447,6 @@ public class Stage : MonoBehaviour
         if (_bossKillsInArea >= _bossKillsPerArea)
         {
             CompleteStage();
-        }
-        else
-        {
-            RefreshStageInfo();
         }
     }
 
@@ -503,6 +457,7 @@ public class Stage : MonoBehaviour
     }
 
     // 몬스터 처치 정보를 집계하고 사망 위치에 경험치 구슬 생성을 요청한다.
+    // size와 isBoss는 처치 집계 구분, deathPosition은 구슬의 월드 위치다.
     public void RegisterEnemyKill(
         EnemySize size,
         bool isBoss,
@@ -515,6 +470,13 @@ public class Stage : MonoBehaviour
         if (isBoss)
         {
             _bossKills++;
+
+            // 사망이 기록된 보스만 감시한다. 살아 있는 보스의 삭제는 처치로 세지 않는다.
+            if (_activeBoss != null && _activeBoss.IsDead)
+            {
+                _bossDeathPending = true;
+                StartCoroutine(RecoverBossKill(_activeBoss));
+            }
             return;
         }
 
@@ -584,8 +546,6 @@ public class Stage : MonoBehaviour
         }
 
         // 화면 밖으로 이동한 보스도 찾을 수 있게 현재 대상을 연결한다.
-        RefreshStageInfo();
-
         _stageInfo?.TrackBoss(_activeBoss.transform, Camera.main);
     }
 }

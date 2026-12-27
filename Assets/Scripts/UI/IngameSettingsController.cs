@@ -7,7 +7,6 @@ using UnityEngine.UI;
 // 닫힌 설정창과 별개로 HUD에서 Android 뒤로가기와 톱니 버튼을 함께 처리한다.
 public sealed class IngameSettingsController : MonoBehaviour
 {
-    private const string LobbySceneName = "LobbyScene"; // 전투를 중단하고 돌아갈 빌드 씬 이름
     [SerializeField] private Player _player; // 전투 가능 여부와 피격 진동 설정을 제공한다.
     [SerializeField] private FloatingJoystick _joystick; // 열 때 진행 중인 드래그를 해제한다.
     [SerializeField] private Button _openButton; // 안전 영역 좌측 상단의 톱니 버튼이다.
@@ -150,8 +149,8 @@ public sealed class IngameSettingsController : MonoBehaviour
         _cancelLobby.interactable = false;
         try
         {
-            if (Application.CanStreamedLevelBeLoaded(LobbySceneName) &&
-                SceneManager.LoadSceneAsync(LobbySceneName, LoadSceneMode.Single) != null)
+            if (Application.CanStreamedLevelBeLoaded(SceneNames.Lobby) &&
+                SceneManager.LoadSceneAsync(SceneNames.Lobby, LoadSceneMode.Single) != null)
                 return;
 
             Debug.LogError("빌드 씬 목록에서 LobbyScene을 확인하세요.", this);

@@ -80,21 +80,32 @@ public class LobbyCardSlot : MonoBehaviour,
             return;
         }
 
-        LobbyCardSlot sourceSlot = card.GetComponentInParent<LobbyCardSlot>();
-        bool equipped = sourceSlot == null
-            ? _progression.TryEquipCard(_slotIndex, card.CardId)
-            : _progression.TryMoveEquippedCard(sourceSlot.SlotIndex, _slotIndex, card.CardId);
-
-        // 놓는 순간 장착 조건을 충족하지 못하면 미리보기를 출발점으로 돌려보낸다.
-        if (!equipped)
+        // 드롭이 거절되면 기존 미리보기가 출발점으로 돌아간다.
+        if (TryEquip(card.CardId, card.GetComponentInParent<LobbyCardSlot>()))
         {
-            return;
+            drag.CompleteDrop();
         }
-
-        drag.CompleteDrop();
-        PlayFeedback(_replaceAnimation);
-        PlayFeedback(_equipFeedback);
     }
+
+    // cardId는 선택 카드, sourceSlot은 이동 전 슬롯이다. 목록에서 장착할 때는 null이다.
+    // 성공 여부를 반환해 드래그 미리보기의 종료를 결정한다.
+    internal bool TryEquip(string cardId, LobbyCardSlot sourceSlot)
+    {
+        bool equipped = sourceSlot == null // 보유 목록 장착 또는 기존 슬롯 이동 결과
+            ? _progression.TryEquipCard(_slotIndex, cardId)
+            : _progression.TryMoveEquippedCard(sourceSlot.SlotIndex, _slotIndex, cardId);
+
+        // 중복 카드나 잠긴 상태에서는 성공 연출을 재생하지 않는다.
+        if (equipped)
+        {
+            PlayFeedback(_replaceAnimation);
+            PlayFeedback(_equipFeedback);
+        }
+        return equipped;
+    }
+
+    // 탭한 cardId가 이 칸에 그대로 있을 때만 장착을 해제한다.
+    internal void Unequip(string cardId) => _progression.TryUnequipCard(_slotIndex, cardId);
 
     // 현재 장착 카드를 표시하고, 빈칸이면 카드 그림만 숨긴다.
     private void Refresh()

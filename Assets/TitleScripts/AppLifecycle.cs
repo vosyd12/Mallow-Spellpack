@@ -47,7 +47,7 @@ public partial class AppLifecycle : MonoBehaviour
 
         if (elapsed >= _resumeGraceSeconds)
         {
-            SceneManager.LoadSceneAsync("TitleScene", LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(SceneNames.Title, LoadSceneMode.Single);
         }
     }
 }

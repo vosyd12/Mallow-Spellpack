@@ -77,7 +77,8 @@ public class ExperienceOrbSpawner : MonoBehaviour
             defaultCapacity: initialSize,       // 초기 내부 저장 공간
             maxSize: _maxActiveOrbCount);       // 반환된 비활성 객체의 최대 보관 개수
 
-        Prewarm(initialSize);
+        // 전투 전에 구슬을 한꺼번에 확보한 뒤 원래 순서로 반환한다.
+        PoolSetup.Prewarm(_pool, initialSize);
     }
 
     // 획득 후 남은 잔상과 파티클이 종료된 구슬을 풀로 반환한다.
@@ -114,29 +115,6 @@ public class ExperienceOrbSpawner : MonoBehaviour
         orb.gameObject.SetActive(false);
 
         return orb;
-    }
-
-    // 전투 시작 시 필요한 수량만큼 구슬을 미리 생성한다.
-    private void Prewarm(int count)
-    {
-        // 초기 생성 수량이 없으면 첫 생성 요청부터 풀을 확장한다.
-        if (count <= 0)
-        {
-            return;
-        }
-
-        ExperienceOrb[] orbs = new ExperienceOrb[count];
-
-        // 필요한 구슬을 모두 확보한 후 한꺼번에 반환한다.
-        for (int i = 0; i < count; i++)
-        {
-            orbs[i] = _pool.Get();
-        }
-
-        for (int i = 0; i < count; i++)
-        {
-            _pool.Release(orbs[i]);
-        }
     }
 
     // 몬스터 사망 정보와 스테이지 진행도를 기준으로 구슬을 생성한다.

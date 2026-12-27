@@ -251,14 +251,14 @@ TextureImporter:
       name: Small_Pure_eyes
       rect:
         serializedVersion: 2
-        x: 160
-        y: 970
-        width: 193
-        height: 50
+        x: 180
+        y: 189
+        width: 144
+        height: 55
       alignment: 9
       pivot:
-        x: 0.48186528497409326
-        y: 0.7
+        x: 0.5
+        y: 0.608323931
       border:
         x: 0
         y: 0
@@ -279,14 +279,14 @@ TextureImporter:
       name: Small_Pure_mouth
       rect:
         serializedVersion: 2
-        x: 357
-        y: 1005
-        width: 33
-        height: 15
+        x: 328
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.5
+        y: 0.52983683
       border:
         x: 0
         y: 0
@@ -335,14 +335,14 @@ TextureImporter:
       name: Small_Fire_eyes
       rect:
         serializedVersion: 2
-        x: 550
-        y: 970
-        width: 193
-        height: 50
+        x: 379
+        y: 190
+        width: 143
+        height: 54
       alignment: 9
       pivot:
-        x: 0.47668393782383417
-        y: 0.7
+        x: 0.5
+        y: 0.60962719
       border:
         x: 0
         y: 0
@@ -363,14 +363,14 @@ TextureImporter:
       name: Small_Fire_mouth
       rect:
         serializedVersion: 2
-        x: 747
-        y: 1005
-        width: 33
-        height: 15
+        x: 526
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.5
+        y: 0.529646785
       border:
         x: 0
         y: 0
@@ -419,14 +419,14 @@ TextureImporter:
       name: Small_Water_eyes
       rect:
         serializedVersion: 2
-        x: 940
-        y: 970
-        width: 193
-        height: 50
+        x: 577
+        y: 189
+        width: 144
+        height: 55
       alignment: 9
       pivot:
-        x: 0.48186528497409326
-        y: 0.7
+        x: 0.5
+        y: 0.608323915
       border:
         x: 0
         y: 0
@@ -447,14 +447,14 @@ TextureImporter:
       name: Small_Water_mouth
       rect:
         serializedVersion: 2
-        x: 1137
-        y: 1005
-        width: 33
-        height: 15
+        x: 725
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.500000001
+        y: 0.529836825
       border:
         x: 0
         y: 0
@@ -503,14 +503,14 @@ TextureImporter:
       name: Small_Earth_eyes
       rect:
         serializedVersion: 2
-        x: 1330
-        y: 970
-        width: 193
-        height: 50
+        x: 776
+        y: 189
+        width: 144
+        height: 55
       alignment: 9
       pivot:
-        x: 0.48186528497409326
-        y: 0.7
+        x: 0.5
+        y: 0.608323931
       border:
         x: 0
         y: 0
@@ -531,14 +531,14 @@ TextureImporter:
       name: Small_Earth_mouth
       rect:
         serializedVersion: 2
-        x: 4
-        y: 889
-        width: 33
-        height: 15
+        x: 924
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.5
+        y: 0.52983683
       border:
         x: 0
         y: 0
@@ -587,14 +587,14 @@ TextureImporter:
       name: Small_Wind_eyes
       rect:
         serializedVersion: 2
-        x: 197
-        y: 854
-        width: 193
-        height: 50
+        x: 975
+        y: 190
+        width: 143
+        height: 54
       alignment: 9
       pivot:
-        x: 0.47668393782383417
-        y: 0.7
+        x: 0.5
+        y: 0.60962719
       border:
         x: 0
         y: 0
@@ -615,14 +615,14 @@ TextureImporter:
       name: Small_Wind_mouth
       rect:
         serializedVersion: 2
-        x: 394
-        y: 889
-        width: 33
-        height: 15
+        x: 1122
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.5
+        y: 0.529646785
       border:
         x: 0
         y: 0
@@ -671,14 +671,14 @@ TextureImporter:
       name: Small_Lightning_eyes
       rect:
         serializedVersion: 2
-        x: 587
-        y: 854
-        width: 193
-        height: 50
+        x: 1173
+        y: 189
+        width: 144
+        height: 55
       alignment: 9
       pivot:
-        x: 0.48186528497409326
-        y: 0.7
+        x: 0.5
+        y: 0.608323931
       border:
         x: 0
         y: 0
@@ -699,14 +699,14 @@ TextureImporter:
       name: Small_Lightning_mouth
       rect:
         serializedVersion: 2
-        x: 784
-        y: 889
-        width: 33
-        height: 15
+        x: 1321
+        y: 222
+        width: 47
+        height: 22
       alignment: 9
       pivot:
-        x: 0.48484848484848486
-        y: 0.6
+        x: 0.5
+        y: 0.52983683
       border:
         x: 0
         y: 0
@@ -755,14 +755,14 @@ TextureImporter:
       name: Medium_Pure_eyes
       rect:
         serializedVersion: 2
-        x: 1001
-        y: 866
-        width: 134
-        height: 38
+        x: 1372
+        y: 186
+        width: 118
+        height: 58
       alignment: 9
       pivot:
-        x: 0.5149253731343284
-        y: 0.15789473684210525
+        x: 0.5
+        y: 0.401743671
       border:
         x: 0
         y: 0
@@ -783,14 +783,14 @@ TextureImporter:
       name: Medium_Pure_mouth
       rect:
         serializedVersion: 2
-        x: 1139
-        y: 882
-        width: 86
-        height: 22
+        x: 180
+        y: 157
+        width: 46
+        height: 25
       alignment: 9
       pivot:
-        x: 0.4883720930232558
-        y: 0.6818181818181818
+        x: 0.5
+        y: 0.841020573
       border:
         x: 0
         y: 0
@@ -839,14 +839,14 @@ TextureImporter:
       name: Medium_Fire_eyes
       rect:
         serializedVersion: 2
-        x: 4
-        y: 718
-        width: 134
-        height: 38
+        x: 230
+        y: 124
+        width: 118
+        height: 58
       alignment: 9
       pivot:
-        x: 0.5149253731343284
-        y: 0.15789473684210525
+        x: 0.5
+        y: 0.40227194
       border:
         x: 0
         y: 0
@@ -867,14 +867,14 @@ TextureImporter:
       name: Medium_Fire_mouth
       rect:
         serializedVersion: 2
-        x: 142
-        y: 734
-        width: 86
-        height: 22
+        x: 352
+        y: 158
+        width: 46
+        height: 24
       alignment: 9
       pivot:
-        x: 0.47674418604651164
-        y: 0.6818181818181818
+        x: 0.499999999
+        y: 0.873817169
       border:
         x: 0
         y: 0
@@ -923,14 +923,14 @@ TextureImporter:
       name: Medium_Water_eyes
       rect:
         serializedVersion: 2
-        x: 434
-        y: 706
-        width: 166
-        height: 50
+        x: 402
+        y: 118
+        width: 130
+        height: 64
       alignment: 9
       pivot:
         x: 0.5
-        y: 0.06
+        y: 0.242739807
       border:
         x: 0
         y: 0
@@ -957,8 +957,8 @@ TextureImporter:
         height: 24
       alignment: 9
       pivot:
-        x: 0.4791666666666667
-        y: 0.375
+        x: 0.260416666
+        y: 0.637021261
       border:
         x: 0
         y: 0
@@ -1007,14 +1007,14 @@ TextureImporter:
       name: Medium_Earth_eyes
       rect:
         serializedVersion: 2
-        x: 906
-        y: 706
-        width: 166
-        height: 50
+        x: 536
+        y: 118
+        width: 130
+        height: 64
       alignment: 9
       pivot:
         x: 0.5
-        y: 0.06
+        y: 0.242739807
       border:
         x: 0
         y: 0
@@ -1041,8 +1041,8 @@ TextureImporter:
         height: 24
       alignment: 9
       pivot:
-        x: 0.4791666666666667
-        y: 0.375
+        x: 0.260416667
+        y: 0.637021281
       border:
         x: 0
         y: 0
@@ -1091,14 +1091,14 @@ TextureImporter:
       name: Medium_Wind_eyes
       rect:
         serializedVersion: 2
-        x: 4
-        y: 539
-        width: 166
-        height: 51
+        x: 670
+        y: 118
+        width: 131
+        height: 64
       alignment: 9
       pivot:
-        x: 0.5060240963855421
-        y: 0.058823529411764705
+        x: 0.5
+        y: 0.241364059
       border:
         x: 0
         y: 0
@@ -1125,8 +1125,8 @@ TextureImporter:
         height: 24
       alignment: 9
       pivot:
-        x: 0.4791666666666667
-        y: 0.375
+        x: 0.260416667
+        y: 0.637754017
       border:
         x: 0
         y: 0
@@ -1175,14 +1175,14 @@ TextureImporter:
       name: Medium_Lightning_eyes
       rect:
         serializedVersion: 2
-        x: 476
-        y: 540
-        width: 166
-        height: 50
+        x: 805
+        y: 119
+        width: 129
+        height: 63
       alignment: 9
       pivot:
         x: 0.5
-        y: 0.06
+        y: 0.241407275
       border:
         x: 0
         y: 0
@@ -1203,14 +1203,14 @@ TextureImporter:
       name: Medium_Lightning_mouth
       rect:
         serializedVersion: 2
-        x: 646
-        y: 568
-        width: 86
-        height: 22
+        x: 938
+        y: 159
+        width: 50
+        height: 23
       alignment: 9
       pivot:
-        x: 0.5232558139534884
-        y: 0.4090909090909091
+        x: 0.5
+        y: 0.641473684
       border:
         x: 0
         y: 0
@@ -1259,14 +1259,14 @@ TextureImporter:
       name: Large_Pure_eyes
       rect:
         serializedVersion: 2
-        x: 908
-        y: 545
-        width: 132
-        height: 45
+        x: 992
+        y: 136
+        width: 91
+        height: 46
       alignment: 9
       pivot:
-        x: 0.45454545454545453
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.923041797
       border:
         x: 0
         y: 0
@@ -1287,14 +1287,14 @@ TextureImporter:
       name: Large_Pure_mouth
       rect:
         serializedVersion: 2
-        x: 1044
-        y: 542
-        width: 139
-        height: 48
+        x: 1087
+        y: 133
+        width: 140
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.651037178
       border:
         x: 0
         y: 0
@@ -1343,14 +1343,14 @@ TextureImporter:
       name: Large_Fire_eyes
       rect:
         serializedVersion: 2
-        x: 1359
-        y: 545
-        width: 132
-        height: 45
+        x: 1231
+        y: 136
+        width: 90
+        height: 46
       alignment: 9
       pivot:
-        x: 0.44696969696969696
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.919860894
       border:
         x: 0
         y: 0
@@ -1371,14 +1371,14 @@ TextureImporter:
       name: Large_Fire_mouth
       rect:
         serializedVersion: 2
-        x: 4
-        y: 376
+        x: 1325
+        y: 133
         width: 139
-        height: 48
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.650169159
       border:
         x: 0
         y: 0
@@ -1427,14 +1427,14 @@ TextureImporter:
       name: Large_Water_eyes
       rect:
         serializedVersion: 2
-        x: 319
-        y: 379
-        width: 132
-        height: 45
+        x: 4
+        y: 67
+        width: 91
+        height: 47
       alignment: 9
       pivot:
-        x: 0.45454545454545453
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.917190332
       border:
         x: 0
         y: 0
@@ -1455,14 +1455,14 @@ TextureImporter:
       name: Large_Water_mouth
       rect:
         serializedVersion: 2
-        x: 455
-        y: 376
-        width: 139
-        height: 48
+        x: 99
+        y: 65
+        width: 141
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.651915313
       border:
         x: 0
         y: 0
@@ -1511,14 +1511,14 @@ TextureImporter:
       name: Large_Earth_eyes
       rect:
         serializedVersion: 2
-        x: 770
-        y: 379
-        width: 132
-        height: 45
+        x: 244
+        y: 67
+        width: 91
+        height: 47
       alignment: 9
       pivot:
-        x: 0.45454545454545453
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.917190332
       border:
         x: 0
         y: 0
@@ -1539,14 +1539,14 @@ TextureImporter:
       name: Large_Earth_mouth
       rect:
         serializedVersion: 2
-        x: 906
-        y: 376
-        width: 139
-        height: 48
+        x: 339
+        y: 65
+        width: 141
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.651915291
       border:
         x: 0
         y: 0
@@ -1595,14 +1595,14 @@ TextureImporter:
       name: Large_Wind_eyes
       rect:
         serializedVersion: 2
-        x: 1221
-        y: 379
-        width: 132
-        height: 45
+        x: 484
+        y: 67
+        width: 91
+        height: 47
       alignment: 9
       pivot:
-        x: 0.45454545454545453
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.917190332
       border:
         x: 0
         y: 0
@@ -1623,14 +1623,14 @@ TextureImporter:
       name: Large_Wind_mouth
       rect:
         serializedVersion: 2
-        x: 1357
-        y: 376
-        width: 139
-        height: 48
+        x: 579
+        y: 65
+        width: 141
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.651915291
       border:
         x: 0
         y: 0
@@ -1679,14 +1679,14 @@ TextureImporter:
       name: Large_Lightning_eyes
       rect:
         serializedVersion: 2
-        x: 176
-        y: 255
-        width: 132
-        height: 45
+        x: 724
+        y: 68
+        width: 91
+        height: 46
       alignment: 9
       pivot:
-        x: 0.45454545454545453
-        y: 0.9333333333333333
+        x: 0.5
+        y: 0.923041797
       border:
         x: 0
         y: 0
@@ -1707,14 +1707,14 @@ TextureImporter:
       name: Large_Lightning_mouth
       rect:
         serializedVersion: 2
-        x: 312
-        y: 252
-        width: 139
-        height: 48
+        x: 819
+        y: 65
+        width: 140
+        height: 49
       alignment: 9
       pivot:
-        x: 0.4568345323741007
-        y: 0.5833333333333334
+        x: 0.5
+        y: 0.651037178
       border:
         x: 0
         y: 0

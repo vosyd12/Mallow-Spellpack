@@ -63632,9 +63632,7 @@ MonoBehaviour:
   _bossKillsPerArea: 2
   _player: {fileID: 0}
   _screenTransition: {fileID: 0}
-  _blackHoldDuration: 0.5
   _enemySpawner: {fileID: 0}
-  _playerSpawnPoint: {fileID: 0}
   _bossIntroDuration: 2
   _bossZoomFactor: 0.62
   _bossIntroCurve:

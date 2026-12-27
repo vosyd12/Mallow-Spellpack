@@ -5,8 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class LobbyRunLauncher : MonoBehaviour
 {
-    private const string IngameSceneName = "IngameScene";
-
     [SerializeField]
     private LobbyProgression _progression;
 
@@ -37,7 +35,7 @@ public class LobbyRunLauncher : MonoBehaviour
         }
 
         if (_progression == null ||
-            !Application.CanStreamedLevelBeLoaded(IngameSceneName))
+            !Application.CanStreamedLevelBeLoaded(SceneNames.Ingame))
         {
             Debug.LogError("로비 성장 컴포넌트와 인게임 씬 등록을 확인하세요.", this);
             return;
@@ -115,7 +113,7 @@ public class LobbyRunLauncher : MonoBehaviour
         try
         {
             loadStarted = SceneManager.LoadSceneAsync(
-                IngameSceneName, LoadSceneMode.Single) != null;
+                SceneNames.Ingame, LoadSceneMode.Single) != null;
             return loadStarted;
         }
         finally
@@ -140,7 +138,7 @@ public class LobbyRunLauncher : MonoBehaviour
             // 씬 전환마다 한 번만 실행하고, 이후 로비 복귀에는 관여하지 않는다.
             SceneManager.sceneLoaded -= InitializePlayer;
 
-            if (scene.name != IngameSceneName)
+            if (scene.name != SceneNames.Ingame)
             {
                 return;
             }

@@ -42,6 +42,7 @@ public class FireAreaSkill : SkillBehaviour
     // 시전과 미리보기에 공통으로 사용할 level별 장판의 기본 반경(월드 단위)를 계산한다.
     private float GetRadius(int level) => Mathf.Max(0.1f, _radius + (level - 1) * _radiusPerLevel);
 
+    // player의 현재 대상에게 장판을 생성한다. enemySpawner로 대상을 다시 찾지 않는다.
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         if (!isActiveAndEnabled ||
@@ -62,26 +63,14 @@ public class FireAreaSkill : SkillBehaviour
             return false;
         }
 
-        Vector2 offset =
-            target.transform.position - player.transform.position;
-
-        float range = Mathf.Max(0f, _range);
-
-        if (offset.sqrMagnitude > range * range)
-        {
-            return false;
-        }
-
-        float damage = _data.GetDamage();
-
-        if (damage <= 0)
+        // 선택한 대상이 사거리 안에 있을 때만 이번 공격의 기본 피해 damage를 사용한다.
+        if (!TryGetRangedDamage(player, target, _range, out float damage))
         {
             return false;
         }
 
         // 현재 카드 레벨을 기준으로 새로 생성할 장판의 반경을 정한다.
-        int maxLevel = Mathf.Max(1, _data._maxLevel);
-        int level = Mathf.Clamp(_data._level, 1, maxLevel);
+        int level = _data.Level; // 설정 상한을 적용한 이번 시전의 효과 레벨
         // 장판의 기본 반경(월드 단위)
         float radius = GetRadius(level);
 

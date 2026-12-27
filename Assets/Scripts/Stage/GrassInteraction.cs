@@ -104,6 +104,7 @@ public partial class GrassInteraction : MonoBehaviour
     private int _landingIndex;
     private int _landingCount;
     private float _landingEndsAt;
+    private Camera _view; // 착지 기록이 가득 차면 가시 범위를 판정할 전투 카메라
 
     // 플레이어와 동일한 오브젝트에 있는 스킬을 가져온다.
     private void Awake()
@@ -200,16 +201,34 @@ public partial class GrassInteraction : MonoBehaviour
         _active.RecordLanding(position, size, attack);
     }
 
+    // position은 월드 착지점, size는 반경 기준이며 attack은 공격 착지 여부다.
     private void RecordLanding(Vector2 position, EnemySize size, bool attack)
     {
-        float radius = size switch
+        float radius = size switch // 크기별 식생 반응 반경(월드 단위)
         {
             EnemySize.Small => _landingRadii.x,
             EnemySize.Large => _landingRadii.z,
             _ => _landingRadii.y
         };
 
-        float landedAt = Time.time;
+        float landedAt = Time.time; // 풀 복원 시간을 계산할 게임 시각
+
+        // 화면 밖의 연속 착지가 아직 보이는 풀 반응을 밀어내지 않게 한다.
+        if (_landingCount == LandingCapacity && landedAt < _landingEndsAt)
+        {
+            if (_view == null)
+            {
+                _view = Camera.main;
+            }
+
+            Vector4 previous = _landingData[_landingIndex]; // 다음에 덮어쓸 착지 기록
+            if (_view != null && _view.orthographic && landedAt - previous.z < _landingDuration &&
+                !TouchesView(position, radius) && TouchesView(previous, previous.w))
+            {
+                return;
+            }
+        }
+
         // XY는 착지 위치, Z는 착지 시각, W는 반응 반경이다.
         _landingData[_landingIndex] = new Vector4(position.x, position.y, landedAt, Mathf.Max(0.01f, radius));
         _landingStrengths[_landingIndex] = attack ? 0.68f : 0.48f;
@@ -222,6 +241,15 @@ public partial class GrassInteraction : MonoBehaviour
         Shader.SetGlobalFloatArray(LandingStrengthsId, _landingStrengths);
         Shader.SetGlobalFloat(LandingCountId, _landingCount);
         Shader.SetGlobalFloat(LandingDurationId, _landingDuration);
+    }
+
+    // position에서 반경 radius 이내의 풀이 직교 카메라의 가장자리에 걸리는 경우도 포함한다.
+    private bool TouchesView(Vector2 position, float radius)
+    {
+        Vector2 offset = position - (Vector2)_view.transform.position; // 카메라 중심에서 착지점까지의 변위
+        float halfHeight = _view.orthographicSize; // 화면에 보이는 월드 높이의 절반
+        return Mathf.Abs(offset.x) <= halfHeight * _view.aspect + radius &&
+            Mathf.Abs(offset.y) <= halfHeight + radius;
     }
 
     // 실제 이동 거리를 이용해 플레이어의 이동 방향과 강도를 계산한다.

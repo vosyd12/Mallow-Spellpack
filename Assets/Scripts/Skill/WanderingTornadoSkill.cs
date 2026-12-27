@@ -36,7 +36,7 @@ public class WanderingTornadoSkill : SkillBehaviour
             return false;
         }
 
-        int level = Mathf.Clamp(Data._level, 1, 5);
+        int level = Data.LevelCappedAtFive; // 이번 시전의 1~5단계 효과 레벨
         var cast = new SkillCast(player, enemySpawner, Data);
         // 동시에 발사할 회오리 수
         int count = GetCount(level);

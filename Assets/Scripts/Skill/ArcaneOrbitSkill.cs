@@ -33,7 +33,7 @@ public class ArcaneOrbitSkill : SkillBehaviour
             return false;
         }
 
-        int level = Mathf.Clamp(Data._level, 1, 5);
+        int level = Data.LevelCappedAtFive; // 이번 시전의 1~5단계 효과 레벨
         // 강한 쿨다운 감소가 있어도 두 세대의 위성이 중첩되지 않게 한다.
         _satellites.RemoveAll(orbit => orbit == null);
         if (_satellites.Count > 0)

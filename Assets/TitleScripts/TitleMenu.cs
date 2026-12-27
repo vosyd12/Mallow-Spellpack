@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(PlayableDirector))]
 public class TitleMenu : MonoBehaviour
 {
-    private const string LobbySceneName = "LobbyScene";
     private const double CoverEnd = 1.5;  // PagePlay에서 화면을 완전히 덮는 시점(초)
     private const double RevealStart = 2; // 로비 화면을 드러내기 시작하는 시점(초)
     private bool _isLoading;
@@ -38,8 +37,8 @@ public class TitleMenu : MonoBehaviour
 
         try
         {
-            yield return SceneManager.LoadSceneAsync(LobbySceneName, LoadSceneMode.Single);
-            if (SceneManager.GetActiveScene().name != LobbySceneName)
+            yield return SceneManager.LoadSceneAsync(SceneNames.Lobby, LoadSceneMode.Single);
+            if (SceneManager.GetActiveScene().name != SceneNames.Lobby)
             {
                 yield break;
             }

@@ -6,6 +6,8 @@ public class WaterBall : SkillBehaviour
     [SerializeField]
     private Bullet _bulletPrefab;
 
+    private UnityEngine.Pool.ObjectPool<Bullet> _shots; // 이 발사자의 탄환만 보관하며 씬을 벗어나면 해제된다.
+
     [SerializeField]
     private Transform _firePos;
 
@@ -58,30 +60,17 @@ public class WaterBall : SkillBehaviour
             return false;
         }
 
-        Vector2 offset =
-            target.transform.position - player.transform.position;
-
-        float range = Mathf.Max(0f, _range);
-
-        if (offset.sqrMagnitude > range * range)
+        // 선택한 대상이 사거리 안에 있을 때만 이번 공격의 기본 피해 damage를 사용한다.
+        if (!TryGetRangedDamage(player, target, _range, out float damage))
         {
             return false;
         }
 
-        float damage = _data.GetDamage();
-
-        if (damage <= 0)
-        {
-            return false;
-        }
-
-        Bullet bullet = Instantiate(
-            _bulletPrefab,
-            _firePos.position,
-            Quaternion.identity);
+        // 이번 표적을 추적할 탄환을 이 발사자의 풀에서 가져온다.
+        Bullet bullet = Bullet.Rent(ref _shots, _bulletPrefab, _firePos.position);
 
         // 비행 중 레벨이 올라도 이번 투사체의 피해와 웅덩이 크기는 유지한다.
-        int level = Mathf.Clamp(_data._level, 1, Mathf.Max(1, _data._maxLevel));
+        int level = _data.Level; // 설정 상한을 적용한 이번 시전의 효과 레벨
         // 범위 보너스까지 반영한 웅덩이 반경
         float puddleRadius = GetRadius(level)
             * (1f + player.PlayerState.AreaBonus);

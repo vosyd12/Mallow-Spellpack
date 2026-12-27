@@ -12,9 +12,6 @@ public class PlayerInfo : MonoBehaviour
     [SerializeField]
     private Image _expFill;
 
-    [SerializeField]
-    private Button _levelUpButton;
-
     [Header("경험치 획득 연출")]
     [SerializeField]
     private Image _expHighlight;
@@ -45,13 +42,14 @@ public class PlayerInfo : MonoBehaviour
     }
 
     // 실제 플레이어 데이터를 표시하고 경험치 변화에 맞춰 연출을 갱신한다.
+    // level은 현재 레벨, exp와 levelExp는 보유 경험치와 다음 레벨의 요구량이다.
     public void SetInfo(
         int level,
         int exp,
         int levelExp)
     {
-        _levelText.text = $"Lv. {level}";
-
+        // 레벨 문구는 레벨이 실제로 바뀌었을 때만 갱신한다.
+        // ratio는 경험치 바의 목표 비율이며 요구량이 없으면 빈 상태다.
         float ratio = levelExp > 0
             ? Mathf.Clamp01((float)exp / levelExp)
             : 0f;
@@ -59,6 +57,7 @@ public class PlayerInfo : MonoBehaviour
         // 최초 표시와 레벨 변경 시 이전 레벨의 채움량을 이어받지 않는다.
         if (!_isInitialized || _displayedLevel != level)
         {
+            _levelText.text = $"Lv. {level}";
             _displayedLevel = level;
             _isInitialized = true;
 
@@ -73,13 +72,6 @@ public class PlayerInfo : MonoBehaviour
         else if (ratio > _targetExpRatio)
         {
             StartExpAnimation(ratio);
-        }
-
-        // 레벨업 버튼이 있는 씬에서만 클릭 가능 상태를 갱신한다.
-        if (_levelUpButton != null)
-        {
-            _levelUpButton.interactable =
-                levelExp > 0 && exp >= levelExp;
         }
     }
 

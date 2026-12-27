@@ -41,8 +41,7 @@ public class EarthShieldSkill : SkillBehaviour
         }
 
         // 레벨은 흡수량에만 반영하고 지속시간은 Lv.1 값을 사용한다.
-        int maxLevel = Mathf.Max(1, _data._maxLevel);
-        int level = Mathf.Clamp(_data._level, 1, maxLevel);
+        int level = _data.Level; // 설정 상한을 적용한 이번 시전의 효과 레벨
         // 이번 보호막이 흡수할 피해량
         int absorption = GetAbsorption(level);
 

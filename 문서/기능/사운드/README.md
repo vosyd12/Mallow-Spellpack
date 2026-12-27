@@ -2,18 +2,24 @@
 
 ## 구현 현황
 
-- [ ] 타이틀·로비, 일반 전투, 보스전용 BGM 3곡의 제작과 씬별 재생 연결이 남아 있다. 배분은 검토안이다.
-- [ ] 기본 공격 및 기존 스킬 6종의 효과음을 제작하고 동작에 연결한다.
+- [x] [로비 BGM 시안](../../../Assets/Audio/Music/Lobby.wav)은 `LobbyScene/Lobby Music`에서 자동 반복한다. 80 BPM, 4/4박자 40마디로 2분이다. 스테레오, Vorbis 압축 유지, 음량 0.38이다.
+- [x] [기본 마법 발사음 시안](../../../Assets/Audio/SFX/MagicShot.wav)은 [PlayerAttack.MagicAttack](../../../Assets/Scripts/Player/PlayerAttack.cs)에서 탄환을 초기화한 뒤 한 번 재생한다. `IngameScene/Magic Shot Sound`는 0.45초, 모노, PCM, 음량 0.42다.
+- [ ] 타이틀에 로비 음악을 공유할지 결정하고 일반 전투·보스 BGM과 기존 스킬 6종의 효과음을 제작·연결한다.
 
-세 게임 씬에서 `AudioListener`를 확인했다. `Assets`의 WAV·MP3·OGG 파일과 게임 씬·프리팹의 `AudioSource`는 찾지 못했다. 신규 스킬·경험치·UI 효과음은 [후보](../../../MILESTONES.md#추가개선-후보)이며 피격음은 보류 중이다.
+두 소리는 각 오브젝트의 `AudioSource`에서 클립과 Volume을 바꾼다. 기본 공격음은 사용자가 게임에서 듣고 확인했다. 새 로비 곡은 원본의 반복 경계를 듣고 Unity에서 클립 참조와 자동 재생·반복 설정을 확인했다. 게임 내 청취는 대기 중이다.
 
 [추가 후보](../../../MILESTONES.md#추가개선-후보)에서 재생 방식과 추가 효과음은 `AUDIO-PRODUCTION`, 피격음은 `AUDIO-HIT`로 찾는다.
 
-2026-12-11 갱신. 음색과 제작 범위는 [사운드 제작 방향](../../../GAME_DESIGN.md#2026-12-10-사운드-제작-방향)을 따른다. 정적 확인에서 `IngameScene`의 `AudioListener`를 찾았다. `Assets`의 음원 파일과 씬·프리팹의 `AudioSource`는 조사 범위에서 확인되지 않았다. 음원 제작·청취·Unity 적용과 실기기 검증은 대기 중이다. [인게임 씬](../../../Assets/Scenes/IngameScene.unity) · [Notion 원문](https://app.notion.com/p/AI-432a9adf06de819dac10c7324bb9b0ac)
+## 임시 음원 출처
+
+2026-12-27에 [사운드 제작 방향](../../../GAME_DESIGN.md#2026-12-10-사운드-제작-방향)에 맞춰 제작했다. Unity 원본은 모두 44.1kHz, 16비트 WAV다.
+
+- 로비는 피아노가 주선율을 끝까지 맡도록 직접 작곡했다. 피아노와 피치카토 첼로에는 [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/)의 CC0 단음 샘플을 사용했다. 나일론 기타 화음과 브러시 드럼은 합성했다. 마지막 마디의 잔향을 첫 마디에 이어 붙였다.
+- 기본 공격은 [Stable Audio Open 1.0](https://huggingface.co/Comfy-Org/stable-audio-open-1.0_repackaged/blob/main/LICENSE.md)으로 마법 기포, 나무 타격과 반짝임, 짧은 전자 발사음을 생성했다. 시드 27122010~27122012, 각 35스텝이다. 세 소리의 초반부에 짧은 차임을 더했다. 현재 평가용이며 상업적 모델 사용 전 [등록](https://stability.ai/community-license)과 연 매출 조건을 확인한다.
 
 ## 플레이 피드백
 
-- **소리 미출력 제보** — 플레이 중 소리가 들리지 않았다는 보고가 있다. 현재 음원 제작과 재생 연결이 남아 있다. 연결 후 타이틀·로비·전투에서 BGM과 효과음을 구분해 실기기로 확인한다.
+- **청취 확인 대기** — 로비에서 피아노 선율이 분명하고 반주가 편안한지, 2분 지점에서 자연스럽게 반복되는지, 출전하면 음악이 멈추는지 확인한다. 타이틀과 전투 BGM은 아직 연결하지 않았다.
 
 ## 효과음 제작 초안
 

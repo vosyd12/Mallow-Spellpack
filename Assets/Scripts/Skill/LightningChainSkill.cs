@@ -54,12 +54,7 @@ public class LightningChainSkill : SkillBehaviour
     public override bool TryCast(Player player, EnemySpawner enemySpawner)
     {
         // 행동할 수 없거나 시전에 필요한 참조가 없으면 시전을 보류한다.
-        if (!isActiveAndEnabled ||
-            player == null ||
-            !player.CanAct ||
-            player.IsLevelUpCardOpen ||
-            enemySpawner == null ||
-            _data == null)
+        if (!isActiveAndEnabled || !SkillCast.CanStart(player, enemySpawner, _data))
         {
             return false;
         }
@@ -114,7 +109,8 @@ public class LightningChainSkill : SkillBehaviour
 
         for (int i = 0; i < maxTargets; i++)
         {
-            Enemy target = FindNextTarget(enemySpawner.SpawnedEnemies, origin, range);
+            // target은 이 줄에서 아직 맞지 않은 사거리 안의 최근접 적이다.
+            Enemy target = EnemySearch.FindChainTarget(enemySpawner.SpawnedEnemies, origin, range, _hitEnemies);
             if (target == null)
             {
                 break;
@@ -199,38 +195,5 @@ public class LightningChainSkill : SkillBehaviour
                 Instantiate(_impactPrefab, to, Quaternion.identity);
             }
         }
-    }
-
-    private Enemy FindNextTarget(
-        IReadOnlyList<Enemy> enemies,
-        Vector2 origin,
-        float range)
-    {
-        Enemy nearest = null;
-        float nearestDistanceSquared = range * range;
-
-        foreach (Enemy enemy in enemies)
-        {
-            if (enemy == null ||
-                !enemy.isActiveAndEnabled ||
-                !enemy.CanAct ||
-                _hitEnemies.Contains(enemy))
-            {
-                continue;
-            }
-
-            Vector2 offset = (Vector2)enemy.transform.position - origin;
-            float distanceSquared = offset.sqrMagnitude;
-
-            if (distanceSquared > nearestDistanceSquared)
-            {
-                continue;
-            }
-
-            nearest = enemy;
-            nearestDistanceSquared = distanceSquared;
-        }
-
-        return nearest;
     }
 }

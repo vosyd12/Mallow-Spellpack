@@ -61,9 +61,10 @@ public class HitEffectVisual : MonoBehaviour
     private bool _wasVisible;
     private bool _isCritical;
 
+    // 최초 표시 시 모든 슬라임에 같은 피격 속성 구성을 적용해 렌더링 묶음을 유지한다.
     private void OnEnable()
     {
-        Apply(_hitAmount);
+        Apply(_hitAmount, true);
     }
 
     private void LateUpdate()
@@ -100,8 +101,16 @@ public class HitEffectVisual : MonoBehaviour
         return true;
     }
 
-    private void Apply(float amount)
+    // amount는 클립이 요청한 피격 밝기다. 0으로 돌아오는 첫 프레임에만 복구한다.
+    // initialize가 참이면 아직 피격되지 않은 파츠에도 기본 속성을 한 번 전달한다.
+    private void Apply(float amount, bool initialize = false)
     {
+        // 이미 기본 밝기라면 같은 블록을 반복해서 설정하지 않는다.
+        if (!initialize && Application.isPlaying && amount <= 0f && !_wasVisible)
+        {
+            return;
+        }
+
         if (!Prepare())
         {
             return;
@@ -181,9 +190,10 @@ public class HitEffectVisual : MonoBehaviour
         Apply(0f);
     }
 
+    // 편집기의 클립 미리보기만 즉시 반영한다. 전투에서는 이동이 끝난 LateUpdate에서 한 번 적용한다.
     private void OnDidApplyAnimationProperties()
     {
-        if (isActiveAndEnabled)
+        if (!Application.isPlaying && isActiveAndEnabled)
         {
             Apply(_hitAmount);
         }

@@ -59,20 +59,12 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField, Min(0f)]
     private float _bossMaxDistance = 10f;      // 플레이어 기준 최대 거리(월드 단위)
 
-    private readonly EnemyNavigationGrid _bossGrid = new();
-    private float _nextBossAttemptTime;
-    private Enemy _spawnedBoss;
+    private readonly EnemyNavigationGrid _bossGrid = new(); // 보스 배치와 도약에 공유하는 장애물 격자
+    private readonly EnemyList _enemies = new(); // 이번 구역의 일반 적과 보스 등록 순서
+    private float _nextBossAttemptTime; // 위치 탐색 실패 후 보스를 다시 시도할 전투 시각(초)
+    private float _nextSpawnAttemptTime; // 일반 적 생성을 다시 시도할 전투 시각(초)
 
-    private readonly List<Enemy> _enemies =
-        new List<Enemy>();                     // 현재 생성된 적 목록
-
-    private float _nextSpawnAttemptTime;       // 다음 적 생성 시도 시간
-
-    private const int BossSlotCount = 1;
-    private int TotalEnemyLimit => _stageSpawnerEnemyCount + BossSlotCount;
-    private int NormalEnemyCount => _enemies.Count - (_spawnedBoss != null ? BossSlotCount : 0);
-
-    // ? ?? ??? ? ?? ??? ???? ?? ??? ????.
+    // 구역이 바뀌면 이전 전투에서 시작한 스킬을 무효화하는 번호다.
     public int CombatVersion { get; private set; }
 
     // collider가 이번 스테이지에서 이동을 막는 나무 줄기인지 확인한다.
@@ -84,21 +76,12 @@ public class EnemySpawner : MonoBehaviour
             return false;
         }
 
-        // trunks는 외곽과 내부 나무가 공유하는 목록이고 i는 비교할 줄기 번호다.
-        IReadOnlyList<Collider2D> trunks = _stageScenery.TreeColliders;
-        for (int i = 0; i < trunks.Count; i++)
-        {
-            if (trunks[i] == collider)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        // 보스 길찾기의 등록 순서는 유지하고 접촉 판정만 같은 줄기 색인으로 검사한다.
+        return _stageScenery.ContainsTrunk(collider);
     }
 
-    public IReadOnlyList<Enemy> SpawnedEnemies =>
-        _enemies;
+    // 일반 공격과 스킬이 같은 등록 순서로 적을 조회한다.
+    public IReadOnlyList<Enemy> SpawnedEnemies => _enemies.Items;
 
     // 별도로 연결된 카메라가 없으면 메인 카메라를 사용한다.
     private void Awake()
@@ -110,9 +93,10 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    // 매 프레임 파괴된 적의 자리를 비운 뒤 전투 상태와 일반 적 생성 주기를 확인한다.
     private void Update()
     {
-        _enemies.RemoveAll(enemy => enemy == null);
+        _enemies.RemoveDestroyed();
 
         // 회차가 종료됐거나 보스 등장 연출 중에는 일반 적 생성을 멈춘다.
         if (_stageController == null || 
@@ -122,9 +106,8 @@ public class EnemySpawner : MonoBehaviour
         }
 
         // 보스가 있어도 일반 적의 상한은 그대로 계산한다.
-        if (NormalEnemyCount >= _stageSpawnerEnemyCount ||
-            _enemies.Count >= TotalEnemyLimit ||
-            Time.time < _nextSpawnAttemptTime)
+        if (Time.time < _nextSpawnAttemptTime ||
+            !_enemies.CanAddNormal(_stageSpawnerEnemyCount))
         {
             return;
         }
@@ -178,139 +161,20 @@ public class EnemySpawner : MonoBehaviour
         _enemies.Add(enemy);
     }
 
-    // 플레이어 주변에서 맵 경계와 생성 조건을 만족하는 위치를 찾는다.
+    // 플레이어 주변 minimum~maximum 거리에서 월드 위치 position을 찾는다.
+    // 보스만 grid를 전달한다. 탐색 직전에 Inspector의 현재 설정을 읽는다.
     private bool TryGetSpawnPosition(float minimum, float maximum,
         out Vector3 position, EnemyNavigationGrid grid = null)
     {
-        position = default;
-
-        // 필수 참조가 없으면 이번 생성을 보류한다.
-        if (_player == null ||
-            _stage == null ||
-            _stageScenery == null ||
-            (grid == null && _spawnCamera == null))
-        {
-            return false;
-        }
-
-        Vector2 halfSize =
-            _stageSize * 0.5f - Vector2.one * _edgePadding;
-
-        // 생성 영역이나 거리 설정이 유효하지 않으면 탐색하지 않는다.
-        if (halfSize.x <= 0f ||
-            halfSize.y <= 0f ||
-            maximum < minimum || maximum <= 0f ||
-            (grid == null && maximum == minimum))
-        {
-            return false;
-        }
-
-        Vector2 playerPosition = _player.transform.position;
-
-        float minimumSquared = minimum * minimum;
-        float maximumSquared = maximum * maximum;
-        float bestRemaining = float.PositiveInfinity;
-
-        for (int attempt = 0; attempt < _maxSpawnAttempts; attempt++)
-        {
-            // 원형 영역에서 면적에 고르게 분포하는 후보를 계산한다.
-            float angle = Random.Range(0f, Mathf.PI * 2f);
-
-            float distance = Mathf.Sqrt(
-                Random.Range(minimumSquared, maximumSquared));
-
-            Vector2 direction = new Vector2(
-                Mathf.Cos(angle),
-                Mathf.Sin(angle));
-
-            Vector2 candidate = playerPosition + direction * distance;
-
-            Vector3 worldPosition = new Vector3(
-                candidate.x,
-                candidate.y,
-                _stage.position.z);
-
-            // 맵의 실제 배율을 반영해 로컬 좌표로 경계를 검사한다.
-            Vector3 localPosition =
-                _stage.InverseTransformPoint(worldPosition);
-
-            // 맵 경계를 벗어난 후보는 제외한다.
-            if (Mathf.Abs(localPosition.x) > halfSize.x ||
-                Mathf.Abs(localPosition.y) > halfSize.y)
-            {
-                continue;
-            }
-
-            // 일반 적은 기존 화면 밖 조건을 사용하고 보스는 등장 줌으로 보여준다.
-            if (grid == null && IsInsideCamera(worldPosition))
-            {
-                continue;
-            }
-
-            // 나무와 겹치는 후보는 제외한다.
-            if (_stageScenery.IsNearTree(candidate, _treeSafeDistance))
-            {
-                continue;
-            }
-
-            // 보스는 몸체 전체가 들어가는 후보 중 플레이어까지 길이 열린 곳을 우선한다.
-            if (grid != null)
-            {
-                if (!grid.CanStand(candidate))
-                {
-                    continue;
-                }
-
-                // 직선이 막힐 때는 가장 가까이 접근할 수 있는 후보를 남긴다.
-                Vector2 approach = grid.LimitTravel(candidate, playerPosition);
-                float remaining = (approach - playerPosition).sqrMagnitude;
-                if (remaining > 0.0001f)
-                {
-                    if (remaining < bestRemaining)
-                    {
-                        position = worldPosition;
-                        bestRemaining = remaining;
-                    }
-
-                    continue;
-                }
-            }
-
-            position = worldPosition;
-            return true;
-        }
-
-        return !float.IsPositiveInfinity(bestRemaining);
+        var points = new SpawnPoint(_stage, _stageSize, _stageScenery, _spawnCamera,
+            _edgePadding, _treeSafeDistance, _viewportPadding, _maxSpawnAttempts);
+        return points.TryFind(_player, minimum, maximum, out position, grid);
     }
 
-    // 플레이어 기준 가장 가까운 적을 찾는 함수
+    // 월드 좌표 position에서 가장 가까운 생존 적을 찾는다. 동률이면 먼저 등록된 적을 고른다.
     public Enemy FindNearestEnemy(Vector2 position)
     {
-        Enemy nearest = null;
-        float nearestDistance = float.MaxValue;
-
-        foreach (Enemy enemy in _enemies)
-        {
-            if (enemy == null || 
-                !enemy.isActiveAndEnabled ||
-                enemy.IsDead)
-            {
-                continue;
-            }
-
-            float distance =
-                ((Vector2)enemy.transform.position - position).sqrMagnitude;
-
-            if (distance >= nearestDistance)
-            {
-                continue;
-            }
-
-            nearestDistance = distance;
-            nearest = enemy;
-        }
-
-        return nearest;
+        return EnemySearch.FindNearest(SpawnedEnemies, position);
     }
 
     // 매개변수로 받은 size하고 element를 가지고 생성하는 함수
@@ -335,35 +199,23 @@ public class EnemySpawner : MonoBehaviour
         return null;
     }
 
-    // 적 정리 함수
+    // 전투 번호를 먼저 바꿔 이전 스킬을 중단하고 적과 생성 대기 시간을 초기화한다.
     public void ClearEnemies()
     {
         CombatVersion++;
-        foreach(Enemy enemy in _enemies)
-        {
-            if(enemy == null)
-            {
-                continue;
-            }
-
-            enemy.gameObject.SetActive(false);
-            Destroy(enemy.gameObject);
-        }
-
         _enemies.Clear();
-        _spawnedBoss = null;
         _nextSpawnAttemptTime = 0f;
         _nextBossAttemptTime = 0f;
     }
 
-    // 보스의 생성 위치와 도약에 같은 장애물 정보를 사용한다.
+    // 생성 위치와 도약에 같은 장애물 정보를 사용하고, 성공하면 초기화된 boss를 반환한다.
     public bool TrySpawnBoss(out Enemy boss)
     {
         boss = null;
-        _enemies.RemoveAll(enemy => enemy == null);
+        _enemies.RemoveDestroyed();
 
         // 일반 적이 가득 차도 예약된 보스 한 자리는 사용할 수 있다.
-        if (_spawnedBoss != null || _enemies.Count >= TotalEnemyLimit)
+        if (!_enemies.CanAddBoss(_stageSpawnerEnemyCount))
         {
             return false;
         }
@@ -391,21 +243,7 @@ public class EnemySpawner : MonoBehaviour
         boss = Instantiate(_bossPrefab, spawnPosition, Quaternion.identity, _enemyParent);
         boss.Initialize(_player, _stageController);
         boss.GetComponent<IEnemyNavigationReceiver>().SetNavigation(new EnemyPathfinder(_bossGrid));
-        _enemies.Add(boss);
-        _spawnedBoss = boss;
+        _enemies.AddBoss(boss);
         return true;
-    }
-
-    // 생성 후보가 카메라 화면과 여유 영역 안에 있는지 확인한다.
-    private bool IsInsideCamera(Vector3 position)
-    {
-        Vector3 viewport =
-            _spawnCamera.WorldToViewportPoint(position);
-
-        return viewport.z > 0f &&
-               viewport.x >= -_viewportPadding &&
-               viewport.x <= 1f + _viewportPadding &&
-               viewport.y >= -_viewportPadding &&
-               viewport.y <= 1f + _viewportPadding;
     }
 }

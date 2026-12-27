@@ -76,6 +76,9 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     [SerializeField]
     private AnimationClip _deathClip;
 
+    // 사망 연출과 스테이지 복구에 함께 사용하는 클립 길이(초).
+    internal float DeathDuration => _deathClip != null ? _deathClip.length : 0f;
+
     [SerializeField]
     private GameObject _groundShadow;
 
@@ -343,15 +346,24 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         }
     }
 
-    private void Update()
+    // 호출 시점의 공격 애니메이션 상태를 animation에 담는다. 두 갱신 사이에는 캐시하지 않는다.
+    private bool TryGetAttackAnimation(out AnimatorStateInfo animation)
     {
+        // 정지 중이거나 이번 공격을 이미 처리했다면 애니메이터를 조회하지 않는다.
+        animation = default;
         if (!CanLandAttack() || Time.deltaTime <= 0f)
         {
-            return;
+            return false;
         }
 
-        AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
-        if (animation.fullPathHash != AnimationStates[(int)MotionState.Attack])
+        animation = _animator.GetCurrentAnimatorStateInfo(0);
+        return animation.fullPathHash == AnimationStates[(int)MotionState.Attack];
+    }
+
+    // 애니메이터 갱신 전의 animation을 기준으로 다음 동작 경계까지 속도를 제한한다.
+    private void Update()
+    {
+        if (!TryGetAttackAnimation(out AnimatorStateInfo animation))
         {
             return;
         }
@@ -368,15 +380,10 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
         _animator.speed = Mathf.Min(1f / _stateDuration, remaining / Time.deltaTime);
     }
 
+    // 갱신 후의 animation과 실제 공격 시간이 모두 착지에 도달했을 때만 타격한다.
     private void LateUpdate()
     {
-        if (!CanLandAttack() || Time.deltaTime <= 0f)
-        {
-            return;
-        }
-
-        AnimatorStateInfo animation = _animator.GetCurrentAnimatorStateInfo(0);
-        if (animation.fullPathHash != AnimationStates[(int)MotionState.Attack] ||
+        if (!TryGetAttackAnimation(out AnimatorStateInfo animation) ||
             animation.normalizedTime < AttackImpactTime - AnimationTimeTolerance ||
             _stateTime < _stateDuration * AttackImpactTime)
         {
@@ -562,7 +569,7 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
             _animator.speed = 1f;
             _animator.Play(DeathState, 0, 0f);
 
-            yield return new WaitForSeconds(_deathClip.length);
+            yield return new WaitForSeconds(DeathDuration);
         }
 
         // 오브젝트를 제거하기 전에 사망 모션 종료를 전달한다.
@@ -583,9 +590,16 @@ public class SlimeMotion : MonoBehaviour, IEnemyNavigationReceiver
     }
 
     // 도약에 웅덩이 감속을 적용한 뒤 넉백을 합쳐 한 번 이동한다.
+    // movement는 감속 전 도약 변위다.
     private void MoveWithKnockback(Vector2 movement)
     {
-        float stepTime = Mathf.Min(_knockbackTimeRemaining, Time.fixedDeltaTime);
+        // 도약과 넉백이 모두 없으면 위치 조회와 웅덩이 검사를 생략한다.
+        if (movement.sqrMagnitude == 0f && _knockbackTimeRemaining <= 0f)
+        {
+            return;
+        }
+
+        float stepTime = Mathf.Min(_knockbackTimeRemaining, Time.fixedDeltaTime); // 이번 넉백 시간(초)
         _knockbackTimeRemaining -= stepTime;
 
         // 넉백은 별도 변위이므로 도약에만 감속 배율을 곱한다.

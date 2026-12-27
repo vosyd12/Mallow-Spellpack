@@ -31,6 +31,27 @@ public class LobbyCardCollectionPanel : MonoBehaviour, IDropHandler
     // 닫힌 목록은 화면 갱신을 중단한다.
     private void OnDisable() => _progression.Changed -= RefreshOwnedCards;
 
+    // cardId를 가장 앞의 빈칸에 장착한다. 빈칸이 없으면 기존 장착 조합을 그대로 둔다.
+    internal void EquipFirstEmpty(string cardId)
+    {
+        // 소유 목록과 장착 칸은 같은 카드 창 아래에 있다.
+        LobbyCardSlot first = null; // 빈칸 중 번호가 가장 작은 슬롯
+        foreach (var slot in transform.parent.GetComponentsInChildren<LobbyCardSlot>()) // 열린 창에 표시된 칸
+        {
+            if ((first == null || slot.SlotIndex < first.SlotIndex) &&
+                !_progression.TryGetEquippedCard(slot.SlotIndex, out _, out _))
+            {
+                first = slot;
+            }
+        }
+
+        // 실제 장착 규칙과 피드백은 드롭과 같은 경로를 사용한다.
+        if (first != null)
+        {
+            first.TryEquip(cardId, null);
+        }
+    }
+
     // 장착 카드를 목록에 놓으면 슬롯을 비우고 해제 성공 효과를 재생한다.
     public void OnDrop(PointerEventData eventData)
     {

@@ -77,5 +77,27 @@ public abstract class SkillBehaviour : MonoBehaviour
         return true;
     }
 
+    // player와 선택된 target 사이의 거리가 range(월드 단위) 이내이면 기본 피해 damage를 구한다.
+    protected bool TryGetRangedDamage(Player player, Enemy target, float range, out float damage)
+    {
+        // 경계에 닿은 대상은 포함하고 사거리 밖에서는 피해를 계산하지 않는다.
+        damage = 0f;
+        Vector2 offset = target.transform.position - player.transform.position; // 평면상의 상대 위치
+        range = Mathf.Max(0f, range);
+        if (offset.sqrMagnitude > range * range)
+        {
+            return false;
+        }
+
+        damage = Data.GetDamage();
+        if (damage <= 0f)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    // player와 적 관리자 enemySpawner로 시전하고 성공한 경우에만 쿨다운을 시작하도록 알린다.
     public abstract bool TryCast(Player player, EnemySpawner enemySpawner);
 }

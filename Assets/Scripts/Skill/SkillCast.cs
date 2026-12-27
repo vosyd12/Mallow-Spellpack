@@ -20,6 +20,8 @@ public sealed class SkillCast
     public bool Active => Owner != null && Owner.CanAct && Spawner != null &&
         Spawner.CombatVersion == _wave;
 
+    // 시전자 owner의 보너스와 spawner의 전투 번호, data의 피해와 레벨을 시전 시점에 저장한다.
+    // trace는 전용 효과가 없을 때 범위를 그리는 선택 프리팹이다.
     public SkillCast(Player owner, EnemySpawner spawner, SkillData data, LineRenderer trace = null)
     {
         Owner = owner;
@@ -29,21 +31,33 @@ public sealed class SkillCast
         _element = data._element;
         _trace = trace;
         Id = data._skillId;
-        Level = Mathf.Clamp(data._level, 1, 5);
+        Level = data.LevelCappedAtFive; // 시전 순간의 연출 레벨을 유지한다.
         Area = 1f + owner.PlayerState.AreaBonus;
         Duration = 1f + owner.PlayerState.DurationBonus;
         Speed = 1f + owner.PlayerState.ProjectileSpeedBonus;
     }
 
-    // 대상 탐색 전에 아직 전투 중인지 검사한다.
+    // player가 카드 선택 중이 아니고 spawner와 data가 준비된 경우 시전을 허용한다.
+    public static bool CanStart(Player player, EnemySpawner spawner, SkillData data)
+    {
+        return player != null &&
+            player.CanAct &&
+            !player.IsLevelUpCardOpen &&
+            spawner != null &&
+            data != null;
+    }
+
+    // player와 spawner의 준비 상태에 더해 공격용 data에 양수 피해가 있는지 확인한다.
     public static bool Ready(Player player, EnemySpawner spawner, SkillData data)
     {
-        return player != null && 
-            player.CanAct && 
-            !player.IsLevelUpCardOpen &&
-            spawner != null && 
-            data != null && 
-            data.GetDamage() > 0f;
+        return CanStart(player, spawner, data) && data.GetDamage() > 0f;
+    }
+
+    // 충돌체 hit의 부모에서 현재 타격할 수 있는 적 enemy를 찾는다.
+    public static bool TryGetEnemy(Collider2D hit, out Enemy enemy)
+    {
+        enemy = hit.GetComponentInParent<Enemy>();
+        return enemy != null && enemy.isActiveAndEnabled && enemy.CanAct;
     }
 
     // 중심이 겹쳐도 발사 방향이 0이 되지 않게 한다.

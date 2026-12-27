@@ -62,7 +62,6 @@ public class Player : MonoBehaviour
     public EPlayerJob Job => EPlayerJob.EWizard;
     public Enemy Target => _target;
     public int MaxHP => _player.MaxHP;
-    public int RunGold { get; private set; }
     public int LevelUpScore { get; private set; } // 이번 판에 확정한 점수 카드의 합계로 구역 이동 시 유지한다.
 
     public bool IsDead { get; private set; }
@@ -79,7 +78,6 @@ public class Player : MonoBehaviour
     public bool IsMoving =>
         CanAct && _moveVelocity.sqrMagnitude > 0.0001f;
 
-    public event Action ProgressionChanged;
     public event Action Revived;
     public event Action LeveledUp;
     public event Action Damaged;
@@ -109,13 +107,17 @@ public class Player : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    // 출전 시 플레이어의 능력치와 이번 판의 경험치 및 카드 점수를 초기화한다.
+    // startingState는 로비 강화와 장착 카드 효과를 반영한 출전 능력치다.
     public void InitializeRun(PlayerState startingState)
     {
+        // 구역 이동 등으로 다시 호출되어도 진행 중인 판의 상태를 유지한다.
         if (_isInitialized)
         {
             return;
         }
 
+        // 최대 HP가 유효하지 않으면 전투를 시작하지 않는다.
         if (startingState.MaxHP <= 0)
         {
             Debug.LogError("출전 스탯의 최대 HP를 확인하세요.", this);
@@ -129,13 +131,12 @@ public class Player : MonoBehaviour
         _player.Exp = 0;
         _experienceRemainder = 0;
         _levelExp = StartingLevelExp;
-        RunGold = 0;
         LevelUpScore = 0;
         _isInitialized = true;
 
+        // 초기화한 체력과 성장 상태를 전투 화면에 반영한다.
         _healthBar.SetHealth(_player.HP, _player.MaxHP);
         RefreshPlayerInfo();
-        ProgressionChanged?.Invoke();
     }
 
     // 행동 가능한 전투 프레임에서만 회복, 대상 탐색과 이동 입력을 갱신한다.
@@ -197,17 +198,18 @@ public class Player : MonoBehaviour
             return;
         }
 
-        // 흡수율은 1%p 단위이므로 정수로 누적해 부동소수점 오차를 피한다.
-        int recoveryHundredths = 
-            appliedDamage * lifeStealPercent + _lifeStealRemainder;
+        // 회복량 중 부족한 HP만 채우고 1 HP 미만은 다음 타격에 넘긴다.
+        int recovery = GetBonus(appliedDamage, lifeStealPercent, ref _lifeStealRemainder);
+        RestoreHealth(Math.Min(recovery, _player.MaxHP - _player.HP));
+    }
 
-        _lifeStealRemainder = 
-            recoveryHundredths % 100;
-
-        int recovery = 
-            Math.Min(recoveryHundredths / 100, _player.MaxHP - _player.HP);
-
-        RestoreHealth(recovery);
+    // 기준량 amount에 정수 비율 percent(%)를 적용하고 이번에 지급할 정수 몫을 반환한다.
+    // remainder는 흡수와 경험치가 각각 보관하는 1/100 단위의 이월분이다.
+    private static int GetBonus(int amount, int percent, ref int remainder)
+    {
+        int hundredths = amount * percent + remainder; // 이전 이월분을 합친 총량(1/100 단위)
+        remainder = hundredths % 100;
+        return hundredths / 100;
     }
 
     // 보호막과 무관하게 현재 HP의 부족분까지만 회복한다.
@@ -271,26 +273,11 @@ public class Player : MonoBehaviour
             return;
         }
 
-        int percent = Mathf.RoundToInt(_player.ExperienceGainBonus * 100f);
-        int hundredths = amount * percent + _experienceRemainder;
-
-        _experienceRemainder = hundredths % 100;
-        _player.Exp += amount + hundredths / 100;
+        int percent = Mathf.RoundToInt(_player.ExperienceGainBonus * 100f); // 경험치 증가율(%)
+        int bonus = GetBonus(amount, percent, ref _experienceRemainder); // 이번 구슬의 추가 경험치
+        _player.Exp += amount + bonus;
 
         RefreshPlayerInfo();
-    }
-
-    public void GainGold(int amount)
-    {
-        if (!_isInitialized || 
-            amount <= 0)
-        {
-            return;
-        }
-
-        // 적 처치 골드는 사망 정산에서 지급하는 영구 포인트와 별도로 관리한다.
-        RunGold += amount;
-        ProgressionChanged?.Invoke();
     }
 
     // 일반 적과 보스의 타격을 판정하고 실제 HP 손실에 맞춰 피격 반응을 재생한다.
@@ -490,6 +477,14 @@ public class Player : MonoBehaviour
         return true;
     }
 
+    // 만료와 강제 해제 모두 흡수와 공통 효과를 끝내고, 본체 연출은 호출자가 정리한다.
+    private void ResetShieldState()
+    {
+        SkillVfx.Current?.EndShield();
+        _shieldExpiresAt = 0f;
+        _shieldRemainingAbsorption = 0;
+    }
+
     // 유지 시간이 끝난 보호막의 상태를 지우고 기존 소멸 연출을 재생한다.
     private void UpdateShieldEffect()
     {
@@ -499,9 +494,7 @@ public class Player : MonoBehaviour
             return;
         }
 
-        SkillVfx.Current?.EndShield();
-        _shieldExpiresAt = 0f;
-        _shieldRemainingAbsorption = 0;
+        ResetShieldState();
 
         if (_shieldEffect != null)
         {
@@ -514,9 +507,7 @@ public class Player : MonoBehaviour
     // 파괴·사망·비활성화 시 보호막의 상태와 본체 효과를 즉시 정리한다.
     private void ClearShield()
     {
-        SkillVfx.Current?.EndShield();
-        _shieldExpiresAt = 0f;
-        _shieldRemainingAbsorption = 0;
+        ResetShieldState();
 
         if (_shieldEffect != null)
         {

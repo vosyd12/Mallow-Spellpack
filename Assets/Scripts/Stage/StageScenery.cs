@@ -59,6 +59,11 @@ public class StageScenery : MonoBehaviour
 
     private readonly List<Collider2D> _treeColliders = new();
 
+    private readonly HashSet<Collider2D> _trunks = new(); // 구역 안에서 바위 충돌 시 줄기를 바로 찾는 색인
+
+    // collider가 현재 구역의 외곽 또는 내부 나무 줄기인지 판정한다.
+    public bool ContainsTrunk(Collider2D collider) => _trunks.Contains(collider);
+
     public IReadOnlyList<Collider2D> TreeColliders => _treeColliders;
 
     // 기존 배경을 정리하고 외곽 나무부터 순서대로 배치한다.
@@ -131,6 +136,7 @@ public class StageScenery : MonoBehaviour
         _placedPositions.Clear();
         _treePositions.Clear();
         _treeColliders.Clear();
+        _trunks.Clear();
     }
 
     private void SpawnGroup(
@@ -320,6 +326,7 @@ public class StageScenery : MonoBehaviour
             if (scenery.TryGetComponent(out Collider2D trunk) && !trunk.isTrigger)
             {
                 _treeColliders.Add(trunk);
+                _trunks.Add(trunk);
             }
         }
     }

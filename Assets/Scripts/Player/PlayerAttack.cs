@@ -6,6 +6,8 @@ public class PlayerAttack : MonoBehaviour
 { 
     [SerializeField] 
     private Bullet _bulletPrefab;
+
+    private UnityEngine.Pool.ObjectPool<Bullet> _shots; // 이 발사자의 탄환만 보관하며 씬을 벗어나면 해제된다.
     [SerializeField] 
     private float _attackRange = 5f;
     [SerializeField] 
@@ -14,6 +16,9 @@ public class PlayerAttack : MonoBehaviour
     private Player _player;
     [SerializeField] 
     private Transform _firePos;
+
+    [SerializeField]
+    private AudioSource _shotSound; // 기본 마법 발사음의 클립과 음량을 지정하는 전용 소스
 
     // 강화 전 기본 공격의 최소·최대 피해다. 공격력 보정은 PlayerHitDamage에서 계산한다.
     [SerializeField, Min(1)] 
@@ -126,12 +131,16 @@ public class PlayerAttack : MonoBehaviour
         int damage = PlayerHitDamage.RollBasicAttack(
             _baseMinDamage, _baseMaxDamage, _player.PlayerState.AttackPower);
 
-        Bullet bullet = Instantiate( // 발사 위치에서 생성해 목표와 피해를 전달할 탄환
-            _bulletPrefab,
-            _firePos.position,
-            Quaternion.identity);
+        // 이번 표적을 추적할 탄환을 이 발사자의 풀에서 가져온다.
+        Bullet bullet = Bullet.Rent(ref _shots, _bulletPrefab, _firePos.position);
 
         bullet.Initialize(_target, damage, _player);
+
+        // 유효한 표적에게 탄환을 발사한 경우에만 한 번 재생한다.
+        if (_shotSound != null && _shotSound.isActiveAndEnabled && _shotSound.clip != null)
+        {
+            _shotSound.PlayOneShot(_shotSound.clip);
+        }
     }
 
     public void FinishAttack()

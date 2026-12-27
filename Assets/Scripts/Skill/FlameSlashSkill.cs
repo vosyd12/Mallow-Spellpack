@@ -37,7 +37,7 @@ public class FlameSlashSkill : SkillBehaviour
             return false;
         }
 
-        int level = Mathf.Clamp(Data._level, 1, 5);
+        int level = Data.LevelCappedAtFive; // 이번 시전의 1~5단계 효과 레벨
         Vector2 origin = player.transform.position;
         Enemy target = enemySpawner.FindNearestEnemy(origin);
         float range = _range * (1f + player.PlayerState.AreaBonus);

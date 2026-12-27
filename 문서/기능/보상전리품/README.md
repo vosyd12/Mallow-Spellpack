@@ -6,8 +6,7 @@
 - [x] [ShowRunResult](../../../Assets/Scripts/Stage/Stage.cs)는 처치 점수 합계에 카드 보너스를 한 번만 적용한다. 스테이지 클리어 점수는 더하지 않는다. 최종 100점당 영구 강화 포인트 1개, 최소 1개를 지급한다.
 - [x] 정산창에서 추가 점수와 합계를 보여주고 확인하면 로비로 복귀한다. 포인트는 [영구 강화](../영구강화/README.md)에 누적한다.
 - [x] [레벨업 점수 카드](../레벨업/README.md#구현-현황)는 장당 고정 100점이다. 처치 점수의 비율 보너스를 계산한 뒤 카드 점수를 추가 점수와 최종 합계에 반영한다. 포인트는 회차 종료 시 합계로 환산한다. 사용자가 점수 카드 정산을 확인했다.
-- [x] 전투 골드는 일반 적 10, 보스 100을 `Player.RunGold`에 더한다. 경험치와 영구 포인트는 별도로 처리한다.
-- [ ] [골드 표시와 사용](../모바일UI/README.md#구현-현황)은 지급 코드와 별개다. 현행 전투에서 골드를 차감하는 강화 경로는 확인되지 않았다.
+- [x] 일반 적과 보스를 처치하면 처치 수를 집계하고 사망 위치에 [경험치 구슬](../레벨업/README.md#구현-현황)을 생성한다. 경험치는 구슬을 수집할 때 지급한다.
 
 [보스 전용 보상](../보스/README.md#구현-현황)은 현재 처치 점수와 구분한다.
 
@@ -15,7 +14,7 @@
 
 [Stage](../../../Assets/Scripts/Stage/Stage.cs)의 `ShowRunResult`에서 처치 점수에 장착 카드 보너스를 한 번 적용하고 `PermanentUpgradePoints.Add`로 포인트를 지급한다. 소형·중형·대형과 보스의 점수는 `Stage`의 `_smallSlimePoints`·`_mediumSlimePoints`·`_largeSlimePoints`·`_bossPoints`에서 조절한다.
 
-[RunResultPanel](../../../Assets/Scripts/UI/RunResultPanel.cs)의 Show는 표시를 담당한다. 줄 간격 시간은 `_rowInterval`, 숫자 증가 시간은 `_countDuration`에서 조절한다. 창을 다시 열 때 보상이 중복되지 않도록 지급 처리는 Stage에 둔다.
+[RunResultPanel](../../../Assets/Scripts/UI/RunResultPanel.cs)의 `Show`는 `Stage`가 전달한 `RunResultData`에서 전체 처치 수와 점수, 포인트를 읽는다. 추가 점수는 클리어 횟수와 구분하고 총점에 다시 더하지 않는다. 전달 방식 변경 후 플레이 확인 대기다. 줄 간격 시간은 `_rowInterval`, 숫자 증가 시간은 `_countDuration`에서 조절한다. 창을 다시 열 때 보상이 중복되지 않도록 지급 처리는 Stage에 둔다.
 
 [12월 22일 정산 규칙](../../../GAME_DESIGN.md#2026-11-29-사망-정산과-로비-복귀)에 따라 정산창 합계 아래에 카드로 추가된 점수를 표시한다.
 

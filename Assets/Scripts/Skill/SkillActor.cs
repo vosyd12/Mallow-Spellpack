@@ -108,11 +108,8 @@ public abstract class SkillActor : MonoBehaviour
             return true;
         }
 
-        Enemy enemy = collider.GetComponentInParent<Enemy>();
-
-        if (enemy != null && 
-            enemy.isActiveAndEnabled && 
-            enemy.CanAct)
+        // 장애물 판정을 통과한 뒤 유효한 적 enemy에만 충돌 효과를 적용한다.
+        if (SkillCast.TryGetEnemy(collider, out Enemy enemy))
         {
             OnHit(enemy, center);
         }

@@ -40,7 +40,7 @@ public class LightningStormSkill : SkillBehaviour
             return false;
         }
 
-        int level = Mathf.Clamp(Data._level, 1, 5);
+        int level = Data.LevelCappedAtFive; // 이번 시전의 1~5단계 효과 레벨
         Camera camera = Camera.main;
         if (camera == null)
         {
